@@ -50,7 +50,7 @@ def generate(prompt, style_idx=0, tries=3):
 
 
 def _once(prompt, style_idx=0):
-    acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+    acc, tok = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip(), (os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
     if not acc or not tok:
         print("[images] Cloudflare 키 없음")
         return None
