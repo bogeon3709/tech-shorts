@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
           entries=""
-          for f in s/*.mp3; do b=$(git hash-object -w "$f"); entries="$entries100644 blob $b\t$(basename $f)\n"; done
+          for f in s/*.mp3; do b=$(git hash-object -w "$f"); entries="${entries}100644 blob $b\t$(basename $f)\n"; done
           tree=$(printf "$entries" | git mktree)
           c=$(git commit-tree "$tree" -m "voice samples")
           git push -qf origin "$c:refs/heads/voice-samples"
