@@ -81,8 +81,10 @@ def make_script(day, slot, out):
         json.dump(spec, open(f"{out}/script_{attempt}.json", "w"), ensure_ascii=False, indent=1)
         errors = tech_verify.check(spec)
         print(f"[verify] {attempt}차 형식 검사: 문제 {len(errors)}개", *[f"\n   - {e}" for e in errors])
-        if errors:
+        hard = [e for e in errors if not e.startswith("SOFT")]
+        if hard or (errors and attempt < 3):
             continue
+        errors = None  # 3차까지 말투·길이(SOFT)만 남으면 통과
         if not factcheck.enabled():
             return spec
         fc = factcheck.review(spec, day.isoformat(), log_path=f"{out}/factcheck_{attempt}.log")

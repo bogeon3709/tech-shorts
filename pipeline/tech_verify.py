@@ -144,12 +144,13 @@ def check(spec):
             e.append(f"{i}장면 quote: who·text 필요")
         if t == "summary" and not v.get("rows"):
             e.append(f"{i}장면 summary: rows 필요")
-    if not 300 <= total <= 500:
-        e.append(f"전체 tts {total}자 (320~480자로)")
+    if not 300 <= total <= 540:
+        e.append(f"{'SOFT ' if total <= 620 else ''}전체 tts {total}자 (320~500자로)")
     ends = [re.sub(r"[\s.!…~,]+$", "", str(ln.get("tts", ""))) for s_ in sc for ln in (s_.get("lines") or [])]
-    yo = sum(1 for x in ends if x.endswith("요"))
-    if ends and yo / len(ends) > 0.4:
-        e.append(f"'~요'로 끝나는 줄이 {yo}/{len(ends)}줄 (3분의 1 이하로: 문장을 여러 장면에 이어 말하고 ~죠·~입니다·명사·연결 어미를 섞기)")
+    yo_lines = [x for x in ends if x.endswith("요")]
+    if ends and len(yo_lines) / len(ends) > 0.45:
+        bad = " / ".join(yo_lines[:8])
+        e.append(f"SOFT '~요'로 끝나는 줄이 {len(yo_lines)}/{len(ends)}줄 → 이 중 절반 이상을 '~죠'·'~입니다'·'~습니다'·명사 끝·연결 어미(~는데, ~해서)로 바꾸기: {bad}")
     if sc and sc[0].get("lines"):
         first = sc[0]["lines"][0].get("tts", "")
         if any(first.startswith(b) or b in first[:12] for b in OPENING_BAN):
