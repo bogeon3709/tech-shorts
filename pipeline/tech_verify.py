@@ -3,11 +3,12 @@ import re
 
 TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
          "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
-         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board"}
-OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens"}
+         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "photo"}
+OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens", "gpu"}
 LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}
 POSES = {"point", "open", "think", "wow"}
 KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
+LITERAL = ["소금", "잘게 썰"]  # 전문 용어 직역 (salt, hash)
 BANNED = ["사세요", "사야 해", "무조건 사", "꼭 사", "투자하세요", "구독", "좋아요 눌러"]
 OPENING_BAN = ["안녕하세요", "여러분 안녕", "오늘은 ", "테키입니다"]
 
@@ -26,19 +27,28 @@ def check(spec):
     src = [s for s in spec.get("sources") or [] if isinstance(s, str) and s.startswith("http")]
     if not src:
         e.append("sources 에 출처 URL 이 없음")
-    if not 10 <= len(sc) <= 17:
-        e.append(f"장면 수 {len(sc)}개 (11~16개로)")
+    if not 15 <= len(sc) <= 25:
+        e.append(f"장면 수 {len(sc)}개 (16~24개로)")
     types = [s.get("type") for s in sc]
-    if len(set(types)) < 6:
-        e.append("장면 종류가 6가지 미만")
+    if len(set(types)) < 8:
+        e.append("장면 종류가 8가지 미만")
+    from collections import Counter
+    for t_, k in Counter(types).items():
+        if str(t_).startswith("x_") and k > 3:
+            e.append(f"{t_} 를 {k}번 씀 (3번 이하로, 다른 3D 장면을 섞기)")
+    nph = types.count("photo")
+    if nph > 6:
+        e.append(f"photo 장면 {nph}개 (5개 이하로)")
     n3d = sum(1 for t in types if str(t).startswith("x_"))
-    if n3d < 6:
-        e.append(f"3D 장면(x_)이 {n3d}개 (7개 이상으로)")
+    if n3d < 7:
+        e.append(f"3D 장면(x_)이 {n3d}개 (8개 이상으로)")
     run2d = 0
     for t in types:
         run2d = 0 if str(t).startswith("x_") else run2d + 1
-        if run2d > 3:
-            e.append("2D 장면이 4개 넘게 연달아 나옴 (사이에 3D 장면을 넣기)")
+        if t == "photo":
+            run2d = 0
+        if run2d > 2:
+            e.append("2D 장면이 3개 넘게 연달아 나옴 (사이에 3D·사진 장면을 넣기)")
             break
     if types and not str(types[0]).startswith("x_"):
         e.append("첫 장면은 3D(x_) 장면으로")
@@ -54,18 +64,20 @@ def check(spec):
         if s.get("pose") not in POSES:
             e.append(f"{i}장면: pose 는 {sorted(POSES)} 중 하나")
         lines = s.get("lines") or []
-        if not 1 <= len(lines) <= 3:
-            e.append(f"{i}장면: 대사 {len(lines)}줄 (1~3줄)")
+        if not 1 <= len(lines) <= 2:
+            e.append(f"{i}장면: 대사 {len(lines)}줄 (1~2줄, 대부분 1줄)")
         for ln in lines:
             cap, tts = str(ln.get("cap", "")), str(ln.get("tts", ""))
             if len(cap.replace("*", "")) > 24:
                 e.append(f"{i}장면 자막이 김 ({len(cap.replace('*', ''))}자): {cap}")
             if cap.count("*") > 2:
                 e.append(f"{i}장면 자막 강조(*)가 2개 넘음: {cap}")
-            if len(tts) > 36:
+            if len(tts) > 30:
                 e.append(f"{i}장면 tts 가 김 ({len(tts)}자): {tts}")
             if re.search(r"[A-Za-z0-9%$]", tts):
                 e.append(f"{i}장면 tts 에 영어·숫자·기호가 있음 (한글 발음으로): {tts}")
+            if any(b in tts or b in cap for b in LITERAL):
+                e.append(f"{i}장면 전문 용어를 직역함 (실제 쓰는 말 + 쉬운 풀이로): {tts}")
             if any(b in tts or b in cap for b in BANNED):
                 e.append(f"{i}장면 금지 표현: {tts}")
             total += len(tts)
@@ -78,6 +90,14 @@ def check(spec):
             ls = v.get("layers") or []
             if not 3 <= len(ls) <= 6 or any(L.get("kind") not in LAYER3D or not L.get("label") for L in ls):
                 e.append(f"{i}장면 x_explode: layers 3~6개, kind 는 {sorted(LAYER3D)}, label 필요")
+        if t == "photo":
+            pr = str(v.get("prompt", ""))
+            if len(pr) < 15 or re.search(r"[가-힣]", pr):
+                e.append(f"{i}장면 photo: prompt 는 영어 사진 설명으로")
+        if t == "x_gpu" and v.get("mode") not in ("spin", "explode"):
+            e.append(f"{i}장면 x_gpu: mode 는 spin/explode")
+        if t == "x_laptop" and v.get("mode") not in ("open", "inside"):
+            e.append(f"{i}장면 x_laptop: mode 는 open/inside")
         if t == "x_macro" and v.get("mode") not in ("oled", "sensor", "chip"):
             e.append(f"{i}장면 x_macro: mode 는 oled/sensor/chip")
         if t == "x_board" and not 1 <= len(v.get("labels") or []) <= 3:

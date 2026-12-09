@@ -125,3 +125,43 @@ export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) =
     </>
   );
 };
+
+// AI 사진 장면: 흐린 같은 사진을 바탕에 깔고, 가운데 큰 사진 카드가 천천히 확대·이동 (켄 번스)
+export const PhotoScene: React.FC<{ s: S & { photo?: string }; f: number; fps: number }> = ({ s, f, fps }) => {
+  const v = s.v || {};
+  const n = Math.max(1, Math.round(((s as any).end - (s as any).start) * fps) || 60);
+  const t = Math.min(1, f / n);
+  const inP = spring({ frame: f, fps, config: { damping: 18, stiffness: 140 } });
+  const dir = (v.pan ?? (s.photo ? s.photo.length % 4 : 0)) as number;
+  const z = 1.08 + 0.14 * t;
+  const px = [[-30, 0], [30, 0], [0, -30], [0, 30]][dir % 4];
+  const src = s.photo ? staticFile(s.photo) : null;
+  const card = W - 2 * SAFE + 80, top = 380;
+  const lab = sp2(f, 14, fps);
+  return (
+    <>
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+        {src ? <Img src={src} style={{ position: "absolute", left: -200, top: -100, width: W + 400, height: 2120, objectFit: "cover",
+          filter: "blur(40px) brightness(0.45) saturate(1.3)" }} />
+          : <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 42%, #1c2a44 0%, #05070c 65%)" }} />}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 360, background: "linear-gradient(#000000cc, transparent)" }} />
+      </div>
+      <div style={{ position: "absolute", left: (W - card) / 2, top, width: card, height: card, borderRadius: 36, overflow: "hidden",
+        transform: `scale(${0.86 + 0.14 * inP}) translateY(${(1 - inP) * 60}px)`, opacity: inP, pointerEvents: "none",
+        boxShadow: "0 30px 90px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.08)" }}>
+        {src && <Img src={src} style={{ width: card, height: card, objectFit: "cover",
+          transform: `scale(${z}) translate(${px[0] * t}px, ${px[1] * t}px)` }} />}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(transparent 70%, rgba(0,0,0,0.55))" }} />
+      </div>
+      {v.label && (
+        <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: top + card - 110, display: "flex", justifyContent: "center",
+          opacity: lab, transform: `translateY(${(1 - lab) * 20}px)`, pointerEvents: "none" }}>
+          <div style={{ padding: "12px 30px", borderRadius: 40, background: "rgba(8,10,16,0.85)", border: "3px solid #2dd4bf",
+            fontFamily: SANS, fontWeight: 800, fontSize: Math.min(40, ((W - 2 * SAFE - 80) / Math.max(1, textW(String(v.label), 40))) * 40),
+            color: "#fff", whiteSpace: "nowrap" }}>{v.label}</div>
+        </div>
+      )}
+    </>
+  );
+};
+const sp2 = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 16, stiffness: 150 } });

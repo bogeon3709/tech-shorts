@@ -68,6 +68,8 @@ jobs:
         id: p
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           args="--slot ${{ inputs.slot }} --stage prep"
           [ -n "${{ inputs.date }}" ] && args="$args --date ${{ inputs.date }}"

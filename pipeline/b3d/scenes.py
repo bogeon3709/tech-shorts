@@ -397,8 +397,54 @@ def mk_lens(parent=None):
     return root
 
 
+
+def mk_gpu(parent=None, parts=False):
+    """그래픽카드 (길이 2.6 x 높이 1.1 x 두께 0.5). parts=True 면 층별 empty 를 돌려줌."""
+    root = empty("gpu", parent=parent)
+    P = {k: empty(f"gp_{k}", parent=root) for k in ("shroud", "sink", "pcb", "back")}
+    shroud_m = material("shroud", (0.05, 0.05, 0.06), metal=0.8, rough=0.35)
+    accent = material("accent", (0.6, 0.62, 0.66), metal=1, rough=0.2)
+    rbox(2.6, 0.12, 1.1, 0.06, loc=(0, -0.2, 0), mat=shroud_m, parent=P["shroud"], name="shroudbody")
+    rbox(2.5, 0.02, 0.05, 0.01, loc=(0, -0.27, 0.5), mat=emission("rgb", COL["teal"], 6), parent=P["shroud"])
+    fans = []
+    blade_m = material("blade", (0.08, 0.08, 0.09), rough=0.4)
+    for k, x in enumerate((-0.85, 0, 0.85)):
+        f_ = empty(f"fan{k}", loc=(x, -0.29, 0), parent=P["shroud"])
+        f_.rotation_euler = (math.pi / 2, 0, 0)
+        torus(0.4, 0.025, mat=accent, parent=f_)
+        cyl(0.11, 0.06, mat=material("hub", (0.12, 0.12, 0.13), metal=0.5, rough=0.3), parent=f_)
+        spin = empty(f"spin{k}", parent=f_)
+        for b in range(9):
+            bl = rbox(0.3, 0.1, 0.012, 0.01, loc=(0.24, 0, 0), mat=blade_m, parent=spin)
+            pivot = empty(f"bp{k}{b}", parent=spin)
+            bl.parent = pivot
+            pivot.rotation_euler = (0, 0, b * 2 * math.pi / 9)
+            bl.rotation_euler = (math.radians(25), 0, 0)
+        fans.append(spin)
+    fin_m = material("fin", (0.75, 0.76, 0.8), metal=1, rough=0.25)
+    for i in range(34):
+        rbox(0.012, 0.22, 0.9, 0, loc=(-1.22 + i * 0.074, 0, 0), mat=fin_m, parent=P["sink"])
+    pipe_m = material("pipe", (0.85, 0.5, 0.3), metal=1, rough=0.2)
+    for z in (-0.25, 0, 0.25):
+        c = cyl(0.03, 2.4, loc=(0, 0.02, z), rot=(0, math.pi / 2, 0), mat=pipe_m, parent=P["sink"], verts=16)
+    rbox(2.5, 0.04, 1.0, 0.01, loc=(0, 0.2, 0), mat=material("pcbg", (0.02, 0.03, 0.025), rough=0.5), parent=P["pcb"])
+    rbox(0.42, 0.06, 0.42, 0.01, loc=(0, 0.16, 0.05), mat=material("die", (0.25, 0.27, 0.35), metal=1, rough=0.15), parent=P["pcb"], name="gpudie")
+    vr = material("vram", (0.03, 0.03, 0.035), rough=0.4)
+    for a in range(8):
+        ang = a * math.pi / 4
+        rbox(0.16, 0.05, 0.11, 0.005, loc=(0.42 * math.cos(ang), 0.17, 0.05 + 0.36 * math.sin(ang)), mat=vr, parent=P["pcb"])
+    gold = material("gold", (1, 0.7, 0.3), metal=1, rough=0.25)
+    for i in range(30):
+        rbox(0.025, 0.045, 0.08, 0, loc=(-0.6 + i * 0.03, 0.2, -0.54), mat=gold, parent=P["pcb"])
+    rbox(2.55, 0.03, 1.05, 0.03, loc=(0, 0.25, 0), mat=material("bp", (0.15, 0.15, 0.17), metal=1, rough=0.35), parent=P["back"])
+    root["fans"] = [f.name for f in fans]
+    return (root, P, fans) if parts else root
+
+
+OBJECTS_EXTRA = {"gpu": mk_gpu}
+
 OBJECTS = {"phone": mk_phone, "earbuds": mk_earbuds, "card": mk_card, "chip": mk_chip, "watch": mk_watch,
-           "laptop": mk_laptop, "router": mk_router, "tower": mk_tower, "battery": mk_battery, "lens": mk_lens}
+           "laptop": mk_laptop, "router": mk_router, "tower": mk_tower, "battery": mk_battery, "lens": mk_lens, "gpu": mk_gpu}
 
 
 # ---------------------------------------------------------------- 장면 1: 분해도 (층이 위아래로 벌어짐)
@@ -821,5 +867,131 @@ def scene_board(v, N, marks):
     return update, anchors
 
 
-SCENES = {"x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
+# ---------------------------------------------------------------- 장면 7: 그래픽카드 (팬 회전 / 분해)
+def scene_gpu(v, N, marks):
+    reset()
+    mode = v.get("mode", "spin")
+    hold = empty("hold")
+    root, P, fans = mk_gpu(parent=hold, parts=True)
+    hold.rotation_euler = (0, 0, math.radians(-30))
+    floor(z=-0.9) if mode == "spin" else None
+    studio(key=900, rim1=v.get("rim1", "teal"), rim2="purple", rim=900)
+    cam = camera(lens=50, dof=hold, fstop=6.3)
+    names = []
+    order = ["shroud", "sink", "pcb", "back"]
+    if mode == "explode":
+        for k, key in enumerate(order):
+            a = empty(f"a{k}", loc=(1.0, 0, 0.55), parent=P[key])
+            names.append(a.name)
+    else:
+        names.append(empty("a0", loc=(0, -0.3, 0.6), parent=hold).name)
+    f_open = mark_f(marks, 1, N) if len(marks or []) > 2 else int(N * 0.3)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        spd = 0.35 if mode == "spin" else 0.25
+        for fn in fans:
+            fn.rotation_euler.z = f * spd
+        if mode == "explode":
+            o = seg(f, 6, max(f_open, 24))
+            for k, key in enumerate(order):
+                P[key].location.y = (k - 1.5) * 0.55 * o
+            hold.rotation_euler = (0, 0, math.radians(-62 + 14 * t))
+            look(cam, orbit(t, 5.8 + 0.8 * o, 1.6, -8, 8), (0, 0, 0))
+        else:
+            intro = ease_out(min(1, f / 24))
+            hold.rotation_euler = (0, 0, math.radians(-40 + 45 * t) - (1 - intro) * 0.8)
+            look(cam, orbit(t, 7.4 - 0.8 * t, 1.0 - 0.3 * t, -10, 10), (0, 0, -0.05))
+    return update, names
+
+
+# ---------------------------------------------------------------- 장면 8: 노트북 (열림 / 속 보기)
+def scene_laptop(v, N, marks):
+    reset()
+    mode = v.get("mode", "open")
+    hold = empty("hold")
+    anchors = []
+    if mode == "inside":
+        base_m = material("al", (0.5, 0.52, 0.56), metal=1, rough=0.3)
+        rbox(2.2, 1.5, 0.05, 0.04, loc=(0, 0, -0.04), mat=base_m, parent=hold)
+        cover = rbox(2.2, 1.5, 0.03, 0.04, loc=(0, 0, 0.06), mat=base_m, parent=hold, name="cover")
+        bat = material("bat", (0.05, 0.05, 0.06), rough=0.4)
+        for x in (-0.55, 0.0, 0.55):
+            rbox(0.48, 0.55, 0.05, 0.02, loc=(x, -0.38, 0.02), mat=bat, parent=hold)
+        rbox(1.4, 0.55, 0.015, 0.01, loc=(0.1, 0.33, 0.005), mat=material("pcb", (0.02, 0.1, 0.05), rough=0.45), parent=hold)
+        mk_chip(parent=empty("cp", loc=(0.05, 0.33, 0.03), parent=hold), size=0.26)
+        fanroot = empty("fanL", loc=(-0.78, 0.33, 0.03), parent=hold)
+        torus(0.22, 0.015, mat=material("fr", (0.2, 0.2, 0.22), metal=1, rough=0.3), parent=fanroot)
+        spin = empty("spinL", parent=fanroot)
+        for b in range(11):
+            pv = empty(f"lb{b}", parent=spin)
+            pv.rotation_euler = (0, 0, b * 2 * math.pi / 11)
+            bl = rbox(0.17, 0.05, 0.01, 0.005, loc=(0.11, 0, 0), mat=material("bl", (0.1, 0.1, 0.11)), parent=pv)
+        pipe = material("pipe", (0.85, 0.5, 0.3), metal=1, rough=0.2)
+        c = cyl(0.025, 0.85, loc=(-0.38, 0.36, 0.03), rot=(0, math.pi / 2, 0), mat=pipe, parent=hold, verts=16)
+        labels = ["a0", "a1", "a2"]
+        for nm, pos in zip(labels, ((0.0, -0.38, 0.08), (-0.78, 0.33, 0.08), (0.05, 0.33, 0.1))):
+            anchors.append(empty(nm, loc=pos, parent=hold).name)
+        studio(key=800, rim=600)
+        cam = camera(lens=50, dof=hold, fstop=7)
+        hold.rotation_euler = (0, 0, math.radians(-20))
+
+        def update(f):
+            t = f / max(1, N - 1)
+            o = seg(f, 6, 30)
+            cover.location = (0, 0.25 * o, 0.06 + 1.6 * o)
+            cover.rotation_euler = (math.radians(-35 * o), 0, 0)
+            cover.hide_render = o > 0.97
+            spin.rotation_euler.z = f * 0.4
+            look(cam, orbit(t, 3.0 - 0.3 * t, 3.6 - 0.4 * t, -12, 12), (0, 0, 0))
+        return update, anchors
+    mk_laptop(parent=hold)
+    lid = bpy.data.objects["lid"]
+    floor(z=-0.53)
+    studio(key=900, rim=800, rim1=v.get("rim1", "blue"), rim2="purple")
+    cam = camera(lens=50, dof=hold, fstop=6)
+    a = empty("a0", loc=(0, 0.5, 0.6), parent=hold)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        o = seg(f, 4, 36)
+        lid.rotation_euler = (math.radians(-98 + 86 * o), 0, 0)
+        hold.rotation_euler = (0, 0, math.radians(-25 + 30 * t))
+        look(cam, orbit(t, 4.6 - 0.6 * t, 1.3, -6, 6), (0, 0.1, -0.15))
+    return update, [a.name]
+
+
+# ---------------------------------------------------------------- 장면 9: 반도체 웨이퍼
+def scene_wafer(v, N, marks):
+    reset()
+    wm = bpy.data.materials.new("wafer")
+    wm.use_nodes = True
+    nt = wm.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Metallic"].default_value = 0.75
+    b.inputs["Roughness"].default_value = 0.28
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    br.inputs["Scale"].default_value = 14
+    br.inputs["Mortar Size"].default_value = 0.03
+    br.offset = 0.0
+    br.inputs["Color1"].default_value = (0.35, 0.3, 0.75, 1)
+    br.inputs["Color2"].default_value = (0.2, 0.55, 0.7, 1)
+    br.inputs["Mortar"].default_value = (0.8, 0.8, 0.85, 1)
+    nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    w = cyl(1.5, 0.03, mat=wm, verts=128, name="wafer")
+    studio(key=150, rim=160, rim1="teal", rim2="pink")
+    area_light((0, 0, 6), 120, (1, 1, 1), 8)
+    cam = camera(lens=50, dof=w, fstop=4)
+    a = empty("a0", loc=(0.3, 0, 0.05))
+
+    def update(f):
+        t = f / max(1, N - 1)
+        w.rotation_euler.z = 0.5 * t
+        look(cam, orbit(t, 2.2 - 0.9 * t, 3.6 - 1.9 * t, -15, 25), (0.15 * t, 0, 0))
+    return update, [a.name]
+
+
+SCENES = {"x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
           "x_signal": scene_signal, "x_globe": scene_globe, "x_board": scene_board}

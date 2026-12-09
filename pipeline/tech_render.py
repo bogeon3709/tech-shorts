@@ -28,7 +28,28 @@ def word_times(cap, a, b):
     return out
 
 
+def make_photos(spec, work, fake=False):
+    """photo 장면 그림을 만든다. 실패한 장면은 3D 장면으로 바꾼다."""
+    from . import images
+    d = Path(work) / "photos"
+    d.mkdir(parents=True, exist_ok=True)
+    for i, sc in enumerate(spec["scenes"]):
+        if sc.get("type") != "photo":
+            continue
+        fp = d / f"s{i}.jpg"
+        if fp.exists():
+            continue
+        img = None if fake else images.generate((sc.get("v") or {}).get("prompt", "computer chip close-up"), style_idx=i)
+        if img is None:
+            print(f"[photo] 장면 {i} 그림 실패 → 3D 장면으로 대신")
+            sc["type"], sc["v"] = "x_macro", {"mode": "chip", "label": (sc.get("v") or {}).get("label", "")}
+            continue
+        img.save(fp, quality=92)
+        print(f"[photo] 장면 {i} 그림 완료")
+
+
 def build(spec, work, fake=False):
+    make_photos(spec, work, fake)
     items = [(si, ln) for si, sc in enumerate(spec["scenes"]) for ln in sc["lines"]]
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
@@ -107,8 +128,15 @@ def compose(work, mp4, thumb=None, frames=None):
         link.unlink() if link.is_symlink() else shutil.rmtree(link)
     if frames:
         link.symlink_to(Path(frames).resolve())
+    plink = pub / "photo"
+    if plink.is_symlink() or plink.exists():
+        plink.unlink() if plink.is_symlink() else shutil.rmtree(plink)
+    if (work / "photos").is_dir():
+        plink.symlink_to((work / "photos").resolve())
     for i, s in enumerate(props["scenes"]):
         s.pop("frames", None)
+        if s["type"] == "photo" and (work / "photos" / f"s{i}.jpg").exists():
+            s["photo"] = f"tech/photo/s{i}.jpg"
         d = Path(frames or "/nonexistent") / f"s{i}"
         if frames and d.is_dir():
             s["frames"] = f"tech/b3d/s{i}"
