@@ -1,8 +1,8 @@
 {
-  "name": "jangmagam-remotion",
+  "name": "tech-shorts-remotion",
   "private": true,
   "version": "1.0.0",
-  "description": "장마감 알리미 쇼츠 화면 (Remotion)",
+  "description": "테크 쇼츠 화면 (Remotion)",
   "scripts": {
     "render": "remotion render src/index.ts Short"
   },

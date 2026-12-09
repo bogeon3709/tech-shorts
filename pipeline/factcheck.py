@@ -49,7 +49,7 @@ def _texts(script):
             if isinstance(v.get(k), str) and v.get(k):
                 out.append((f"{i + 1}장면 화면", v[k]))
         for ln in sc.get("lines", []):
-            # 주식 대본은 tts 가 온전한 문장, 테크 대본은 tts 가 발음용이라 자막(cap)이 원문
+            # tts 가 발음용이라 자막(cap)이 원문
             t = ln.get("tts") if "upload" in script else (ln.get("cap") or ln.get("tts"))
             out.append((f"{i + 1}장면", (t or "").replace("*", "")))
         if sc.get("note"):
