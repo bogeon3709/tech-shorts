@@ -757,6 +757,11 @@ def scene_signal(v, N, marks):
     return update, ["A", "B"]
 
 
+WORLD = {"서울": (127.0, 37.6), "도쿄": (139.7, 35.7), "베이징": (116.4, 39.9), "싱가포르": (103.8, 1.35), "뉴욕": (-74.0, 40.7),
+         "LA": (-118.2, 34.1), "샌프란시스코": (-122.4, 37.8), "런던": (-0.1, 51.5), "파리": (2.35, 48.9), "시드니": (151.2, -33.9),
+         "타이베이": (121.5, 25.0), "두바이": (55.3, 25.2), "하와이": (-157.9, 21.3), "시애틀": (-122.3, 47.6), "프랑크푸르트": (8.7, 50.1)}
+
+
 # ---------------------------------------------------------------- 장면 5: 지구 (점으로 된 지구 + 빛 줄기)
 def scene_globe(v, N, marks):
     reset()
@@ -783,6 +788,10 @@ def scene_globe(v, N, marks):
     arcm = emission("arc", COL.get(v.get("color", "orange"), COL["orange"]), 12)
     arcs = []
     pairs = [((0.3, 0.6), (2.0, -0.2)), ((1.2, 0.3), (2.6, 0.5)), ((-0.4, -0.2), (1.0, 0.7)), ((2.2, 0.1), (3.4, -0.4))]
+    route = v.get("from") in WORLD and v.get("to") in WORLD
+    if route:
+        (lo1, la1), (lo2, la2) = WORLD[v["from"]], WORLD[v["to"]]
+        pairs = [((math.radians(lo1), math.radians(la1)), (math.radians(lo2), math.radians(la2)))]
     for (lo1, la1), (lo2, la2) in pairs:
         p1 = Vector((math.cos(la1) * math.cos(lo1), math.cos(la1) * math.sin(lo1), math.sin(la1)))
         p2 = Vector((math.cos(la2) * math.cos(lo2), math.cos(la2) * math.sin(lo2), math.sin(la2)))
@@ -797,24 +806,35 @@ def scene_globe(v, N, marks):
             a_, b_ = pts[k], pts[k + 1]
             mid = (a_ + b_) / 2
             ln = (b_ - a_).length
-            c = cyl(0.014, ln, loc=mid, mat=arcm, parent=root, verts=8)
+            c = cyl(0.03 if route else 0.014, ln, loc=mid, mat=arcm, parent=root, verts=8)
             c.rotation_euler = (b_ - a_).to_track_quat("Z", "Y").to_euler()
             segs.append(c)
         arcs.append(segs)
+    names = []
+    rz0 = math.radians(-40)
+    if route:
+        (lo1, la1), (lo2, la2) = pairs[0]
+        for nm, lo, la in (("A", lo1, la1), ("B", lo2, la2)):
+            p = Vector((math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)))
+            empty(nm, loc=p * 1.02, parent=root)
+            sphere(0.035, loc=p * 1.01, mat=emission("pin" + nm, (1, 1, 1), 20), parent=root, seg_n=12)
+            names.append(nm)
+        mlo = math.atan2(math.sin(lo1) + math.sin(lo2), math.cos(lo1) + math.cos(lo2))
+        rz0 = -math.pi / 2 - mlo - math.radians(15)
     studio(key=200, rim=600, rim1="blue", rim2="purple")
     cam = camera(lens=50)
     root.rotation_euler = (math.radians(20), 0, 0)
 
     def update(f):
         t = f / max(1, N - 1)
-        root.rotation_euler.z = math.radians(-40 + 50 * t)
+        root.rotation_euler.z = rz0 + math.radians((30 if route else 50) * t)
         for j, segs in enumerate(arcs):
-            g = seg(f, 6 + j * 8, 30 + j * 8)
+            g = seg(f, 8, int(N * 0.75)) if route else seg(f, 6 + j * 8, 30 + j * 8)
             k_on = int(len(segs) * g)
             for k, c in enumerate(segs):
                 c.hide_render = k >= k_on
-        look(cam, (0, -6.2 + 0.7 * t, 1.0), (0, 0, 0.1))
-    return update, [empty("a0", loc=(0, 0, 1.1)).name]
+        look(cam, (0, -7.4 + 0.6 * t, 0.8), (0, 0, 0.25)) if route else look(cam, (0, -6.2 + 0.7 * t, 1.0), (0, 0, 0.1))
+    return update, (names if route else [empty("a0", loc=(0, 0, 1.1)).name])
 
 
 # ---------------------------------------------------------------- 장면 6: 기판 (칩들 사이로 빛이 흐름)
@@ -993,5 +1013,128 @@ def scene_wafer(v, N, marks):
     return update, [a.name]
 
 
-SCENES = {"x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
+# ---------------------------------------------------------------- 장면 10: 한국 지도 위 경로 (거리 느낌)
+KOREA = [(126.1, 37.75), (126.65, 37.05), (126.15, 36.6), (126.5, 36.0), (126.4, 35.3), (126.25, 34.6), (126.9, 34.35),
+         (127.6, 34.6), (128.4, 34.85), (129.0, 35.05), (129.4, 35.5), (129.55, 36.1), (129.4, 36.9), (129.05, 37.65),
+         (128.6, 38.3), (128.35, 38.62), (127.6, 38.3), (127.0, 38.05), (126.6, 37.8)]
+JEJU = [(126.15, 33.3), (126.5, 33.2), (126.95, 33.4), (126.6, 33.55), (126.25, 33.5)]
+CITIES = {"서울": (126.98, 37.57), "부산": (129.07, 35.18), "대전": (127.38, 36.35), "대구": (128.6, 35.87),
+          "광주": (126.85, 35.16), "인천": (126.7, 37.46), "강릉": (128.9, 37.75), "제주": (126.53, 33.5),
+          "울산": (129.31, 35.54), "수원": (127.03, 37.26), "전주": (127.15, 35.82), "목포": (126.39, 34.81)}
+
+
+def _kxy(lon, lat):
+    return ((lon - 127.7) * 0.81, (lat - 36.0))
+
+
+def _prism(pts, h, mat, name):
+    import bmesh
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, y, 0)) for x, y in pts]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    for v_ in r["geom"]:
+        if isinstance(v_, bmesh.types.BMVert):
+            v_.co.z = h
+    bm.normal_update()
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.data.materials.append(mat)
+    return ob
+
+
+def dots_mat(name, color, strength=2.5, scale=40.0, base=(0.02, 0.04, 0.08)):
+    """점무늬로 빛나는 땅."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for k in list(nt.nodes):
+        nt.nodes.remove(k)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = scale
+    vor.inputs["Randomness"].default_value = 0.0
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    lt = nt.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.22
+    nt.links.new(vor.outputs["Distance"], lt.inputs[0])
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (*color, 1); em.inputs[1].default_value = strength
+    bs = nt.nodes.new("ShaderNodeBsdfPrincipled"); bs.inputs["Base Color"].default_value = (*base, 1); bs.inputs["Roughness"].default_value = 0.4
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lt.outputs[0], mx.inputs[0]); nt.links.new(bs.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
+    o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(mx.outputs[0], o.inputs[0])
+    return m
+
+
+def scene_route(v, N, marks):
+    reset()
+    a_name, b_name = v.get("from", "서울"), v.get("to", "부산")
+    A = Vector((*_kxy(*CITIES.get(a_name, CITIES["서울"])), 0.12))
+    B = Vector((*_kxy(*CITIES.get(b_name, CITIES["부산"])), 0.12))
+    c_ = COL.get(v.get("color", "teal"), COL["teal"])
+    land = material("land", (0.02, 0.06, 0.09), rough=0.45, emit=c_, estr=0.07)
+    edge = emission("edge", c_, 6)
+    for poly, nm in ((KOREA, "korea"), (JEJU, "jeju")):
+        P2 = [_kxy(*p) for p in poly]
+        _prism(P2, 0.08, land, nm)
+        for (x1, y1), (x2, y2) in zip(P2, P2[1:] + P2[:1]):
+            a_, b_ = Vector((x1, y1, 0.085)), Vector((x2, y2, 0.085))
+            c = cyl(0.012, (b_ - a_).length, loc=(a_ + b_) / 2, mat=edge, verts=8)
+            c.rotation_euler = (b_ - a_).to_track_quat("Z", "Y").to_euler()
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -0.01))
+    sea = bpy.context.object
+    sea.data.materials.append(grid_mat("sea", (0.08, 0.2, 0.45), 0.35, 240))
+    pin = emission("pin", (1, 1, 1), 10)
+    for nm, (lon, lat) in CITIES.items():
+        if nm in (a_name, b_name):
+            continue
+        x, y = _kxy(lon, lat)
+        sphere(0.025, loc=(x, y, 0.1), mat=emission("cdot", (0.5, 0.7, 1), 3), seg_n=10)
+    ring_m = emission("ringAB", COL["orange"], 8)
+    for P_ in (A, B):
+        sphere(0.05, loc=P_, mat=pin, seg_n=16)
+        torus(0.11, 0.012, loc=(P_.x, P_.y, 0.1), mat=ring_m)
+    ea, eb = empty("A", loc=A), empty("B", loc=B)
+    # 경로: 살짝 휘어 올라가는 빛 선
+    pts = []
+    for k in range(41):
+        u = k / 40
+        q = A.lerp(B, u)
+        q.z = 0.12 + 0.35 * math.sin(u * math.pi)
+        pts.append(q)
+    lm = emission("route", COL["orange"], 14)
+    segs = []
+    for a_, b_ in zip(pts, pts[1:]):
+        c = cyl(0.016, (b_ - a_).length, loc=(a_ + b_) / 2, mat=lm, verts=8)
+        c.rotation_euler = (b_ - a_).to_track_quat("Z", "Y").to_euler()
+        segs.append(c)
+    head = sphere(0.06, mat=emission("head", (1, 0.9, 0.6), 30), seg_n=16)
+    hd = empty("H")
+    studio(key=200, rim=300, rim1="blue", rim2="purple")
+    cam = camera(lens=40)
+    f0, f1 = 8, max(20, int(N * 0.8))
+
+    def update(f):
+        u = seg(f, f0, f1)
+        k_on = int(len(segs) * u)
+        for k, c in enumerate(segs):
+            c.hide_render = k >= k_on
+        hp = pts[min(len(pts) - 1, int(u * (len(pts) - 1)))]
+        head.location = hp
+        hd.location = hp
+        d = (B - A).normalized()
+        mid = A.lerp(B, 0.5)
+        # 처음엔 전체 지도를 보다가, 선 머리를 따라 비스듬히 날아감
+        t = f / max(1, N - 1)
+        follow = ease(min(1, max(0, t * 1.8 - 0.25)))
+        wide = Vector((0.2, -5.6, 6.8))
+        chase = hp - d * 2.6 + Vector((0.9, 0, 2.4))
+        look(cam, wide.lerp(chase, follow * 0.6), Vector((0.1, -0.2, 0)).lerp(hp, follow * 0.8))
+    return update, ["A", "B", "H"]
+
+
+
+SCENES = {"x_route": scene_route, "x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
           "x_signal": scene_signal, "x_globe": scene_globe, "x_board": scene_board}

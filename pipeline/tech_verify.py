@@ -3,11 +3,13 @@ import re
 
 TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
          "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
-         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "photo"}
+         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "photo"}
 OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens", "gpu"}
 LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}
 POSES = {"point", "open", "think", "wow"}
 KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
+KCITY = {"서울", "부산", "대전", "대구", "광주", "인천", "강릉", "제주", "울산", "수원", "전주", "목포"}
+WCITY = {"서울", "도쿄", "베이징", "싱가포르", "뉴욕", "LA", "샌프란시스코", "런던", "파리", "시드니", "타이베이", "두바이", "하와이", "시애틀", "프랑크푸르트"}
 LITERAL = ["소금", "잘게 썰"]  # 전문 용어 직역 (salt, hash)
 BANNED = ["사세요", "사야 해", "무조건 사", "꼭 사", "투자하세요", "구독", "좋아요 눌러"]
 OPENING_BAN = ["안녕하세요", "여러분 안녕", "오늘은 ", "테키입니다"]
@@ -90,6 +92,10 @@ def check(spec):
             ls = v.get("layers") or []
             if not 3 <= len(ls) <= 6 or any(L.get("kind") not in LAYER3D or not L.get("label") for L in ls):
                 e.append(f"{i}장면 x_explode: layers 3~6개, kind 는 {sorted(LAYER3D)}, label 필요")
+        if t == "x_route" and not (v.get("from") in KCITY and v.get("to") in KCITY):
+            e.append(f"{i}장면 x_route: from/to 는 {sorted(KCITY)} 중에서")
+        if t == "x_globe" and (v.get("from") or v.get("to")) and not (v.get("from") in WCITY and v.get("to") in WCITY):
+            e.append(f"{i}장면 x_globe: from/to 는 {sorted(WCITY)} 중에서")
         if t == "photo":
             pr = str(v.get("prompt", ""))
             if len(pr) < 15 or re.search(r"[가-힣]", pr):

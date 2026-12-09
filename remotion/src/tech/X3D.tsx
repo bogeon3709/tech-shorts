@@ -81,9 +81,32 @@ export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) =
     const [ax, ay] = A(0), [bx, by] = A(1);
     if (v.fromLabel) labels.push(<Label key="a" ax={ax} ay={ay} text={v.fromLabel} color={col(v.color, 0)} on={sp(8)} side={1} />);
     if (v.toLabel) labels.push(<Label key="b" ax={bx} ay={by} text={v.toLabel} color={col(v.color, 1)} on={sp(20)} side={-1} />);
+  } else if ((s.type === "x_route" || s.type === "x_globe") && v.from && v.to) {
+    const [ax, ay] = A(0), [bx, by] = A(1);
+    labels.push(<Label key="a" ax={ax} ay={ay} text={v.from} color="#f5f5f7" on={sp(6)} side={ax > W / 2 ? -1 : 1} />);
+    labels.push(<Label key="b" ax={bx} ay={by} text={v.to} color="#fb923c" on={sp(Math.round(n * 0.7))} side={bx > W / 2 ? -1 : 1} />);
   } else if (v.label) {
     const [ax, ay] = A(0);
     labels.push(<Label key="l" ax={ax} ay={ay} text={v.label} color={col(v.color, 0)} on={sp(mk(Math.min(1, s.marks.length - 2)) + 6)} big />);
+  }
+
+  // 거리 숫자: 선이 그려지는 동안 올라감
+  let dist: React.ReactNode = null;
+  if (v.distance && (s.type === "x_route" || s.type === "x_globe")) {
+    const txt = String(v.distance);
+    const m = txt.match(/[\d,.]+/);
+    const target = m ? parseFloat(m[0].replace(/,/g, "")) : 0;
+    const prog = interpolate(f, [8, Math.max(20, n * (s.type === "x_route" ? 0.8 : 0.75))], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const e = 1 - Math.pow(1 - prog, 2);
+    const dec = m && m[0].includes(".") ? (m[0].split(".")[1] || "").length : 0;
+    const cur = m ? txt.replace(m[0], (target * e).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec })) : txt;
+    const fs = Math.min(110, ((W - 2 * SAFE) / Math.max(1, textW(txt, 110, 900))) * 110);
+    dist = (
+      <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 1080, textAlign: "center", pointerEvents: "none", opacity: sp(4) }}>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fs, color: "#fff", whiteSpace: "nowrap",
+          textShadow: "0 0 30px #fb923ccc, 0 4px 12px #000" }}>{cur}</div>
+      </div>
+    );
   }
 
   // 주인공 장면: 큰 제목
@@ -121,6 +144,7 @@ export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) =
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 360, background: "linear-gradient(#000000cc, transparent)" }} />
       </div>
       {labels}
+      {dist}
       {hero}
     </>
   );
