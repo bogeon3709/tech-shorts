@@ -87,6 +87,11 @@
 - "video": v={{"query": "영어 검색어 2~5단어 (예: 'hand touching smartphone screen', 'paying with card terminal', 'gamer hands keyboard', 'people walking with phones subway')", "label": "이름표(선택, 10자)"}}
   - 유명인·정치인이 나오는 장면, 특정 브랜드를 찾는 검색어는 쓰지 않는다. 일반적인 상황으로 검색한다.
 
+### 원리 애니메이션 (manim, 글자 없이 선·그래프만, 한 영상에 0~2개)
+- "m_wave": 두 파동이 합쳐짐. v={{"mode": "cancel"(반대 파동 → 사라짐: 노이즈 캔슬링) | "boost"(같은 파동 → 커짐)}}
+- "m_graph": 꺾은선 그래프가 그려지고 끝점이 반짝 (늘어나는 숫자). v={{"points": [숫자 4~10개]}}
+- "m_bits": 0과 1 디지털 신호 파형 (데이터·통신). v={{"bits": "10110010"}}
+
 ### 이미지 비교
 - "photo2": AI 사진 두 장을 위아래로 나란히 (비교는 꼭 이걸로). v={{"top": {{"prompt": "영어 사진 설명", "label": "짧은 이름(6자)"}}, "bottom": {{"prompt": "영어 사진 설명", "label": "짧은 이름(6자)"}}}}
 

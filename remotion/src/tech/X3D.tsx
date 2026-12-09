@@ -247,3 +247,13 @@ export const VideoScene: React.FC<{ s: S & { video?: string }; f: number; fps: n
     </>
   );
 };
+
+// manim 원리 애니메이션 (투명 영상)을 가운데에
+export const ManimScene: React.FC<{ s: S & { clip?: string }; f: number; fps: number }> = ({ s, f, fps }) => {
+  const p = sp2(f, 0, fps);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 360, width: W, height: W, opacity: p, transform: `scale(${0.94 + 0.06 * p})`, pointerEvents: "none" }}>
+      {s.clip ? <OffthreadVideo src={staticFile(s.clip)} transparent muted style={{ width: W, height: W }} /> : null}
+    </div>
+  );
+};

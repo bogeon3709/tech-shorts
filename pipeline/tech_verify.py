@@ -3,7 +3,7 @@ import re
 
 TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
          "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
-         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo", "photo2", "video"}
+         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo", "photo2", "video", "m_wave", "m_graph", "m_bits"}
 TEXTBOX = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary", "terminal"}
 OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens", "gpu"}
 LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}

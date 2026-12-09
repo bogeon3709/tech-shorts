@@ -58,8 +58,9 @@ jobs:
       - name: 프로그램 설치
         timeout-minutes: 20
         run: |
-          for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 20; done
+          for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libpango1.0-dev libcairo2-dev pkg-config > /dev/null && break; sleep 20; done
           pip install -q -r requirements.txt bpy
+          pip install -q manim || echo "manim 설치 실패 -> 원리 애니메이션은 3D로 대신"
           npm install -g @anthropic-ai/claude-code > /dev/null
           (cd remotion && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure)
           (git init -q ~/last30days && cd ~/last30days \

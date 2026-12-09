@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurr
 import { TechBot, Pose } from "./TechBot";
 import { QAScan } from "./QAScan";
 import { EXPLAIN } from "./Explain";
-import { X3D, PhotoScene, Photo2Scene, VideoScene } from "./X3D";
+import { X3D, PhotoScene, Photo2Scene, VideoScene, ManimScene } from "./X3D";
 import { AnimIcon } from "./Icons";
 
 const W = 1080;
@@ -525,6 +525,7 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
   if (s.type === "photo") return <PhotoScene s={s as any} f={f} fps={fps} />;
   if (s.type === "photo2") return <Photo2Scene s={s as any} f={f} fps={fps} />;
   if (s.type === "video") return <VideoScene s={s as any} f={f} fps={fps} />;
+  if (s.type.startsWith("m_")) return <ManimScene s={s as any} f={f} fps={fps} />;
 
   // 원리 해부 장면 (Explain.tsx)
   const EX = EXPLAIN[s.type];

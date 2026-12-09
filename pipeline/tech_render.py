@@ -143,6 +143,14 @@ def build(spec, work, fake=False):
         marks = [a - s0 for (sj, _), a in zip(items, starts) if sj == si] + [s1 - s0]
         scenes.append({"type": sc["type"], "pose": sc.get("pose", "open"), "note": sc.get("note", ""), "sfx": sc.get("sfx", ""), "icon": sc.get("icon", ""),
                        "start": s0, "end": s1, "marks": marks, "v": sc.get("v", {})})
+    if not fake:  # manim 원리 애니메이션은 장면 길이가 정해진 뒤 만든다
+        from . import manim_scenes
+        pd = work / "photos"
+        pd.mkdir(exist_ok=True)
+        for i, sc_ in enumerate(scenes):
+            if str(sc_["type"]).startswith("m_"):
+                if not manim_scenes.render(sc_["type"], sc_.get("v") or {}, sc_["end"] - sc_["start"], str(pd / f"s{i}.webm")):
+                    sc_["type"], sc_["v"] = "x_macro", {"mode": "chip"}
     return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines}, dur
 
 
@@ -188,6 +196,8 @@ def compose(work, mp4, thumb=None, frames=None):
         s.pop("frames", None)
         if s["type"] == "photo" and (work / "photos" / f"s{i}.jpg").exists():
             s["photo"] = f"tech/photo/s{i}.jpg"
+        if str(s["type"]).startswith("m_") and (work / "photos" / f"s{i}.webm").exists():
+            s["clip"] = f"tech/photo/s{i}.webm"
         if s["type"] == "video" and (work / "photos" / f"s{i}.mp4").exists():
             s["video"] = f"tech/photo/s{i}.mp4"
         if s["type"] == "photo2":
