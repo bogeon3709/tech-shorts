@@ -1,0 +1,28 @@
+name: yt-check
+# 유튜브 토큰이 맞는 채널에 연결됐는지 확인 (영상은 안 올림)
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - name: 채널 확인
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from pipeline.youtube import _token_info
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+          yt = build("youtube", "v3", credentials=Credentials.from_authorized_user_info(_token_info()), cache_discovery=False)
+          ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]
+          print("YT_CHANNEL:", ch["title"], ch.get("customUrl", ""))
+          print("CF_KEYS:", "있음" if os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN") else "없음")
+          PY

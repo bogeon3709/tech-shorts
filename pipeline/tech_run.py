@@ -95,7 +95,7 @@ def make_script(day, slot, out):
 
 
 def meta(spec):
-    tags = [t.lstrip("#") for t in spec.get("hashtags", [])][:12] + ["테크", "IT", "테키의테크해부"]
+    tags = [t.lstrip("#") for t in spec.get("hashtags", [])][:12] + ["테크", "IT", "테키랩"]
     desc = "\n".join([
         spec.get("topic", spec["title"]),
         "",
