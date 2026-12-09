@@ -3,7 +3,8 @@ import re
 
 TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
          "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
-         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo"}
+         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo", "photo2"}
+TEXTBOX = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary", "terminal"}
 OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens", "gpu"}
 LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}
 POSES = {"point", "open", "think", "wow"}
@@ -54,7 +55,7 @@ def check(spec):
     run2d = 0
     for t in types:
         run2d = 0 if str(t).startswith("x_") else run2d + 1
-        if t == "photo":
+        if t in ("photo", "photo2"):
             run2d = 0
         if run2d > 2:
             e.append("2D 장면이 3개 넘게 연달아 나옴 (사이에 3D·사진 장면을 넣기)")
@@ -103,6 +104,10 @@ def check(spec):
             e.append(f"{i}장면 x_route: from/to 는 {sorted(KCITY)} 중에서")
         if t == "x_globe" and (v.get("from") or v.get("to")) and not (v.get("from") in WCITY and v.get("to") in WCITY):
             e.append(f"{i}장면 x_globe: from/to 는 {sorted(WCITY)} 중에서")
+        if t in TEXTBOX:
+            e.append(f"{i}장면 {t}: 글자 박스 장면은 쓰지 않음 (3D·photo·photo2·원리 그림으로)")
+        if t == "photo2" and not all(len(str((v.get(k) or {}).get("prompt", ""))) >= 15 for k in ("top", "bottom")):
+            e.append(f"{i}장면 photo2: top·bottom 에 영어 prompt 필요")
         if t == "photo":
             pr = str(v.get("prompt", ""))
             if len(pr) < 15 or re.search(r"[가-힣]", pr):

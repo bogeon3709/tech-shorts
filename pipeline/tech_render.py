@@ -34,6 +34,21 @@ def make_photos(spec, work, fake=False):
     d = Path(work) / "photos"
     d.mkdir(parents=True, exist_ok=True)
     for i, sc in enumerate(spec["scenes"]):
+        if sc.get("type") == "photo2":
+            ok = True
+            for k in ("top", "bottom"):
+                fp = d / f"s{i}_{k}.jpg"
+                if fp.exists():
+                    continue
+                img = None if fake else images.generate(((sc.get("v") or {}).get(k) or {}).get("prompt", "computer chip"), style_idx=i)
+                if img is None:
+                    ok = False
+                    break
+                img.save(fp, quality=92)
+            if not ok:
+                print(f"[photo] 장면 {i} 비교 그림 실패 → 3D 장면으로 대신")
+                sc["type"], sc["v"] = "x_macro", {"mode": "chip"}
+            continue
         if sc.get("type") != "photo":
             continue
         fp = d / f"s{i}.jpg"
@@ -141,6 +156,8 @@ def compose(work, mp4, thumb=None, frames=None):
         s.pop("frames", None)
         if s["type"] == "photo" and (work / "photos" / f"s{i}.jpg").exists():
             s["photo"] = f"tech/photo/s{i}.jpg"
+        if s["type"] == "photo2":
+            s["photos"] = [f"tech/photo/s{i}_top.jpg", f"tech/photo/s{i}_bottom.jpg"]
         d = Path(frames or "/nonexistent") / f"s{i}"
         if frames and d.is_dir():
             s["frames"] = f"tech/b3d/s{i}"

@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurr
 import { TechBot, Pose } from "./TechBot";
 import { QAScan } from "./QAScan";
 import { EXPLAIN } from "./Explain";
-import { X3D, PhotoScene } from "./X3D";
+import { X3D, PhotoScene, Photo2Scene } from "./X3D";
 
 const W = 1080;
 const SAFE = 110;
@@ -522,6 +522,7 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
   // 블렌더 3D 장면 (X3D.tsx)
   if (s.type.startsWith("x_")) return <X3D s={s} f={f} fps={fps} />;
   if (s.type === "photo") return <PhotoScene s={s as any} f={f} fps={fps} />;
+  if (s.type === "photo2") return <Photo2Scene s={s as any} f={f} fps={fps} />;
 
   // 원리 해부 장면 (Explain.tsx)
   const EX = EXPLAIN[s.type];
@@ -809,8 +810,8 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
       <Ambient />
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
-          <Trans i={i}>{s.type.startsWith("x_") || s.type === "photo" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
-          {s.note && <div style={{ position: "absolute", left: SAFE, top: 1300, width: W - 2 * SAFE, fontFamily: SANS, fontSize: 24, color: "#55555f" }}>{s.note}</div>}
+          <Trans i={i}>{s.type.startsWith("x_") || s.type.startsWith("photo") ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
+          {s.note && <div style={{ position: "absolute", left: 500, top: 1650, width: W - SAFE - 500, textAlign: "right", fontFamily: SANS, fontSize: 24, color: "#8a8a96" }}>{s.note}</div>}
         </Sequence>
       ))}
       <Captions lines={lines} />

@@ -189,3 +189,37 @@ export const PhotoScene: React.FC<{ s: S & { photo?: string }; f: number; fps: n
   );
 };
 const sp2 = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 16, stiffness: 150 } });
+
+// 사진 두 장 위아래 비교 (글자 박스 없이 이미지로)
+export const Photo2Scene: React.FC<{ s: S & { photos?: string[] }; f: number; fps: number }> = ({ s, f, fps }) => {
+  const v = s.v || {};
+  const n = Math.max(1, Math.round(((s as any).end - (s as any).start) * fps) || 60);
+  const t = Math.min(1, f / n);
+  const cw = W - 2 * SAFE + 100, ch = 450, x0 = (W - cw) / 2;
+  const items = [v.top || {}, v.bottom || {}];
+  const tops = [350, 350 + ch + 30];
+  return (
+    <>
+      {items.map((it: any, k: number) => {
+        const p = sp2(f, k * 8, fps);
+        const src = s.photos?.[k] ? staticFile(s.photos[k]) : null;
+        const c = k ? "#fb923c" : "#2dd4bf";
+        return (
+          <div key={k} style={{ position: "absolute", left: x0, top: tops[k], width: cw, height: ch, borderRadius: 30, overflow: "hidden", pointerEvents: "none",
+            opacity: p, transform: `translateX(${(1 - p) * (k ? 120 : -120)}px)`, boxShadow: `0 20px 60px rgba(0,0,0,0.6), 0 0 0 3px ${c}88` }}>
+            {src ? <Img src={src} style={{ width: cw, height: ch, objectFit: "cover", transform: `scale(${1.06 + 0.1 * t})` }} />
+              : <div style={{ width: cw, height: ch, background: "#141a26" }} />}
+            {it.label && (
+              <div style={{ position: "absolute", left: SAFE - x0 + 10, top: 20, padding: "8px 22px", borderRadius: 30, background: "rgba(8,10,16,0.8)",
+                border: `3px solid ${c}`, fontFamily: SANS, fontWeight: 800, fontSize: Math.min(36, ((W - 2 * SAFE - 120) / Math.max(1, textW(String(it.label), 36))) * 36),
+                color: "#fff", whiteSpace: "nowrap" }}>{it.label}</div>
+            )}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: W / 2 - 46, top: tops[1] - 61, width: 92, height: 92, borderRadius: 46, background: "#0b0d14",
+        border: "4px solid #fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 34,
+        color: "#fff", opacity: sp2(f, 14, fps), pointerEvents: "none" }}>VS</div>
+    </>
+  );
+};
