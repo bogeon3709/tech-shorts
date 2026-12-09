@@ -814,8 +814,8 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
         </Sequence>
       ))}
       <Captions lines={lines} />
-      {cur && <div style={{ position: "absolute", left: SAFE - 10, top: 1350 }}>
-        <TechBot size={300} pose={cur.pose} mouth={m} frame={f} talking={m > 0.08} react={pop(f, Math.round(cur.start * fps), fps)} />
+      {cur && <div style={{ position: "absolute", left: SAFE - 40, top: 1330 }}>
+        <TechBot size={400} pose={cur.pose} mouth={m} frame={f} talking={m > 0.08} react={pop(f, Math.round(cur.start * fps), fps)} />
       </div>}
       {audio ? <Audio src={staticFile(audio)} /> : null}
     </AbsoluteFill>

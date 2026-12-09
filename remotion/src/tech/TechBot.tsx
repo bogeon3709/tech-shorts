@@ -1,11 +1,28 @@
 // 테크 채널 진행자 "테키" (오리지널 캐릭터): 모니터 얼굴 로봇
 // pose: point(오른쪽 위 가리키기) / open(두 팔 벌려 설명) / think(턱 괴기) / wow(놀라 두 팔 위로)
 import React from "react";
+import { Img, staticFile } from "remotion";
 
 export type Pose = "point" | "open" | "think" | "wow";
+const USE3D = true;
 
 export const TechBot: React.FC<{ size: number; pose: Pose; mouth: number; frame: number; talking: boolean; react?: number }> =
   ({ size, pose, mouth, frame, talking, react = 1 }) => {
+    // 3D 그림(블렌더로 미리 만든 12장)으로 그림: 자세 x 입 모양
+    if (USE3D) {
+      const k3 = 1 - Math.min(1, Math.max(0, react));
+      const mi = !talking || mouth < 0.15 ? 0 : mouth < 0.45 ? 1 : 2;
+      const bob3 = Math.sin(frame / 8) * 5 - k3 * 22;
+      const tilt = talking ? Math.sin(frame / 7) * 2.5 : Math.sin(frame / 20) * 1.2;
+      return (
+        <div style={{ width: size, height: size * 1.2, position: "relative" }}>
+          <div style={{ position: "absolute", left: size * 0.2, right: size * 0.2, bottom: size * 0.04, height: size * 0.06, borderRadius: "50%",
+            background: "rgba(0,0,0,0.55)", filter: "blur(6px)" }} />
+          <Img src={staticFile(`bot/${pose}_${mi}.png`)} style={{ width: size, height: size * 1.2, position: "absolute", left: 0, top: 0,
+            transform: `translateY(${bob3}px) rotate(${tilt}deg) scale(${1 + k3 * 0.1}, ${1 - k3 * 0.06})`, transformOrigin: "50% 90%" }} />
+        </div>
+      );
+    }
     const INK = "#0b0b0f", BODY = "#e9eaee", SCREEN = "#101826", GLOW = "#5eead4", ACC = "#fb923c";
     const k = 1 - Math.min(1, Math.max(0, react));
     const bob = Math.sin(frame / 8) * 4 - k * 18;
