@@ -72,6 +72,10 @@ def build(spec, work, fake=False):
         for (si, _), a in zip(items, starts):
             first.setdefault(si, a)
         events = [(0.05, "ding")] + [(max(0, a - 0.12), "whoosh") for si, a in first.items() if si]
+        for si, a in first.items():  # 장면 소리 (띡·톡·삐빅·찰칵·뽁·쿵): 대사 시작 직후
+            snd = spec["scenes"][si].get("sfx")
+            if snd:
+                events.append((a + 0.25, snd))
         mixed = sfx.mix(wav, events, dur, str(work / "mix.wav"), str(work))
         pub = RDIR / "public" / "tech"
         pub.mkdir(parents=True, exist_ok=True)

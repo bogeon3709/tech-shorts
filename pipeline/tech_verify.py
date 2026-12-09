@@ -10,6 +10,8 @@ POSES = {"point", "open", "think", "wow"}
 KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
 KCITY = {"서울", "부산", "대전", "대구", "광주", "인천", "강릉", "제주", "울산", "수원", "전주", "목포"}
 WCITY = {"서울", "도쿄", "베이징", "싱가포르", "뉴욕", "LA", "샌프란시스코", "런던", "파리", "시드니", "타이베이", "두바이", "하와이", "시애틀", "프랑크푸르트"}
+FORMATS = {"상황극", "오해깨기", "대결", "숫자추적", "만약에", "순위", "역사"}
+SFX = {"beep", "tap", "pay", "shutter", "pop", "boom", "whoosh", "ding"}
 LITERAL = ["소금", "잘게 썰"]  # 전문 용어 직역 (salt, hash)
 BANNED = ["사세요", "사야 해", "무조건 사", "꼭 사", "투자하세요", "구독", "좋아요 눌러"]
 OPENING_BAN = ["안녕하세요", "여러분 안녕", "오늘은 ", "테키입니다"]
@@ -39,11 +41,16 @@ def check(spec):
         if str(t_).startswith("x_") and k > 3:
             e.append(f"{t_} 를 {k}번 씀 (3번 이하로, 다른 3D 장면을 섞기)")
     nph = types.count("photo")
-    if nph > 6:
-        e.append(f"photo 장면 {nph}개 (5개 이하로)")
+    if nph > 7:
+        e.append(f"photo 장면 {nph}개 (6개 이하로)")
     n3d = sum(1 for t in types if str(t).startswith("x_"))
-    if n3d < 7:
-        e.append(f"3D 장면(x_)이 {n3d}개 (8개 이상으로)")
+    if n3d < 5:
+        e.append(f"3D 장면(x_)이 {n3d}개 (6개 이상으로)")
+    if spec.get("format") not in FORMATS:
+        e.append(f"format 은 {sorted(FORMATS)} 중 하나")
+    for i_, s_ in enumerate(sc, 1):
+        if s_.get("sfx") and s_["sfx"] not in SFX:
+            e.append(f"{i_}장면 sfx 는 {sorted(SFX)} 중 하나")
     run2d = 0
     for t in types:
         run2d = 0 if str(t).startswith("x_") else run2d + 1
@@ -52,8 +59,8 @@ def check(spec):
         if run2d > 2:
             e.append("2D 장면이 3개 넘게 연달아 나옴 (사이에 3D·사진 장면을 넣기)")
             break
-    if types and not str(types[0]).startswith("x_"):
-        e.append("첫 장면은 3D(x_) 장면으로")
+    if types and not (str(types[0]).startswith("x_") or types[0] == "photo"):
+        e.append("첫 장면은 3D(x_) 또는 photo 장면으로")
     for i in range(1, len(types)):
         if types[i] == types[i - 1]:
             e.append(f"{i + 1}장면: 같은 종류({types[i]})를 연달아 씀")

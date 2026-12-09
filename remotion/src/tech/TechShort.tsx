@@ -619,26 +619,29 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
 
   if (s.type === "compare2") {
     const sides = [v.left || {}, v.right || {}];
-    const colW = (W - 2 * SAFE - 30) / 2;
+    const colW = (W - 2 * SAFE - 70) / 2;
     return (
-      <>
+      <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 380, height: 900, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {sides.map((sd: any, k: number) => {
           const p = ap(k, 2);
-          const c = k ? C.orange : "#8b8b96";
-          const pts: string[] = (sd.points || []).slice(0, 4);
+          const c = k ? C.orange : C.teal;
+          const pts: string[] = (sd.points || []).slice(0, 3);
           return (
-            <div key={k} style={{ position: "absolute", left: SAFE + k * (colW + 30), top: 540, width: colW, height: 640, borderRadius: 30,
-              border: `4px solid ${c}`, background: "#0e0e12", opacity: p, transform: `translateY(${(1 - p) * 30}px)`, padding: 30, boxSizing: "border-box" }}>
-              <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fitSz(String(sd.label || ""), colW - 60, 54), color: k ? C.orange : C.white }}>{sd.label}</div>
-              {pts.map((t, i) => (
-                <div key={i} style={{ marginTop: 26, fontFamily: SANS, fontWeight: 700, fontSize: fitSz(t, colW - 60, 38, 700), color: "#d4d4da" }}>{t}</div>
-              ))}
-            </div>
+            <React.Fragment key={k}>
+              {k === 1 && <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 40, color: C.white, opacity: ap(1, 2) }}>VS</div>}
+              <div style={{ width: colW, borderRadius: 28, border: `4px solid ${c}`, background: "rgba(10,12,18,0.88)", opacity: p,
+                transform: `translateY(${(1 - p) * 30}px) scale(${0.92 + 0.08 * p})`, padding: "30px 26px", boxSizing: "border-box",
+                boxShadow: `0 0 40px ${c}33` }}>
+                <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fitSz(String(sd.label || ""), colW - 52, 64), color: c, textAlign: "center" }}>{sd.label}</div>
+                {pts.map((t, i) => (
+                  <div key={i} style={{ marginTop: 22, fontFamily: SANS, fontWeight: 800, fontSize: fitSz(t, colW - 52, 44, 800), color: C.white, textAlign: "center",
+                    opacity: interpolate(f, [m(0) + 8 + i * 6, m(0) + 16 + i * 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{t}</div>
+                ))}
+              </div>
+            </React.Fragment>
           );
         })}
-        <div style={{ position: "absolute", left: cx - 40, top: 820, width: 80, height: 80, borderRadius: 40, background: C.bg, border: "3px solid #3a3a44",
-          display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontWeight: 700, fontSize: 30, color: C.white }}>VS</div>
-      </>
+      </div>
     );
   }
 
@@ -652,11 +655,13 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
           const c = col(st.color, [C.blue, C.purple, C.orange, C.teal][i]);
           return (
             <div key={i} style={{ opacity: p }}>
-              <div style={{ position: "absolute", left: SAFE + 40, top: top0 + i * (bh + gap), width: W - 2 * SAFE - 80, height: bh, borderRadius: 26,
-                border: `4px solid ${c}`, background: `${c}14`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                transform: `translateX(${(1 - p) * -40}px)` }}>
-                <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fitSz(String(st.label), W - 2 * SAFE - 140, 52), color: C.white }}>{st.label}</div>
-                {st.sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: fitSz(String(st.sub), W - 2 * SAFE - 140, 32, 700), color: c }}>{st.sub}</div>}
+              <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: top0 + i * (bh + gap), height: bh, display: "flex", justifyContent: "center", alignItems: "center" }}>
+                <div style={{ maxWidth: W - 2 * SAFE, padding: "14px 44px", borderRadius: 26, border: `4px solid ${c}`, background: "rgba(10,12,18,0.88)",
+                  display: "flex", flexDirection: "column", alignItems: "center", transform: `translateX(${(1 - p) * -40}px) scale(${0.9 + 0.1 * p})`,
+                  boxShadow: `0 0 30px ${c}33` }}>
+                  <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fitSz(String(st.label), W - 2 * SAFE - 100, 58), color: C.white, whiteSpace: "nowrap" }}>{st.label}</div>
+                  {st.sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: fitSz(String(st.sub), W - 2 * SAFE - 100, 36, 700), color: c, whiteSpace: "nowrap" }}>{st.sub}</div>}
+                </div>
               </div>
               {i < n - 1 && <div style={{ position: "absolute", left: cx - 3, top: top0 + i * (bh + gap) + bh + 8, width: 6, height: gap - 16, background: "#55555f" }} />}
             </div>
@@ -727,10 +732,13 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
     <>
       {(s.v?.rows ? s.v.rows.map((r: string[], i: number) => ({ p: i ? b : a, icon: r[0], text: r[1], col: (C as any)[r[2]] || C.teal }))
         : [{ p: a, icon: "❄", text: "칩: 메모리 옆으로 → 덜 뜨겁게", col: C.teal }, { p: b, icon: "◎", text: "카메라: 가변 조리개", col: C.yellow }]).map((r: any, i: number) => (
-        <div key={i} style={{ position: "absolute", left: SAFE + 20, top: 640 + i * 190, width: W - 2 * SAFE - 40, height: 150, borderRadius: 28,
-          border: `4px solid ${r.col}`, background: "#0e0e12", opacity: r.p, transform: `translateX(${(1 - r.p) * -60}px)`,
-          display: "flex", alignItems: "center", gap: 30, padding: "0 36px", fontFamily: SANS, fontWeight: 800, fontSize: 46, color: C.white }}>
-          <span style={{ fontSize: 64, color: r.col }}>{r.icon}</span>{r.text}
+        <div key={i} style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 600 + i * 170, height: 140, display: "flex", justifyContent: "center", alignItems: "center",
+          opacity: r.p, transform: `translateX(${(1 - r.p) * -60}px)` }}>
+          <div style={{ maxWidth: W - 2 * SAFE, borderRadius: 28, border: `4px solid ${r.col}`, background: "rgba(10,12,18,0.88)", boxShadow: `0 0 30px ${r.col}33`,
+            display: "flex", alignItems: "center", gap: 22, padding: "18px 34px", fontFamily: SANS, fontWeight: 800,
+            fontSize: fitSz(String(r.text), W - 2 * SAFE - 150, 52, 800), color: C.white, whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: 56, color: r.col, fontWeight: 900 }}>{r.icon}</span>{r.text}
+          </div>
         </div>
       ))}
     </>
@@ -746,6 +754,25 @@ const CameraMove: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const scale = 1.12 - 0.12 * inP + Math.min(0.02, f * 0.0004);
   const dy = (1 - inP) * 40 - Math.min(14, f * 0.25);
   return <AbsoluteFill style={{ transform: `translateY(${dy}px) scale(${scale})`, transformOrigin: "50% 48%" }}>{children}</AbsoluteFill>;
+};
+
+// 장면 전환: 장면마다 번쩍·확 줌·밀어내기·휙 중 하나
+const Trans: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
+  const f = useCurrentFrame();
+  if (i === 0) return <>{children}</>;
+  const kind = (i * 7 + 3) % 4;
+  const p = interpolate(f, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const e = 1 - Math.pow(1 - p, 3);
+  let style: React.CSSProperties = {};
+  if (kind === 1) style = { transform: `scale(${1.25 - 0.25 * e})`, filter: `blur(${(1 - e) * 14}px)` };
+  if (kind === 2) style = { transform: `translateX(${(1 - e) * 260}px)`, filter: `blur(${(1 - e) * 8}px)` };
+  if (kind === 3) style = { transform: `translateY(${(1 - e) * -220}px) rotate(${(1 - e) * -3}deg)`, filter: `blur(${(1 - e) * 10}px)` };
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ ...style, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>
+      {kind === 0 && f < 8 && <AbsoluteFill style={{ background: "#fff", opacity: 0.55 * (1 - f / 8), pointerEvents: "none" }} />}
+    </AbsoluteFill>
+  );
 };
 
 // 2D 장면 뒤에 깔리는 은은한 빛·떠다니는 입자 (3D 장면에선 가려짐)
@@ -782,7 +809,7 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
       <Ambient />
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
-          {s.type.startsWith("x_") || s.type === "photo" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}
+          <Trans i={i}>{s.type.startsWith("x_") || s.type === "photo" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
           {s.note && <div style={{ position: "absolute", left: SAFE, top: 1300, width: W - 2 * SAFE, fontFamily: SANS, fontSize: 24, color: "#55555f" }}>{s.note}</div>}
         </Sequence>
       ))}

@@ -57,6 +57,51 @@ def ding(freq=1318.5, dur=0.9):
     return tone * np.exp(-t * 6.0) * _env(len(t), 0.004, 0.05) * 0.32
 
 
+def _tone(freq, dur, vol=0.3, decay=18.0):
+    t = np.arange(int(dur * SR)) / SR
+    return np.sin(2 * np.pi * freq * t) * np.exp(-t * decay) * _env(len(t), 0.002, 0.01) * vol
+
+
+def beep():  # "띡" 지문·인식 성공
+    return _tone(2093, 0.09, 0.3, 8)
+
+
+def tap():  # "톡" 화면 터치
+    rng = np.random.default_rng(3)
+    n = int(0.05 * SR)
+    x = rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 120)
+    return x * 0.35 + _tone(900, 0.05, 0.25, 60)
+
+
+def pay():  # "삐빅" 카드 결제
+    a, b = _tone(1760, 0.08, 0.28, 6), _tone(2349, 0.12, 0.28, 6)
+    gap = np.zeros(int(0.03 * SR))
+    return np.concatenate([a, gap, b])
+
+
+def shutter():  # "찰칵"
+    rng = np.random.default_rng(7)
+    def click(n_ms, vol):
+        n = int(n_ms / 1000 * SR)
+        return rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 200) * vol
+    return np.concatenate([click(30, 0.5), np.zeros(int(0.06 * SR)), click(40, 0.4)])
+
+
+def pop():  # "뽁" 등장
+    t = np.arange(int(0.12 * SR)) / SR
+    f = 300 + 900 * np.exp(-t * 40)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) * 0.35
+
+
+def boom():  # "쿵" 강조
+    t = np.arange(int(0.5 * SR)) / SR
+    f = 110 * np.exp(-t * 4) + 40
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7) * 0.6
+
+
+SOUNDS = {"beep": beep, "tap": tap, "pay": pay, "shutter": shutter, "pop": pop, "boom": boom}
+
+
 def _note(freq, dur, vol):
     t = np.arange(int(dur * SR)) / SR
     x = (np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(2 * np.pi * freq * 2 * t) * np.exp(-t * 3)
@@ -105,7 +150,7 @@ def mix(voice_wav, events, dur, out_wav, workdir):
     """events: [(초, "whoosh"|"ding")]. 배경음은 목소리가 나오면 자동으로 줄어든다(사이드체인)."""
     fx = np.zeros(int((dur + 1) * SR))
     for t, kind in events:
-        x = whoosh(seed=int(t * 10)) if kind == "whoosh" else ding()
+        x = whoosh(seed=int(t * 10)) if kind == "whoosh" else SOUNDS[kind]() if kind in SOUNDS else ding()
         s = int(max(0, t) * SR)
         e = min(len(fx), s + len(x))
         fx[s:e] += x[:e - s]

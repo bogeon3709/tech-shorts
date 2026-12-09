@@ -36,7 +36,7 @@ def history():
 
 def previous(day, days=7):
     rows = [h for h in history() if h.get("date", "") >= (day - timedelta(days=days)).isoformat()]
-    return "\n".join(f"- {h['date']} {h.get('title', '')} ({h.get('topic', '')})" for h in rows) or "(없음)"
+    return "\n".join(f"- {h['date']} {h.get('title', '')} ({h.get('topic', '')}) [방식: {h.get('format', '분해→확대→원리')}]" for h in rows) or "(없음)"
 
 
 def already_uploaded(day, slot):
@@ -147,7 +147,8 @@ def stage_final(day, slot, out, frames, upload, compose=True):
     vid = None
     if upload:
         vid = youtube.upload(video, meta(spec), privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=thumb, category="28")
-    rec = {"date": day.isoformat(), "slot": slot, "title": spec["title"], "topic": spec.get("topic", ""), "video_id": vid}
+    rec = {"date": day.isoformat(), "slot": slot, "title": spec["title"], "topic": spec.get("topic", ""),
+           "format": spec.get("format", ""), "video_id": vid}
     if vid:
         HIST.parent.mkdir(exist_ok=True)
         with open(HIST, "a", encoding="utf-8") as f:
