@@ -1001,8 +1001,9 @@ def scene_wafer(v, N, marks):
     nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
     nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
     w = cyl(1.5, 0.03, mat=wm, verts=128, name="wafer")
-    studio(key=150, rim=160, rim1="teal", rim2="pink")
-    area_light((0, 0, 6), 120, (1, 1, 1), 8)
+    area_light((-4, 2, 3), 250, COL["teal"], 14)
+    area_light((4, 2, 3), 250, COL["pink"], 14)
+    area_light((0, -3, 5), 120, (1, 1, 1), 14)
     cam = camera(lens=50, dof=w, fstop=4)
     a = empty("a0", loc=(0.3, 0, 0.05))
 
