@@ -16,8 +16,19 @@ ROOT = Path(__file__).resolve().parents[1]
 RDIR = ROOT / "remotion"
 
 
-def word_times(cap, a, b):
+def word_times(cap, a, b, spoken=None):
+    """자막 단어별 등장 시각. spoken = 목소리의 실제 단어 시각 [(단어, 시작, 끝)] 이 있으면 그걸 따라감."""
     words = cap.split()
+    if spoken and len(spoken) >= 1 and words:
+        n, m = len(spoken), len(words)
+        out = []
+        for j, w in enumerate(words):
+            k = 0 if m == 1 else round(j * (n - 1) / (m - 1))
+            t0 = max(a, min(b - 0.05, spoken[k][1]))
+            out.append({"t0": round(t0, 3), "t1": 0, "text": w.replace("*", ""), "key": "*" in w})
+        for j in range(m):
+            out[j]["t1"] = round(out[j + 1]["t0"] if j + 1 < m else b, 3)
+        return out
     wts = [max(1, len(w.replace("*", ""))) + 1 for w in words]
     tot = sum(wts) or 1
     out, t = [], a
@@ -118,7 +129,12 @@ def build(spec, work, fake=False):
     lines, scenes, first = [], [], {}
     for (si, ln), a, b in zip(items, starts, ends):
         first.setdefault(si, a)
-        lines.append({"start": a, "end": b - 0.12, "words": word_times(ln["cap"], a, b - 0.25)})
+        sp_ = None
+        if not fake:
+            from . import tts as _tts
+            k_ = len(lines)
+            sp_ = _tts.LAST_WORDS[k_] if k_ < len(_tts.LAST_WORDS) else None
+        lines.append({"start": a, "end": b - 0.12, "words": word_times(ln["cap"], a, b - 0.25, sp_)})
     order = sorted(first)
     for k, si in enumerate(order):
         sc = spec["scenes"][si]

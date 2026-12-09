@@ -42,10 +42,25 @@ def _duration(path):
                                           "-of", "csv=p=0", path]).decode())
 
 
+WORDS = {}  # 파일 경로 -> [(단어, 시작초, 끝초)] (Edge 가 알려 주는 단어별 시간)
+LAST_WORDS = []  # synthesize 후: 줄마다 [(단어, 시작초, 끝초)] (전체 음성 기준)
+
+
 async def _edge_one(text, voice, path):
     import edge_tts
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    await edge_tts.Communicate(text, voice, rate=RATE, proxy=proxy).save(path)
+    try:
+        com = edge_tts.Communicate(text, voice, rate=RATE, proxy=proxy, boundary="WordBoundary")
+    except TypeError:
+        com = edge_tts.Communicate(text, voice, rate=RATE, proxy=proxy)
+    words = []
+    with open(path, "wb") as fh:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                fh.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+    WORDS[path] = words
 
 
 async def _edge_all(texts, voice, paths):
@@ -121,6 +136,11 @@ def synthesize(lines, path):
         wavs.append(w)
         starts.append(t)
         t += d + GAP
+    LAST_WORDS.clear()
+    for r, st in zip(raws, starts):
+        ws = WORDS.get(r) or []
+        z = ws[0][1] if ws else 0.0  # 앞 무음을 잘라냈으니 첫 단어를 0초로 맞춤
+        LAST_WORDS.append([(w, st + a - z, st + b - z) for w, a, b in ws])
     out = base + ".wav"
     _join(wavs, out)
     total = _duration(out)

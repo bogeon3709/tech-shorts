@@ -1,0 +1,19 @@
+name: tts-check
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt && (which ffmpeg || sudo apt-get install -y -qq ffmpeg > /dev/null)
+      - run: |
+          python - <<'PY'
+          from pipeline import tts
+          tts.VOICES = ["ko-KR-HyunsuMultilingualNeural"]; tts.RATE = "+20%"
+          out, starts, total = tts.synthesize(["노트북 바닥이 뜨거운 건,", "안에 있는 칩이 쉬지 않고 계산하기 때문입니다."], "/tmp/v.mp3")
+          for row in tts.LAST_WORDS: print("WORDS", [(w, round(a, 2)) for w, a, b in row])
+          print("STARTS", starts, total)
+          PY
