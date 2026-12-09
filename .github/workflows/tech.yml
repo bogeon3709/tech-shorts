@@ -6,7 +6,7 @@ on:
       slot:
         description: "시간대"
         type: choice
-        options: [am, noon, pm]
+        options: [am, noon, life, pm]
         default: am
       date:
         description: "날짜 YYYY-MM-DD (비우면 오늘)"

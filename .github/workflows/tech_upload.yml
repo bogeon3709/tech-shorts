@@ -8,7 +8,7 @@ on:
         required: true
       slot:
         type: choice
-        options: [am, noon, pm]
+        options: [am, noon, life, pm]
 
 permissions:
   contents: write
