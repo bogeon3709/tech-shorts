@@ -122,6 +122,9 @@ def check(spec):
             e.append(f"{i}장면 x_macro: mode 는 oled/sensor/chip")
         if t == "x_board" and not 1 <= len(v.get("labels") or []) <= 3:
             e.append(f"{i}장면 x_board: labels 1~3개")
+        for L in (v.get("layers") or []) + [{"label": x} for x in (v.get("labels") or []) if isinstance(x, str)]:
+            if len(str(L.get("label", ""))) > 10:
+                e.append(f"{i}장면 {t}: 이름표 '{L.get('label')}' 가 김 (10자 이내로)")
         for k in ("label", "fromLabel", "toLabel", "kicker"):
             if len(str(v.get(k, ""))) > 14:
                 e.append(f"{i}장면 {t}: {k} 가 김 (12자 이내로)")

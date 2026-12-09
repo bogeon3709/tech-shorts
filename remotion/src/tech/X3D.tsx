@@ -14,7 +14,7 @@ const _cv = typeof document !== "undefined" ? document.createElement("canvas").g
 const textW = (t: string, px: number, weight = 800) => {
   if (!_cv) return t.length * px;
   _cv.font = `${weight} ${px}px ${SANS}`;
-  return _cv.measureText(t).width;
+  return _cv.measureText(t).width * 1.12;  // 실제 글꼴이 조금 더 넓게 그려지는 경우 대비
 };
 
 type S = { type: string; marks: number[]; v?: any; frames?: string; nframes?: number; anchors?: number[][][] };
