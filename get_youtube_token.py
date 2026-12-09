@@ -49,7 +49,7 @@ def main():
     print()
     print(f"연결된 채널: {title} {handle}")
     print(f"토큰 저장: {OUT}")
-    if "장마감" not in title:
+    if "테키" not in title:
         print("주의: 채널 이름이 '테키의 테크해부'가 아니에요. 다른 채널로 연결됐을 수 있어요.")
         print("      youtube_token.json 을 지우고 다시 실행해서 올바른 채널을 고르세요.")
     else:
