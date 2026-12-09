@@ -80,13 +80,32 @@ def anchors(props_path):
     Path(props_path).write_text(json.dumps(props, ensure_ascii=False))
 
 
+COST = {"x_explode": 4.0, "x_board": 2.5, "x_hero": 1.5, "x_signal": 1.2, "x_globe": 1.0}
+
+
+def _cost(s):
+    if s["type"] == "x_macro":
+        return 3.0 if (s.get("v") or {}).get("mode") == "sensor" else 1.0
+    return COST.get(s["type"], 1.0)
+
+
 def plan(props, n_chunks):
-    jobs = [(i, f) for i, s, n in scenes3d(props) for f in range(n)]
+    """장면별 무게(유리·반사가 많을수록 느림)를 고려해 비슷한 시간이 걸리게 나눈다."""
+    jobs = [(i, f, _cost(s)) for i, s, n in scenes3d(props) for f in range(n)]
     if not jobs:
         return []
-    n_chunks = max(1, min(n_chunks, len(jobs)))
-    size = math.ceil(len(jobs) / n_chunks)
-    return [jobs[k:k + size] for k in range(0, len(jobs), size)]
+    total = sum(c for _, _, c in jobs)
+    per = total / max(1, n_chunks)
+    parts, curp, acc = [], [], 0.0
+    for i, f, c in jobs:
+        curp.append((i, f))
+        acc += c
+        if acc >= per and len(parts) < n_chunks - 1:
+            parts.append(curp)
+            curp, acc = [], 0.0
+    if curp:
+        parts.append(curp)
+    return parts
 
 
 def render(props_path, out, chunk="0/1", res=None, samples=None, only=None):

@@ -486,7 +486,7 @@ def layer_obj(kind, color, parent):
     W_, H_ = 0.72, 1.5
     c = COL.get(color, COL["teal"]) if isinstance(color, str) else color
     if kind == "glass":
-        return rbox(W_, H_, 0.025, 0.08, mat=material("lg", (0.85, 0.95, 1.0), rough=0.02, transm=1.0, ior=1.5), parent=parent, seg_n=8)
+        return rbox(W_, H_, 0.025, 0.08, mat=material("lg", (0.75, 0.9, 1.0), rough=0.05, alpha=0.35, coat=1.0), parent=parent, seg_n=4)
     if kind in ("touch", "grid"):
         bpy.ops.mesh.primitive_plane_add(size=1)
         ob = bpy.context.object

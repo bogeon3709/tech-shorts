@@ -19,7 +19,7 @@ on:
         default: false
       chunks:
         description: "3D 렌더를 나눌 서버 수"
-        default: "24"
+        default: "40"
 
 permissions:
   contents: write
@@ -74,7 +74,7 @@ jobs:
           if [ -n "$d" ] && [ -f "$d/READY" ]; then
             echo "ready=true" >> $GITHUB_OUTPUT
             echo "out=$d" >> $GITHUB_OUTPUT
-            ch=$(python -m pipeline.b3d.run plan "$d/props.json" ${{ inputs.chunks || '24' }})
+            ch=$(python -m pipeline.b3d.run plan "$d/props.json" ${{ inputs.chunks || '40' }})
             echo "chunks=$ch" >> $GITHUB_OUTPUT
             echo "n=$(python -c "import json;print(len($ch))")" >> $GITHUB_OUTPUT
           else
@@ -112,7 +112,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
           pip install -q bpy
       - name: 3D 그림 그리기 (조각 ${{ matrix.k }})
-        run: python -m pipeline.b3d.run render "${{ needs.prep.outputs.out }}/props.json" b3d --chunk ${{ matrix.k }}/${{ inputs.chunks || '24' }}
+        run: python -m pipeline.b3d.run render "${{ needs.prep.outputs.out }}/props.json" b3d --chunk ${{ matrix.k }}/${{ inputs.chunks || '40' }}
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ github.run_id }}-${{ matrix.k }}
