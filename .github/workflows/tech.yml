@@ -56,6 +56,7 @@ jobs:
         with:
           node-version: "20"
       - name: 프로그램 설치
+        timeout-minutes: 20
         run: |
           for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 20; done
           pip install -q -r requirements.txt bpy
@@ -114,6 +115,7 @@ jobs:
           name: work-${{ github.run_id }}
           path: out/
       - name: 블렌더 설치
+        timeout-minutes: 15
         run: |
           for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 20; done
           pip install -q bpy
@@ -139,6 +141,7 @@ jobs:
         with:
           node-version: "20"
       - name: 프로그램 설치
+        timeout-minutes: 20
         run: |
           for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /dev/null && break; sleep 20; done
           pip install -q -r requirements.txt pillow
