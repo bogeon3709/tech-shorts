@@ -21,6 +21,9 @@ on:
         description: "저장된 대본으로 화면만 다시"
         type: boolean
         default: false
+      start_after:
+        description: "이 한국 시각(HH:MM) 이후에 시작 (Claude 한도 초기화 기다리기)"
+        default: ""
       chunks:
         description: "3D 렌더를 나눌 서버 수"
         default: "40"
@@ -41,13 +44,18 @@ env:
 jobs:
   prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     outputs:
       ready: ${{ steps.p.outputs.ready }}
       out: ${{ steps.p.outputs.out }}
       chunks: ${{ steps.p.outputs.chunks }}
       n: ${{ steps.p.outputs.n }}
     steps:
+      - name: 시작 시각 기다리기
+        if: inputs.start_after != ''
+        run: |
+          t=$(TZ=Asia/Seoul date -d "${{ inputs.start_after }}" +%s); n=$(date +%s)
+          [ $t -gt $n ] && { echo "$(( (t-n)/60 ))분 기다림"; sleep $((t-n)); } || true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
