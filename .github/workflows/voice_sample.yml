@@ -1,0 +1,47 @@
+name: voice-sample
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        default: "ko-KR-HyunsuMultilingualNeural ko-KR-HyunsuNeural ko-KR-InJoonNeural"
+      rates:
+        default: "+10% +20%"
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q edge-tts
+      - name: 샘플 만들기
+        run: |
+          mkdir -p s
+          python - <<'PY'
+          import asyncio, edge_tts, os
+          text = ("휴대폰 화면 밑에, 지문을 읽는 작은 스피커가 숨어 있어요. "
+                  "손가락을 대면 아주 높은 소리를 쏘고, 돌아오는 메아리로 지문 모양을 그려요. "
+                  "그래서 손가락이 조금 젖어 있어도 알아볼 수 있는 거예요.")
+          async def main():
+              vs = [v["ShortName"] for v in await edge_tts.list_voices() if v["Locale"].startswith("ko")]
+              print("한국어 목소리:", vs)
+              for v in "${{ inputs.voices }}".split():
+                  if v not in vs:
+                      print("없음:", v); continue
+                  for r in "${{ inputs.rates }}".split():
+                      out = f"s/{v.split('-')[2].replace('Neural','')}_{r.replace('+','p').replace('%','')}.mp3"
+                      await edge_tts.Communicate(text, v, rate=r).save(out)
+                      print("만듦:", out)
+          asyncio.run(main())
+          PY
+      - name: voice-samples 가지에 저장
+        run: |
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          entries=""
+          for f in s/*.mp3; do b=$(git hash-object -w "$f"); entries="$entries100644 blob $b\t$(basename $f)\n"; done
+          tree=$(printf "$entries" | git mktree)
+          c=$(git commit-tree "$tree" -m "voice samples")
+          git push -qf origin "$c:refs/heads/voice-samples"
