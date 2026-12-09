@@ -1,55 +1,104 @@
 {
- "title": "제대로 해시한 사이트는 비번 몰라요",
- "topic": "비밀번호 저장 원리 (해시 함수와 솔트)",
+ "title": "노트북이 뜨거우면 일부러 느려지는 이유",
+ "topic": "노트북 발열과 쓰로틀링(히트파이프, 자동 속도 저하) 원리",
+ "format": "상황극",
  "sources": [
-  "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
-  "https://www.hivesystems.com/blog/are-your-passwords-in-the-green",
-  "https://rietta.com/glossary/bcrypt/"
+  "https://rog.asus.com/articles/rog-gaming-laptops/what-is-a-vapor-chamber-and-how-does-it-improve-my-pcs-cooling/",
+  "https://en.wikipedia.org/wiki/Heat_pipe",
+  "https://www.msi.com/blog/preventing-thermal-throttling-what-it-is-and-how-to-stop-it"
  ],
  "hashtags": [
-  "#테크해부",
-  "#비밀번호",
-  "#해시",
-  "#보안원리",
-  "#IT상식"
+  "#테크",
+  "#노트북",
+  "#발열",
+  "#쓰로틀링",
+  "#히트파이프",
+  "#테키랩"
  ],
  "scenes": [
   {
    "type": "x_hero",
    "pose": "wow",
    "note": "",
+   "sfx": "boom",
    "v": {
-    "object": "phone",
-    "kicker": "비밀번호의 비밀",
-    "title": "제대로 해야 몰라요",
-    "color": "purple"
+    "object": "laptop",
+    "kicker": "롤 하다가 갑자기",
+    "title": "느려지는 이유",
+    "color": "red"
    },
    "lines": [
     {
-     "cap": "비번 쳐도 못 봐요?",
-     "tts": "로그인할 때 치는 비밀번호,"
-    },
-    {
-     "cap": "*제대로* 해시해야 몰라요",
-     "tts": "사이트가 제대로 해시했다면 몰라요."
+     "cap": "*고장*이 아니다",
+     "tts": "롤 하다가 갑자기 느려지는 거, 사실 고장이 아닙니다."
     }
    ]
   },
   {
-   "type": "phone",
-   "pose": "think",
+   "type": "video",
+   "pose": "point",
    "note": "",
+   "sfx": "",
    "v": {
-    "mode": "lock",
-    "title": "비밀번호 입력",
-    "time": "20:14",
-    "date": "12월 9일 수요일",
-    "waves": false
+    "query": "gamer hands on laptop keyboard playing game",
+    "label": "게임 중"
    },
    "lines": [
     {
-     "cap": "어떻게 확인하지?",
-     "tts": "그럼 맞는 비밀번호인지 어떻게 아는 걸까요?"
+     "cap": "처음엔 *쌩쌩*하게",
+     "tts": "처음엔 쌩쌩하게 잘 돌아가다가,"
+    }
+   ]
+  },
+  {
+   "type": "x_laptop",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "v": {
+    "mode": "inside",
+    "labels": [
+     "배터리",
+     "팬",
+     "칩"
+    ]
+   },
+   "lines": [
+    {
+     "cap": "속을 열어보면",
+     "tts": "노트북 속을 열어보면 이렇게 생겼는데,"
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "think",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "v": {
+    "mode": "chip",
+    "label": "칩 속 회로"
+   },
+   "lines": [
+    {
+     "cap": "시간이 *지날수록*",
+     "tts": "시간이 지날수록 칩이 쉬지 않고 계산하면서 열을 내는데,"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "wow",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "v": {
+    "prompt": "extreme macro close-up of a hot computer CPU chip die with heat shimmer, no text no logo",
+    "label": "뜨거워진 칩"
+   },
+   "lines": [
+    {
+     "cap": "온도가 *쑥쑥*",
+     "tts": "계산이 많아질수록 온도가 점점 올라갑니다."
     }
    ]
   },
@@ -57,262 +106,235 @@
    "type": "x_signal",
    "pose": "point",
    "note": "",
+   "sfx": "",
    "v": {
-    "from": "phone",
-    "to": "router",
-    "fromLabel": "내 폰",
-    "toLabel": "서버",
-    "color": "blue"
+    "from": "chip",
+    "to": "laptop",
+    "fromLabel": "칩",
+    "toLabel": "히트파이프",
+    "color": "red"
    },
    "lines": [
     {
-     "cap": "비번이 서버로 가요",
-     "tts": "비밀번호를 치면, 서버로 날아가요."
+     "cap": "*열*이 이동한다",
+     "tts": "그 열을 식혀주는 장치가 칩 바로 위에 있는데,"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "open",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "v": {
+    "prompt": "extreme close-up of a thin copper heat pipe cutaway showing vapor inside, cooling component, no text no logo",
+    "label": "구리 열관"
+   },
+   "lines": [
+    {
+     "cap": "*히트파이프*",
+     "tts": "가느다란 구리 파이프 속에서 물이 기체로 날아가며,"
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "wow",
+   "note": "",
+   "sfx": "",
+   "v": {
+    "query": "laptop cooling fan spinning close up macro",
+    "label": "팬이 식힌다"
+   },
+   "lines": [
+    {
+     "cap": "*팬*이 뿜어낸다",
+     "tts": "그 바람을 팬이 바깥으로 뿜어내서 식히는데,"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "pop",
+   "v": {
+    "prompt": "thermal imaging style photo of a laptop keyboard area glowing orange and red from heat, no text no logo",
+    "label": "그래도 뜨거우면"
+   },
+   "lines": [
+    {
+     "cap": "그래도 *못* 식으면",
+     "tts": "그래도 계산이 너무 많으면 못 따라갈 때가 있습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "point",
+   "note": "",
+   "sfx": "beep",
+   "v": {
+    "from": "chip",
+    "to": "laptop",
+    "fromLabel": "칩",
+    "toLabel": "속도조절",
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "*스스로* 신호",
+     "tts": "그럴 때 칩이 스스로 신호를 보내서,"
     }
    ]
   },
   {
    "type": "x_macro",
-   "pose": "wow",
+   "pose": "think",
    "note": "확대한 그림이에요",
+   "sfx": "",
    "v": {
     "mode": "chip",
-    "label": "해시 함수"
+    "label": "느려진 계산"
    },
    "lines": [
     {
-     "cap": "*믹서기*처럼 섞어요",
-     "tts": "서버 안에서 비밀번호를 믹서기처럼 완전히 섞어 버려요."
-    }
-   ]
-  },
-  {
-   "type": "terminal",
-   "pose": "point",
-   "note": "",
-   "v": {
-    "title": "비밀번호 표",
-    "command": "비밀번호 → 해시값",
-    "rows": [
-     [
-      "1234",
-      "a3f9e21b"
-     ],
-     [
-      "abcd",
-      "9c2b77fa"
-     ]
-    ],
-    "highlight": 0
-   },
-   "lines": [
-    {
-     "cap": "전혀 다른 글자로",
-     "tts": "비밀번호가 전혀 다른 글자로 바뀌어요."
-    },
-    {
-     "cap": "*절대* 못 돌려요",
-     "tts": "이렇게 섞이면 거꾸로 원래대로 못 돌려요."
+     "cap": "속도를 *늦춘다*",
+     "tts": "자기 속도를 일부러 늦추는데,"
     }
    ]
   },
   {
    "type": "x_board",
-   "pose": "open",
-   "note": "",
+   "pose": "point",
+   "note": "제조사 발표 기준",
+   "sfx": "boom",
    "v": {
     "labels": [
-     "비밀번호",
-     "해시함수",
-     "해시값"
+     "온도센서",
+     "칩",
+     "전원부"
     ],
-    "color": "purple"
+    "color": "orange"
    },
    "lines": [
     {
-     "cap": "해시 함수를 지나가요",
-     "tts": "비밀번호가 해시 함수를 지나가요."
-    },
-    {
-     "cap": "*못* 돌아가는 길",
-     "tts": "그럼 해시값만 남고, 돌아가는 길은 없어요."
+     "cap": "*클럭*이 뚝",
+     "tts": "사 점 영이던 속도가 이 점 오로 뚝 떨어지는 거죠."
     }
    ]
   },
   {
-   "type": "compare2",
-   "pose": "think",
-   "note": "",
-   "v": {
-    "left": {
-     "label": "소금 없음",
-     "points": [
-      "같은 비번=같은 해시",
-      "미리 만든 표로 역추적"
-     ]
-    },
-    "right": {
-     "label": "소금 넣음",
-     "points": [
-      "사람마다 다른 값 추가",
-      "같은 비번도 다른 해시"
-     ]
-    }
-   },
-   "lines": [
-    {
-     "cap": "같은 비번, 같은 해시",
-     "tts": "그런데 같은 비밀번호면 해시값도 같아요."
-    },
-    {
-     "cap": "*미리* 만든 표로 역추적",
-     "tts": "그럼 미리 만든 표로 역추적할 수 있어요."
-    }
-   ]
-  },
-  {
-   "type": "x_signal",
+   "type": "x_hero",
    "pose": "wow",
    "note": "",
+   "sfx": "",
    "v": {
-    "from": "card",
-    "to": "chip",
-    "fromLabel": "소금",
-    "toLabel": "해시 기계",
-    "color": "yellow"
+    "object": "chip",
+    "kicker": "일부러 느려짐",
+    "title": "자기 보호",
+    "color": "orange"
    },
    "lines": [
     {
-     "cap": "*소금*을 더 넣어요",
-     "tts": "그래서 비밀번호마다 다른 '소금'을 더 넣어요."
+     "cap": "*망가지면* 안되니까",
+     "tts": "안 그러면 칩 자체가 망가지니까요."
     }
    ]
   },
   {
-   "type": "x_macro",
-   "pose": "point",
-   "note": "확대한 그림이에요",
-   "v": {
-    "mode": "chip",
-    "label": "느리게 반복"
-   },
-   "lines": [
-    {
-     "cap": "*일부러* 느리게 돌려요",
-     "tts": "그 과정을 수십만 번 일부러 느리게 돌려요."
-    }
-   ]
-  },
-  {
-   "type": "flow",
-   "pose": "point",
-   "note": "",
-   "v": {
-    "steps": [
-     {
-      "label": "비밀번호",
-      "sub": "입력"
-     },
-     {
-      "label": "소금 추가",
-      "sub": "섞기"
-     },
-     {
-      "label": "느리게 반복",
-      "sub": "수십만 번"
-     },
-     {
-      "label": "해시값",
-      "sub": "저장"
-     }
-    ]
-   },
-   "lines": [
-    {
-     "cap": "이렇게 저장돼요",
-     "tts": "비밀번호, 소금, 반복을 다 거쳐야 해시값이 나와요."
-    }
-   ]
-  },
-  {
-   "type": "stats",
-   "pose": "wow",
-   "note": "하이브시스템즈 2026년 발표 기준, 그래픽카드로 뚫는 경우",
-   "v": {
-    "title": "뚫는 데 걸리는 시간",
-    "items": [
-     {
-      "value": 132,
-      "unit": "년",
-      "prefix": "약",
-      "label": "8자리 무작위 비번"
-     }
-    ]
-   },
-   "lines": [
-    {
-     "cap": "*132년* 걸려요",
-     "tts": "여덟 자리 비번, 뚫는 데 약 백삼십이 년 걸려요."
-    }
-   ]
-  },
-  {
-   "type": "x_signal",
+   "type": "photo2",
    "pose": "think",
-   "note": "",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
    "v": {
-    "from": "card",
-    "to": "chip",
-    "fromLabel": "털린 자료",
-    "toLabel": "해커",
-    "color": "red"
+    "top": {
+     "prompt": "slim lightweight ultrabook laptop thin side profile, no text no logo",
+     "label": "얇은 노트북"
+    },
+    "bottom": {
+     "prompt": "thick gaming laptop with large cooling vents, thick side profile, no text no logo",
+     "label": "두꺼운 노트북"
+    }
    },
    "lines": [
     {
-     "cap": "해커는 해시값만 봐요",
-     "tts": "서버가 털려도 해커는 해시값만 봐요."
-    },
-    {
-     "cap": "*제대로* 해시했다면 못 봐요",
-     "tts": "제대로 해시했다면 진짜 비번은 못 봐요."
+     "cap": "*두께*가 다른 이유",
+     "tts": "그래서 게이밍 노트북이 얇은 노트북보다 두꺼운 거고,"
     }
    ]
   },
   {
-   "type": "summary",
+   "type": "video",
    "pose": "open",
    "note": "",
+   "sfx": "",
    "v": {
-    "rows": [
-     [
-      "비",
-      "소금 넣고 섞어서 저장돼요",
-      "purple"
-     ],
-     [
-      "느",
-      "푸는 것도 느리게 만들어요",
-      "teal"
-     ],
-     [
-      "안",
-      "그래서 더 안전해요",
-      "yellow"
-     ]
+    "query": "laptop on bed blanket covering vents",
+    "label": "바람구멍 막힘"
+   },
+   "lines": [
+    {
+     "cap": "이불 위에 올리면",
+     "tts": "침대나 이불 위에서 바람구멍을 막으면 더 심해지는데,"
+    }
+   ]
+  },
+  {
+   "type": "x_laptop",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "v": {
+    "mode": "inside",
+    "labels": [
+     "배터리",
+     "팬",
+     "칩"
     ]
    },
    "lines": [
     {
-     "cap": "*소금* 넣고 섞어서 저장",
-     "tts": "정리하면, 비밀번호는 소금 넣고 섞어서 저장해요."
-    },
+     "cap": "*팬*이 숨 쉴 틈",
+     "tts": "팬이 공기를 빨아들이고 내보낼 틈이 필요합니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "wow",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "beep",
+   "v": {
+    "prompt": "laptop placed on a cooling stand with visible airflow vents, clean desk setup, no text no logo",
+    "label": "바람 통하게"
+   },
+   "lines": [
     {
-     "cap": "*느리게* 풀게 만들어요",
-     "tts": "푸는 것도 일부러 느리게 만들어요."
+     "cap": "다시 *빨라진다*",
+     "tts": "온도가 내려가면 칩은 금방 원래 속도로 돌아오고,"
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "",
+   "v": {
+    "object": "laptop",
+    "kicker": "정리하면",
+    "title": "자기 보호 장치",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "정리하면",
+     "tts": "정리하면, 느려지는 건 칩이 스스로를 지키는 방법."
     }
    ]
   }
  ],
- "voice": "ko-KR-SunHiNeural",
- "rate": "+8%"
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
 }
