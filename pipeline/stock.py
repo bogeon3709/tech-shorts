@@ -29,6 +29,14 @@ def search_video(query, out_path, min_sec=3, max_sec=40):
         print(f"[stock] 검색 실패: {str(e)[:150]}")
         return None
     hits = [h for h in hits if min_sec <= h.get("duration", 0) <= max_sec and h["id"] not in _used]
+    # 검색어와 상관없는 영상(나비·은하수 등)이 섞이지 않게: 태그에 검색어 핵심 단어가 있어야 함
+    stop = {"a", "an", "the", "of", "on", "in", "with", "and", "to", "at", "for", "from", "person", "people", "using", "close", "up", "closeup"}
+    keys = [w for w in query.lower().replace("-", " ").split() if w not in stop and len(w) > 2]
+    def rel(h):
+        tags = h.get("tags", "").lower()
+        return sum(1 for w in keys if w.rstrip("s") in tags)
+    need = 2 if len(keys) >= 3 else 1
+    hits = [h for h in hits if rel(h) >= need]
     if not hits:
         print(f"[stock] '{query}' 결과 없음")
         return None
@@ -36,7 +44,7 @@ def search_video(query, out_path, min_sec=3, max_sec=40):
     def score(h):
         v = h["videos"].get("medium") or h["videos"].get("small") or {}
         portrait = v.get("height", 0) > v.get("width", 1)
-        return (portrait, h.get("downloads", 0))
+        return (rel(h), portrait, h.get("downloads", 0))
     h = sorted(hits, key=score, reverse=True)[0]
     v = h["videos"].get("medium") or h["videos"].get("large") or h["videos"].get("small")
     try:
