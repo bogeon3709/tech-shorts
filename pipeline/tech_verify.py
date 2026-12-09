@@ -32,8 +32,14 @@ def check(spec):
     if len(set(types)) < 6:
         e.append("장면 종류가 6가지 미만")
     n3d = sum(1 for t in types if str(t).startswith("x_"))
-    if n3d < 5:
-        e.append(f"3D 장면(x_)이 {n3d}개 (5개 이상으로)")
+    if n3d < 6:
+        e.append(f"3D 장면(x_)이 {n3d}개 (7개 이상으로)")
+    run2d = 0
+    for t in types:
+        run2d = 0 if str(t).startswith("x_") else run2d + 1
+        if run2d > 3:
+            e.append("2D 장면이 4개 넘게 연달아 나옴 (사이에 3D 장면을 넣기)")
+            break
     if types and not str(types[0]).startswith("x_"):
         e.append("첫 장면은 3D(x_) 장면으로")
     for i in range(1, len(types)):

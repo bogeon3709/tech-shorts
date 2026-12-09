@@ -17,6 +17,10 @@ on:
       scheduled:
         type: boolean
         default: false
+      reuse:
+        description: "저장된 대본으로 화면만 다시"
+        type: boolean
+        default: false
       chunks:
         description: "3D 렌더를 나눌 서버 수"
         default: "40"
@@ -68,6 +72,7 @@ jobs:
           args="--slot ${{ inputs.slot }} --stage prep"
           [ -n "${{ inputs.date }}" ] && args="$args --date ${{ inputs.date }}"
           [ "${{ inputs.scheduled }}" = "true" ] && args="$args --scheduled"
+          [ "${{ inputs.reuse }}" = "true" ] && args="$args --reuse"
           python -m pipeline.tech_run $args
           d=$(ls -d out/tech_* 2>/dev/null | head -1)
           if [ -n "$d" ] && [ -f "$d/READY" ]; then

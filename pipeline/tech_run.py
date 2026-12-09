@@ -113,9 +113,14 @@ def out_dir(day, slot):
     return str(ROOT / "out" / f"tech_{day.isoformat()}_{slot}")
 
 
-def stage_prep(day, slot, out):
+def stage_prep(day, slot, out, reuse=False):
     """대본 → 음성 → 3D 라벨 위치 → 글자 검사(3D 그림 없이). 통과하면 out/ 에 props.json 등이 남는다."""
-    spec = make_script(day, slot, out)
+    saved = ROOT / "scripts" / "tech" / f"{day.isoformat()}_{slot}.json"
+    if reuse and saved.exists():  # 이미 검사를 통과한 대본으로 화면만 다시 만들기
+        spec = json.load(open(saved))
+        print(f"[reuse] {saved.name} 대본을 다시 씁니다")
+    else:
+        spec = make_script(day, slot, out)
     spec["voice"], spec["rate"] = VOICE, RATE
     for rnd in (1, 2):
         json.dump(spec, open(f"{out}/script.json", "w"), ensure_ascii=False, indent=1)
@@ -187,6 +192,7 @@ def main():
     ap.add_argument("--scheduled", action="store_true")
     ap.add_argument("--stage", choices=["all", "prep", "final", "upload"], default="all")
     ap.add_argument("--frames", help="3D 그림 폴더 (final 단계)")
+    ap.add_argument("--reuse", action="store_true", help="저장된 대본으로 다시 만들기")
     a = ap.parse_args()
 
     if a.scheduled and a.stage != "final":
@@ -207,7 +213,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     print(f"=== 테크 {day} {a.slot} ({a.stage}) ===")
     if a.stage in ("all", "prep"):
-        stage_prep(day, a.slot, out)
+        stage_prep(day, a.slot, out, reuse=a.reuse)
         Path(out, "READY").write_text(day.isoformat())
     if a.stage == "all":
         frames = None

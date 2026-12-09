@@ -230,7 +230,7 @@ def mark_f(marks, i, N, fps=30):
 SCREEN_IMG = None
 
 
-def screen_mat(name="screen", hue=(0.1, 0.4, 1.0), hue2=(0.7, 0.2, 1.0), strength=1.1):
+def screen_mat(name="screen", hue=(0.05, 0.3, 1.0), hue2=(0.6, 0.15, 1.0), strength=0.55):
     """그라데이션 + 잔물결 무늬가 있는 빛나는 화면."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -563,8 +563,8 @@ def scene_explode(v, N, marks):
         for i, h in enumerate(objs):
             h.location = (0, 0, (n - 1 - i - (n - 1) / 2) * (0.035 + (gap - 0.035) * o))
         root.rotation_euler.z = math.radians(-34 + 20 * t)
-        dist = 3.5 + 1.0 * o - 0.3 * t
-        el = math.radians(52 - 22 * o)
+        dist = 3.9 + 1.0 * o - 0.25 * t
+        el = math.radians(40 - 14 * o)
         look(cam, (0, -dist * math.cos(el), dist * math.sin(el)), (0, 0, 0))
     return update, anchors
 
@@ -597,7 +597,7 @@ def scene_macro(v, N, marks):
     elif mode == "sensor":
         root = empty("sensor")
         rbox(6, 6, 0.04, 0, loc=(0, 0, -0.03), mat=material("base", (0.02, 0.02, 0.02), rough=0.5))
-        bayer = [emission("r", (0.9, 0.1, 0.1), 1.6), emission("g", (0.1, 0.9, 0.2), 1.6), emission("b", (0.1, 0.25, 1), 2)]
+        bayer = [emission("r", (0.9, 0.05, 0.05), 0.55), emission("g", (0.05, 0.9, 0.15), 0.45), emission("b", (0.05, 0.2, 1), 0.8)]
         lensm = material("ml", (0.9, 0.95, 1), rough=0.02, transm=1.0, ior=1.5)
         pitch = 0.28
         for r in range(-8, 9):
@@ -608,7 +608,7 @@ def scene_macro(v, N, marks):
                 sphere(0.13, loc=(c * pitch, r * pitch, 0.04), mat=lensm, parent=root, scale=(1, 1, 0.6), seg_n=16)
         anchors.append(empty("a0", loc=(0, 0, 0.1)).name)
         target, start, end = (0, 0, 0), (0, -6.5, 8), (0.1, -0.9, 0.9)
-        area_light((0, -2, 5), 600, (1, 1, 1), 4)
+        area_light((0, -2, 5), 250, (1, 1, 1), 4)
     else:  # chip: 칩 속 회로
         root = empty("die")
         rbox(6, 6, 0.05, 0, loc=(0, 0, -0.03), mat=material("si", (0.05, 0.04, 0.1), metal=0.6, rough=0.25))
@@ -658,7 +658,8 @@ def scene_hero(v, N, marks):
         intro = ease_out(min(1, f / 24))
         holder.rotation_euler.z = math.radians(-35 + 70 * t) + (1 - intro) * math.radians(-60)
         holder.location.z = 0.05 * math.sin(t * math.pi * 2)
-        look(cam, orbit(t, 3.9 - 0.5 * t, 0.5 + 0.3 * t, -12, 12), (0, 0, -0.1))
+        dist = {"phone": 5.6, "laptop": 6.0, "router": 5.2, "tower": 6.5, "lens": 4.6}.get(kind, 3.9)
+        look(cam, orbit(t, dist - 0.5 * t, 0.5 + 0.3 * t, -12, 12), (0, 0, -0.1))
     return update, [a.name]
 
 

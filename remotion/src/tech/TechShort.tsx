@@ -113,7 +113,8 @@ const Captions: React.FC<{ lines: Line[] }> = ({ lines }) => {
         const now = t >= w.t0 && t < w.t1 + 0.15;
         const p = pop(f, Math.round(w.t0 * fps), fps);
         return (
-          <span key={i} style={{ position: "relative", color: !shown ? "transparent" : now || w.key ? C.white : "#8d8d96",
+          <span key={i} style={{ position: "relative", color: !shown ? "transparent" : now || w.key ? C.white : "#b4b4be",
+            textShadow: shown ? "0 0 16px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.95), 0 3px 8px rgba(0,0,0,.9)" : "none",
             transform: `translateY(${(1 - p) * 14}px)`, opacity: shown ? 1 : 0, padding: w.key ? "0 10px" : 0 }}>
             {w.key && shown && (
               <span style={{ position: "absolute", inset: "4px 0", border: `3px solid ${C.blue}`, background: "rgba(47,123,255,.18)",
@@ -746,6 +747,26 @@ const CameraMove: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ transform: `translateY(${dy}px) scale(${scale})`, transformOrigin: "50% 48%" }}>{children}</AbsoluteFill>;
 };
 
+// 2D 장면 뒤에 깔리는 은은한 빛·떠다니는 입자 (3D 장면에선 가려짐)
+const Ambient: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / 30;
+  const dots = Array.from({ length: 34 }).map((_, i) => {
+    const sx = (i * 197.3) % W, sy = (i * 311.7) % 1920, sp = 8 + (i % 5) * 5;
+    const y = (sy - t * sp + 1920 * 4) % 1920, x = sx + Math.sin(t * 0.6 + i) * 24;
+    const r = 2 + (i % 4) * 1.6, o = 0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * 1.3 + i * 2.1));
+    return <div key={i} style={{ position: "absolute", left: x, top: y, width: r * 2, height: r * 2, borderRadius: r,
+      background: i % 3 === 0 ? "#2dd4bf" : i % 3 === 1 ? "#c084fc" : "#60a5fa", opacity: o, boxShadow: `0 0 ${r * 5}px currentColor` }} />;
+  });
+  const gx = 50 + 18 * Math.sin(t * 0.25), gy = 45 + 10 * Math.cos(t * 0.2);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${gx}% ${gy}%, rgba(45,212,191,0.16) 0%, transparent 42%), radial-gradient(circle at ${100 - gx}% ${100 - gy}%, rgba(192,132,252,0.14) 0%, transparent 45%)` }} />
+      {dots}
+    </AbsoluteFill>
+  );
+};
+
 export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -757,6 +778,7 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
       {/* 아주 옅은 격자 */}
       <AbsoluteFill style={{ backgroundImage: `linear-gradient(${C.line}55 1px, transparent 1px), linear-gradient(90deg, ${C.line}55 1px, transparent 1px)`,
         backgroundSize: "90px 90px", opacity: 0.5 }} />
+      <Ambient />
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
           {s.type.startsWith("x_") ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}
