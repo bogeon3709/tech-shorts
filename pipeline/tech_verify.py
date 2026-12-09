@@ -29,8 +29,8 @@ def check(spec):
     src = [s for s in spec.get("sources") or [] if isinstance(s, str) and s.startswith("http")]
     if not src:
         e.append("sources 에 출처 URL 이 없음")
-    if not 15 <= len(sc) <= 25:
-        e.append(f"장면 수 {len(sc)}개 (16~24개로)")
+    if not 13 <= len(sc) <= 23:
+        e.append(f"장면 수 {len(sc)}개 (14~22개로)")
     types = [s.get("type") for s in sc]
     if len(set(types)) < 8:
         e.append("장면 종류가 8가지 미만")
@@ -74,7 +74,7 @@ def check(spec):
                 e.append(f"{i}장면 자막이 김 ({len(cap.replace('*', ''))}자): {cap}")
             if cap.count("*") > 2:
                 e.append(f"{i}장면 자막 강조(*)가 2개 넘음: {cap}")
-            if len(tts) > 30:
+            if len(tts) > 38:
                 e.append(f"{i}장면 tts 가 김 ({len(tts)}자): {tts}")
             if re.search(r"[A-Za-z0-9%$]", tts):
                 e.append(f"{i}장면 tts 에 영어·숫자·기호가 있음 (한글 발음으로): {tts}")
@@ -137,8 +137,12 @@ def check(spec):
             e.append(f"{i}장면 quote: who·text 필요")
         if t == "summary" and not v.get("rows"):
             e.append(f"{i}장면 summary: rows 필요")
-    if not 280 <= total <= 480:
-        e.append(f"전체 tts {total}자 (300~460자로)")
+    if not 300 <= total <= 500:
+        e.append(f"전체 tts {total}자 (320~480자로)")
+    ends = [re.sub(r"[\s.!…~,]+$", "", str(ln.get("tts", ""))) for s_ in sc for ln in (s_.get("lines") or [])]
+    yo = sum(1 for x in ends if x.endswith("요"))
+    if ends and yo / len(ends) > 0.4:
+        e.append(f"'~요'로 끝나는 줄이 {yo}/{len(ends)}줄 (3분의 1 이하로: 문장을 여러 장면에 이어 말하고 ~죠·~입니다·명사·연결 어미를 섞기)")
     if sc and sc[0].get("lines"):
         first = sc[0]["lines"][0].get("tts", "")
         if any(first.startswith(b) or b in first[:12] for b in OPENING_BAN):
