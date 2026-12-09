@@ -33,7 +33,23 @@ def make_photos(spec, work, fake=False):
     from . import images
     d = Path(work) / "photos"
     d.mkdir(parents=True, exist_ok=True)
+    from . import stock
     for i, sc in enumerate(spec["scenes"]):
+        if sc.get("type") == "video":
+            fp = d / f"s{i}.mp4"
+            q = (sc.get("v") or {}).get("query", "")
+            if fp.exists() or (not fake and q and stock.search_video(q, str(fp))):
+                continue
+            img = None if fake else images.generate(q or "person using a smartphone", style_idx=i)
+            if img is not None:  # 실사 영상이 없으면 AI 사진으로
+                img.save(d / f"s{i}.jpg", quality=92)
+                sc["type"] = "photo"
+                sc["v"] = {**(sc.get("v") or {}), "prompt": q}
+                print(f"[photo] 장면 {i} 영상 없음 → AI 사진")
+            else:
+                sc["type"], sc["v"] = "x_macro", {"mode": "chip"}
+                print(f"[photo] 장면 {i} 영상 없음 → 3D 장면")
+            continue
         if sc.get("type") == "photo2":
             ok = True
             for k in ("top", "bottom"):
@@ -156,6 +172,8 @@ def compose(work, mp4, thumb=None, frames=None):
         s.pop("frames", None)
         if s["type"] == "photo" and (work / "photos" / f"s{i}.jpg").exists():
             s["photo"] = f"tech/photo/s{i}.jpg"
+        if s["type"] == "video" and (work / "photos" / f"s{i}.mp4").exists():
+            s["video"] = f"tech/photo/s{i}.mp4"
         if s["type"] == "photo2":
             s["photos"] = [f"tech/photo/s{i}_top.jpg", f"tech/photo/s{i}_bottom.jpg"]
         d = Path(frames or "/nonexistent") / f"s{i}"

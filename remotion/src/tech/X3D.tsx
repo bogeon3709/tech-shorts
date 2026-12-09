@@ -1,7 +1,7 @@
 // 블렌더로 미리 그린 3D 장면(이미지 묶음) + 빛 번짐 + 라벨.
 // frames 가 없으면(시험·글자 검사 단계) 어두운 바탕만 깐다.
 import React from "react";
-import { Img, interpolate, spring, staticFile } from "remotion";
+import { Img, OffthreadVideo, interpolate, spring, staticFile } from "remotion";
 
 const W = 1080;
 const SAFE = 110;
@@ -220,6 +220,30 @@ export const Photo2Scene: React.FC<{ s: S & { photos?: string[] }; f: number; fp
       <div style={{ position: "absolute", left: W / 2 - 46, top: tops[1] - 61, width: 92, height: 92, borderRadius: 46, background: "#0b0d14",
         border: "4px solid #fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 34,
         color: "#fff", opacity: sp2(f, 14, fps), pointerEvents: "none" }}>VS</div>
+    </>
+  );
+};
+
+// 실사 영상 장면 (Pixabay): 화면 꽉 채움 + 천천히 확대
+export const VideoScene: React.FC<{ s: S & { video?: string }; f: number; fps: number }> = ({ s, f, fps }) => {
+  const v = s.v || {};
+  const n = Math.max(1, Math.round(((s as any).end - (s as any).start) * fps) || 60);
+  const t = Math.min(1, f / n);
+  const lab = sp2(f, 12, fps);
+  return (
+    <>
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+        {s.video ? <OffthreadVideo src={staticFile(s.video)} muted style={{ width: W, height: 1920, objectFit: "cover", transform: `scale(${1.04 + 0.08 * t})` }} />
+          : <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 42%, #1c2a44 0%, #05070c 65%)" }} />}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 420, background: "linear-gradient(rgba(0,0,0,0.75), transparent)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 600, background: "linear-gradient(transparent, rgba(0,0,0,0.55))" }} />
+      </div>
+      {v.label && (
+        <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 1180, display: "flex", justifyContent: "center", opacity: lab, pointerEvents: "none" }}>
+          <div style={{ padding: "12px 30px", borderRadius: 40, background: "rgba(8,10,16,0.8)", border: "3px solid #2dd4bf", fontFamily: SANS, fontWeight: 800,
+            fontSize: Math.min(40, ((W - 2 * SAFE - 80) / Math.max(1, textW(String(v.label), 40))) * 40), color: "#fff", whiteSpace: "nowrap" }}>{v.label}</div>
+        </div>
+      )}
     </>
   );
 };

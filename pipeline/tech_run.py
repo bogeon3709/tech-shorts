@@ -106,6 +106,7 @@ def meta(spec):
         *[f"- {u}" for u in spec.get("sources", [])[:6]],
         "",
         "숫자와 사실은 공식 발표·기사로 확인한 내용이며, 특정 제품의 구매를 권하지 않습니다.",
+        *(["실사 영상 일부: Pixabay (pixabay.com)"] if any(x.get("type") == "video" for x in spec.get("scenes", [])) else []),
         "",
         " ".join(spec.get("hashtags", [])[:8] + ["#shorts"]),
     ])
