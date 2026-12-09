@@ -1,355 +1,375 @@
 {
- "title": "교통카드엔 배터리가 하나도 없다고요?",
- "topic": "교통카드/NFC 결제의 전자기 유도 원리와 태그리스(BLE) 개찰구",
+ "title": "그래픽카드 속에 계산기가 2만 개나 있다고?",
+ "topic": "그래픽카드 GPU 코어 개수 원리와 AI발 가격 폭등 (RTX 5090 기준)",
  "sources": [
-  "https://ww1.microchip.com/downloads/en/devicedoc/doc2056.pdf",
-  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4507650/",
-  "https://www.jaenung.net/tree/32285",
-  "https://news.nate.com/view/20260728n23932"
+  "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+  "https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216",
+  "https://www.g-enews.com/article/Global-Biz/2026/08/202608040839127076fbbec65dfb_1",
+  "https://www.gameple.co.kr/news/articleView.html?idxno=211974",
+  "https://www.ibm.com/think/topics/cpu-vs-gpu-machine-learning"
  ],
  "hashtags": [
-  "#테크해부",
-  "#교통카드",
-  "#NFC",
-  "#전자기유도",
-  "#태그리스"
+  "#테크",
+  "#그래픽카드",
+  "#GPU",
+  "#AI",
+  "#컴퓨터상식"
  ],
  "scenes": [
   {
    "type": "x_hero",
    "pose": "wow",
-   "note": "",
+   "note": "제조사 발표 기준(RTX 5090 코어 수)",
    "v": {
-    "object": "card",
-    "kicker": "교통카드의 비밀",
-    "title": "배터리 없어요",
-    "color": "blue"
+    "object": "gpu",
+    "kicker": "그래픽카드 속엔",
+    "title": "계산기 2만개",
+    "color": "teal"
    },
    "lines": [
     {
-     "cap": "*배터리*가 없어요",
-     "tts": "교통카드엔 배터리가 하나도 없어요."
-    },
-    {
-     "cap": "그래도 *결제*는 돼요",
-     "tts": "그런데 결제는 다 돼요."
+     "cap": "계산기 *2만개",
+     "tts": "그래픽카드 속엔 계산기가 이만 개 넘게 있어요"
     }
    ]
   },
   {
-   "type": "x_explode",
-   "pose": "open",
+   "type": "x_gpu",
+   "pose": "think",
    "note": "",
    "v": {
-    "layers": [
-     {
-      "label": "겉면",
-      "kind": "frame",
-      "color": "teal"
-     },
-     {
-      "label": "안테나 코일",
-      "kind": "coil",
-      "color": "orange"
-     },
-     {
-      "label": "칩",
-      "kind": "board",
-      "color": "purple"
-     }
-    ]
+    "mode": "spin",
+    "label": "지포스 RTX 5090"
    },
    "lines": [
     {
-     "cap": "뜯어보면 이래요",
-     "tts": "카드를 열어보면 이렇게 생겼어요."
-    },
+     "cap": "어떻게 *가능?",
+     "tts": "도대체 어떻게 그 많은 계산을 해낼까요"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "point",
+   "note": "AI로 만든 이미지예요",
+   "v": {
+    "prompt": "extreme macro photo of a silicon computer chip die with intricate circuit patterns, metallic traces, no text no logo",
+    "label": "GPU 칩"
+   },
+   "lines": [
     {
-     "cap": "다 *코일*이에요",
-     "tts": "가장자리를 두른 건 전부 코일이에요."
+     "cap": "*GPU 칩 확대",
+     "tts": "이 작은 칩 안에 계산기들이 다 들어가요"
+    }
+   ]
+  },
+  {
+   "type": "compare2",
+   "pose": "point",
+   "note": "보통 CPU·RTX 5090 기준",
+   "v": {
+    "left": {
+     "label": "CPU",
+     "points": [
+      "일꾼 8명",
+      "복잡한 일 척척"
+     ]
+    },
+    "right": {
+     "label": "GPU",
+     "points": [
+      "일꾼 2만 명",
+      "단순한 일 와르르"
+     ]
+    }
+   },
+   "lines": [
+    {
+     "cap": "*CPU vs *GPU",
+     "tts": "씨피유는 여덟 명, 지피유는 이만 명이에요"
+    }
+   ]
+  },
+  {
+   "type": "x_wafer",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "v": {
+    "label": "코어 새기는 판"
+   },
+   "lines": [
+    {
+     "cap": "*칩 수백개 새겨요",
+     "tts": "이 둥근 판 위에 칩을 수백 개 찍어내요"
     }
    ]
   },
   {
    "type": "x_macro",
-   "pose": "think",
+   "pose": "wow",
    "note": "확대한 그림이에요",
    "v": {
     "mode": "chip",
-    "label": "칩 속 회로"
+    "label": "코어 하나 확대"
    },
    "lines": [
     {
-     "cap": "더 *가까이* 가볼게요",
-     "tts": "칩 속을 더 가까이 들여다볼게요."
+     "cap": "코어 *하나는 작아요",
+     "tts": "코어 하나는 머리카락보다 훨씬 작아요"
+    }
+   ]
+  },
+  {
+   "type": "pixels",
+   "pose": "point",
+   "note": "보통 화면 해상도 기준",
+   "v": {
+    "mode": "rgb",
+    "label": "화면 속 점들",
+    "litColor": 1
+   },
+   "lines": [
+    {
+     "cap": "점이 *수백만개",
+     "tts": "화면엔 점이 수백만 개나 있어요"
     }
    ]
   },
   {
    "type": "flow",
-   "pose": "point",
+   "pose": "open",
    "note": "",
    "v": {
     "steps": [
      {
-      "label": "태그",
-      "sub": "가까이 대기"
+      "label": "점 하나",
+      "sub": "색 정하기"
      },
      {
-      "label": "자기장",
-      "sub": "단말기가 만듦"
+      "label": "코어 하나",
+      "sub": "담당"
      },
      {
-      "label": "전류",
-      "sub": "코일에 유도"
-     },
-     {
-      "label": "통신",
-      "sub": "정보 주고받기"
+      "label": "2만 개 동시",
+      "sub": "완성"
      }
     ]
    },
    "lines": [
     {
-     "cap": "원리는 *4단계*",
-     "tts": "원리는 이렇게 네 단계로 나뉘어요."
+     "cap": "코어 *하나씩 담당",
+     "tts": "코어 하나가 점 하나의 색을 맡아요"
     }
    ]
   },
   {
    "type": "x_signal",
-   "pose": "point",
-   "note": "",
+   "pose": "wow",
+   "note": "RTX 5090 코어 수 기준",
    "v": {
-    "from": "router",
-    "to": "card",
-    "fromLabel": "단말기",
-    "toLabel": "카드",
-    "color": "blue"
+    "from": "gpu",
+    "to": "laptop",
+    "fromLabel": "계산 끝",
+    "toLabel": "화면 완성",
+    "color": "orange"
    },
    "lines": [
     {
-     "cap": "단말기가 *신호* 보내요",
-     "tts": "단말기가 먼저 자기장을 쏴요."
-    },
-    {
-     "cap": "카드가 *전기* 받아요",
-     "tts": "그 자기장이 코일에 전기를 만들어요."
+     "cap": "*화면 완성!",
+     "tts": "이만 개가 동시에 끝내면 화면이 완성돼요"
     }
    ]
   },
   {
-   "type": "stats",
-   "pose": "open",
-   "note": "국제 표준(ISO 14443) 기준",
+   "type": "bars",
+   "pose": "wow",
+   "note": "국내 유통가, 2026년 보도 기준",
    "v": {
-    "title": "숫자로 보면",
+    "title": "RTX 5090 가격",
     "items": [
      {
-      "value": 13.56,
-      "unit": "메가헤르츠",
-      "prefix": "",
-      "label": "주파수"
+      "label": "출시가",
+      "value": 370,
+      "display": "370만원"
      },
      {
-      "value": 10,
-      "unit": "센티미터",
-      "prefix": "",
-      "label": "인식 거리"
+      "label": "요즘",
+      "value": 800,
+      "display": "800만원대"
      }
     ]
    },
    "lines": [
     {
-     "cap": "주파수 *13.56MHz*",
-     "tts": "주파수는 십삼 점 오육 메가헤르츠예요."
-    },
+     "cap": "가격 *2배 넘게",
+     "tts": "출시가 삼백칠십만원이 팔백만원대로 올랐어요"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "v": {
+    "prompt": "wide shot of a server room data center rack filled with many graphics cards, blue lighting, no text no logo",
+    "label": "AI 서버실"
+   },
+   "lines": [
     {
-     "cap": "거리 *10cm*",
-     "tts": "거리는 십 센티미터예요."
+     "cap": "*AI 회사들도 사요",
+     "tts": "에이아이 회사들도 이걸 엄청 사들여요"
     }
    ]
   },
   {
    "type": "x_board",
    "pose": "point",
-   "note": "개찰구 혼잡 방지용 운영 목표치 기준",
-   "v": {
-    "labels": [
-     "안테나",
-     "칩",
-     "커패시터"
-    ],
-    "color": "orange"
-   },
-   "lines": [
-    {
-     "cap": "부품은 *셋*뿐이에요",
-     "tts": "부품은 안테나, 칩, 커패시터 셋뿐이에요."
-    },
-    {
-     "cap": "*0.3초*면 끝나요",
-     "tts": "이 안에서 영 점 삼 초면 다 끝나요."
-    }
-   ]
-  },
-  {
-   "type": "x_signal",
-   "pose": "think",
    "note": "",
    "v": {
-    "from": "card",
-    "to": "router",
-    "fromLabel": "카드",
-    "toLabel": "단말기",
+    "labels": [
+     "GPU",
+     "AI 계산",
+     "메모리"
+    ],
     "color": "purple"
    },
    "lines": [
     {
-     "cap": "카드도 *메아리* 보내요",
-     "tts": "카드는 그 신호를 메아리처럼 되비춰요."
-    },
-    {
-     "cap": "그 안에 *정보*가 있어요",
-     "tts": "그 메아리 안에 카드 정보가 담겨요."
+     "cap": "*AI도 *똑같이 써요",
+     "tts": "에이아이도 똑같은 단순 계산을 수없이 해요"
     }
    ]
   },
   {
-   "type": "compare2",
-   "pose": "wow",
-   "note": "",
-   "v": {
-    "left": {
-     "label": "카드",
-     "points": [
-      "배터리 없음",
-      "받기만 함"
-     ]
-    },
-    "right": {
-     "label": "폰",
-     "points": [
-      "배터리 있음",
-      "블루투스도 씀"
-     ]
-    }
-   },
-   "lines": [
-    {
-     "cap": "근데 *폰*은 달라요",
-     "tts": "근데 더 신기한 건, 폰으로 결제할 땐 달라요."
-    },
-    {
-     "cap": "폰은 *블루투스*도 써요",
-     "tts": "근데 폰은 블루투스로도 신호를 보내요."
-    }
-   ]
-  },
-  {
-   "type": "x_hero",
-   "pose": "wow",
-   "note": "서울 9호선 일부 역, 안드로이드 모바일티머니 앱 기준",
-   "v": {
-    "object": "phone",
-    "kicker": "9호선 일부 역은",
-    "title": "안 대도 돼요",
-    "color": "green"
-   },
-   "lines": [
-    {
-     "cap": "9호선 *일부* 역은",
-     "tts": "서울 구호선 일부 역에서는 안 대도 돼요."
-    },
-    {
-     "cap": "*블루투스*로 인식해요",
-     "tts": "블루투스 저전력 기술로 미리 인식해요."
-    }
-   ]
-  },
-  {
-   "type": "compare2",
+   "type": "x_macro",
    "pose": "open",
-   "note": "서울 9호선 시범 서비스 기사 기준",
+   "note": "확대한 그림이에요",
    "v": {
-    "left": {
-     "label": "기존 태그",
-     "points": [
-      "10cm 정도"
-     ]
-    },
-    "right": {
-     "label": "태그리스",
-     "points": [
-      "더 멀리서 인식",
-      "정확한 수치는 비공개"
-     ]
-    }
+    "mode": "chip",
+    "label": "메모리 칩 확대"
    },
    "lines": [
     {
-     "cap": "거리는 더 *길어요*",
-     "tts": "거리는 더 길어요."
-    },
-    {
-     "cap": "*정확한 수치*는 아직 비공개",
-     "tts": "정확한 수치는 아직 공개되지 않았어요."
+     "cap": "*메모리 칩도 필요",
+     "tts": "그래픽카드엔 빠른 메모리도 필요해요"
     }
    ]
   },
   {
-   "type": "x_signal",
-   "pose": "point",
-   "note": "",
+   "type": "stats",
+   "pose": "wow",
+   "note": "해외 매체 보도 기준(GDDR7 모듈가)",
    "v": {
-    "from": "phone",
-    "to": "router",
-    "fromLabel": "폰",
-    "toLabel": "게이트",
-    "color": "blue"
+    "title": "메모리 값",
+    "items": [
+     {
+      "value": 3,
+      "unit": "만원",
+      "prefix": "",
+      "label": "메모리 한 칸 값"
+     }
+    ]
    },
    "lines": [
     {
-     "cap": "폰이 *미리* 보내요",
-     "tts": "폰이 게이트에 미리 신호를 보내 놔요."
+     "cap": "메모리 *값도 폭등",
+     "tts": "메모리 한 칸 값이 삼만원 가까이 올랐어요"
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "pose": "think",
+   "note": "",
+   "v": {
+    "steps": [
+     {
+      "label": "AI 수요",
+      "sub": "폭증"
+     },
+     {
+      "label": "메모리",
+      "sub": "부족"
+     },
+     {
+      "label": "그래픽카드",
+      "sub": "값 폭등"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*가격 폭등 이유",
+     "tts": "에이아이가 메모리를 싹 쓸어가고 있어요"
+    }
+   ]
+  },
+  {
+   "type": "x_gpu",
+   "pose": "wow",
+   "note": "RTX 5090 코어 수 기준",
+   "v": {
+    "mode": "explode",
+    "labels": [
+     "팬",
+     "방열판",
+     "GPU 칩",
+     "뒷판"
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*2만개가 한번에 돌면",
+     "tts": "코어 이만 개가 돌면 엄청 뜨거워져요"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "open",
+   "note": "AI로 만든 이미지예요",
+   "v": {
+    "prompt": "extreme close-up of graphics card heatsink cooling fins with copper heat pipes, no text no logo",
+    "label": "방열판 확대"
+   },
+   "lines": [
+    {
+     "cap": "*방열판으로 식혀요",
+     "tts": "그래서 방열판과 구리 파이프로 식혀줘요"
     }
    ]
   },
   {
    "type": "summary",
-   "pose": "open",
+   "pose": "point",
    "note": "",
    "v": {
     "rows": [
      [
-      "코일",
-      "전기 없이 전기를 만들어요",
+      "많",
+      "코어 2만개가 나눠서 계산해요",
+      "teal"
+     ],
+     [
+      "AI",
+      "똑같은 계산이라 AI도 써요",
       "orange"
      ],
      [
-      "메아리",
-      "신호를 되비쳐 정보를 보내요",
+      "값",
+      "그래서 메모리값도 올랐어요",
       "purple"
-     ],
-     [
-      "0.3초",
-      "그 짧은 순간에 다 끝나요",
-      "blue"
      ]
     ]
    },
    "lines": [
     {
-     "cap": "정리하면 이래요",
-     "tts": "정리하면, 코일이 전기를 만들어요."
-    },
-    {
-     "cap": "*메아리*로 정보 전달",
-     "tts": "메아리로 정보를 담아 보내요."
+     "cap": "*정리",
+     "tts": "정리하면, 코어가 많아서 빠르고 그래서 비싸요"
     }
    ]
   }
  ],
- "voice": "ko-KR-SunHiNeural",
- "rate": "+8%"
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
 }
