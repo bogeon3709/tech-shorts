@@ -34,9 +34,10 @@ jobs:
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          day=$(cat /tmp/art/READY)
+          r=$(find /tmp/art -name READY | head -1); src=$(dirname "$r")
+          day=$(cat "$r")
           d="out/tech_${day}_${{ inputs.slot }}"
-          mkdir -p "$d" && cp -r /tmp/art/. "$d/"
+          mkdir -p "$d" && cp -r "$src"/. "$d/"
           ls "$d"
           python -m pipeline.tech_run --slot ${{ inputs.slot }} --date $day --stage upload
       - name: 기록 저장
