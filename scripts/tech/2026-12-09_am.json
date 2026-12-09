@@ -1,0 +1,338 @@
+{
+ "title": "지문 인식, 사진이 아니라 초음파였다",
+ "topic": "스마트폰 화면 지문 인식(초음파식·광학식) 작동 원리",
+ "sources": [
+  "https://www.qualcomm.com/products/features/fingerprint-sensors",
+  "https://www.howtogeek.com/not-all-fingerprint-sensors-are-created-equal-ultrasonic-vs-optical/",
+  "https://news.samsungdisplay.com/18221"
+ ],
+ "hashtags": [
+  "#테크",
+  "#지문인식",
+  "#스마트폰원리",
+  "#초음파센서"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "v": {
+    "object": "phone",
+    "kicker": "지문 인식의 비밀",
+    "title": "초음파였다",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "지문 인식 *초음파였다?",
+     "tts": "지문 인식, 사진이 아니라 초음파예요."
+    },
+    {
+     "cap": "화면 밑 *작은 장치",
+     "tts": "화면 밑에 숨은 작은 장치가 다 해요."
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "layers": [
+     {
+      "label": "유리",
+      "kind": "glass"
+     },
+     {
+      "label": "화면",
+      "kind": "oled"
+     },
+     {
+      "label": "지문 센서",
+      "kind": "board",
+      "color": "purple"
+     },
+     {
+      "label": "기판",
+      "kind": "board"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "폰을 *뜯어보면",
+     "tts": "폰을 뜯어보면 이렇게 쌓여 있어요."
+    },
+    {
+     "cap": "화면 밑 *지문 센서",
+     "tts": "화면 바로 밑에 지문 센서가 있어요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "think",
+   "note": "확대한 그림이에요",
+   "v": {
+    "mode": "oled",
+    "label": "픽셀 사이 틈"
+   },
+   "lines": [
+    {
+     "cap": "화면을 *확대하면",
+     "tts": "화면을 수십 배로 확대했어요."
+    },
+    {
+     "cap": "픽셀 사이 *틈새",
+     "tts": "오엘이디 픽셀 사이에 틈이 있어요."
+    }
+   ]
+  },
+  {
+   "type": "layers",
+   "pose": "open",
+   "note": "광학식 원리예요",
+   "v": {
+    "layers": [
+     {
+      "label": "유리",
+      "color": "teal"
+     },
+     {
+      "label": "화면",
+      "kind": "rgb"
+     },
+     {
+      "label": "센서",
+      "color": "purple"
+     }
+    ],
+    "touch": true,
+    "touchLabel": "빛 반사"
+   },
+   "lines": [
+    {
+     "cap": "손가락을 *대면",
+     "tts": "손가락 대면 그 부분이 빛나요."
+    },
+    {
+     "cap": "빛이 *틈을 통과",
+     "tts": "빛이 틈을 지나 카메라에 닿아요."
+    },
+    {
+     "cap": "융선·골 *다르게 반사",
+     "tts": "융선과 골이 빛을 다르게 튕겨요."
+    }
+   ]
+  },
+  {
+   "type": "compare2",
+   "pose": "think",
+   "note": "",
+   "v": {
+    "left": {
+     "label": "광학식",
+     "points": [
+      "빛으로 찍어요",
+      "2D 사진이에요"
+     ]
+    },
+    "right": {
+     "label": "초음파식",
+     "points": [
+      "소리로 찍어요",
+      "3D 지도예요"
+     ]
+    }
+   },
+   "lines": [
+    {
+     "cap": "또 다른 *방식도 있다",
+     "tts": "지문 인식엔 또 다른 방식도 있어요."
+    },
+    {
+     "cap": "광학식 *vs 초음파식",
+     "tts": "빛 쓰는 광학식, 소리 쓰는 초음파식."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "wow",
+   "note": "",
+   "v": {
+    "from": "chip",
+    "to": "phone",
+    "fromLabel": "초음파 센서",
+    "toLabel": "손가락",
+    "color": "blue"
+   },
+   "lines": [
+    {
+     "cap": "펄스를 *쏴요",
+     "tts": "센서가 초음파를 손가락에 쏴요."
+    },
+    {
+     "cap": "박쥐 *초음파처럼",
+     "tts": "박쥐가 소리로 길 찾는 것과 같아요."
+    }
+   ]
+  },
+  {
+   "type": "waves",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "mode": "signal",
+    "labels": [
+     "펄스 발사",
+     "반사 신호",
+     "3D 지도"
+    ],
+    "result": "지문 완성"
+   },
+   "lines": [
+    {
+     "cap": "반사 *시간이 달라요",
+     "tts": "융선과 골에서 반사 시간이 달라요."
+    },
+    {
+     "cap": "모으면 *3D 지도",
+     "tts": "그 차이를 모아 입체 지도를 만들어요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "wow",
+   "note": "확대한 그림이에요",
+   "v": {
+    "mode": "sensor",
+    "label": "땀구멍까지"
+   },
+   "lines": [
+    {
+     "cap": "근데 *더 신기한 건",
+     "tts": "근데 더 신기한 건 땀구멍도 잡혀요."
+    },
+    {
+     "cap": "피부 *속까지 봐요",
+     "tts": "피부 속 구조까지 읽어낸다는 거예요."
+    }
+   ]
+  },
+  {
+   "type": "x_board",
+   "pose": "open",
+   "note": "",
+   "v": {
+    "labels": [
+     "지문 센서",
+     "보안 칩",
+     "저장소"
+    ],
+    "color": "purple"
+   },
+   "lines": [
+    {
+     "cap": "지문은 *사진이 아니다",
+     "tts": "지문은 사진으로 저장 안 돼요."
+    },
+    {
+     "cap": "암호 숫자로 *저장",
+     "tts": "암호화된 숫자로 보안 칩에만 있어요."
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "pose": "point",
+   "note": "퀄컴 발표 기준",
+   "v": {
+    "title": "초음파 센서 두께",
+    "items": [
+     {
+      "value": 0.2,
+      "unit": "밀리미터",
+      "prefix": "",
+      "label": "센서 두께"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "두께 *0.2mm",
+     "tts": "센서 두께, 겨우 영 점 이 밀리미터예요."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "steps": [
+     {
+      "label": "손가락 대기",
+      "sub": "화면 터치"
+     },
+     {
+      "label": "펄스 발사",
+      "sub": "초음파"
+     },
+     {
+      "label": "반사파 측정",
+      "sub": "시간차"
+     },
+     {
+      "label": "3D 지문 완성",
+      "sub": "비교 인증"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "대고 *쏘고 재고 비교",
+     "tts": "대고, 쏘고, 재고, 비교까지예요."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "pose": "open",
+   "note": "",
+   "v": {
+    "rows": [
+     [
+      "대",
+      "손가락 대면 초음파가 나가요",
+      "teal"
+     ],
+     [
+      "파",
+      "반사파로 지문 지도를 그려요",
+      "purple"
+     ],
+     [
+      "칩",
+      "암호화해서 칩에 저장해요",
+      "orange"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "cap": "정리하면",
+     "tts": "정리하면, 손가락 대면 초음파가 나가요."
+    },
+    {
+     "cap": "반사파로 *지문 확인",
+     "tts": "반사파로 지문 모양을 그려서 확인해요."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+8%"
+}
