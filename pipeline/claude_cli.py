@@ -17,7 +17,13 @@ def call_claude(prompt, log_path=None, tools=("WebSearch", "WebFetch"), max_turn
         raise SystemExit("CLAUDE_CODE_OAUTH_TOKEN 이 없습니다 (GitHub Secrets 확인)")
     cmd = [exe, "-p", "--output-format", "json", "--max-turns", str(max_turns),
            "--model", os.environ.get("CLAUDE_MODEL", "sonnet")] + (["--allowedTools", *tools] if tools else [])
-    p = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout, cwd=ROOT)
+    import time
+    for attempt in range(3):  # 잠깐 막힘(한도·네트워크)이면 기다렸다 다시
+        p = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout, cwd=ROOT)
+        if p.returncode == 0:
+            break
+        print(f"[claude] 실패 {attempt + 1}/3: {(p.stderr or p.stdout)[-300:]}")
+        time.sleep(90 * (attempt + 1))
     if log_path:
         Path(log_path).write_text(p.stdout + "\n--- stderr ---\n" + p.stderr, encoding="utf-8")
     if p.returncode != 0:
