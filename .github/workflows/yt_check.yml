@@ -25,4 +25,7 @@ jobs:
           ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]
           print("YT_CHANNEL:", ch["title"], ch.get("customUrl", ""))
           print("CF_KEYS:", "있음" if os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN") else "없음")
+          from pipeline import images
+          img = images._once("close-up of a computer chip on a circuit board")
+          print("CF_IMAGE:", img.size if img else "실패")
           PY
