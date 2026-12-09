@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from .remotion_util import TextOverflow
@@ -73,16 +74,54 @@ def build(spec, work, fake=False):
     return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines}, dur
 
 
-def render(spec, mp4, work, fake=False, thumb=None):
+def has3d(spec_or_props):
+    return any(str(s.get("type", "")).startswith("x_") for s in spec_or_props["scenes"])
+
+
+def prepare(spec, work, fake=False):
+    """음성·시간표·3D 라벨 위치까지 계산해 work/props.json 에 저장."""
     props, dur = build(spec, work, fake)
     pj = Path(work) / "props.json"
     pj.write_text(json.dumps(props, ensure_ascii=False))
-    common = ["--props", str(pj)]
+    if has3d(props):
+        r = subprocess.run([sys.executable, "-m", "pipeline.b3d.run", "anchors", str(pj)], cwd=ROOT,
+                           capture_output=True, text=True, timeout=1200)
+        print("\n".join(x for x in (r.stdout + r.stderr).splitlines() if "[b3d]" in x or "Error" in x or "Traceback" in x)[-3000:])
+        if r.returncode != 0:
+            raise RuntimeError("3D 라벨 위치 계산 실패")
+    return pj
+
+
+def compose(work, mp4, thumb=None, frames=None):
+    """props.json → mp4 (글자 잘림 검사 포함). frames = 3D 이미지 폴더 (없으면 바탕만)."""
+    work = Path(work)
+    pj = work / "props.json"
+    props = json.loads(pj.read_text())
+    pub = RDIR / "public" / "tech"
+    pub.mkdir(parents=True, exist_ok=True)
+    if (work / "mix.wav").exists():
+        shutil.copy(work / "mix.wav", pub / "audio.wav")
+        props["audio"] = "tech/audio.wav"
+    link = pub / "b3d"
+    if link.is_symlink() or link.exists():
+        link.unlink() if link.is_symlink() else shutil.rmtree(link)
+    if frames:
+        link.symlink_to(Path(frames).resolve())
+    for i, s in enumerate(props["scenes"]):
+        s.pop("frames", None)
+        d = Path(frames or "/nonexistent") / f"s{i}"
+        if frames and d.is_dir():
+            s["frames"] = f"tech/b3d/s{i}"
+            s["nframes"] = len(list(d.glob("*.jpg")))
+    rp = work / "props_render.json"
+    rp.write_text(json.dumps(props, ensure_ascii=False))
+    dur = props["durationInFrames"] / 30
+    common = ["--props", str(rp)]
     if os.environ.get("REMOTION_BROWSER"):
         common += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
     r = subprocess.run(["npx", "remotion", "render", "src/index.ts", "TechShort", str(Path(mp4).resolve()),
-                        "--codec", "h264", "--crf", "20", "--log", "verbose"] + common,
-                       cwd=RDIR, capture_output=True, text=True, timeout=1500)
+                        "--codec", "h264", "--crf", "18", "--log", "verbose"] + common,
+                       cwd=RDIR, capture_output=True, text=True, timeout=3000)
     if r.returncode != 0:
         print("\n".join([x for x in (r.stdout + r.stderr).splitlines() if "rror" in x][-20:]))
         raise subprocess.CalledProcessError(r.returncode, "remotion render")
@@ -101,3 +140,8 @@ def render(spec, mp4, work, fake=False, thumb=None):
         subprocess.run(["npx", "remotion", "still", "src/index.ts", "TechShort", str(Path(thumb).resolve()),
                         "--frame", "40", "--image-format", "jpeg", "--log", "error"] + common, cwd=RDIR, check=True, timeout=300)
     return dur
+
+
+def render(spec, mp4, work, fake=False, thumb=None, frames=None):
+    prepare(spec, work, fake)
+    return compose(work, mp4, thumb, frames)

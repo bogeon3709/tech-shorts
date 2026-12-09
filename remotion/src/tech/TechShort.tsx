@@ -3,6 +3,8 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TechBot, Pose } from "./TechBot";
 import { QAScan } from "./QAScan";
+import { EXPLAIN } from "./Explain";
+import { X3D } from "./X3D";
 
 const W = 1080;
 const SAFE = 110;
@@ -13,7 +15,7 @@ const C = { bg: "#050506", white: "#f5f5f7", dim: "#6b6b75", line: "#26262c", bl
 
 type Word = { t0: number; t1: number; text: string; key: boolean };
 type Line = { start: number; end: number; words: Word[] };
-type Scene = { type: string; pose: Pose; note: string; start: number; end: number; marks: number[]; v?: any };
+type Scene = { type: string; pose: Pose; note: string; start: number; end: number; marks: number[]; v?: any; frames?: string; nframes?: number; anchors?: number[][][] };
 export type TechProps = { durationInFrames: number; audio: string; mouth: number[]; scenes: Scene[]; lines: Line[] };
 export const techDefault: TechProps = { durationInFrames: 300, audio: "", mouth: [], scenes: [], lines: [] };
 
@@ -516,6 +518,13 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
     );
   }
 
+  // 블렌더 3D 장면 (X3D.tsx)
+  if (s.type.startsWith("x_")) return <X3D s={s} f={f} fps={fps} />;
+
+  // 원리 해부 장면 (Explain.tsx)
+  const EX = EXPLAIN[s.type];
+  if (EX) return <EX c={{ f, fps, marks: s.marks }} v={s.v || {}} />;
+
   // ================= 자동 제작용 범용 장면 (v 데이터로 그림) =================
   const L = Math.max(1, s.marks.length - 1);
   const ap = (i: number, n: number) => pop(f, m(Math.min(L - 1, Math.floor((i * L) / Math.max(1, n)))), fps);
@@ -726,6 +735,17 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
   );
 };
 
+// 화면이 쉬지 않게: 장면 시작에 살짝 밀고 들어오고(push-in), 이후 아주 천천히 다가간다.
+// (안전 여백 검사를 넘지 않도록 확대 폭은 작게)
+const CameraMove: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const inP = spring({ frame: f, fps, config: { damping: 20, stiffness: 120 } });
+  const scale = 1.12 - 0.12 * inP + Math.min(0.02, f * 0.0004);
+  const dy = (1 - inP) * 40 - Math.min(14, f * 0.25);
+  return <AbsoluteFill style={{ transform: `translateY(${dy}px) scale(${scale})`, transformOrigin: "50% 48%" }}>{children}</AbsoluteFill>;
+};
+
 export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -739,7 +759,7 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
         backgroundSize: "90px 90px", opacity: 0.5 }} />
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
-          <SceneView s={s} />
+          {s.type.startsWith("x_") ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}
           {s.note && <div style={{ position: "absolute", left: SAFE, top: 1300, width: W - 2 * SAFE, fontFamily: SANS, fontSize: 24, color: "#55555f" }}>{s.note}</div>}
         </Sequence>
       ))}

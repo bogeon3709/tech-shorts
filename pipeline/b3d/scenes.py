@@ -1,0 +1,824 @@
+"""블렌더 3D 장면 (bpy). 장면마다 build(v, N, marks) → (update(frame), anchors 이름 목록).
+
+화면은 1080x1920 세로. 위쪽 자막(~300px), 왼쪽 아래 진행자(1350~) 자리를 비워 두고
+물체는 화면 가운데 위쪽(세로 40~65%)에 오게 카메라를 잡는다.
+"""
+import math
+import random
+
+import bpy
+from mathutils import Euler, Vector
+
+# ---------------------------------------------------------------- 공통 도구
+COL = {
+    "teal": (0.05, 0.85, 0.75), "orange": (1.0, 0.45, 0.08), "purple": (0.55, 0.25, 1.0),
+    "yellow": (1.0, 0.8, 0.1), "green": (0.15, 1.0, 0.35), "red": (1.0, 0.12, 0.15),
+    "blue": (0.1, 0.45, 1.0), "white": (1, 1, 1), "gold": (1.0, 0.62, 0.18), "pink": (1.0, 0.25, 0.6),
+}
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def ease_out(x):
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def seg(f, a, b):
+    """프레임 f 가 a→b 사이 어디쯤인지 0~1 (부드럽게)."""
+    return ease((f - a) / max(1, b - a))
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    w.use_nodes = True
+    bg = w.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = (0.004, 0.005, 0.012, 1)
+    bg.inputs[1].default_value = 1.0
+    try:
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "Medium High Contrast"
+    except Exception:
+        pass
+    return sc
+
+
+def material(name, color=(0.8, 0.8, 0.8), metal=0.0, rough=0.4, emit=None, estr=0.0,
+             transm=0.0, coat=0.0, ior=1.45, alpha=1.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["IOR"].default_value = ior
+    if transm:
+        b.inputs["Transmission Weight"].default_value = transm
+    if coat:
+        b.inputs["Coat Weight"].default_value = coat
+    if emit is not None:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = estr
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+    return m
+
+
+def emission(name, color, strength=4.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs[0].default_value = (*color, 1)
+    e.inputs[1].default_value = strength
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(e.outputs[0], o.inputs[0])
+    return m
+
+
+def set_strength(m, s):
+    for n in m.node_tree.nodes:
+        if n.type == "EMISSION":
+            n.inputs[1].default_value = s
+        elif n.type == "BSDF_PRINCIPLED":
+            n.inputs["Emission Strength"].default_value = s
+
+
+def _finish(ob, mat=None, parent=None):
+    if mat is not None:
+        ob.data.materials.append(mat)
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def rbox(sx, sy, sz, bevel=0.0, loc=(0, 0, 0), mat=None, parent=None, seg_n=6, name="box"):
+    """둥근 모서리 상자. sx,sy,sz = 실제 크기."""
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    ob = bpy.context.object
+    ob.name = name
+    ob.scale = (sx, sy, sz)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel > 0:
+        md = ob.modifiers.new("bevel", "BEVEL")
+        md.width = bevel
+        md.segments = seg_n
+        md.limit_method = "NONE"
+    bpy.ops.object.shade_smooth()
+    return _finish(ob, mat, parent)
+
+
+def cyl(r, depth, loc=(0, 0, 0), mat=None, parent=None, rot=(0, 0, 0), verts=48, bevel=0.0, name="cyl"):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, rotation=rot, vertices=verts)
+    ob = bpy.context.object
+    ob.name = name
+    if bevel > 0:
+        md = ob.modifiers.new("bevel", "BEVEL")
+        md.width = bevel
+        md.segments = 4
+        md.limit_method = "ANGLE"
+    bpy.ops.object.shade_smooth()
+    return _finish(ob, mat, parent)
+
+
+def sphere(r, loc=(0, 0, 0), mat=None, parent=None, scale=(1, 1, 1), name="sph", seg_n=48):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg_n, ring_count=seg_n // 2)
+    ob = bpy.context.object
+    ob.name = name
+    ob.scale = scale
+    bpy.ops.object.shade_smooth()
+    return _finish(ob, mat, parent)
+
+
+def torus(R, r, loc=(0, 0, 0), mat=None, parent=None, rot=(0, 0, 0), name="tor"):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, location=loc, rotation=rot,
+                                     major_segments=96, minor_segments=16)
+    ob = bpy.context.object
+    ob.name = name
+    bpy.ops.object.shade_smooth()
+    return _finish(ob, mat, parent)
+
+
+def empty(name, loc=(0, 0, 0), parent=None):
+    ob = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def area_light(loc, energy, color=(1, 1, 1), size=2.0, target=(0, 0, 0)):
+    bpy.ops.object.light_add(type="AREA", location=loc)
+    L = bpy.context.object
+    L.data.energy = energy
+    L.data.color = color
+    L.data.size = size
+    d = Vector(target) - Vector(loc)
+    L.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    return L
+
+
+def point_light(loc, energy, color=(1, 1, 1), radius=0.1):
+    bpy.ops.object.light_add(type="POINT", location=loc)
+    L = bpy.context.object
+    L.data.energy = energy
+    L.data.color = color
+    L.data.shadow_soft_size = radius
+    return L
+
+
+def studio(key=900, rim1="teal", rim2="purple", rim=600):
+    area_light((3, -4, 5), key, (1, 0.96, 0.92), 3.5)
+    area_light((-5, 2, 2), rim, COL[rim1], 3)
+    area_light((5, 3, 1.5), rim, COL[rim2], 3)
+
+
+def camera(lens=50, dof=None, fstop=2.8):
+    bpy.ops.object.camera_add()
+    cam = bpy.context.object
+    cam.data.lens = lens
+    cam.data.sensor_width = 36
+    cam.data.shift_y = -0.06  # 물체가 화면 위쪽(자막 아래)으로 오도록
+    cam.data.clip_start = 0.01
+    if dof is not None:
+        cam.data.dof.use_dof = True
+        cam.data.dof.aperture_fstop = fstop
+        cam.data.dof.focus_object = dof
+    bpy.context.scene.camera = cam
+    return cam
+
+
+def look(cam, pos, target=(0, 0, 0), roll=0.0):
+    cam.location = Vector(pos)
+    d = Vector(target) - Vector(pos)
+    q = d.to_track_quat("-Z", "Y")
+    cam.rotation_euler = q.to_euler()
+    if roll:
+        cam.rotation_euler.rotate_axis("Z", roll)
+
+
+def orbit(t, r, h, a0, a1, target=(0, 0, 0)):
+    a = math.radians(a0 + (a1 - a0) * t)
+    return (target[0] + r * math.sin(a), target[1] - r * math.cos(a), target[2] + h)
+
+
+def floor(z=-1.0, dark=0.01, rough=0.18):
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, z))
+    ob = bpy.context.object
+    ob.data.materials.append(material("floor", (dark, dark, dark * 1.4), metal=0.0, rough=rough, coat=0.6))
+    return ob
+
+
+def mark_f(marks, i, N, fps=30):
+    """i번째 대사가 시작하는 프레임 (없으면 비례 위치)."""
+    if marks and i < len(marks):
+        return int(marks[i] * fps)
+    return int(N * min(1.0, i / max(1, len(marks or [1]) - 1 or 1)))
+
+
+# ---------------------------------------------------------------- 기기 모형
+SCREEN_IMG = None
+
+
+def screen_mat(name="screen", hue=(0.1, 0.4, 1.0), hue2=(0.7, 0.2, 1.0), strength=1.1):
+    """그라데이션 + 잔물결 무늬가 있는 빛나는 화면."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 2.2
+    noise.inputs["Detail"].default_value = 3
+    nt.links.new(tc.outputs["Generated"], noise.inputs[0])
+    mix_in = nt.nodes.new("ShaderNodeMath")
+    mix_in.operation = "MULTIPLY_ADD"
+    nt.links.new(sep.outputs[1], mix_in.inputs[0])
+    mix_in.inputs[1].default_value = 0.8
+    nt.links.new(noise.outputs[0], mix_in.inputs[2])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[0].color = (*hue, 1)
+    ramp.color_ramp.elements[1].position = 1.0
+    ramp.color_ramp.elements[1].color = (*hue2, 1)
+    nt.links.new(mix_in.outputs[0], ramp.inputs[0])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs[1].default_value = strength
+    nt.links.new(ramp.outputs[0], em.inputs[0])
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gl.inputs[1].default_value = 0.05
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(em.outputs[0], add.inputs[0])
+    nt.links.new(gl.outputs[0], add.inputs[1])
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(add.outputs[0], o.inputs[0])
+    return m
+
+
+def mk_phone(parent=None, color=(0.03, 0.03, 0.04), screen=True, back=False):
+    """세로 휴대폰 (가로 0.72 x 세로 1.5 x 두께 0.08), 원점 = 중심, 화면은 -Y 쪽을 봄."""
+    root = empty("phone", parent=parent)
+    frame = material("frame", (0.55, 0.56, 0.6), metal=1.0, rough=0.22)
+    body = rbox(0.72, 0.08, 1.5, 0.1, mat=frame, parent=root, seg_n=10, name="body")
+    glass = material("glass", (0.01, 0.01, 0.012), rough=0.03, coat=1.0)
+    rbox(0.69, 0.01, 1.47, 0.095, loc=(0, -0.038, 0), mat=glass, parent=root, seg_n=10)
+    if screen:
+        rbox(0.655, 0.004, 1.43, 0.08, loc=(0, -0.0445, 0), mat=screen_mat(), parent=root, seg_n=8, name="screen")
+        rbox(0.17, 0.006, 0.05, 0.025, loc=(0, -0.047, 0.64), mat=material("di", (0, 0, 0), rough=0.3), parent=root)
+    # 뒷면 카메라
+    back_m = material("back", color, rough=0.35, coat=0.5)
+    rbox(0.69, 0.01, 1.47, 0.095, loc=(0, 0.038, 0), mat=back_m, parent=root, seg_n=10)
+    bump = rbox(0.3, 0.02, 0.3, 0.06, loc=(-0.17, 0.05, 0.5), mat=back_m, parent=root)
+    lens_m = material("lens", (0.0, 0.0, 0.0), rough=0.02, coat=1.0)
+    ring = material("ring", (0.6, 0.6, 0.65), metal=1, rough=0.2)
+    for (dx, dz) in ((-0.07, 0.07), (-0.07, -0.07), (0.07, 0.0)):
+        cyl(0.052, 0.03, loc=(-0.17 + dx, 0.065, 0.5 + dz), rot=(math.pi / 2, 0, 0), mat=ring, parent=root)
+        cyl(0.04, 0.034, loc=(-0.17 + dx, 0.066, 0.5 + dz), rot=(math.pi / 2, 0, 0), mat=lens_m, parent=root)
+    return root
+
+
+def mk_earbuds(parent=None):
+    root = empty("earbuds", parent=parent)
+    w = material("white", (0.9, 0.9, 0.92), rough=0.18, coat=0.7)
+    grill = material("grill", (0.05, 0.05, 0.06), rough=0.6)
+    for side in (-1, 1):
+        b = empty("bud", loc=(side * 0.28, 0, 0), parent=root)
+        b.rotation_euler = (0, side * 0.25, 0)
+        sphere(0.16, loc=(0, 0, 0.18), mat=w, parent=b, scale=(1, 0.9, 1))
+        cyl(0.055, 0.5, loc=(0, 0, -0.1), mat=w, parent=b, bevel=0.03)
+        sphere(0.07, loc=(0, -0.11, 0.22), mat=grill, parent=b, scale=(1, 0.5, 1))
+    return root
+
+
+def mk_card(parent=None, coil=None):
+    root = empty("card", parent=parent)
+    rbox(1.4, 0.02, 0.88, 0.06, mat=material("cardm", (0.08, 0.15, 0.5), rough=0.3, coat=0.8), parent=root, name="cardbody")
+    rbox(0.2, 0.025, 0.16, 0.02, loc=(-0.42, -0.002, 0.08), mat=material("chipg", (1, 0.7, 0.3), metal=1, rough=0.25), parent=root)
+    if coil is not None:
+        for k in range(4):
+            s = 1 - k * 0.06
+            t = rbox(1.28 * s, 0.004, 0.76 * s, 0.0, loc=(0, -0.016, 0), mat=coil, parent=root)
+            t.modifiers.new("wf", "WIREFRAME").thickness = 0.012
+    return root
+
+
+def mk_chip(parent=None, size=1.0, label_glow=None):
+    root = empty("chip", parent=parent)
+    rbox(size, size, 0.08 * size, 0.02, mat=material("sub", (0.02, 0.15, 0.06), rough=0.5), parent=root)
+    rbox(size * 0.72, size * 0.72, 0.06 * size, 0.01, loc=(0, 0, 0.06 * size),
+         mat=material("lid", (0.7, 0.72, 0.75), metal=1, rough=0.28), parent=root, name="lid")
+    pin = material("pin", (1, 0.72, 0.3), metal=1, rough=0.25)
+    n = 9
+    for i in range(n):
+        p = -size * 0.42 + i * size * 0.84 / (n - 1)
+        for (x, y, sx, sy) in ((p, -size * 0.53, 0.04, 0.08), (p, size * 0.53, 0.04, 0.08),
+                               (-size * 0.53, p, 0.08, 0.04), (size * 0.53, p, 0.08, 0.04)):
+            rbox(sx * size, sy * size, 0.02 * size, 0, loc=(x, y, -0.01), mat=pin, parent=root)
+    return root
+
+
+def mk_watch(parent=None):
+    root = empty("watch", parent=parent)
+    rbox(0.46, 0.12, 0.54, 0.12, mat=material("wb", (0.1, 0.1, 0.11), metal=1, rough=0.25), parent=root, seg_n=10)
+    rbox(0.4, 0.01, 0.48, 0.1, loc=(0, -0.062, 0), mat=screen_mat("ws", (0.0, 0.7, 0.5), (0.1, 0.3, 1)), parent=root, seg_n=10)
+    band = material("band", (0.12, 0.12, 0.14), rough=0.7)
+    rbox(0.34, 0.06, 0.7, 0.05, loc=(0, 0.04, 0.6), mat=band, parent=root)
+    rbox(0.34, 0.06, 0.7, 0.05, loc=(0, 0.04, -0.6), mat=band, parent=root)
+    cyl(0.04, 0.06, loc=(0.25, 0, 0.12), rot=(0, math.pi / 2, 0), mat=material("crown", (0.8, 0.8, 0.85), metal=1, rough=0.2), parent=root)
+    return root
+
+
+def mk_laptop(parent=None):
+    root = empty("laptop", parent=parent)
+    al = material("al", (0.5, 0.52, 0.56), metal=1, rough=0.3)
+    rbox(1.6, 1.1, 0.05, 0.03, loc=(0, 0, -0.5), mat=al, parent=root)
+    lid = empty("lid", loc=(0, 0.55, -0.48), parent=root)
+    lid.rotation_euler = (math.radians(-12), 0, 0)
+    rbox(1.6, 0.04, 1.05, 0.03, loc=(0, 0, 0.53), mat=al, parent=lid)
+    rbox(1.48, 0.01, 0.94, 0.02, loc=(0, -0.025, 0.53), mat=screen_mat("ls"), parent=lid)
+    keys = material("keys", (0.04, 0.04, 0.05), rough=0.5)
+    for r in range(5):
+        for c in range(13):
+            rbox(0.09, 0.09, 0.02, 0.01, loc=(-0.6 + c * 0.1, 0.42 - r * 0.1 - 0.05, -0.47), mat=keys, parent=root)
+    return root
+
+
+def mk_router(parent=None):
+    root = empty("router", parent=parent)
+    rbox(1.2, 0.7, 0.18, 0.06, loc=(0, 0, -0.3), mat=material("rb", (0.92, 0.92, 0.94), rough=0.25, coat=0.6), parent=root)
+    led = emission("led", COL["teal"], 8)
+    for i in range(5):
+        cyl(0.012, 0.01, loc=(-0.3 + i * 0.15, -0.352, -0.28), rot=(math.pi / 2, 0, 0), mat=led, parent=root)
+    ant = material("ant", (0.1, 0.1, 0.11), rough=0.4)
+    for x in (-0.45, -0.15, 0.15, 0.45):
+        a = cyl(0.03, 0.8, loc=(x, 0.3, 0.2), mat=ant, parent=root, bevel=0.02)
+        a.rotation_euler = (math.radians(-8), math.radians(x * 12), 0)
+    return root
+
+
+def mk_tower(parent=None):
+    root = empty("tower", parent=parent)
+    st = material("steel", (0.6, 0.62, 0.66), metal=1, rough=0.35)
+    cyl(0.06, 2.4, loc=(0, 0, 0), mat=st, parent=root)
+    for a in range(3):
+        ang = a * 2 * math.pi / 3
+        p = rbox(0.18, 0.06, 0.5, 0.02, loc=(0.16 * math.cos(ang), 0.16 * math.sin(ang), 0.95), mat=material("pan", (0.9, 0.9, 0.92), rough=0.3), parent=root)
+        p.rotation_euler = (0, 0, ang + math.pi / 2)
+    return root
+
+
+def mk_battery(parent=None):
+    root = empty("battery", parent=parent)
+    rbox(0.6, 0.06, 1.1, 0.03, mat=material("bat", (0.05, 0.05, 0.06), rough=0.4), parent=root)
+    rbox(0.5, 0.065, 0.3, 0.01, loc=(0, -0.001, 0.2), mat=material("batl", (0.95, 0.6, 0.1), rough=0.4), parent=root)
+    return root
+
+
+def mk_lens(parent=None):
+    root = empty("lens", parent=parent)
+    ring = material("lr", (0.12, 0.12, 0.13), metal=1, rough=0.3)
+    gl = material("lg", (0.9, 0.95, 1.0), rough=0.0, transm=1.0, ior=1.6)
+    for i in range(6):
+        cyl(0.42 - i * 0.03, 0.05, loc=(0, 0, -0.35 + i * 0.14), mat=gl, parent=root)
+        torus(0.43 - i * 0.03, 0.02, loc=(0, 0, -0.35 + i * 0.14), mat=ring, parent=root)
+    return root
+
+
+OBJECTS = {"phone": mk_phone, "earbuds": mk_earbuds, "card": mk_card, "chip": mk_chip, "watch": mk_watch,
+           "laptop": mk_laptop, "router": mk_router, "tower": mk_tower, "battery": mk_battery, "lens": mk_lens}
+
+
+# ---------------------------------------------------------------- 장면 1: 분해도 (층이 위아래로 벌어짐)
+def oled_mat(name="oled", strength=3.0, scale=60.0):
+    """빨강·초록·파랑 점이 줄지어 있는 화면 층."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale * 3, scale, 1)
+    nt.links.new(tc.outputs["UV"], mp.inputs[0])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(mp.outputs[0], sep.inputs[0])
+    fx = nt.nodes.new("ShaderNodeMath"); fx.operation = "FRACT"
+    nt.links.new(sep.outputs[0], fx.inputs[0])
+    fy = nt.nodes.new("ShaderNodeMath"); fy.operation = "FRACT"
+    nt.links.new(sep.outputs[1], fy.inputs[0])
+    # 세로 막대 모양 점 (fy 0.15~0.85)
+    gy = nt.nodes.new("ShaderNodeMath"); gy.operation = "PINGPONG"; gy.inputs[1].default_value = 0.5
+    nt.links.new(fy.outputs[0], gy.inputs[0])
+    gy2 = nt.nodes.new("ShaderNodeMath"); gy2.operation = "GREATER_THAN"; gy2.inputs[1].default_value = 0.12
+    nt.links.new(gy.outputs[0], gy2.inputs[0])
+    gx = nt.nodes.new("ShaderNodeMath"); gx.operation = "PINGPONG"; gx.inputs[1].default_value = 0.5
+    nt.links.new(fx.outputs[0], gx.inputs[0])
+    gx2 = nt.nodes.new("ShaderNodeMath"); gx2.operation = "GREATER_THAN"; gx2.inputs[1].default_value = 0.12
+    nt.links.new(gx.outputs[0], gx2.inputs[0])
+    mask = nt.nodes.new("ShaderNodeMath"); mask.operation = "MULTIPLY"
+    nt.links.new(gy2.outputs[0], mask.inputs[0]); nt.links.new(gx2.outputs[0], mask.inputs[1])
+    # 열 번호 → R,G,B
+    flx = nt.nodes.new("ShaderNodeMath"); flx.operation = "FLOOR"
+    nt.links.new(sep.outputs[0], flx.inputs[0])
+    md = nt.nodes.new("ShaderNodeMath"); md.operation = "FLOORED_MODULO"; md.inputs[1].default_value = 3
+    nt.links.new(flx.outputs[0], md.inputs[0])
+    dv = nt.nodes.new("ShaderNodeMath"); dv.operation = "DIVIDE"; dv.inputs[1].default_value = 2.0
+    nt.links.new(md.outputs[0], dv.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "CONSTANT"
+    cr.elements[0].position = 0.0; cr.elements[0].color = (1, 0.05, 0.05, 1)
+    cr.elements[1].position = 0.4; cr.elements[1].color = (0.05, 1, 0.15, 1)
+    e3 = cr.elements.new(0.9); e3.color = (0.08, 0.2, 1, 1)
+    nt.links.new(dv.outputs[0], ramp.inputs[0])
+    mul = nt.nodes.new("ShaderNodeMixRGB"); mul.blend_type = "MULTIPLY"; mul.inputs[0].default_value = 1
+    nt.links.new(ramp.outputs[0], mul.inputs[1]); nt.links.new(mask.outputs[0], mul.inputs[2])
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = strength
+    nt.links.new(mul.outputs[0], em.inputs[0])
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(em.outputs[0], o.inputs[0])
+    return m
+
+
+def grid_mat(name, color, strength=6.0, n=24.0):
+    """빛나는 전선 격자 (투명 바탕)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for k in list(nt.nodes):
+        nt.nodes.remove(k)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (n * 0.5, n, 1)
+    nt.links.new(tc.outputs["UV"], mp.inputs[0])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(mp.outputs[0], sep.inputs[0])
+    outs = []
+    for ax in (0, 1):
+        fr = nt.nodes.new("ShaderNodeMath"); fr.operation = "FRACT"; nt.links.new(sep.outputs[ax], fr.inputs[0])
+        pp = nt.nodes.new("ShaderNodeMath"); pp.operation = "PINGPONG"; pp.inputs[1].default_value = 0.5
+        nt.links.new(fr.outputs[0], pp.inputs[0])
+        lt = nt.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.06
+        nt.links.new(pp.outputs[0], lt.inputs[0]); outs.append(lt)
+    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MAXIMUM"
+    nt.links.new(outs[0].outputs[0], mx.inputs[0]); nt.links.new(outs[1].outputs[0], mx.inputs[1])
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (*color, 1); em.inputs[1].default_value = strength
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mx.outputs[0], mix.inputs[0]); nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(mix.outputs[0], o.inputs[0])
+    return m
+
+
+def layer_obj(kind, color, parent):
+    """분해도의 한 층 (가로 0.72 x 세로 1.5 판, XY 평면에 누움)."""
+    W_, H_ = 0.72, 1.5
+    c = COL.get(color, COL["teal"]) if isinstance(color, str) else color
+    if kind == "glass":
+        return rbox(W_, H_, 0.025, 0.08, mat=material("lg", (0.85, 0.95, 1.0), rough=0.02, transm=1.0, ior=1.5), parent=parent, seg_n=8)
+    if kind in ("touch", "grid"):
+        bpy.ops.mesh.primitive_plane_add(size=1)
+        ob = bpy.context.object
+        ob.scale = (W_ * 0.96, H_ * 0.96, 1)
+        bpy.ops.object.transform_apply(scale=True)
+        return _finish(ob, grid_mat("grid", COL.get(color, COL["gold"]) if color else COL["gold"]), parent)
+    if kind in ("oled", "screen", "lcd"):
+        bpy.ops.mesh.primitive_plane_add(size=1)
+        ob = bpy.context.object
+        ob.scale = (W_ * 0.96, H_ * 0.96, 1)
+        bpy.ops.object.transform_apply(scale=True)
+        return _finish(ob, oled_mat(), parent)
+    if kind == "frame":
+        ob = rbox(W_, H_, 0.06, 0.1, mat=material("fr", (0.6, 0.6, 0.65), metal=1, rough=0.22), parent=parent, seg_n=8)
+        ins = rbox(W_ - 0.06, H_ - 0.06, 0.08, 0.07, mat=material("in", (0.02, 0.02, 0.02)), parent=parent)
+        ins.location.z = 0.005
+        return ob
+    if kind == "battery":
+        root = empty("batL", parent=parent)
+        rbox(0.6, 0.9, 0.05, 0.03, loc=(0, -0.2, 0), mat=material("bat", (0.05, 0.05, 0.06), rough=0.4), parent=root)
+        rbox(0.5, 0.25, 0.052, 0.01, loc=(0, -0.05, 0), mat=material("batl", (0.95, 0.55, 0.1), rough=0.45), parent=root)
+        return root
+    if kind == "board":
+        root = empty("boardL", parent=parent)
+        rbox(0.6, 0.5, 0.02, 0.02, loc=(0, 0.45, 0), mat=material("pcb", (0.02, 0.12, 0.05), rough=0.45), parent=root)
+        lid = material("lid", (0.7, 0.72, 0.75), metal=1, rough=0.28)
+        for (x, y, s) in ((-0.12, 0.47, 0.18), (0.14, 0.52, 0.12), (0.14, 0.36, 0.08), (-0.18, 0.3, 0.07)):
+            rbox(s, s, 0.03, 0.005, loc=(x, y, 0.02), mat=lid, parent=root)
+        tr = emission("trace", COL.get(color, COL["teal"]) if color else COL["teal"], 3)
+        for i in range(10):
+            rbox(0.5, 0.004, 0.002, 0, loc=(0, 0.25 + i * 0.045, 0.011), mat=tr, parent=root)
+        return root
+    if kind == "camera":
+        root = empty("camL", parent=parent)
+        ring = material("ring", (0.6, 0.6, 0.65), metal=1, rough=0.2)
+        lens_m = material("lens", (0.0, 0.0, 0.0), rough=0.02, coat=1.0)
+        for (dx, dy) in ((-0.07, 0.07), (-0.07, -0.07), (0.07, 0.0)):
+            cyl(0.06, 0.08, loc=(-0.17 + dx, 0.5 + dy, 0), mat=ring, parent=root)
+            cyl(0.045, 0.085, loc=(-0.17 + dx, 0.5 + dy, 0), mat=lens_m, parent=root)
+        return root
+    if kind == "coil":
+        root = empty("coilL", parent=parent)
+        cm = material("coil", (1, 0.55, 0.25), metal=1, rough=0.25, emit=(1, 0.4, 0.1), estr=0.6)
+        for k in range(6):
+            torus(0.26 - k * 0.03, 0.008, loc=(0, -0.05, 0), mat=cm, parent=root)
+        return root
+    # back (뒷판)
+    return rbox(W_, H_, 0.03, 0.09, mat=material("bk", c, rough=0.35, coat=0.6), parent=parent, seg_n=8)
+
+
+def scene_explode(v, N, marks):
+    reset()
+    layers = (v.get("layers") or [{"label": "유리", "kind": "glass"}, {"label": "터치", "kind": "touch"},
+                                  {"label": "화면", "kind": "oled"}, {"label": "배터리", "kind": "battery"},
+                                  {"label": "뒷판", "kind": "back"}])[:6]
+    n = len(layers)
+    root = empty("root")
+    root.rotation_euler = (0, 0, math.radians(-30))
+    objs, anchors = [], []
+    for i, L in enumerate(layers):
+        holder = empty(f"L{i}", parent=root)
+        layer_obj(L.get("kind", "back"), L.get("color"), holder)
+        a = empty(f"a{i}", loc=(0.38, 0.6, 0), parent=holder)  # 라벨 붙는 곳 (판 오른쪽 위 모서리)
+        objs.append(holder)
+        anchors.append(a.name)
+    studio(key=700, rim=500)
+    cam = camera(lens=50, dof=objs[n // 2], fstop=5.6)
+    gap = 0.42
+    f_open = mark_f(marks, 1, N) if len(marks or []) > 2 else int(N * 0.25)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        o = seg(f, 8, max(f_open, 20))
+        for i, h in enumerate(objs):
+            h.location = (0, 0, (n - 1 - i - (n - 1) / 2) * (0.035 + (gap - 0.035) * o))
+        root.rotation_euler.z = math.radians(-34 + 20 * t)
+        dist = 3.5 + 1.0 * o - 0.3 * t
+        el = math.radians(52 - 22 * o)
+        look(cam, (0, -dist * math.cos(el), dist * math.sin(el)), (0, 0, 0))
+    return update, anchors
+
+
+# ---------------------------------------------------------------- 장면 2: 초접사 (화면 점·센서·칩 속으로 들어감)
+def scene_macro(v, N, marks):
+    reset()
+    mode = v.get("mode", "oled")
+    cam = camera(lens=50)
+    anchors = []
+    if mode in ("oled", "lcd", "screen"):
+        # 실제 기둥 모양 빛 점 (빨강·초록·파랑)
+        root = empty("px")
+        base = rbox(6, 6, 0.04, 0, loc=(0, 0, -0.03), mat=material("base", (0.01, 0.01, 0.012), rough=0.5))
+        cols = [emission("r", (1, 0.03, 0.03), 2.2), emission("g", (0.03, 1, 0.1), 1.8), emission("b", (0.05, 0.15, 1), 3.0)]
+        lit = v.get("lit")  # 0/1/2 만 켜기 (없으면 다 켬)
+        dim = emission("dim", (0.08, 0.08, 0.1), 0.3)
+        pitch, rows, colsn = 0.3, 12, 9
+        for r in range(rows):
+            for c in range(colsn):
+                for k in range(3):
+                    x = (c - colsn / 2) * pitch + (k - 1) * 0.085
+                    y = (r - rows / 2) * pitch
+                    m = cols[k] if (lit is None or lit == k or (r, c) != (rows // 2, colsn // 2) and lit is None) else dim
+                    if lit is not None and k != lit:
+                        m = dim
+                    rbox(0.06, 0.2, 0.05, 0.02, loc=(x, y, 0.0), mat=m, parent=root)
+        anchors.append(empty("a0", loc=(0, 0, 0.05)).name)
+        target, start, end = (0, 0, 0), (0, -7.5, 9), (0.05, -0.55, 0.55)
+    elif mode == "sensor":
+        root = empty("sensor")
+        rbox(6, 6, 0.04, 0, loc=(0, 0, -0.03), mat=material("base", (0.02, 0.02, 0.02), rough=0.5))
+        bayer = [emission("r", (0.9, 0.1, 0.1), 1.6), emission("g", (0.1, 0.9, 0.2), 1.6), emission("b", (0.1, 0.25, 1), 2)]
+        lensm = material("ml", (0.9, 0.95, 1), rough=0.02, transm=1.0, ior=1.5)
+        pitch = 0.28
+        for r in range(-8, 9):
+            for c in range(-6, 7):
+                k = (r % 2) + (c % 2)
+                k = 1 if k == 1 else (0 if r % 2 == 0 else 2)
+                rbox(0.24, 0.24, 0.04, 0.01, loc=(c * pitch, r * pitch, 0), mat=bayer[k], parent=root)
+                sphere(0.13, loc=(c * pitch, r * pitch, 0.04), mat=lensm, parent=root, scale=(1, 1, 0.6), seg_n=16)
+        anchors.append(empty("a0", loc=(0, 0, 0.1)).name)
+        target, start, end = (0, 0, 0), (0, -6.5, 8), (0.1, -0.9, 0.9)
+        area_light((0, -2, 5), 600, (1, 1, 1), 4)
+    else:  # chip: 칩 속 회로
+        root = empty("die")
+        rbox(6, 6, 0.05, 0, loc=(0, 0, -0.03), mat=material("si", (0.05, 0.04, 0.1), metal=0.6, rough=0.25))
+        rnd = random.Random(7)
+        cols = [emission("t1", COL["teal"], 4), emission("t2", COL["gold"], 4), emission("t3", COL["purple"], 4)]
+        blk = material("blk", (0.3, 0.32, 0.4), metal=1, rough=0.3)
+        for i in range(70):
+            x, y = rnd.uniform(-2.6, 2.6), rnd.uniform(-2.6, 2.6)
+            if rnd.random() < 0.5:
+                rbox(rnd.uniform(0.4, 2.2), 0.025, 0.02, 0, loc=(x, y, 0.0), mat=cols[i % 3], parent=root)
+            else:
+                rbox(0.025, rnd.uniform(0.4, 2.2), 0.02, 0, loc=(x, y, 0.0), mat=cols[i % 3], parent=root)
+        for i in range(22):
+            s = rnd.uniform(0.15, 0.5)
+            rbox(s, s * rnd.uniform(0.6, 1.4), 0.06, 0.01, loc=(rnd.uniform(-2.4, 2.4), rnd.uniform(-2.4, 2.4), 0.02), mat=blk, parent=root)
+        anchors.append(empty("a0", loc=(0, 0, 0.05)).name)
+        target, start, end = (0, 0, 0), (0, -6.5, 7.5), (0.2, -1.3, 1.1)
+    studio(key=300, rim=200)
+
+    def update(f):
+        t = ease_out(f / max(1, N - 1))
+        p = Vector(start).lerp(Vector(end), t)
+        look(cam, p, target, roll=math.radians(-8 * t))
+        cam.data.lens = 50 + 10 * t
+    return update, anchors
+
+
+# ---------------------------------------------------------------- 장면 3: 주인공 물체 (돌아가는 받침 위)
+def scene_hero(v, N, marks):
+    reset()
+    kind = v.get("object", "phone")
+    mk = OBJECTS.get(kind, mk_phone)
+    holder = empty("hold")
+    obj = mk(parent=holder)
+    if kind in ("chip",):
+        holder.rotation_euler = (math.radians(70), 0, 0)
+    floor(z=-1.0)
+    # 받침 둥근 빛
+    ringm = emission("ring", COL.get(v.get("color", "teal"), COL["teal"]), 6)
+    torus(1.05, 0.012, loc=(0, 0, -0.98), mat=ringm)
+    studio(key=900, rim1=v.get("rim1", "teal"), rim2=v.get("rim2", "purple"), rim=900)
+    cam = camera(lens=60, dof=holder, fstop=5.6)
+    a = empty("a0", loc=(0, 0, 0.9))
+
+    def update(f):
+        t = f / max(1, N - 1)
+        intro = ease_out(min(1, f / 24))
+        holder.rotation_euler.z = math.radians(-35 + 70 * t) + (1 - intro) * math.radians(-60)
+        holder.location.z = 0.05 * math.sin(t * math.pi * 2)
+        look(cam, orbit(t, 3.9 - 0.5 * t, 0.5 + 0.3 * t, -12, 12), (0, 0, -0.1))
+    return update, [a.name]
+
+
+# ---------------------------------------------------------------- 장면 4: 신호 (A → B 로 빛 고리·빛 알갱이가 날아감)
+def scene_signal(v, N, marks):
+    reset()
+    fa, fb = v.get("from", "phone"), v.get("to", "card")
+    A = empty("A", loc=(0, 0, 0.85))
+    B = empty("B", loc=(0, 0, -0.9))
+    OBJECTS.get(fa, mk_phone)(parent=A)
+    OBJECTS.get(fb, mk_card)(parent=B)
+    A.rotation_euler = (0, 0, math.radians(20))
+    B.rotation_euler = (math.radians(-60) if fb == "card" else 0, 0, math.radians(-20))
+    scale_of = {"tower": 0.45, "laptop": 0.5, "router": 0.6, "card": 0.65, "earbuds": 0.9, "phone": 0.68, "watch": 0.8}
+    A.scale = [scale_of.get(fa, 0.85)] * 3
+    B.scale = [scale_of.get(fb, 0.85)] * 3
+    col = COL.get(v.get("color", "teal"), COL["teal"])
+    rings = []
+    for k in range(5):
+        m = emission(f"wave{k}", col, 0)
+        r = torus(0.25, 0.014, mat=m, rot=(0, math.pi / 2, 0))
+        rings.append((r, m))
+    dots = []
+    dm = emission("dot", (1, 1, 1), 12)
+    for k in range(14):
+        dots.append(sphere(0.022, mat=dm, seg_n=12))
+    studio(key=600, rim=700)
+    cam = camera(lens=45)
+    pa, pb = Vector(A.location), Vector(B.location)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        go = seg(f, 10, 40)
+        d = pb - pa
+        for k, (r, m) in enumerate(rings):
+            ph = ((f / 40.0) + k / len(rings)) % 1.0
+            r.location = pa.lerp(pb, ph)
+            s = 0.6 + ph * 1.6
+            r.scale = (s, s, s)
+            r.rotation_euler = Vector((0, 0, 0))
+            r.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+            set_strength(m, go * 7 * math.sin(ph * math.pi))
+        for k, o in enumerate(dots):
+            ph = ((f / 28.0) + k / len(dots)) % 1.0
+            off = Vector((0, math.sin(k * 2.1) * 0.12, math.cos(k * 1.7) * 0.12))
+            o.location = pa.lerp(pb, ph) + off * math.sin(ph * math.pi)
+            o.scale = [go * (0.5 + math.sin(ph * math.pi))] * 3
+        look(cam, orbit(t, 6.4 - 0.5 * t, 0.6, -14, 14), (0, 0, 0.25))
+    return update, ["A", "B"]
+
+
+# ---------------------------------------------------------------- 장면 5: 지구 (점으로 된 지구 + 빛 줄기)
+def scene_globe(v, N, marks):
+    reset()
+    root = empty("globe")
+    sphere(1.0, mat=material("core", (0.0, 0.01, 0.03), rough=0.6), parent=root, seg_n=64)
+    # 점: 노이즈로 땅 모양 흉내 (실제 지도 아님)
+    land = emission("land", (0.2, 0.75, 1.0), 2.5)
+    sea = emission("sea", (0.05, 0.1, 0.25), 0.6)
+    rnd = random.Random(3)
+    import mathutils.noise as mn
+    n_pts = 1400
+    for i in range(n_pts):
+        y = 1 - 2 * (i + 0.5) / n_pts
+        r = math.sqrt(1 - y * y)
+        th = math.pi * (3 - math.sqrt(5)) * i
+        p = Vector((math.cos(th) * r, math.sin(th) * r, y))
+        is_land = mn.noise(p * 1.6 + Vector((3.1, 1.2, 0.4))) > 0.08
+        if not is_land and rnd.random() < 0.6:
+            continue
+        o = sphere(0.012 if is_land else 0.007, loc=p * 1.005, mat=land if is_land else sea, parent=root, seg_n=8)
+    atm = material("atm", (0.1, 0.4, 1.0), rough=0.3, emit=(0.1, 0.4, 1.0), estr=0.15, alpha=0.08)
+    sphere(1.06, mat=atm, parent=root, seg_n=48)
+    # 빛 줄기 (호)
+    arcm = emission("arc", COL.get(v.get("color", "orange"), COL["orange"]), 12)
+    arcs = []
+    pairs = [((0.3, 0.6), (2.0, -0.2)), ((1.2, 0.3), (2.6, 0.5)), ((-0.4, -0.2), (1.0, 0.7)), ((2.2, 0.1), (3.4, -0.4))]
+    for (lo1, la1), (lo2, la2) in pairs:
+        p1 = Vector((math.cos(la1) * math.cos(lo1), math.cos(la1) * math.sin(lo1), math.sin(la1)))
+        p2 = Vector((math.cos(la2) * math.cos(lo2), math.cos(la2) * math.sin(lo2), math.sin(la2)))
+        pts = []
+        for k in range(24):
+            u = k / 23
+            q = p1.slerp(p2, u) if hasattr(p1, "slerp") else p1.lerp(p2, u).normalized()
+            q = q.normalized() * (1.0 + 0.35 * math.sin(u * math.pi))
+            pts.append(q)
+        segs = []
+        for k in range(23):
+            a_, b_ = pts[k], pts[k + 1]
+            mid = (a_ + b_) / 2
+            ln = (b_ - a_).length
+            c = cyl(0.014, ln, loc=mid, mat=arcm, parent=root, verts=8)
+            c.rotation_euler = (b_ - a_).to_track_quat("Z", "Y").to_euler()
+            segs.append(c)
+        arcs.append(segs)
+    studio(key=200, rim=600, rim1="blue", rim2="purple")
+    cam = camera(lens=50)
+    root.rotation_euler = (math.radians(20), 0, 0)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        root.rotation_euler.z = math.radians(-40 + 50 * t)
+        for j, segs in enumerate(arcs):
+            g = seg(f, 6 + j * 8, 30 + j * 8)
+            k_on = int(len(segs) * g)
+            for k, c in enumerate(segs):
+                c.hide_render = k >= k_on
+        look(cam, (0, -6.2 + 0.7 * t, 1.0), (0, 0, 0.1))
+    return update, [empty("a0", loc=(0, 0, 1.1)).name]
+
+
+# ---------------------------------------------------------------- 장면 6: 기판 (칩들 사이로 빛이 흐름)
+def scene_board(v, N, marks):
+    reset()
+    root = empty("pcb")
+    rbox(4.4, 3.2, 0.06, 0.04, mat=material("pcb", (0.01, 0.07, 0.03), rough=0.4, coat=0.4), parent=root)
+    labels = (v.get("labels") or ["AP", "메모리", "모뎀"])[:3]
+    pos = [(-0.9, 0.2), (0.9, 0.55), (0.8, -0.7)]
+    sizes = [1.0, 0.6, 0.55]
+    anchors = []
+    for i, (lb, (x, y), s) in enumerate(zip(labels, pos, sizes)):
+        h = empty(f"c{i}", loc=(x, y, 0.04), parent=root)
+        mk_chip(parent=h, size=s)
+        anchors.append(empty(f"a{i}", loc=(x, y, 0.25), parent=root).name)
+    tr = material("tr", (0.6, 0.45, 0.2), metal=1, rough=0.3)
+    pulse_m = emission("pulse", COL.get(v.get("color", "teal"), COL["teal"]), 14)
+    paths = []
+    for k in range(9):
+        yk = -1.3 + k * 0.32
+        pts = [Vector((-2.1, yk, 0.035)), Vector((-0.4, yk, 0.035)), Vector((0.1, yk * 0.5 + 0.1, 0.035)), Vector((2.1, yk * 0.5 + 0.1, 0.035))]
+        for a_, b_ in zip(pts, pts[1:]):
+            c = cyl(0.008, (b_ - a_).length, loc=(a_ + b_) / 2, mat=tr, parent=root, verts=8)
+            c.rotation_euler = (b_ - a_).to_track_quat("Z", "Y").to_euler()
+        paths.append(pts)
+    pulses = [sphere(0.03, mat=pulse_m, parent=root, seg_n=12) for _ in paths for _ in range(2)]
+    studio(key=500, rim=600)
+    cam = camera(lens=45, dof=root, fstop=8)
+    root.rotation_euler = (0, 0, math.radians(-15))
+
+    def along(pts, u):
+        L = [(b - a).length for a, b in zip(pts, pts[1:])]
+        d = u * sum(L)
+        for (a, b), l in zip(zip(pts, pts[1:]), L):
+            if d <= l:
+                return a.lerp(b, d / l)
+            d -= l
+        return pts[-1]
+
+    def update(f):
+        t = f / max(1, N - 1)
+        go = seg(f, 6, 24)
+        for k, pts in enumerate(paths):
+            for j in range(2):
+                o = pulses[k * 2 + j]
+                u = ((f / 45.0) + k * 0.13 + j * 0.5) % 1.0
+                o.location = along(pts, u)
+                o.scale = [go] * 3
+        look(cam, orbit(t, 5.6 - 0.8 * t, 4.6 - 0.8 * t, -10, 10), (0, -0.1, 0))
+    return update, anchors
+
+
+SCENES = {"x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
+          "x_signal": scene_signal, "x_globe": scene_globe, "x_board": scene_board}

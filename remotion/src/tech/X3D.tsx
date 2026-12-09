@@ -1,0 +1,127 @@
+// 블렌더로 미리 그린 3D 장면(이미지 묶음) + 빛 번짐 + 라벨.
+// frames 가 없으면(시험·글자 검사 단계) 어두운 바탕만 깐다.
+import React from "react";
+import { Img, interpolate, spring, staticFile } from "remotion";
+
+const W = 1080;
+const SAFE = 110;
+const SANS = "'Noto Sans CJK KR', 'Noto Sans KR', 'NanumGothic', sans-serif";
+const COLS: Record<string, string> = { teal: "#2dd4bf", orange: "#fb923c", blue: "#60a5fa", red: "#ff5a5a", green: "#4ade80",
+  purple: "#c084fc", yellow: "#facc15", gold: "#f5b83d", white: "#f5f5f7", pink: "#f472b6" };
+const PALETTE = ["#2dd4bf", "#f5b83d", "#c084fc", "#fb923c", "#60a5fa", "#4ade80"];
+
+const _cv = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null;
+const textW = (t: string, px: number, weight = 800) => {
+  if (!_cv) return t.length * px;
+  _cv.font = `${weight} ${px}px ${SANS}`;
+  return _cv.measureText(t).width;
+};
+
+type S = { type: string; marks: number[]; v?: any; frames?: string; nframes?: number; anchors?: number[][][] };
+
+const pad = (n: number) => String(n).padStart(4, "0");
+
+// 라벨: 3D 위치(점) → 짧은 선 → 이름표. 이름표는 안전 여백 안으로 밀어 넣는다.
+const Label: React.FC<{ ax: number; ay: number; text: string; color: string; on: number; side?: number; big?: boolean }> = ({ ax, ay, text, color, on, side = 1, big }) => {
+  if (on <= 0.01) return null;
+  const px = big ? 40 : 34;
+  const tw = Math.min(textW(text, px) + 44, W - 2 * SAFE);
+  const fs = textW(text, px) + 44 > W - 2 * SAFE ? px * (W - 2 * SAFE - 44) / textW(text, px) : px;
+  const h = fs * 1.55 + 4;
+  let bx = side > 0 ? ax + 70 : ax - 70 - tw;
+  bx = Math.max(SAFE, Math.min(W - SAFE - tw, bx));
+  const by = Math.max(330, Math.min(1250 - h, ay - h - 40));
+  const lx = Math.max(bx + 12, Math.min(bx + tw - 12, ax));
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 1920, opacity: on, pointerEvents: "none" }}>
+      <svg width={W} height={1920} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
+        <circle cx={ax} cy={ay} r={9 * on} fill={color} />
+        <circle cx={ax} cy={ay} r={20 * on} fill="none" stroke={color} strokeWidth={3} opacity={0.6} />
+        <line x1={ax} y1={ay} x2={lx} y2={by + h} stroke={color} strokeWidth={3} />
+      </svg>
+      <div style={{ position: "absolute", left: bx, top: by, width: tw, height: h, borderRadius: h / 2, background: "rgba(8,10,16,0.82)",
+        border: `3px solid ${color}`, boxShadow: `0 0 24px ${color}66`, display: "flex", alignItems: "center", justifyContent: "center",
+        fontFamily: SANS, fontWeight: 800, fontSize: fs, color: "#fff", whiteSpace: "nowrap", transform: `scale(${0.85 + 0.15 * on})` }}>{text}</div>
+    </div>
+  );
+};
+
+export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) => {
+  const v = s.v || {};
+  const mk = (i: number) => Math.round((s.marks[Math.min(i, s.marks.length - 1)] ?? 0) * fps);
+  const sp = (at: number) => spring({ frame: f - at, fps, config: { damping: 16, stiffness: 150 } });
+  const n = s.nframes || 1;
+  const fr = Math.max(0, Math.min(n - 1, f));
+  const src = s.frames ? staticFile(`${s.frames}/${pad(fr)}.jpg`) : null;
+  const fadeIn = interpolate(f, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  const A = (i: number): [number, number, number] => {
+    const tr = s.anchors?.[i];
+    if (!tr || !tr.length) return [W / 2, 800, 1];
+    const p = tr[Math.max(0, Math.min(tr.length - 1, Math.floor(fr / 2)))];
+    return [p[0], p[1], p[2]];
+  };
+  const col = (c: string | undefined, i: number) => (c && COLS[c]) || PALETTE[i % PALETTE.length];
+
+  const labels: React.ReactNode[] = [];
+  if (s.type === "x_explode") {
+    const layers: any[] = (v.layers || []).slice(0, 6);
+    const open = mk(Math.min(1, s.marks.length - 2));
+    layers.forEach((L, i) => {
+      const [ax, ay] = A(i);
+      labels.push(<Label key={i} ax={ax} ay={ay} text={L.label} color={col(L.color, i)} on={sp(open + 12 + i * 7)} side={1} />);
+    });
+  } else if (s.type === "x_board") {
+    const ls: string[] = (v.labels || []).slice(0, 3);
+    const L = Math.max(1, s.marks.length - 1);
+    ls.forEach((t, i) => {
+      const [ax, ay] = A(i);
+      labels.push(<Label key={i} ax={ax} ay={ay} text={t} color={PALETTE[i]} on={sp(mk(Math.min(L - 1, i)) + 10)} side={i === 0 ? -1 : 1} />);
+    });
+  } else if (s.type === "x_signal") {
+    const [ax, ay] = A(0), [bx, by] = A(1);
+    if (v.fromLabel) labels.push(<Label key="a" ax={ax} ay={ay} text={v.fromLabel} color={col(v.color, 0)} on={sp(8)} side={1} />);
+    if (v.toLabel) labels.push(<Label key="b" ax={bx} ay={by} text={v.toLabel} color={col(v.color, 1)} on={sp(20)} side={-1} />);
+  } else if (v.label) {
+    const [ax, ay] = A(0);
+    labels.push(<Label key="l" ax={ax} ay={ay} text={v.label} color={col(v.color, 0)} on={sp(mk(Math.min(1, s.marks.length - 2)) + 6)} big />);
+  }
+
+  // 주인공 장면: 큰 제목
+  let hero: React.ReactNode = null;
+  if (s.type === "x_hero" && (v.title || v.big)) {
+    const a = sp(6), b = sp(18);
+    const t = String(v.title || "");
+    const fs = Math.min(96, ((W - 2 * SAFE) / Math.max(1, textW(t, 100, 900))) * 100);
+    hero = (
+      <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 1060, textAlign: "center", pointerEvents: "none" }}>
+        {v.kicker && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 34, letterSpacing: 4, color: col(v.color, 0), opacity: a,
+          transform: `translateY(${(1 - a) * 20}px)` }}>{v.kicker}</div>}
+        {t && <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fs, color: "#fff", opacity: b, whiteSpace: "nowrap",
+          transform: `scale(${0.9 + 0.1 * b})`, textShadow: `0 0 40px ${col(v.color, 0)}aa` }}>{t}</div>}
+        {v.big && <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 64, color: col(v.color, 0), opacity: sp(30) }}>{v.big}</div>}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 1920, opacity: fadeIn, pointerEvents: "none" }}>
+        {src ? (
+          <>
+            <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: W, height: 1920 }} />
+            {/* 빛 번짐 */}
+            <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: W, height: 1920, filter: "blur(22px) brightness(1.5) saturate(1.4)",
+              mixBlendMode: "screen", opacity: 0.55 }} />
+          </>
+        ) : (
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 42%, #12233a 0%, #05070c 60%)" }} />
+        )}
+        {/* 가장자리 어둡게 */}
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.65) 100%)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 360, background: "linear-gradient(#000000cc, transparent)" }} />
+      </div>
+      {labels}
+      {hero}
+    </>
+  );
+};

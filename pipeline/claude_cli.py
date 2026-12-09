@@ -15,7 +15,8 @@ def call_claude(prompt, log_path=None, tools=("WebSearch", "WebFetch"), max_turn
         raise SystemExit("claude 명령이 없습니다 (npm i -g @anthropic-ai/claude-code)")
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("ANTHROPIC_API_KEY"):
         raise SystemExit("CLAUDE_CODE_OAUTH_TOKEN 이 없습니다 (GitHub Secrets 확인)")
-    cmd = [exe, "-p", "--output-format", "json", "--max-turns", str(max_turns)] + (["--allowedTools", *tools] if tools else [])
+    cmd = [exe, "-p", "--output-format", "json", "--max-turns", str(max_turns),
+           "--model", os.environ.get("CLAUDE_MODEL", "sonnet")] + (["--allowedTools", *tools] if tools else [])
     p = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout, cwd=ROOT)
     if log_path:
         Path(log_path).write_text(p.stdout + "\n--- stderr ---\n" + p.stderr, encoding="utf-8")

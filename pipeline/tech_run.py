@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -18,9 +19,9 @@ KST = timezone(timedelta(hours=9))
 HIST = ROOT / "history" / "tech_uploads.jsonl"
 VOICE, RATE = "ko-KR-SunHiNeural", "+8%"
 SLOTS = {
-    "am": ((8, 0), "아침 8시", "출근길: 오늘 가장 큰 테크 뉴스 하나를 해부 (발표·출시·가격 변화)"),
-    "noon": ((12, 30), "점심 12시 반", "기기 해부: 스마트폰·PC 부품·노트북·웨어러블 중 하나의 속을 뜯어보기 (스펙의 의미, 전작 대비)"),
-    "pm": ((20, 0), "저녁 8시", "AI·서비스·생활 테크 또는 A vs B 비교 (실제로 뭘 할 수 있는지, 얼마인지)"),
+    "am": ((8, 0), "아침 8시", "스마트폰 속 원리: 화면(OLED·주사율·밝기), 카메라 센서, 배터리·충전, 지문·얼굴 인식, 키보드 예측, 진동, 5G·와이파이, 무선충전, 방수 등 매일 쥐는 폰 안에서 일어나는 일"),
+    "noon": ((12, 30), "점심 12시 반", "생활 속 기기 원리: 교통카드·카드 결제(NFC), 노이즈 캔슬링 이어폰, 블루투스, 전자레인지, QR·바코드, 셀프 계산대, 엘리베이터, 공항 검색대, 스마트워치 심박 등"),
+    "pm": ((20, 0), "저녁 8시", "인터넷·AI 원리: 챗봇이 답을 만드는 법, 추천 알고리즘, 메시지가 가는 길, 해저 케이블, 클라우드, 비밀번호 보관, 이미지 생성 AI, 번역기, 위성 인터넷 등"),
 }
 WEEK = "월화수목금토일"
 MAX_LATE_MIN = 120
@@ -64,7 +65,7 @@ def write(day, slot, out, errors=None, spec=None, tag=""):
                        "<overseas_buzz>\n" + b + "\n</overseas_buzz>\n")
     except Exception as e:
         print(f"[buzz] 건너뜀: {e}")
-    text = claude_cli.call_claude(prompt, log_path=f"{out}/claude{tag}.log")
+    text = claude_cli.call_claude(prompt, log_path=f"{out}/claude{tag}.log", max_turns=30)
     return claude_cli.extract_json(text)
 
 
@@ -108,15 +109,87 @@ def meta(spec):
     return {"title": spec["title"][:95], "description": desc[:4800], "tags": list(dict.fromkeys(tags))[:20]}
 
 
+def out_dir(day, slot):
+    return str(ROOT / "out" / f"tech_{day.isoformat()}_{slot}")
+
+
+def stage_prep(day, slot, out):
+    """대본 → 음성 → 3D 라벨 위치 → 글자 검사(3D 그림 없이). 통과하면 out/ 에 props.json 등이 남는다."""
+    spec = make_script(day, slot, out)
+    spec["voice"], spec["rate"] = VOICE, RATE
+    for rnd in (1, 2):
+        json.dump(spec, open(f"{out}/script.json", "w"), ensure_ascii=False, indent=1)
+        try:
+            tech_render.prepare(spec, out)
+            tech_render.compose(out, f"{out}/draft.mp4")
+            return spec
+        except TextOverflow as e:
+            print(f"[qa] 화면 글자 문제 {len(e.problems)}건:", *e.problems, sep="\n   - ")
+            if rnd == 2:
+                raise SystemExit("화면 글자 문제가 고쳐지지 않아 중단합니다")
+            errs = [f"화면 글자 문제: {p} → 이 문구를 더 짧게" for p in e.problems]
+            spec = write(day, slot, out, errs, spec, tag="_fix")
+            spec["voice"], spec["rate"] = VOICE, RATE
+
+
+def stage_final(day, slot, out, frames, upload, compose=True):
+    spec = json.load(open(f"{out}/script.json"))
+    video, thumb = f"{out}/video.mp4", f"{out}/thumb.jpg"
+    if compose:
+        tech_render.compose(out, video, thumb=thumb, frames=frames)
+        review_sheet(video, f"{out}/review.jpg")
+    vid = None
+    if upload:
+        vid = youtube.upload(video, meta(spec), privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=thumb, category="28")
+    rec = {"date": day.isoformat(), "slot": slot, "title": spec["title"], "topic": spec.get("topic", ""), "video_id": vid}
+    if vid:
+        HIST.parent.mkdir(exist_ok=True)
+        with open(HIST, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    sd = ROOT / "scripts" / "tech"
+    sd.mkdir(parents=True, exist_ok=True)
+    json.dump(spec, open(sd / f"{day.isoformat()}_{slot}.json", "w"), ensure_ascii=False, indent=1)
+    print(f"[done] {rec}")
+
+
+def review_sheet(video, path, per_row=6):
+    """장면마다 2장씩 뽑아 한 장에 모은 확인용 그림."""
+    try:
+        from PIL import Image
+        props = json.load(open(Path(video).parent / "props.json"))
+        ts = []
+        for sc in props["scenes"]:
+            d = sc["end"] - sc["start"]
+            ts += [sc["start"] + d * 0.4, sc["start"] + d * 0.9]
+        tmp = Path(video).parent / "_rv"
+        tmp.mkdir(exist_ok=True)
+        ims = []
+        for i, t in enumerate(ts):
+            fp = tmp / f"{i:03d}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1",
+                            "-vf", "scale=270:-1", str(fp)], check=True)
+            ims.append(Image.open(fp).convert("RGB"))
+        w, h = ims[0].size
+        rows = (len(ims) + per_row - 1) // per_row
+        sheet = Image.new("RGB", (w * per_row, h * rows))
+        for i, im in enumerate(ims):
+            sheet.paste(im, ((i % per_row) * w, (i // per_row) * h))
+        sheet.save(path, quality=80)
+    except Exception as e:  # 확인용이라 실패해도 진행
+        print("[review] 확인용 그림 실패:", e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", required=True, choices=list(SLOTS))
     ap.add_argument("--date")
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--scheduled", action="store_true")
+    ap.add_argument("--stage", choices=["all", "prep", "final", "upload"], default="all")
+    ap.add_argument("--frames", help="3D 그림 폴더 (final 단계)")
     a = ap.parse_args()
 
-    if a.scheduled:
+    if a.scheduled and a.stage != "final":
         now = datetime.now(KST)
         hh, mm = SLOTS[a.slot][0]
         planned = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -130,37 +203,22 @@ def main():
             return
 
     day = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
-    out = str(ROOT / "out" / f"tech_{day.isoformat()}_{a.slot}")
+    out = out_dir(day, a.slot)
     os.makedirs(out, exist_ok=True)
-    print(f"=== 테크 {day} {a.slot} ===")
-    spec = make_script(day, a.slot, out)
-    spec["voice"], spec["rate"] = VOICE, RATE
-    video, thumb = f"{out}/video.mp4", f"{out}/thumb.jpg"
-    for rnd in (1, 2):
-        json.dump(spec, open(f"{out}/script.json", "w"), ensure_ascii=False, indent=1)
-        try:
-            tech_render.render(spec, video, out, thumb=thumb)
-            break
-        except TextOverflow as e:
-            print(f"[qa] 화면 글자 문제 {len(e.problems)}건:", *e.problems, sep="\n   - ")
-            if rnd == 2:
-                raise SystemExit("화면 글자 문제가 고쳐지지 않아 중단합니다")
-            errs = [f"화면 글자 문제: {p} → 이 문구를 더 짧게" for p in e.problems]
-            spec = write(day, a.slot, out, errs, spec, tag="_fix")
-            spec["voice"], spec["rate"] = VOICE, RATE
-
-    vid = None
-    if not a.no_upload:
-        vid = youtube.upload(video, meta(spec), privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=thumb, category="28")
-    rec = {"date": day.isoformat(), "slot": a.slot, "title": spec["title"], "topic": spec.get("topic", ""), "video_id": vid}
-    if vid:
-        HIST.parent.mkdir(exist_ok=True)
-        with open(HIST, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    sd = ROOT / "scripts" / "tech"
-    sd.mkdir(parents=True, exist_ok=True)
-    json.dump(spec, open(sd / f"{day.isoformat()}_{a.slot}.json", "w"), ensure_ascii=False, indent=1)
-    print(f"[done] {rec}")
+    print(f"=== 테크 {day} {a.slot} ({a.stage}) ===")
+    if a.stage in ("all", "prep"):
+        stage_prep(day, a.slot, out)
+        Path(out, "READY").write_text(day.isoformat())
+    if a.stage == "all":
+        frames = None
+        if tech_render.has3d(json.load(open(f"{out}/props.json"))):
+            frames = f"{out}/b3d"
+            subprocess.run([sys.executable, "-m", "pipeline.b3d.run", "render", f"{out}/props.json", frames], cwd=ROOT, check=True)
+        stage_final(day, a.slot, out, frames, not a.no_upload)
+    elif a.stage == "final":
+        stage_final(day, a.slot, out, a.frames, not a.no_upload)
+    elif a.stage == "upload":  # 이미 만든 video.mp4 를 올리기만
+        stage_final(day, a.slot, out, None, True, compose=False)
 
 
 if __name__ == "__main__":

@@ -17,23 +17,118 @@ on:
       scheduled:
         type: boolean
         default: false
+      chunks:
+        description: "3D 렌더를 나눌 서버 수"
+        default: "24"
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: tech-${{ inputs.slot }}
   cancel-in-progress: false
 
+env:
+  B3D_RES: "80"
+  B3D_SAMPLES: "24"
+  CLAUDE_MODEL: sonnet
+
 jobs:
-  make:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    outputs:
+      ready: ${{ steps.p.outputs.ready }}
+      out: ${{ steps.p.outputs.out }}
+      chunks: ${{ steps.p.outputs.chunks }}
+      n: ${{ steps.p.outputs.n }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 프로그램 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+          pip install -q -r requirements.txt bpy
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          (cd remotion && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure)
+          (git init -q ~/last30days && cd ~/last30days \
+            && git fetch -q --depth 1 https://github.com/mvanhorn/last30days-skill 7b4eb89f74979945734c6c8601ef25f78e5ce476 \
+            && git checkout -q FETCH_HEAD) || echo "last30days 받기 실패 -> 건너뜀"
+      - name: 대본·음성·글자 검사
+        id: p
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          args="--slot ${{ inputs.slot }} --stage prep"
+          [ -n "${{ inputs.date }}" ] && args="$args --date ${{ inputs.date }}"
+          [ "${{ inputs.scheduled }}" = "true" ] && args="$args --scheduled"
+          python -m pipeline.tech_run $args
+          d=$(ls -d out/tech_* 2>/dev/null | head -1)
+          if [ -n "$d" ] && [ -f "$d/READY" ]; then
+            echo "ready=true" >> $GITHUB_OUTPUT
+            echo "out=$d" >> $GITHUB_OUTPUT
+            ch=$(python -m pipeline.b3d.run plan "$d/props.json" ${{ inputs.chunks || '24' }})
+            echo "chunks=$ch" >> $GITHUB_OUTPUT
+            echo "n=$(python -c "import json;print(len($ch))")" >> $GITHUB_OUTPUT
+          else
+            echo "ready=false" >> $GITHUB_OUTPUT
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: work-${{ github.run_id }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  render3d:
+    needs: prep
+    if: needs.prep.outputs.ready == 'true' && needs.prep.outputs.chunks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        k: ${{ fromJSON(needs.prep.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: work-${{ github.run_id }}
+          path: out/
+      - name: 블렌더 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+          pip install -q bpy
+      - name: 3D 그림 그리기 (조각 ${{ matrix.k }})
+        run: python -m pipeline.b3d.run render "${{ needs.prep.outputs.out }}/props.json" b3d --chunk ${{ matrix.k }}/${{ inputs.chunks || '24' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ github.run_id }}-${{ matrix.k }}
+          path: b3d/
+          retention-days: 2
+
+  final:
+    needs: [prep, render3d]
+    if: always() && needs.prep.outputs.ready == 'true' && (needs.render3d.result == 'success' || needs.render3d.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -41,21 +136,25 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
-          pip install -q -r requirements.txt
-          npm install -g @anthropic-ai/claude-code > /dev/null
+          pip install -q -r requirements.txt pillow
           (cd remotion && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure)
-          (git init -q ~/last30days && cd ~/last30days \
-            && git fetch -q --depth 1 https://github.com/mvanhorn/last30days-skill 7b4eb89f74979945734c6c8601ef25f78e5ce476 \
-            && git checkout -q FETCH_HEAD) || echo "last30days 받기 실패 -> 건너뜀"
-      - name: 영상 만들기
+      - uses: actions/download-artifact@v4
+        with:
+          name: work-${{ github.run_id }}
+          path: out/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ github.run_id }}-*
+          merge-multiple: true
+          path: b3d/
+      - name: 영상 합치기·올리기
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          args="--slot ${{ inputs.slot }}"
-          [ -n "${{ inputs.date }}" ] && args="$args --date ${{ inputs.date }}"
+          d="${{ needs.prep.outputs.out }}"
+          day=$(cat "$d/READY")
+          args="--slot ${{ inputs.slot }} --date $day --stage final --frames b3d"
           [ "${{ inputs.upload }}" != "true" ] && args="$args --no-upload"
-          [ "${{ inputs.scheduled }}" = "true" ] && args="$args --scheduled"
           python -m pipeline.tech_run $args
       - name: 결과물 보관 (7일)
         if: always()
@@ -65,14 +164,27 @@ jobs:
           path: |
             out/**/video.mp4
             out/**/thumb.jpg
+            out/**/review.jpg
             out/**/*.json
             out/**/*.log
+            out/**/READY
           retention-days: 7
           if-no-files-found: ignore
+      - name: 확인용 그림 (qa 가지)
+        if: success()
+        run: |
+          f="${{ needs.prep.outputs.out }}/review.jpg"
+          [ -f "$f" ] || exit 0
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          blob=$(git hash-object -w "$f")
+          tree=$(printf "100644 blob %s\treview.jpg\n" "$blob" | git mktree)
+          c=$(git commit-tree "$tree" -m "review ${{ inputs.slot }} ${{ github.run_id }}")
+          git push -qf origin "$c:refs/heads/qa-${{ inputs.slot }}"
       - name: 기록 저장
         if: success()
         run: |
           git config user.name "tech-bot"
           git config user.email "tech-bot@users.noreply.github.com"
+          git checkout -qf main
           git add history scripts 2>/dev/null || true
           git diff --cached --quiet || { git commit -q -m "기록: ${{ inputs.slot }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done; }

@@ -1,7 +1,11 @@
 """테크 대본(JSON) 형식 검사. 사실은 factcheck.py, 화면 잘림은 tech_render 의 QAScan 이 따로 본다."""
 import re
 
-TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary"}
+TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
+         "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
+         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board"}
+OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens"}
+LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}
 POSES = {"point", "open", "think", "wow"}
 KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
 BANNED = ["사세요", "사야 해", "무조건 사", "꼭 사", "투자하세요", "구독", "좋아요 눌러"]
@@ -22,11 +26,16 @@ def check(spec):
     src = [s for s in spec.get("sources") or [] if isinstance(s, str) and s.startswith("http")]
     if not src:
         e.append("sources 에 출처 URL 이 없음")
-    if not 6 <= len(sc) <= 10:
-        e.append(f"장면 수 {len(sc)}개 (6~9개로)")
+    if not 10 <= len(sc) <= 17:
+        e.append(f"장면 수 {len(sc)}개 (11~16개로)")
     types = [s.get("type") for s in sc]
-    if len(set(types)) < 4:
-        e.append("장면 종류가 4가지 미만")
+    if len(set(types)) < 6:
+        e.append("장면 종류가 6가지 미만")
+    n3d = sum(1 for t in types if str(t).startswith("x_"))
+    if n3d < 5:
+        e.append(f"3D 장면(x_)이 {n3d}개 (5개 이상으로)")
+    if types and not str(types[0]).startswith("x_"):
+        e.append("첫 장면은 3D(x_) 장면으로")
     for i in range(1, len(types)):
         if types[i] == types[i - 1]:
             e.append(f"{i + 1}장면: 같은 종류({types[i]})를 연달아 씀")
@@ -39,15 +48,15 @@ def check(spec):
         if s.get("pose") not in POSES:
             e.append(f"{i}장면: pose 는 {sorted(POSES)} 중 하나")
         lines = s.get("lines") or []
-        if not 1 <= len(lines) <= 4:
-            e.append(f"{i}장면: 대사 {len(lines)}줄 (1~4줄)")
+        if not 1 <= len(lines) <= 3:
+            e.append(f"{i}장면: 대사 {len(lines)}줄 (1~3줄)")
         for ln in lines:
             cap, tts = str(ln.get("cap", "")), str(ln.get("tts", ""))
             if len(cap.replace("*", "")) > 24:
                 e.append(f"{i}장면 자막이 김 ({len(cap.replace('*', ''))}자): {cap}")
             if cap.count("*") > 2:
                 e.append(f"{i}장면 자막 강조(*)가 2개 넘음: {cap}")
-            if len(tts) > 45:
+            if len(tts) > 36:
                 e.append(f"{i}장면 tts 가 김 ({len(tts)}자): {tts}")
             if re.search(r"[A-Za-z0-9%$]", tts):
                 e.append(f"{i}장면 tts 에 영어·숫자·기호가 있음 (한글 발음으로): {tts}")
@@ -55,6 +64,21 @@ def check(spec):
                 e.append(f"{i}장면 금지 표현: {tts}")
             total += len(tts)
         # v 데이터
+        if t in ("x_hero", "x_signal") and any(v.get(k) and v[k] not in OBJ3D for k in ("object", "from", "to")):
+            e.append(f"{i}장면 {t}: 물체는 {sorted(OBJ3D)} 중 하나")
+        if t == "x_hero" and len(str(v.get("title", ""))) > 14:
+            e.append(f"{i}장면 x_hero: title 14자 이내")
+        if t == "x_explode":
+            ls = v.get("layers") or []
+            if not 3 <= len(ls) <= 6 or any(L.get("kind") not in LAYER3D or not L.get("label") for L in ls):
+                e.append(f"{i}장면 x_explode: layers 3~6개, kind 는 {sorted(LAYER3D)}, label 필요")
+        if t == "x_macro" and v.get("mode") not in ("oled", "sensor", "chip"):
+            e.append(f"{i}장면 x_macro: mode 는 oled/sensor/chip")
+        if t == "x_board" and not 1 <= len(v.get("labels") or []) <= 3:
+            e.append(f"{i}장면 x_board: labels 1~3개")
+        for k in ("label", "fromLabel", "toLabel", "kicker"):
+            if len(str(v.get(k, ""))) > 14:
+                e.append(f"{i}장면 {t}: {k} 가 김 (12자 이내로)")
         if t == "hero" and not v.get("title"):
             e.append(f"{i}장면 hero: v.title 필요")
         if t == "hero" and v.get("icon") and v["icon"] not in KINDS:
@@ -81,8 +105,8 @@ def check(spec):
             e.append(f"{i}장면 quote: who·text 필요")
         if t == "summary" and not v.get("rows"):
             e.append(f"{i}장면 summary: rows 필요")
-    if not 200 <= total <= 340:
-        e.append(f"전체 tts {total}자 (230~320자로)")
+    if not 280 <= total <= 480:
+        e.append(f"전체 tts {total}자 (300~460자로)")
     if sc and sc[0].get("lines"):
         first = sc[0]["lines"][0].get("tts", "")
         if any(first.startswith(b) or b in first[:12] for b in OPENING_BAN):

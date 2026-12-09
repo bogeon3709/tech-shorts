@@ -62,7 +62,7 @@ def review(script, today, log_path=None):
     from . import claude_cli
     body = "\n".join(f"[{w}] {t}" for w, t in _texts(script))
     try:
-        text = claude_cli.call_claude(PROMPT.format(today=today, script=body), log_path=log_path)
+        text = claude_cli.call_claude(PROMPT.format(today=today, script=body), log_path=log_path, max_turns=25)
         m = re.search(r"\{.*\}", text, re.S)
         claims = json.loads(m.group(0))["claims"]
     except Exception as e:
