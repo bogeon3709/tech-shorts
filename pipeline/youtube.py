@@ -16,6 +16,22 @@ def _token_info():
                 return v
         except Exception:
             pass
+    dec = json.JSONDecoder()
+    for i, ch in enumerate(txt):  # 여러 덩어리가 붙어 있으면 refresh_token 있는 덩어리를 찾음
+        if ch == "{":
+            try:
+                v, _ = dec.raw_decode(txt[i:])
+                if isinstance(v, dict) and v.get("refresh_token"):
+                    return v
+            except Exception:
+                pass
+    try:
+        import ast
+        v = ast.literal_eval(txt[txt.find("{"): txt.rfind("}") + 1])
+        if isinstance(v, dict) and v.get("refresh_token"):
+            return v
+    except Exception:
+        pass
     shape = f"길이 {len(raw)}자, 중괄호 {'있음' if '{' in raw else '없음'}, refresh_token 글자 {'있음' if 'refresh_token' in raw else '없음'}"
     raise SystemExit("YOUTUBE_TOKEN_JSON Secret 값이 올바른 토큰 파일 내용이 아닙니다 (" + shape + "). "
                      "get_youtube_token.py 가 만든 youtube_token.json 파일 내용을 통째로 넣어 주세요.")
