@@ -96,8 +96,14 @@ def material(name, color=(0.8, 0.8, 0.8), metal=0.0, rough=0.4, emit=None, estr=
     return m
 
 
-def emission(name, color, strength=4.0):
+def emission(name, color, strength=4.0, light=False):
+    """빛나는 재질. light=False 면 주변을 비추는 계산을 빼서 렌더가 훨씬 빠름 (작은 LED·아이콘·점)."""
     m = bpy.data.materials.new(name)
+    if not light:
+        try:
+            m.cycles.emission_sampling = "NONE"
+        except Exception:
+            pass
     m.use_nodes = True
     nt = m.node_tree
     for n in list(nt.nodes):
@@ -1190,5 +1196,40 @@ def scene_route(v, N, marks):
 
 
 
-SCENES = {"x_route": scene_route, "x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
+# ---------------------------------------------------------------- 장면 11: 데이터센터 (서버 줄 사이를 카메라가 지나감)
+def scene_server(v, N, marks):
+    reset()
+    rack_m = material("rack", (0.03, 0.03, 0.035), metal=0.7, rough=0.35)
+    face_m = material("face", (0.08, 0.08, 0.09), metal=0.5, rough=0.4)
+    leds = [emission("lg", (0.1, 1, 0.4), 6), emission("lb", (0.2, 0.5, 1), 6), emission("lo", COL["orange"], 6)]
+    rnd = random.Random(5)
+    blink = []
+    for side in (-1, 1):
+        for k in range(9):
+            y = k * 1.0
+            rbox(0.9, 0.95, 2.3, 0.02, loc=(side * 1.1, y, 1.15), mat=rack_m)
+            for u in range(14):
+                z = 0.2 + u * 0.15
+                rbox(0.04, 0.9, 0.12, 0.005, loc=(side * 0.64, y, z), mat=face_m)
+                for q in range(3):
+                    led = sphere(0.012, loc=(side * 0.615, y - 0.35 + q * 0.05 + rnd.random() * 0.4, z), mat=leds[rnd.randrange(3)], seg_n=8)
+                    blink.append((led, rnd.random() * 6.28, 0.2 + rnd.random() * 0.6))
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 4, 0))
+    fl = bpy.context.object
+    fl.data.materials.append(material("fl", (0.02, 0.02, 0.025), rough=0.15))
+    for k in range(9):
+        rbox(0.08, 0.6, 0.02, 0.01, loc=(0, k * 1.0, 2.6), mat=emission("ceil", (0.7, 0.85, 1), 4, light=True))
+    studio(key=150, rim=200, rim1="blue", rim2="teal")
+    cam = camera(lens=24)
+    a = empty("a0", loc=(0, 4, 1.4))
+
+    def update(f):
+        t = f / max(1, N - 1)
+        for led, ph, sp_ in blink:
+            led.hide_render = math.sin(f * sp_ + ph) < -0.3
+        look(cam, (0.0, -1.2 + 2.2 * t, 1.25), (0.0, 8, 1.1 - 0.1 * t), roll=math.radians(2 * math.sin(t * 3)))
+    return update, [a.name]
+
+
+SCENES = {"x_server": scene_server, "x_route": scene_route, "x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
           "x_signal": scene_signal, "x_globe": scene_globe, "x_board": scene_board}

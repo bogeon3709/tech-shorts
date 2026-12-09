@@ -80,7 +80,7 @@ def anchors(props_path):
     Path(props_path).write_text(json.dumps(props, ensure_ascii=False))
 
 
-COST = {"x_explode": 4.0, "x_board": 2.5, "x_hero": 1.5, "x_signal": 1.2, "x_globe": 1.0}
+COST = {"x_server": 3.0, "x_explode": 4.0, "x_board": 2.5, "x_hero": 1.5, "x_signal": 1.2, "x_globe": 1.0}
 
 
 def _cost(s):
