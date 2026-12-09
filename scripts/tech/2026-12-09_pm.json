@@ -1,0 +1,318 @@
+{
+ "title": "제대로 해시한 사이트는 비번 몰라요",
+ "topic": "비밀번호 저장 원리 (해시 함수와 솔트)",
+ "sources": [
+  "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+  "https://www.hivesystems.com/blog/are-your-passwords-in-the-green",
+  "https://rietta.com/glossary/bcrypt/"
+ ],
+ "hashtags": [
+  "#테크해부",
+  "#비밀번호",
+  "#해시",
+  "#보안원리",
+  "#IT상식"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "v": {
+    "object": "phone",
+    "kicker": "비밀번호의 비밀",
+    "title": "제대로 해야 몰라요",
+    "color": "purple"
+   },
+   "lines": [
+    {
+     "cap": "비번 쳐도 못 봐요?",
+     "tts": "로그인할 때 치는 비밀번호,"
+    },
+    {
+     "cap": "*제대로* 해시해야 몰라요",
+     "tts": "사이트가 제대로 해시했다면 몰라요."
+    }
+   ]
+  },
+  {
+   "type": "phone",
+   "pose": "think",
+   "note": "",
+   "v": {
+    "mode": "lock",
+    "title": "비밀번호 입력",
+    "time": "20:14",
+    "date": "12월 9일 수요일",
+    "waves": false
+   },
+   "lines": [
+    {
+     "cap": "어떻게 확인하지?",
+     "tts": "그럼 맞는 비밀번호인지 어떻게 아는 걸까요?"
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "from": "phone",
+    "to": "router",
+    "fromLabel": "내 폰",
+    "toLabel": "서버",
+    "color": "blue"
+   },
+   "lines": [
+    {
+     "cap": "비번이 서버로 가요",
+     "tts": "비밀번호를 치면, 서버로 날아가요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "wow",
+   "note": "확대한 그림이에요",
+   "v": {
+    "mode": "chip",
+    "label": "해시 함수"
+   },
+   "lines": [
+    {
+     "cap": "*믹서기*처럼 섞어요",
+     "tts": "서버 안에서 비밀번호를 믹서기처럼 완전히 섞어 버려요."
+    }
+   ]
+  },
+  {
+   "type": "terminal",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "title": "비밀번호 표",
+    "command": "비밀번호 → 해시값",
+    "rows": [
+     [
+      "1234",
+      "a3f9e21b"
+     ],
+     [
+      "abcd",
+      "9c2b77fa"
+     ]
+    ],
+    "highlight": 0
+   },
+   "lines": [
+    {
+     "cap": "전혀 다른 글자로",
+     "tts": "비밀번호가 전혀 다른 글자로 바뀌어요."
+    },
+    {
+     "cap": "*절대* 못 돌려요",
+     "tts": "이렇게 섞이면 거꾸로 원래대로 못 돌려요."
+    }
+   ]
+  },
+  {
+   "type": "x_board",
+   "pose": "open",
+   "note": "",
+   "v": {
+    "labels": [
+     "비밀번호",
+     "해시함수",
+     "해시값"
+    ],
+    "color": "purple"
+   },
+   "lines": [
+    {
+     "cap": "해시 함수를 지나가요",
+     "tts": "비밀번호가 해시 함수를 지나가요."
+    },
+    {
+     "cap": "*못* 돌아가는 길",
+     "tts": "그럼 해시값만 남고, 돌아가는 길은 없어요."
+    }
+   ]
+  },
+  {
+   "type": "compare2",
+   "pose": "think",
+   "note": "",
+   "v": {
+    "left": {
+     "label": "소금 없음",
+     "points": [
+      "같은 비번=같은 해시",
+      "미리 만든 표로 역추적"
+     ]
+    },
+    "right": {
+     "label": "소금 넣음",
+     "points": [
+      "사람마다 다른 값 추가",
+      "같은 비번도 다른 해시"
+     ]
+    }
+   },
+   "lines": [
+    {
+     "cap": "같은 비번, 같은 해시",
+     "tts": "그런데 같은 비밀번호면 해시값도 같아요."
+    },
+    {
+     "cap": "*미리* 만든 표로 역추적",
+     "tts": "그럼 미리 만든 표로 역추적할 수 있어요."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "wow",
+   "note": "",
+   "v": {
+    "from": "card",
+    "to": "chip",
+    "fromLabel": "소금",
+    "toLabel": "해시 기계",
+    "color": "yellow"
+   },
+   "lines": [
+    {
+     "cap": "*소금*을 더 넣어요",
+     "tts": "그래서 비밀번호마다 다른 '소금'을 더 넣어요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "point",
+   "note": "확대한 그림이에요",
+   "v": {
+    "mode": "chip",
+    "label": "느리게 반복"
+   },
+   "lines": [
+    {
+     "cap": "*일부러* 느리게 돌려요",
+     "tts": "그 과정을 수십만 번 일부러 느리게 돌려요."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "pose": "point",
+   "note": "",
+   "v": {
+    "steps": [
+     {
+      "label": "비밀번호",
+      "sub": "입력"
+     },
+     {
+      "label": "소금 추가",
+      "sub": "섞기"
+     },
+     {
+      "label": "느리게 반복",
+      "sub": "수십만 번"
+     },
+     {
+      "label": "해시값",
+      "sub": "저장"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "이렇게 저장돼요",
+     "tts": "비밀번호, 소금, 반복을 다 거쳐야 해시값이 나와요."
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "pose": "wow",
+   "note": "하이브시스템즈 2026년 발표 기준, 그래픽카드로 뚫는 경우",
+   "v": {
+    "title": "뚫는 데 걸리는 시간",
+    "items": [
+     {
+      "value": 132,
+      "unit": "년",
+      "prefix": "약",
+      "label": "8자리 무작위 비번"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*132년* 걸려요",
+     "tts": "여덟 자리 비번, 뚫는 데 약 백삼십이 년 걸려요."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "think",
+   "note": "",
+   "v": {
+    "from": "card",
+    "to": "chip",
+    "fromLabel": "털린 자료",
+    "toLabel": "해커",
+    "color": "red"
+   },
+   "lines": [
+    {
+     "cap": "해커는 해시값만 봐요",
+     "tts": "서버가 털려도 해커는 해시값만 봐요."
+    },
+    {
+     "cap": "*제대로* 해시했다면 못 봐요",
+     "tts": "제대로 해시했다면 진짜 비번은 못 봐요."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "pose": "open",
+   "note": "",
+   "v": {
+    "rows": [
+     [
+      "비",
+      "소금 넣고 섞어서 저장돼요",
+      "purple"
+     ],
+     [
+      "느",
+      "푸는 것도 느리게 만들어요",
+      "teal"
+     ],
+     [
+      "안",
+      "그래서 더 안전해요",
+      "yellow"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*소금* 넣고 섞어서 저장",
+     "tts": "정리하면, 비밀번호는 소금 넣고 섞어서 저장해요."
+    },
+    {
+     "cap": "*느리게* 풀게 만들어요",
+     "tts": "푸는 것도 일부러 느리게 만들어요."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+8%"
+}
