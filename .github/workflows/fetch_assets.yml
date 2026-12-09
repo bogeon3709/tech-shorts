@@ -1,0 +1,37 @@
+name: fetch-assets
+# CC0 무료 자료(Poly Haven 스튜디오 조명 HDRI)를 받아 저장소에 넣는다.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        default: "8"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: HDRI 받기
+        run: |
+          mkdir -p assets/hdri
+          python3 - <<'PY'
+          import json, urllib.request, os
+          H = {"User-Agent": "tech-shorts-asset-fetch"}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60).read()
+          a = json.loads(get("https://api.polyhaven.com/assets?t=hdris&c=studio"))
+          names = sorted(a, key=lambda k: -a[k].get("download_count", 0))[: int("${{ inputs.count }}")]
+          lic = []
+          for n in names:
+              f = json.loads(get(f"https://api.polyhaven.com/files/{n}"))
+              url = f["hdri"]["1k"]["hdr"]["url"]
+              open(f"assets/hdri/{n}.hdr", "wb").write(get(url))
+              lic.append(f"{n}: {a[n].get('name', n)} (Poly Haven, CC0) {url}")
+              print("받음", n)
+          open("assets/hdri/LICENSE.txt", "w").write("Poly Haven HDRIs, CC0 (public domain)\n" + "\n".join(lic) + "\n")
+          PY
+      - name: 저장
+        run: |
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          git add assets && git commit -qm "CC0 HDRI 조명 받기" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
