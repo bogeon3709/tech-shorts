@@ -320,6 +320,17 @@ def mk_phone(parent=None, color=(0.03, 0.03, 0.04), screen=True, back=False):
     if screen:
         rbox(0.655, 0.004, 1.43, 0.08, loc=(0, -0.0445, 0), mat=screen_mat(), parent=root, seg_n=8, name="screen")
         rbox(0.17, 0.006, 0.05, 0.025, loc=(0, -0.047, 0.64), mat=material("di", (0, 0, 0), rough=0.3), parent=root)
+        # 앱 아이콘 (일반적인 색 네모, 로고 없음) + 아래 독
+        rnd = random.Random(11)
+        pal = [(0.95, 0.35, 0.3), (0.3, 0.75, 0.4), (0.25, 0.55, 0.95), (0.98, 0.75, 0.2), (0.7, 0.4, 0.95),
+               (0.2, 0.8, 0.85), (0.95, 0.5, 0.7), (0.9, 0.9, 0.92)]
+        icm = [emission(f"ic{k}", c, 0.55) for k, c in enumerate(pal)]
+        for r in range(5):
+            for c in range(4):
+                rbox(0.115, 0.004, 0.115, 0.03, loc=(-0.225 + c * 0.15, -0.0475, 0.45 - r * 0.17), mat=icm[rnd.randrange(len(icm))], parent=root, seg_n=4)
+        rbox(0.6, 0.004, 0.17, 0.05, loc=(0, -0.0472, -0.56), mat=material("dock", (0.6, 0.65, 0.8), rough=0.4, alpha=0.5), parent=root, seg_n=4)
+        for c in range(4):
+            rbox(0.115, 0.004, 0.115, 0.03, loc=(-0.225 + c * 0.15, -0.0485, -0.56), mat=icm[(c * 3) % len(icm)], parent=root, seg_n=4)
     # 뒷면 카메라
     back_m = material("back", color, rough=0.35, coat=0.5)
     rbox(0.69, 0.01, 1.47, 0.095, loc=(0, 0.038, 0), mat=back_m, parent=root, seg_n=10)
