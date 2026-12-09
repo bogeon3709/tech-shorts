@@ -12,6 +12,7 @@ KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
 KCITY = {"서울", "부산", "대전", "대구", "광주", "인천", "강릉", "제주", "울산", "수원", "전주", "목포"}
 WCITY = {"서울", "도쿄", "베이징", "싱가포르", "뉴욕", "LA", "샌프란시스코", "런던", "파리", "시드니", "타이베이", "두바이", "하와이", "시애틀", "프랑크푸르트"}
 FORMATS = {"상황극", "오해깨기", "대결", "숫자추적", "만약에", "순위", "역사"}
+ICONS = {"check", "wifi", "lock", "bolt", "heart", "signal", "thermo", "clock", "x", "arrow"}
 SFX = {"beep", "tap", "pay", "shutter", "pop", "boom", "whoosh", "ding"}
 LITERAL = ["소금", "잘게 썰"]  # 전문 용어 직역 (salt, hash)
 BANNED = ["사세요", "사야 해", "무조건 사", "꼭 사", "투자하세요", "구독", "좋아요 눌러"]
@@ -50,6 +51,8 @@ def check(spec):
     if spec.get("format") not in FORMATS:
         e.append(f"format 은 {sorted(FORMATS)} 중 하나")
     for i_, s_ in enumerate(sc, 1):
+        if s_.get("icon") and s_["icon"] not in ICONS:
+            e.append(f"{i_}장면 icon 은 {sorted(ICONS)} 중 하나")
         if s_.get("sfx") and s_["sfx"] not in SFX:
             e.append(f"{i_}장면 sfx 는 {sorted(SFX)} 중 하나")
     run2d = 0

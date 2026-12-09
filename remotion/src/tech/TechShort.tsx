@@ -5,6 +5,7 @@ import { TechBot, Pose } from "./TechBot";
 import { QAScan } from "./QAScan";
 import { EXPLAIN } from "./Explain";
 import { X3D, PhotoScene, Photo2Scene, VideoScene } from "./X3D";
+import { AnimIcon } from "./Icons";
 
 const W = 1080;
 const SAFE = 110;
@@ -784,6 +785,12 @@ const Trans: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children
   );
 };
 
+const IconAt: React.FC<{ name: string }> = ({ name }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return <AnimIcon name={name} f={f} fps={fps} at={8} x={W - SAFE - 170} y={330} />;
+};
+
 // 입자 터짐 (뽁·쿵·띡 장면)
 const Burst: React.FC<{ at: number; color?: string }> = ({ at, color = "#5eead4" }) => {
   const f = useCurrentFrame() - at;
@@ -838,6 +845,7 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
           <Trans i={i}>{s.type.startsWith("x_") || s.type.startsWith("photo") || s.type === "video" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
+          {(s as any).icon && <IconAt name={(s as any).icon} />}
           {["pop", "boom", "beep"].includes((s as any).sfx) && <Burst at={Math.round((s.marks[0] ?? 0) * fps + 0.35 * fps)} color={(s as any).sfx === "boom" ? "#fb923c" : "#5eead4"} />}
           {s.note && <div style={{ position: "absolute", left: 500, top: 1650, width: W - SAFE - 500, textAlign: "right", fontFamily: SANS, fontSize: 24, color: "#8a8a96" }}>{s.note}</div>}
         </Sequence>
