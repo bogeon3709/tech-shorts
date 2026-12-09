@@ -4,10 +4,14 @@
 물체는 화면 가운데 위쪽(세로 40~65%)에 오게 카메라를 잡는다.
 """
 import math
+import os
 import random
+from pathlib import Path
 
 import bpy
 from mathutils import Euler, Vector
+
+HDRI_DIR = Path(__file__).resolve().parents[2] / "assets" / "hdri"
 
 # ---------------------------------------------------------------- 공통 도구
 COL = {
@@ -39,9 +43,30 @@ def reset():
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
-    bg = w.node_tree.nodes["Background"]
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
     bg.inputs[0].default_value = (0.004, 0.005, 0.012, 1)
     bg.inputs[1].default_value = 1.0
+    # 실사 조명: 스튜디오 HDRI 로 물체를 비추고, 카메라에 보이는 배경은 어둡게 유지
+    hdri = HDRI_DIR / f"{os.environ.get('B3D_HDRI', 'studio_small_09')}.hdr"
+    if hdri.exists():
+        env = nt.nodes.new("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(str(hdri))
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value = (0, 0, float(os.environ.get("B3D_HDRI_ROT", "0.6")))
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(tc.outputs["Generated"], mp.inputs[0])
+        nt.links.new(mp.outputs[0], env.inputs[0])
+        lb = nt.nodes.new("ShaderNodeBackground")
+        lb.inputs[1].default_value = float(os.environ.get("B3D_HDRI_STRENGTH", "0.5"))
+        nt.links.new(env.outputs[0], lb.inputs[0])
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0])
+        nt.links.new(lb.outputs[0], mx.inputs[1])
+        nt.links.new(bg.outputs[0], mx.inputs[2])
+        out = nt.nodes["World Output"]
+        nt.links.new(mx.outputs[0], out.inputs[0])
     try:
         sc.view_settings.view_transform = "Standard"
         sc.view_settings.look = "Medium High Contrast"
@@ -212,10 +237,27 @@ def orbit(t, r, h, a0, a1, target=(0, 0, 0)):
     return (target[0] + r * math.sin(a), target[1] - r * math.cos(a), target[2] + h)
 
 
-def floor(z=-1.0, dark=0.01, rough=0.18):
+def floor(z=-1.0, dark=0.003, rough=0.1):
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, z))
     ob = bpy.context.object
-    ob.data.materials.append(material("floor", (dark, dark, dark * 1.4), metal=0.0, rough=rough, coat=0.6))
+    fm = material("floor", (dark, dark, dark * 1.4), metal=0.0, rough=rough)
+    nt = fm.node_tree
+    nt.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.12
+    # 가운데서 멀어질수록 검게 → 바닥 끝 경계선이 안 보이게
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"
+    nt.links.new(tc.outputs["Object"], ln.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 1.2
+    mr.inputs["From Max"].default_value = 4.0
+    nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    blk = nt.nodes.new("ShaderNodeEmission"); blk.inputs[0].default_value = (0.004, 0.005, 0.012, 1); blk.inputs[1].default_value = 1.0
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mr.outputs["Result"], mx.inputs[0])
+    nt.links.new(nt.nodes["Principled BSDF"].outputs[0], mx.inputs[1])
+    nt.links.new(blk.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs[0])
+    ob.data.materials.append(fm)
     return ob
 
 

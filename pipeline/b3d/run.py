@@ -108,9 +108,15 @@ def plan(props, n_chunks):
     return parts
 
 
+HDRIS = ["studio_small_09", "studio_small_08", "studio_small_03", "photo_studio_loft_hall"]
+
+
 def render(props_path, out, chunk="0/1", res=None, samples=None, only=None):
     import bpy
     props = json.loads(Path(props_path).read_text())
+    if "B3D_HDRI" not in os.environ:  # 영상마다 다른 스튜디오 조명 (같은 영상 안에서는 같게)
+        import zlib
+        os.environ["B3D_HDRI"] = HDRIS[zlib.crc32(json.dumps(props["scenes"][0].get("v", {}), ensure_ascii=False).encode()) % len(HDRIS)]
     k, n_chunks = (int(x) for x in chunk.split("/"))
     parts = plan(props, n_chunks)
     if k >= len(parts):
