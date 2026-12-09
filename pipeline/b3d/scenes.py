@@ -831,16 +831,23 @@ def scene_globe(v, N, marks):
     sea = emission("sea", (0.05, 0.1, 0.25), 0.6)
     rnd = random.Random(3)
     import mathutils.noise as mn
-    n_pts = 1400
+    gl = HDRI_DIR.parent / "geo" / "globe_land.json"
+    mask = None
+    if gl.exists():  # 실제 대륙 모양 (Natural Earth)
+        import json as _json
+        gj = _json.loads(gl.read_text())
+        n_pts, mask = gj["n"], gj["land"]
+    else:
+        n_pts = 1400
     for i in range(n_pts):
         y = 1 - 2 * (i + 0.5) / n_pts
         r = math.sqrt(1 - y * y)
         th = math.pi * (3 - math.sqrt(5)) * i
         p = Vector((math.cos(th) * r, math.sin(th) * r, y))
-        is_land = mn.noise(p * 1.6 + Vector((3.1, 1.2, 0.4))) > 0.08
+        is_land = (mask[i] == "1") if mask else mn.noise(p * 1.6 + Vector((3.1, 1.2, 0.4))) > 0.08
         if not is_land and rnd.random() < 0.6:
             continue
-        o = sphere(0.012 if is_land else 0.007, loc=p * 1.005, mat=land if is_land else sea, parent=root, seg_n=8)
+        o = sphere((0.019 if mask else 0.012) if is_land else 0.007, loc=p * 1.005, mat=land if is_land else sea, parent=root, seg_n=8)
     atm = material("atm", (0.1, 0.4, 1.0), rough=0.3, emit=(0.1, 0.4, 1.0), estr=0.15, alpha=0.08)
     sphere(1.06, mat=atm, parent=root, seg_n=48)
     # 빛 줄기 (호)
@@ -892,7 +899,7 @@ def scene_globe(v, N, marks):
             k_on = int(len(segs) * g)
             for k, c in enumerate(segs):
                 c.hide_render = k >= k_on
-        look(cam, (0, -7.4 + 0.6 * t, 0.8), (0, 0, 0.25)) if route else look(cam, (0, -6.2 + 0.7 * t, 1.0), (0, 0, 0.1))
+        look(cam, (0, -5.6 + 0.5 * t, 0.7), (0, 0, 0.2)) if route else look(cam, (0, -6.2 + 0.7 * t, 1.0), (0, 0, 0.1))
     return update, (names if route else [empty("a0", loc=(0, 0, 1.1)).name])
 
 
@@ -1136,9 +1143,27 @@ def scene_route(v, N, marks):
     c_ = COL.get(v.get("color", "teal"), COL["teal"])
     land = material("land", (0.02, 0.06, 0.09), rough=0.45, emit=c_, estr=0.07)
     edge = emission("edge", c_, 6)
-    for poly, nm in ((KOREA, "korea"), (JEJU, "jeju")):
+    geo = HDRI_DIR.parent / "geo" / "korea_region.json"
+    shapes = []
+    if geo.exists():  # 실제 해안선 (Natural Earth, 공개 자료)
+        import json as _json
+        g = _json.loads(geo.read_text())
+        other = material("other", (0.015, 0.03, 0.05), rough=0.5, emit=c_, estr=0.02)
+        for iso, polys in g.items():
+            for k, ring in enumerate(polys):
+                shapes.append((ring, f"{iso}{k}", land if iso == "KOR" else other, iso == "KOR"))
+    else:
+        shapes = [(KOREA, "korea", land, True), (JEJU, "jeju", land, True)]
+    for poly, nm, mat_, edge_on in shapes:
         P2 = [_kxy(*p) for p in poly]
-        _prism(P2, 0.08, land, nm)
+        if len(P2) > 2 and P2[0] == P2[-1]:
+            P2 = P2[:-1]
+        try:
+            _prism(P2, 0.08 if edge_on else 0.04, mat_, nm)
+        except Exception:
+            continue
+        if not edge_on:
+            continue
         for (x1, y1), (x2, y2) in zip(P2, P2[1:] + P2[:1]):
             a_, b_ = Vector((x1, y1, 0.085)), Vector((x2, y2, 0.085))
             c = cyl(0.012, (b_ - a_).length, loc=(a_ + b_) / 2, mat=edge, verts=8)
