@@ -589,7 +589,7 @@ def grid_mat(name, color, strength=6.0, n=24.0):
 def layer_obj(kind, color, parent):
     """분해도의 한 층 (가로 0.72 x 세로 1.5 판, XY 평면에 누움)."""
     W_, H_ = 0.72, 1.5
-    c = COL.get(color, COL["teal"]) if isinstance(color, str) else color
+    c = COL.get(color, COL["teal"]) if isinstance(color, str) else (color or (0.08, 0.08, 0.1))
     if kind == "glass":
         return rbox(W_, H_, 0.025, 0.08, mat=material("lg", (0.75, 0.9, 1.0), rough=0.05, alpha=0.35, coat=1.0), parent=parent, seg_n=4)
     if kind in ("touch", "grid"):

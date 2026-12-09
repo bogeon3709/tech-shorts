@@ -64,7 +64,12 @@ def anchors(props_path):
     from bpy_extras.object_utils import world_to_camera_view
     props = json.loads(Path(props_path).read_text())
     for i, s, n in scenes3d(props):
-        update, names = _build(s, n)
+        try:
+            update, names = _build(s, n)
+        except Exception as e:  # 한 장면이 고장 나도 영상 전체가 멈추지 않게: 칩 확대 장면으로 바꿈
+            print(f"[b3d] 장면 {i} {s['type']} 만들기 실패({e}) → x_macro 로 대신")
+            s["type"], s["v"] = "x_macro", {"mode": "chip", "label": (s.get("v") or {}).get("label", "")}
+            update, names = _build(s, n)
         sc = bpy.context.scene
         cam = sc.camera
         track = {nm: [] for nm in names}
