@@ -762,17 +762,43 @@ const CameraMove: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 const Trans: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
   const f = useCurrentFrame();
   if (i === 0) return <>{children}</>;
-  const kind = (i * 7 + 3) % 4;
+  const kind = (i * 7 + 3) % 6;
   const p = interpolate(f, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const e = 1 - Math.pow(1 - p, 3);
   let style: React.CSSProperties = {};
   if (kind === 1) style = { transform: `scale(${1.25 - 0.25 * e})`, filter: `blur(${(1 - e) * 14}px)` };
   if (kind === 2) style = { transform: `translateX(${(1 - e) * 260}px)`, filter: `blur(${(1 - e) * 8}px)` };
   if (kind === 3) style = { transform: `translateY(${(1 - e) * -220}px) rotate(${(1 - e) * -3}deg)`, filter: `blur(${(1 - e) * 10}px)` };
+  if (kind === 4 && f < 8) {  // 지지직: 색이 어긋났다가 맞춰짐
+    const g = (8 - f) * 2.2, jx = ((f * 37) % 7) - 3;
+    style = { transform: `translateX(${jx * 4}px)`, filter: `drop-shadow(${g}px 0 0 rgba(255,0,90,0.85)) drop-shadow(${-g}px 0 0 rgba(0,230,255,0.85))` };
+  }
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ ...style, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>
       {kind === 0 && f < 8 && <AbsoluteFill style={{ background: "#fff", opacity: 0.55 * (1 - f / 8), pointerEvents: "none" }} />}
+      {kind === 4 && f < 6 && <AbsoluteFill style={{ background: `repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 2px, transparent 2px ${6 + f}px)`, pointerEvents: "none" }} />}
+      {kind === 5 && f < 16 && <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen", opacity: Math.sin((f / 16) * Math.PI) * 0.9,
+        background: `radial-gradient(ellipse at ${-20 + f * 9}% 40%, rgba(255,170,60,0.95) 0%, rgba(255,60,120,0.5) 25%, transparent 55%)` }} />}
+    </AbsoluteFill>
+  );
+};
+
+// 입자 터짐 (뽁·쿵·띡 장면)
+const Burst: React.FC<{ at: number; color?: string }> = ({ at, color = "#5eead4" }) => {
+  const f = useCurrentFrame() - at;
+  if (f < 0 || f > 22) return null;
+  const p = f / 22, e = 1 - Math.pow(1 - p, 3);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: 22 }).map((_, k) => {
+        const ang = (k / 22) * Math.PI * 2 + k * 0.3, dist = 120 + (k % 5) * 70;
+        const x = W / 2 + Math.cos(ang) * dist * e, y = 820 + Math.sin(ang) * dist * e, r = 5 + (k % 3) * 3;
+        return <div key={k} style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: r,
+          background: k % 2 ? color : "#fff", opacity: 1 - p, boxShadow: `0 0 ${r * 3}px ${color}` }} />;
+      })}
+      <div style={{ position: "absolute", left: W / 2 - 200 * e, top: 820 - 200 * e, width: 400 * e, height: 400 * e, borderRadius: "50%",
+        border: `6px solid ${color}`, opacity: (1 - p) * 0.8 }} />
     </AbsoluteFill>
   );
 };
@@ -812,6 +838,7 @@ export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) 
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
           <Trans i={i}>{s.type.startsWith("x_") || s.type.startsWith("photo") || s.type === "video" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
+          {["pop", "boom", "beep"].includes((s as any).sfx) && <Burst at={Math.round((s.marks[0] ?? 0) * fps + 0.35 * fps)} color={(s as any).sfx === "boom" ? "#fb923c" : "#5eead4"} />}
           {s.note && <div style={{ position: "absolute", left: 500, top: 1650, width: W - SAFE - 500, textAlign: "right", fontFamily: SANS, fontSize: 24, color: "#8a8a96" }}>{s.note}</div>}
         </Sequence>
       ))}

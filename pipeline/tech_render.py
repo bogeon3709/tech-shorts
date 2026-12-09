@@ -141,7 +141,7 @@ def build(spec, work, fake=False):
         s0 = 0.0 if k == 0 else first[si] - 0.1
         s1 = first[order[k + 1]] - 0.1 if k + 1 < len(order) else dur
         marks = [a - s0 for (sj, _), a in zip(items, starts) if sj == si] + [s1 - s0]
-        scenes.append({"type": sc["type"], "pose": sc.get("pose", "open"), "note": sc.get("note", ""),
+        scenes.append({"type": sc["type"], "pose": sc.get("pose", "open"), "note": sc.get("note", ""), "sfx": sc.get("sfx", ""),
                        "start": s0, "end": s1, "marks": marks, "v": sc.get("v", {})})
     return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines}, dur
 
