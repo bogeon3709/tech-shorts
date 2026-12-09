@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+out/
+*.mp3
+*.wav
+.env
+client_secret*.json
+*token*.json
+remotion/node_modules/
+remotion/public/tech/

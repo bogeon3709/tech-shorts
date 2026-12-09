@@ -1,0 +1,103 @@
+"""테크 쇼츠 화면 만들기: 대본(JSON) → 음성·효과음 → Remotion TechShort → mp4 + 썸네일.
+
+render(spec, mp4, work, fake=False) → 길이(초). 글자가 잘리거나 가려지면 TextOverflow.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from .remotion_util import TextOverflow
+
+ROOT = Path(__file__).resolve().parents[1]
+RDIR = ROOT / "remotion"
+
+
+def word_times(cap, a, b):
+    words = cap.split()
+    wts = [max(1, len(w.replace("*", ""))) + 1 for w in words]
+    tot = sum(wts) or 1
+    out, t = [], a
+    for w, k in zip(words, wts):
+        d = (b - a) * k / tot
+        out.append({"t0": round(t, 3), "t1": round(t + d, 3), "text": w.replace("*", ""), "key": "*" in w})
+        t += d
+    return out
+
+
+def build(spec, work, fake=False):
+    items = [(si, ln) for si, sc in enumerate(spec["scenes"]) for ln in sc["lines"]]
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    if fake:
+        starts, t = [], 0.3
+        for _, ln in items:
+            starts.append(t)
+            t += 0.15 * len(ln["tts"]) + 0.18
+        dur, audio_rel, mouth = t + 0.6, "", []
+    else:
+        from . import sfx, tts
+        from .remotion_util import mouth_curve
+        if spec.get("voice"):
+            tts.VOICES = [spec["voice"]] + [v for v in tts.VOICES if v != spec["voice"]]
+        if spec.get("rate"):
+            tts.RATE = spec["rate"]
+        wav, starts, dur = tts.synthesize([ln["tts"] for _, ln in items], str(work / "voice.mp3"))
+        dur += 0.8
+        first = {}
+        for (si, _), a in zip(items, starts):
+            first.setdefault(si, a)
+        events = [(0.05, "ding")] + [(max(0, a - 0.12), "whoosh") for si, a in first.items() if si]
+        mixed = sfx.mix(wav, events, dur, str(work / "mix.wav"), str(work))
+        pub = RDIR / "public" / "tech"
+        pub.mkdir(parents=True, exist_ok=True)
+        shutil.copy(mixed, pub / "audio.wav")
+        audio_rel = "tech/audio.wav"
+        mouth = mouth_curve(wav, dur)
+
+    ends = starts[1:] + [dur]
+    lines, scenes, first = [], [], {}
+    for (si, ln), a, b in zip(items, starts, ends):
+        first.setdefault(si, a)
+        lines.append({"start": a, "end": b - 0.12, "words": word_times(ln["cap"], a, b - 0.25)})
+    order = sorted(first)
+    for k, si in enumerate(order):
+        sc = spec["scenes"][si]
+        s0 = 0.0 if k == 0 else first[si] - 0.1
+        s1 = first[order[k + 1]] - 0.1 if k + 1 < len(order) else dur
+        marks = [a - s0 for (sj, _), a in zip(items, starts) if sj == si] + [s1 - s0]
+        scenes.append({"type": sc["type"], "pose": sc.get("pose", "open"), "note": sc.get("note", ""),
+                       "start": s0, "end": s1, "marks": marks, "v": sc.get("v", {})})
+    return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines}, dur
+
+
+def render(spec, mp4, work, fake=False, thumb=None):
+    props, dur = build(spec, work, fake)
+    pj = Path(work) / "props.json"
+    pj.write_text(json.dumps(props, ensure_ascii=False))
+    common = ["--props", str(pj)]
+    if os.environ.get("REMOTION_BROWSER"):
+        common += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
+    r = subprocess.run(["npx", "remotion", "render", "src/index.ts", "TechShort", str(Path(mp4).resolve()),
+                        "--codec", "h264", "--crf", "20", "--log", "verbose"] + common,
+                       cwd=RDIR, capture_output=True, text=True, timeout=1500)
+    if r.returncode != 0:
+        print("\n".join([x for x in (r.stdout + r.stderr).splitlines() if "rror" in x][-20:]))
+        raise subprocess.CalledProcessError(r.returncode, "remotion render")
+    problems = []
+    for line in (r.stdout + r.stderr).splitlines():
+        if "QA_OVERFLOW " in line:
+            body = re.sub(r"\x1b\[[0-9;]*m", "", line).split("QA_OVERFLOW ", 1)[1]
+            try:
+                problems += json.loads(body[: body.rindex("}") + 1])["bad"]
+            except Exception:
+                problems.append(body[-200:])
+    if problems:
+        raise TextOverflow(sorted(set(problems)))
+    print(f"[qa] 화면 글자 잘림 검사 통과 ({dur:.1f}초)")
+    if thumb:  # 첫 장면이 자리 잡은 화면을 썸네일로 (자막 포함)
+        subprocess.run(["npx", "remotion", "still", "src/index.ts", "TechShort", str(Path(thumb).resolve()),
+                        "--frame", "40", "--image-format", "jpeg", "--log", "error"] + common, cwd=RDIR, check=True, timeout=300)
+    return dur
