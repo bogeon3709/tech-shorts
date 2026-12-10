@@ -39,6 +39,77 @@ def previous(day, days=7):
     return "\n".join(f"- {h['date']} {h.get('title', '')} ({h.get('topic', '')}) [방식: {h.get('format', '분해→확대→원리')}]" for h in rows) or "(없음)"
 
 
+FORMAT_GUIDE = {
+    "상황극": "실제 생활 한 장면을 시간 순서로 따라간다 (\"편의점에서 카드를 대는 순간, 0.1초 동안 벌어지는 일\"). 실사 영상·사진이 많이 나온다.",
+    "오해깨기": "흔한 믿음 3개를 하나씩 깨며 진짜 원리를 보여 준다. 믿음마다 icon x → 진짜는 icon check.",
+    "대결": "A와 B를 붙여 3라운드로 승부. 라운드마다 photo2 로 이미지 비교, 마지막에 승자 발표.",
+    "숫자추적": "놀라운 숫자 하나를 끝까지 풀어 간다. 숫자가 처음·중간·끝에 다시 나온다.",
+    "만약에": "\"이게 없다면?\"에서 출발해 하나씩 빼 보며 왜 필요한지 보여 준다.",
+    "순위": "\"○○ 속 신기한 것 TOP 3\"를 3위부터 1위까지. 순위마다 chapter 를 붙인다.",
+    "역사": "옛날 방식 → 지금 방식으로 어떻게 바뀌었나 (photo2 로 옛날과 지금 비교, 연도가 나온다).",
+    "조립": "빈 껍데기에서 부품을 하나씩 넣으며 기기를 완성해 간다 (\"이어폰을 처음부터 만들어 보면\"). 부품 하나 = 단계 하나, x_build 를 꼭 쓴다. 마지막에 다 넣으면 왜 이렇게 작동하는지 정리.",
+    "1인칭": "기기 속 부품 하나가 직접 자기 일을 말한다 (\"저는 이어폰 속 마이크입니다. 1초에 수만 번 소리를 듣죠.\"). 존댓말 1인칭, 처음부터 끝까지 그 부품의 시점.",
+    "퀴즈": "처음에 문제를 낸다 (\"이어폰이 소음을 지우는 데 걸리는 시간은? 1초, 0.1초, 0.0001초\"). 보기마다 힌트를 주고, 중간쯤 정답 공개 후 왜 그런지 원리.",
+    "슬로모션": "눈 깜빡할 사이(1초 이하)에 벌어지는 일을 아주 느리게 늘려 단계별로 보여 준다 (\"버튼을 누른 뒤 0.03초\" → \"0.06초\"...). 시간 표시가 계속 나온다.",
+}
+LOOKS = ["classic", "editorial", "chapter"]
+LOOK_GUIDE = {
+    "classic": "진행자 로봇 '테키'가 왼쪽 아래에 나오고, 위쪽 자막의 핵심어에 파란 상자.",
+    "editorial": "진행자 없음. 위쪽 자막은 지금 말하는 단어만 흰 글씨+선택 상자, 아래쪽엔 편집 프로그램처럼 장면 칸·목소리 파형·단어가 흐르는 타임라인. 화면 가운데(세로 350~1300)에 그림이 집중된다.",
+    "chapter": "진행자 없음. 위에 진행 막대(01/05), 왼쪽 아래에 '① 단계 이름' 배지. **scenes 4~6곳에 \"chapter\": \"단계 이름(8자 이내)\" 와 \"sub\": \"짧은 기술 메모(20자 이내, 예: '부품 6개 · 무게 5g', '0.00003초 안에')\" 를 넣어** 영상을 4~6단계로 나눈다 (첫 장면에도 하나).",
+}
+
+
+def _recent_specs(n=3):
+    d = ROOT / "scripts" / "tech"
+    fs = sorted(d.glob("*.json"), key=lambda x: (x.stem.split("_")[0], ["am", "noon", "life", "pm"].index(x.stem.split("_")[1]) if x.stem.split("_")[1] in ("am", "noon", "life", "pm") else 9))
+    out = []
+    for f in fs[-n:]:
+        try:
+            out.append(json.loads(f.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    return out
+
+
+def recent_visuals(n=3):
+    """최근 n편에서 반복된 장면 모양 → {모양: 횟수}"""
+    from collections import Counter
+    c = Counter()
+    for sp in _recent_specs(n):
+        for sc in sp.get("scenes", []):
+            sig = tech_verify.signature(sc)
+            if sig:
+                c[sig] += 1
+    return dict(c)
+
+
+def pick_style(day, slot):
+    """이야기 방식·화면 스타일을 코드가 고른다: 최근 편과 겹치지 않게 돌림."""
+    import random
+    rnd = random.Random(f"{day.isoformat()}-{slot}")
+    hist = history()
+    recent_f = [h.get("format", "") for h in hist[-4:]]
+    fmts = [f for f in FORMAT_GUIDE if f not in recent_f]
+    fmt = rnd.choice(fmts or list(FORMAT_GUIDE))
+    last_look = next((h.get("look") for h in reversed(hist) if h.get("look")), None)
+    looks = [x for x in LOOKS if x != last_look]
+    look = "chapter" if fmt in ("조립", "순위") and last_look != "chapter" else rnd.choice(looks)
+    return fmt, look
+
+
+def style_block(fmt, look):
+    rv = recent_visuals()
+    heavy = sorted(((k, v) for k, v in rv.items() if v >= 2), key=lambda x: -x[1])
+    rep = ", ".join(f"{k} {v}번" for k, v in heavy) or "(없음)"
+    return (f"\n## 이번 편 방식 (코드가 정함, 꼭 따름)\n"
+            f"- **이야기 방식(format) = \"{fmt}\"**: {FORMAT_GUIDE[fmt]}\n"
+            f"- **화면 스타일(look) = \"{look}\"**: {LOOK_GUIDE[look]}\n"
+            f"- 최근 3편에서 이미 여러 번 쓴 장면: {rep}\n"
+            f"  → 시청자가 \"또 그 화면이네\" 하지 않게 **이 장면들은 이번 편에 각각 1번 이하**. 대신 이번 주제에만 맞는 장면 "
+            f"(x_build 조립 단계, 주제 물체의 x_explode, 원리 그림, 실사 영상)을 쓴다.\n")
+
+
 def already_uploaded(day, slot):
     try:
         subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], cwd=ROOT, check=True, timeout=60)
@@ -72,6 +143,8 @@ def write(day, slot, out, errors=None, spec=None, tag=""):
                + "\n\n## 이전 대본\n" + json.dumps(spec, ensure_ascii=False))
     prompt = tmpl.format(date=day.isoformat(), weekday=WEEK[day.weekday()], slot_label=label, slot_guide=guide,
                          previous=previous(day), fix=fix)
+    fmt, look = pick_style(day, slot)
+    prompt += style_block(fmt, look)
     if not errors:
         prompt += topic_ideas(slot)
     try:
@@ -93,8 +166,10 @@ def make_script(day, slot, out):
         except ValueError as e:
             errors = [f"JSON 형식 오류: {e}"]
             continue
+        fmt, look = pick_style(day, slot)
+        spec["format"], spec["look"] = fmt, look  # 코드가 정한 방식·스타일로 고정
         json.dump(spec, open(f"{out}/script_{attempt}.json", "w"), ensure_ascii=False, indent=1)
-        errors = tech_verify.check(spec)
+        errors = tech_verify.check(spec, recent=recent_visuals())
         print(f"[verify] {attempt}차 형식 검사: 문제 {len(errors)}개", *[f"\n   - {e}" for e in errors])
         hard = [e for e in errors if not e.startswith("SOFT")]
         if hard or (errors and attempt < 3):
@@ -121,7 +196,9 @@ def meta(spec):
         *[f"- {u}" for u in spec.get("sources", [])[:6]],
         "",
         "숫자와 사실은 공식 발표·기사로 확인한 내용이며, 특정 제품의 구매를 권하지 않습니다.",
-        *(["실사 영상 일부: Pixabay (pixabay.com)"] if any(x.get("type") == "video" for x in spec.get("scenes", [])) else []),
+        *(["실사 사진·영상 일부: Pixabay (pixabay.com)"] if any(m.get("credit") == "Pixabay" for m in spec.get("media", []))
+          or any(x.get("type") == "video" for x in spec.get("scenes", [])) and not spec.get("media") else []),
+        *[f"사진: {m['credit']} {m.get('page', '')}".strip() for m in spec.get("media", []) if str(m.get("id", "")).startswith("openverse:")],
         "",
         " ".join(spec.get("hashtags", [])[:8] + ["#shorts"]),
     ])
@@ -152,7 +229,9 @@ def stage_prep(day, slot, out, reuse=False):
             if rnd == 2:
                 raise SystemExit("화면 글자 문제가 고쳐지지 않아 중단합니다")
             errs = [f"화면 글자 문제: {p} → 이 문구를 더 짧게" for p in e.problems]
+            keep = (spec.get("format"), spec.get("look"))
             spec = write(day, slot, out, errs, spec, tag="_fix")
+            spec["format"], spec["look"] = keep
             spec["voice"], spec["rate"] = VOICE, RATE
 
 
@@ -166,7 +245,7 @@ def stage_final(day, slot, out, frames, upload, compose=True):
     if upload:
         vid = youtube.upload(video, meta(spec), privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=thumb, category="28")
     rec = {"date": day.isoformat(), "slot": slot, "title": spec["title"], "topic": spec.get("topic", ""),
-           "format": spec.get("format", ""), "video_id": vid}
+           "format": spec.get("format", ""), "look": spec.get("look", ""), "video_id": vid}
     if vid:
         HIST.parent.mkdir(exist_ok=True)
         with open(HIST, "a", encoding="utf-8") as f:

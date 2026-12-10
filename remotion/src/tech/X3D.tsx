@@ -109,6 +109,38 @@ export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) =
     );
   }
 
+  // 조립 단계 장면: 단계 번호 배지 (블렌더와 같은 기준으로 단계를 나눔)
+  let step: React.ReactNode = null;
+  if (s.type === "x_build") {
+    const steps: string[] = (v.steps || ["뼈대", "모형", "색", "완성"]).slice(0, 5);
+    const nn = s.nframes || Math.max(2, Math.round((((s as any).end ?? 0) - ((s as any).start ?? 0)) * fps) + 2);
+    const k = Math.min(steps.length - 1, Math.floor((fr / Math.max(1, nn - 1)) * steps.length));
+    const at = Math.round((k / steps.length) * (nn - 1));
+    const p = sp(at + 2);
+    const accent = col(v.color, 3);
+    const txt = steps[k] || "";
+    const fs = Math.min(64, ((W - 2 * SAFE - 150) / Math.max(1, textW(txt, 64, 900))) * 64);
+    step = (
+      <div style={{ position: "absolute", left: SAFE, top: 1060, width: W - 2 * SAFE, pointerEvents: "none" }}>
+        <div style={{ display: "flex", gap: 8, marginBottom: 18 }}>
+          {steps.map((_, i) => (
+            <div key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: i < k ? "#ffffffcc" : i === k ? accent : "#ffffff30" }} />
+          ))}
+        </div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 20, padding: "12px 34px 12px 12px", borderRadius: 60,
+          background: "rgba(20,20,24,0.78)", border: "2px solid #ffffff22", transform: `translateY(${(1 - p) * 30}px) scale(${0.9 + 0.1 * p})`,
+          transformOrigin: "0 50%", opacity: Math.min(1, p * 1.4) }}>
+          <div style={{ width: 76, height: 76, borderRadius: 38, background: accent, color: "#111", display: "flex", alignItems: "center",
+            justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 44 }}>{k + 1}</div>
+          <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fs, color: "#fff", whiteSpace: "nowrap" }}>{txt}</div>
+        </div>
+        <div style={{ marginTop: 14, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 26, color: "#ffffff99", letterSpacing: 2 }}>
+          {String(k + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+        </div>
+      </div>
+    );
+  }
+
   // 주인공 장면: 큰 제목
   let hero: React.ReactNode = null;
   if (s.type === "x_hero" && (v.title || v.big)) {
@@ -146,6 +178,7 @@ export const X3D: React.FC<{ s: S; f: number; fps: number }> = ({ s, f, fps }) =
       {labels}
       {dist}
       {hero}
+      {step}
     </>
   );
 };

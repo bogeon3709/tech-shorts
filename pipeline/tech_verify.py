@@ -3,15 +3,34 @@ import re
 
 TYPES = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary",
          "keyboard", "layers", "pixels", "phone", "waves", "wiregrid", "terminal",
-         "x_hero", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo", "photo2", "video", "m_wave", "m_graph", "m_bits"}
+         "x_hero", "x_build", "x_explode", "x_macro", "x_signal", "x_globe", "x_board", "x_gpu", "x_laptop", "x_wafer", "x_route", "x_server", "photo", "photo2", "video", "m_wave", "m_graph", "m_bits"}
 TEXTBOX = {"hero", "device", "stats", "bars", "compare2", "flow", "timeline2", "grid", "quote", "summary", "terminal"}
 OBJ3D = {"phone", "earbuds", "card", "chip", "watch", "laptop", "router", "tower", "battery", "lens", "gpu"}
-LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back"}
+LAYER3D = {"glass", "touch", "oled", "frame", "battery", "board", "camera", "coil", "back",
+           "tip", "driver", "mic", "coin", "shell", "chip"}
 POSES = {"point", "open", "think", "wow"}
 KINDS = {"phone", "chip", "gpu", "laptop", "watch", "headset", "ai", "box"}
 KCITY = {"서울", "부산", "대전", "대구", "광주", "인천", "강릉", "제주", "울산", "수원", "전주", "목포"}
 WCITY = {"서울", "도쿄", "베이징", "싱가포르", "뉴욕", "LA", "샌프란시스코", "런던", "파리", "시드니", "타이베이", "두바이", "하와이", "시애틀", "프랑크푸르트"}
-FORMATS = {"상황극", "오해깨기", "대결", "숫자추적", "만약에", "순위", "역사"}
+FORMATS = {"상황극", "오해깨기", "대결", "숫자추적", "만약에", "순위", "역사", "조립", "1인칭", "퀴즈", "슬로모션"}
+LOOKS = {"classic", "editorial", "chapter"}
+# 영상마다 반복되기 쉬운 장면 모양 (주인공 물체 장면·사진·영상은 주제마다 내용이 달라 빼고 셈)
+REPEATABLE = {"x_macro", "x_board", "x_signal", "x_explode", "x_server", "x_wafer", "x_globe", "x_route", "waves", "m_wave", "m_graph", "m_bits",
+              "pixels", "layers", "wiregrid", "keyboard", "phone", "terminal"}
+
+
+def signature(sc):
+    """장면의 '모양' 이름 (반복 검사용). 예: x_macro:chip, x_board, x_explode:phone"""
+    t, v = sc.get("type"), sc.get("v") or {}
+    if t not in REPEATABLE:
+        return None
+    if t == "x_macro":
+        return f"x_macro:{v.get('mode', 'chip')}"
+    if t == "x_explode":
+        return f"x_explode:{v.get('object', 'phone')}"
+    if t == "x_signal":
+        return f"x_signal:{v.get('from', 'phone')}>{v.get('to', 'card')}"
+    return t
 ICONS = {"check", "wifi", "lock", "bolt", "heart", "signal", "thermo", "clock", "x", "arrow"}
 SFX = {"beep", "tap", "pay", "shutter", "pop", "boom", "whoosh", "ding"}
 LITERAL = ["소금", "잘게 썰"]  # 전문 용어 직역 (salt, hash)
@@ -23,7 +42,7 @@ def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
-def check(spec):
+def check(spec, recent=None):
     e = []
     sc = spec.get("scenes") or []
     if not isinstance(spec.get("title"), str) or not spec["title"].strip():
@@ -40,8 +59,29 @@ def check(spec):
         e.append("장면 종류가 8가지 미만")
     from collections import Counter
     for t_, k in Counter(types).items():
-        if str(t_).startswith("x_") and k > 3:
-            e.append(f"{t_} 를 {k}번 씀 (3번 이하로, 다른 3D 장면을 섞기)")
+        lim = 2 if t_ in ("x_macro", "x_board", "x_signal", "x_hero", "x_build", "x_explode") else 3
+        if str(t_).startswith("x_") and k > lim:
+            e.append(f"{'' if k > 3 else 'SOFT '}{t_} 를 {k}번 씀 ({lim}번 이하로, 다른 3D 장면을 섞기)")
+    # 최근 편과 같은 화면 반복 막기
+    if recent:
+        sigs = Counter(x for x in (signature(s_) for s_ in sc) if x)
+        for sg, k in sigs.items():
+            if recent.get(sg, 0) >= 2 and k > 1:
+                e.append(f"SOFT '{sg}' 장면을 {k}번 씀: 최근 3편에서 이미 {recent[sg]}번 나온 화면이라 이번엔 1번 이하로 (주제 물체의 x_explode·x_build, 다른 원리 그림, 실사 영상으로 바꾸기)")
+        stale = sum(k for sg, k in sigs.items() if recent.get(sg, 0) >= 2)
+        if stale > 4:
+            e.append(f"SOFT 최근 편에서 반복된 화면이 이번에도 {stale}개 → 4개 이하로 (새 장면으로 바꾸기)")
+    if spec.get("look") == "chapter":
+        chs = [s_ for s_ in sc if s_.get("chapter")]
+        if not 4 <= len(chs) <= 6:
+            e.append(f"SOFT look=chapter: chapter 가 붙은 장면이 {len(chs)}개 (4~6개로, 첫 장면 포함)")
+        elif not sc[0].get("chapter"):
+            e.append("SOFT look=chapter: 첫 장면에도 chapter 를 붙이기")
+        for s_ in chs:
+            if len(str(s_["chapter"])) > 10:
+                e.append(f"SOFT chapter '{s_['chapter']}' 가 김 (8자 이내로)")
+            if len(str(s_.get("sub", ""))) > 22:
+                e.append(f"SOFT sub '{s_.get('sub')}' 가 김 (20자 이내로)")
     nph = types.count("photo")
     if nph > 7:
         e.append(f"photo 장면 {nph}개 (6개 이하로)")
@@ -99,6 +139,12 @@ def check(spec):
             e.append(f"{i}장면 {t}: 물체는 {sorted(OBJ3D)} 중 하나")
         if t == "x_hero" and len(str(v.get("title", ""))) > 14:
             e.append(f"{i}장면 x_hero: title 14자 이내")
+        if t in ("x_explode", "x_build") and v.get("object") not in OBJ3D:
+            e.append(f"SOFT {i}장면 {t}: object 필요 ({sorted(OBJ3D)} 중, 이 편 주제 기기로. 이어폰 편이면 earbuds)")
+        if t == "x_build":
+            st = v.get("steps") or []
+            if not 2 <= len(st) <= 5 or any(len(str(x)) > 8 for x in st):
+                e.append(f"{i}장면 x_build: steps 2~5개, 각 8자 이내")
         if t == "x_explode":
             ls = v.get("layers") or []
             if not 3 <= len(ls) <= 6 or any(L.get("kind") not in LAYER3D or not L.get("label") for L in ls):

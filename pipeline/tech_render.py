@@ -39,28 +39,46 @@ def word_times(cap, a, b, spoken=None):
     return out
 
 
+def main_object(spec):
+    """이 편의 주인공 물체 (첫 x_hero / x_build / x_explode 에서)."""
+    for sc in spec["scenes"]:
+        v = sc.get("v") or {}
+        if sc.get("type") in ("x_hero", "x_build", "x_explode") and v.get("object"):
+            return v["object"]
+    return "phone"
+
+
+def fallback(spec, label=""):
+    """그림·영상이 실패한 장면을 대신할 3D 장면. 같은 장면이 반복되지 않게 돌려 가며 고른다."""
+    obj = main_object(spec)
+    n = spec.setdefault("_fb", 0)
+    spec["_fb"] = n + 1
+    opts = [("x_hero", {"object": obj, "kicker": "", "title": "", "color": ["teal", "orange", "purple"][n % 3]}),
+            ("x_build", {"object": obj, "steps": ["뼈대", "모형", "완성"]}),
+            ("x_explode", {"object": obj})]
+    t, v = opts[n % len(opts)]
+    if label:
+        v["label"] = label
+    return t, v
+
+
+def fix_objects(spec):
+    """x_explode·x_build 에 물체가 없으면 이 편 주인공 물체를 따른다 (이어폰 편에 휴대폰 분해도가 나오지 않게)."""
+    obj = main_object(spec)
+    for sc in spec["scenes"]:
+        if sc.get("type") in ("x_explode", "x_build"):
+            sc.setdefault("v", {})
+            sc["v"].setdefault("object", obj)
+
+
 def make_photos(spec, work, fake=False):
-    """photo 장면 그림을 만든다. 실패한 장면은 3D 장면으로 바꾼다."""
-    from . import images
+    """photo·video 장면: 여러 곳에서 후보를 모아 Claude 가 보고 맞는 것만 고름 (visuals.py).
+    photo2 장면은 AI 그림 두 장. 실패한 장면은 그 편 물체의 3D 장면으로 바꾼다."""
+    from . import images, visuals
     d = Path(work) / "photos"
     d.mkdir(parents=True, exist_ok=True)
-    from . import stock
+    visuals.choose(spec, d, fallback, fake)
     for i, sc in enumerate(spec["scenes"]):
-        if sc.get("type") == "video":
-            fp = d / f"s{i}.mp4"
-            q = (sc.get("v") or {}).get("query", "")
-            if fp.exists() or (not fake and q and stock.search_video(q, str(fp))):
-                continue
-            img = None if fake else images.generate(q or "person using a smartphone", style_idx=i)
-            if img is not None:  # 실사 영상이 없으면 AI 사진으로
-                img.save(d / f"s{i}.jpg", quality=92)
-                sc["type"] = "photo"
-                sc["v"] = {**(sc.get("v") or {}), "prompt": q}
-                print(f"[photo] 장면 {i} 영상 없음 → AI 사진")
-            else:
-                sc["type"], sc["v"] = "x_macro", {"mode": "chip"}
-                print(f"[photo] 장면 {i} 영상 없음 → 3D 장면")
-            continue
         if sc.get("type") == "photo2":
             ok = True
             for k in ("top", "bottom"):
@@ -73,24 +91,25 @@ def make_photos(spec, work, fake=False):
                     break
                 img.save(fp, quality=92)
             if not ok:
-                print(f"[photo] 장면 {i} 비교 그림 실패 → 3D 장면으로 대신")
-                sc["type"], sc["v"] = "x_macro", {"mode": "chip"}
+                sc["type"], sc["v"] = fallback(spec)
+                print(f"[photo] 장면 {i} 비교 그림 실패 → 3D 장면 {sc['type']}")
             continue
         if sc.get("type") != "photo":
             continue
         fp = d / f"s{i}.jpg"
-        if fp.exists():
+        if fp.exists() or not fake:
             continue
         img = None if fake else images.generate((sc.get("v") or {}).get("prompt", "computer chip close-up"), style_idx=i)
         if img is None:
             print(f"[photo] 장면 {i} 그림 실패 → 3D 장면으로 대신")
-            sc["type"], sc["v"] = "x_macro", {"mode": "chip", "label": (sc.get("v") or {}).get("label", "")}
+            sc["type"], sc["v"] = fallback(spec, (sc.get("v") or {}).get("label", ""))
             continue
         img.save(fp, quality=92)
         print(f"[photo] 장면 {i} 그림 완료")
 
 
 def build(spec, work, fake=False):
+    fix_objects(spec)
     make_photos(spec, work, fake)
     items = [(si, ln) for si, sc in enumerate(spec["scenes"]) for ln in sc["lines"]]
     work = Path(work)
@@ -142,6 +161,7 @@ def build(spec, work, fake=False):
         s1 = first[order[k + 1]] - 0.1 if k + 1 < len(order) else dur
         marks = [a - s0 for (sj, _), a in zip(items, starts) if sj == si] + [s1 - s0]
         scenes.append({"type": sc["type"], "pose": sc.get("pose", "open"), "note": sc.get("note", ""), "sfx": sc.get("sfx", ""), "icon": sc.get("icon", ""),
+                       "chapter": sc.get("chapter", ""), "sub": sc.get("sub", ""),
                        "start": s0, "end": s1, "marks": marks, "v": sc.get("v", {})})
     if not fake:  # manim 원리 애니메이션은 장면 길이가 정해진 뒤 만든다
         from . import manim_scenes
@@ -150,8 +170,9 @@ def build(spec, work, fake=False):
         for i, sc_ in enumerate(scenes):
             if str(sc_["type"]).startswith("m_"):
                 if not manim_scenes.render(sc_["type"], sc_.get("v") or {}, sc_["end"] - sc_["start"], str(pd / f"s{i}.webm")):
-                    sc_["type"], sc_["v"] = "x_macro", {"mode": "chip"}
-    return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines}, dur
+                    sc_["type"], sc_["v"] = fallback(spec)
+    return {"durationInFrames": int(dur * 30), "audio": audio_rel, "mouth": mouth, "scenes": scenes, "lines": lines,
+            "look": spec.get("look", "classic")}, dur
 
 
 def has3d(spec_or_props):

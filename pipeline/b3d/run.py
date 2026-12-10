@@ -67,8 +67,9 @@ def anchors(props_path):
         try:
             update, names = _build(s, n)
         except Exception as e:  # 한 장면이 고장 나도 영상 전체가 멈추지 않게: 칩 확대 장면으로 바꿈
-            print(f"[b3d] 장면 {i} {s['type']} 만들기 실패({e}) → x_macro 로 대신")
-            s["type"], s["v"] = "x_macro", {"mode": "chip", "label": (s.get("v") or {}).get("label", "")}
+            obj = (s.get("v") or {}).get("object") or next((x.get("v", {}).get("object") for x in props["scenes"] if x.get("v", {}).get("object")), "phone")
+            print(f"[b3d] 장면 {i} {s['type']} 만들기 실패({e}) → 주인공 물체({obj}) 장면으로 대신")
+            s["type"], s["v"] = "x_hero", {"object": obj, "title": "", "kicker": "", "label": (s.get("v") or {}).get("label", "")}
             update, names = _build(s, n)
         sc = bpy.context.scene
         cam = sc.camera
@@ -85,7 +86,7 @@ def anchors(props_path):
     Path(props_path).write_text(json.dumps(props, ensure_ascii=False))
 
 
-COST = {"x_server": 3.0, "x_explode": 4.0, "x_board": 2.5, "x_hero": 1.5, "x_signal": 1.2, "x_globe": 1.0}
+COST = {"x_server": 3.0, "x_explode": 4.0, "x_build": 1.8, "x_board": 2.5, "x_hero": 1.5, "x_signal": 1.2, "x_globe": 1.0}
 
 
 def _cost(s):

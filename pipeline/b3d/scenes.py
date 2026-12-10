@@ -359,6 +359,12 @@ def mk_earbuds(parent=None):
         sphere(0.16, loc=(0, 0, 0.18), mat=w, parent=b, scale=(1, 0.9, 1))
         cyl(0.055, 0.5, loc=(0, 0, -0.1), mat=w, parent=b, bevel=0.03)
         sphere(0.07, loc=(0, -0.11, 0.22), mat=grill, parent=b, scale=(1, 0.5, 1))
+        # 실리콘 이어팁 (귀에 들어가는 쪽)
+        tip = material("tip", (0.72, 0.74, 0.78), rough=0.55, transm=0.3)
+        sphere(0.085, loc=(side * -0.09, -0.06, 0.25), mat=tip, parent=b, scale=(1, 0.8, 0.8))
+        # 마이크 구멍 (줄기 끝) + 압력 센서 띠
+        cyl(0.03, 0.02, loc=(0, 0, -0.355), mat=grill, parent=b)
+        rbox(0.02, 0.004, 0.12, 0.002, loc=(0, -0.056, 0.0), mat=material("sens", (0.55, 0.56, 0.6), metal=1, rough=0.4), parent=b)
     return root
 
 
@@ -642,9 +648,89 @@ def layer_obj(kind, color, parent):
     return rbox(W_, H_, 0.03, 0.09, mat=material("bk", c, rough=0.35, coat=0.6), parent=parent, seg_n=8)
 
 
+def cone(r1, r2, depth, loc=(0, 0, 0), mat=None, parent=None, verts=48, name="cone"):
+    bpy.ops.mesh.primitive_cone_add(radius1=r1, radius2=r2, depth=depth, vertices=verts, location=loc)
+    ob = bpy.context.object
+    ob.name = name
+    bpy.ops.object.shade_smooth()
+    return _finish(ob, mat, parent)
+
+
+def round_layer(kind, color, parent):
+    """둥근 기기(이어폰·렌즈)의 한 층: 지름 약 0.84 원판 크기, XY 평면에 누움, 위쪽(+Z)이 귀·바깥 쪽."""
+    R = 0.42
+    c = COL.get(color, COL["teal"]) if isinstance(color, str) else None
+    root = empty(f"rl_{kind}", parent=parent)
+    if kind in ("tip", "glass"):  # 실리콘 이어팁: 반투명 돔 + 구멍
+        sil = material("sil", (0.78, 0.8, 0.84), rough=0.55, transm=0.35, alpha=0.9)
+        sphere(R * 0.95, loc=(0, 0, -0.05), mat=sil, parent=root, scale=(1, 1, 0.55))
+        cyl(R * 0.32, 0.3, loc=(0, 0, 0.0), mat=material("hole", (0.02, 0.02, 0.02), rough=0.6), parent=root)
+        torus(R * 0.34, 0.03, loc=(0, 0, 0.16), mat=material("mesh", (0.15, 0.15, 0.16), metal=1, rough=0.4), parent=root)
+    elif kind in ("driver", "speaker"):  # 스피커 드라이버: 금속 테 + 진동판(원뿔) + 가운데 돔 + 아래 자석
+        ring = material("drv_ring", (0.62, 0.63, 0.67), metal=1, rough=0.25)
+        torus(R * 0.92, 0.035, loc=(0, 0, 0.04), mat=ring, parent=root)
+        cone(R * 0.9, R * 0.3, 0.1, loc=(0, 0, 0.0), mat=material("diaph", c or (0.85, 0.85, 0.9), rough=0.3, coat=0.8), parent=root)
+        sphere(R * 0.3, loc=(0, 0, 0.04), mat=material("dome", (0.9, 0.75, 0.45), metal=1, rough=0.2), parent=root, scale=(1, 1, 0.45))
+        cyl(R * 0.48, 0.12, loc=(0, 0, -0.1), mat=material("magnet", (0.25, 0.26, 0.3), metal=1, rough=0.35), parent=root)
+        torus(R * 0.36, 0.012, loc=(0, 0, -0.04), mat=emission("vcoil", (1, 0.55, 0.2), 3), parent=root)  # 코일
+    elif kind == "mic":  # 마이크 판: 작은 마이크 2개 + 철망
+        rbox(R * 1.5, R * 0.9, 0.025, 0.04, mat=material("micpcb", (0.03, 0.12, 0.06), rough=0.45), parent=root)
+        can = material("can", (0.75, 0.76, 0.8), metal=1, rough=0.25)
+        for x in (-0.16, 0.16):
+            cyl(0.075, 0.07, loc=(x, 0, 0.045), mat=can, parent=root)
+            cyl(0.035, 0.075, loc=(x, 0, 0.05), mat=emission("mich", c or COL["teal"], 4), parent=root)
+    elif kind in ("battery", "coin"):  # 동전 모양 배터리
+        cyl(R * 0.72, 0.13, mat=material("coin", (0.78, 0.79, 0.82), metal=1, rough=0.2), parent=root, bevel=0.015)
+        cyl(R * 0.6, 0.135, mat=material("coin2", (0.6, 0.61, 0.64), metal=1, rough=0.32), parent=root)
+        rbox(0.12, 0.025, 0.01, 0, loc=(0, 0, 0.07), mat=emission("plus", (1, 0.6, 0.15), 3), parent=root)
+        rbox(0.025, 0.12, 0.01, 0, loc=(0, 0, 0.07), mat=emission("plus2", (1, 0.6, 0.15), 3), parent=root)
+    elif kind in ("board", "chip"):  # 둥근 기판 + 칩
+        cyl(R * 0.85, 0.025, mat=material("rpcb", (0.02, 0.12, 0.05), rough=0.45), parent=root)
+        lid = material("rlid", (0.7, 0.72, 0.75), metal=1, rough=0.28)
+        rbox(0.2, 0.2, 0.04, 0.008, loc=(-0.04, 0.03, 0.025), mat=material("rchip", (0.05, 0.05, 0.06), rough=0.3), parent=root)
+        for (x, y, sz) in ((0.17, 0.08, 0.07), (0.14, -0.14, 0.09), (-0.18, -0.15, 0.06)):
+            rbox(sz, sz, 0.03, 0.005, loc=(x, y, 0.02), mat=lid, parent=root)
+        tr = emission("rtrace", c or COL["teal"], 3)
+        for k in range(7):
+            ang = k * 2 * math.pi / 7
+            t_ = rbox(0.18, 0.006, 0.003, 0, loc=(0.2 * math.cos(ang), 0.2 * math.sin(ang), 0.014), mat=tr, parent=root)
+            t_.rotation_euler.z = ang
+    elif kind in ("touch", "grid", "oled"):  # 터치 센서 링
+        torus(R * 0.7, 0.02, mat=emission("tring", c or COL["gold"], 4), parent=root)
+        cyl(R * 0.68, 0.01, mat=material("tbase", (0.05, 0.05, 0.06), rough=0.5), parent=root)
+    elif kind == "coil":
+        cm = material("coil", (1, 0.55, 0.25), metal=1, rough=0.25, emit=(1, 0.4, 0.1), estr=0.6)
+        for k in range(6):
+            torus(R * 0.85 - k * 0.04, 0.01, mat=cm, parent=root)
+    elif kind == "camera":  # 렌즈 한 장
+        cyl(R * 0.8, 0.06, mat=material("rlg", (0.9, 0.95, 1.0), rough=0.0, transm=1.0, ior=1.6), parent=root)
+        torus(R * 0.82, 0.025, mat=material("rlr", (0.12, 0.12, 0.13), metal=1, rough=0.3), parent=root)
+    else:  # shell / frame / back: 바깥 껍데기 (매끈한 흰 반구)
+        shell = material("shell", c or (0.92, 0.92, 0.94), rough=0.16, coat=0.8)
+        sphere(R, loc=(0, 0, 0.0), mat=shell, parent=root, scale=(1, 1, 0.42))
+        cyl(0.05, 0.02, loc=(0.18, 0.12, 0.17), mat=material("grill2", (0.05, 0.05, 0.06), rough=0.6), parent=root)
+    return root
+
+
+# 물체별 분해도 모양: (모양, 가로, 세로)  rect = 납작한 판(휴대폰 비율 0.72x1.5 를 늘이고 줄임), round = 둥근 부품
+EXPLODE_SHAPE = {"phone": ("rect", 0.72, 1.5), "watch": ("rect", 0.62, 0.72), "card": ("rect", 1.4, 0.88), "chip": ("rect", 1.0, 1.0),
+                 "router": ("rect", 1.3, 0.8), "battery": ("rect", 0.6, 1.1), "laptop": ("rect", 1.6, 1.05), "tower": ("rect", 0.72, 1.5),
+                 "gpu": ("rect", 1.8, 0.8), "earbuds": ("round", 0.84, 0.84), "lens": ("round", 0.84, 0.84)}
+ROUND_ONLY = {"tip", "driver", "speaker", "mic", "coin"}
+DEFAULT_LAYERS = {
+    "earbuds": [{"label": "이어팁", "kind": "tip"}, {"label": "드라이버", "kind": "driver"}, {"label": "칩·기판", "kind": "board"},
+                {"label": "배터리", "kind": "coin"}, {"label": "마이크", "kind": "mic"}, {"label": "껍데기", "kind": "shell"}],
+    "watch": [{"label": "유리", "kind": "glass"}, {"label": "화면", "kind": "oled"}, {"label": "기판", "kind": "board"},
+              {"label": "배터리", "kind": "battery"}, {"label": "센서", "kind": "back"}],
+    "card": [{"label": "겉면", "kind": "back"}, {"label": "안테나", "kind": "coil"}, {"label": "칩", "kind": "board"}],
+}
+
+
 def scene_explode(v, N, marks):
     reset()
-    layers = (v.get("layers") or [{"label": "유리", "kind": "glass"}, {"label": "터치", "kind": "touch"},
+    obj = v.get("object") or "phone"
+    shape, SW, SH = EXPLODE_SHAPE.get(obj, ("rect", 0.72, 1.5))
+    layers = (v.get("layers") or DEFAULT_LAYERS.get(obj) or [{"label": "유리", "kind": "glass"}, {"label": "터치", "kind": "touch"},
                                   {"label": "화면", "kind": "oled"}, {"label": "배터리", "kind": "battery"},
                                   {"label": "뒷판", "kind": "back"}])[:6]
     n = len(layers)
@@ -653,22 +739,34 @@ def scene_explode(v, N, marks):
     objs, anchors = [], []
     for i, L in enumerate(layers):
         holder = empty(f"L{i}", parent=root)
-        layer_obj(L.get("kind", "back"), L.get("color"), holder)
-        a = empty(f"a{i}", loc=(0.38, 0.6, 0), parent=holder)  # 라벨 붙는 곳 (판 오른쪽 위 모서리)
+        kind = L.get("kind", "back")
+        if shape == "round" or kind in ROUND_ONLY:
+            inner = empty(f"S{i}", parent=holder)
+            if shape != "round":  # 납작한 기기 속 둥근 부품(스피커 등): 판 크기에 맞춰 작게
+                inner.scale = [min(SW, SH) / 0.84 * 0.8] * 3
+            round_layer(kind, L.get("color"), inner)
+            a = empty(f"a{i}", loc=(0.3, 0.3, 0.05), parent=holder)
+        else:
+            inner = empty(f"S{i}", parent=holder)
+            inner.scale = (SW / 0.72, SH / 1.5, 1)
+            layer_obj(kind, L.get("color"), inner)
+            a = empty(f"a{i}", loc=(SW * 0.53, SH * 0.4, 0), parent=holder)  # 라벨 붙는 곳 (판 오른쪽 위 모서리)
         objs.append(holder)
         anchors.append(a.name)
     studio(key=700, rim=500)
     cam = camera(lens=50, dof=objs[n // 2], fstop=5.6)
-    gap = 0.42
+    gap = 0.42 if shape == "rect" else 0.4
+    closed = 0.035 if shape == "rect" else 0.13
+    size = max(SW, SH)
     f_open = mark_f(marks, 1, N) if len(marks or []) > 2 else int(N * 0.25)
 
     def update(f):
         t = f / max(1, N - 1)
         o = seg(f, 8, max(f_open, 20))
         for i, h in enumerate(objs):
-            h.location = (0, 0, (n - 1 - i - (n - 1) / 2) * (0.035 + (gap - 0.035) * o))
+            h.location = (0, 0, (n - 1 - i - (n - 1) / 2) * (closed + (gap - closed) * o))
         root.rotation_euler.z = math.radians(-34 + 20 * t)
-        dist = 3.9 + 1.0 * o - 0.25 * t
+        dist = (3.9 if shape == "rect" else 3.5) * (0.75 + 0.25 * size / 1.5) + 1.0 * o - 0.25 * t
         el = math.radians(40 - 14 * o)
         look(cam, (0, -dist * math.cos(el), dist * math.sin(el)), (0, 0, 0))
     return update, anchors
@@ -765,6 +863,94 @@ def scene_hero(v, N, marks):
         holder.location.z = 0.05 * math.sin(t * math.pi * 2)
         dist = {"phone": 5.6, "laptop": 6.0, "router": 5.2, "tower": 6.5, "lens": 4.6}.get(kind, 3.9)
         look(cam, orbit(t, dist - 0.5 * t, 0.5 + 0.3 * t, -12, 12), (0, 0, -0.1))
+    return update, [a.name]
+
+
+# ---------------------------------------------------------------- 장면 3b: 조립 단계 (뼈대 선 → 회색 모형 → 색 → 완성)
+BUILD_MODES = {2: ["wire", "final"], 3: ["wire", "clay", "final"], 4: ["wire", "clay", "color", "final"],
+               5: ["wire", "clay", "color", "color", "final"]}
+
+
+def build_modes(n):
+    return BUILD_MODES.get(max(2, min(5, n)))
+
+
+def _base_color(m):
+    try:
+        for nd in m.node_tree.nodes:
+            if nd.type == "BSDF_PRINCIPLED":
+                return tuple(nd.inputs["Base Color"].default_value)[:3], False
+            if nd.type == "EMISSION":
+                return tuple(nd.inputs[0].default_value)[:3], True
+    except Exception:
+        pass
+    return (0.6, 0.6, 0.62), False
+
+
+def scene_build(v, N, marks):
+    reset()
+    kind = v.get("object", "phone")
+    steps = (v.get("steps") or ["뼈대", "모형", "색", "완성"])[:5]
+    modes = build_modes(len(steps))
+    holder = empty("hold")
+    OBJECTS.get(kind, mk_phone)(parent=holder)
+    if kind == "chip":
+        holder.rotation_euler = (math.radians(70), 0, 0)
+    floor(z=-1.0)
+    col = COL.get(v.get("color", "teal"), COL["teal"])
+    # 바닥 설계 격자 (뼈대·모형 단계에서만)
+    bpy.ops.mesh.primitive_plane_add(size=5, location=(0, 0, -0.985))
+    grid = _finish(bpy.context.object, grid_mat("bgrid", col, 1.2, 60.0))
+    ringm = emission("ring", col, 6)
+    torus(1.05, 0.012, loc=(0, 0, -0.98), mat=ringm)
+    meshes = [o for o in holder.children_recursive if o.type == "MESH"]
+    wire = emission("wire", col, 2.2)
+    clay = material("clay", (0.5, 0.51, 0.54), rough=0.65)
+    flat = {}
+    orig = {}
+    for o in meshes:
+        orig[o.name] = [sl.material for sl in o.material_slots]
+        mods = o.modifiers.new("wf", "WIREFRAME")
+        mods.thickness = 0.0022
+        mods.use_replace = True
+        mods.show_render = False
+        mods.show_viewport = False
+        fm = []
+        for m in orig[o.name]:
+            if m is None:
+                fm.append(clay)
+                continue
+            if m.name not in flat:
+                c, is_em = _base_color(m)
+                flat[m.name] = emission(f"fe_{m.name}", c, 1.5) if is_em else material(f"fl_{m.name}", c, rough=0.85)
+            fm.append(flat[m.name])
+        o["flat"] = 0
+        flat[o.name + "#list"] = fm
+    studio(key=900, rim1=v.get("rim1", "teal"), rim2=v.get("rim2", "purple"), rim=900)
+    cam = camera(lens=60, dof=holder, fstop=5.6)
+    a = empty("a0", loc=(0, 0, 0.9))
+    state = {"mode": None}
+
+    def apply(mode):
+        if state["mode"] == mode:
+            return
+        state["mode"] = mode
+        for o in meshes:
+            o.modifiers["wf"].show_render = mode == "wire"
+            o.modifiers["wf"].show_viewport = mode == "wire"
+            for k, sl in enumerate(o.material_slots):
+                sl.material = {"wire": wire, "clay": clay, "color": flat[o.name + "#list"][k], "final": orig[o.name][k]}[mode]
+        grid.hide_render = mode not in ("wire", "clay")
+        set_strength(ringm, 6 if mode == "final" else 2)
+
+    def update(f):
+        t = f / max(1, N - 1)
+        k = min(len(modes) - 1, int(t * len(modes)))
+        apply(modes[k])
+        intro = ease_out(min(1, f / 24))
+        holder.rotation_euler.z = math.radians(-50 + 140 * t) + (1 - intro) * math.radians(-60)
+        dist = {"phone": 5.6, "laptop": 6.0, "router": 5.2, "tower": 6.5, "lens": 4.6, "gpu": 6.2}.get(kind, 3.9)
+        look(cam, orbit(t, dist - 0.4 * t, 0.7 - 0.2 * t, -18, 18), (0, 0, -0.1))
     return update, [a.name]
 
 
@@ -1257,4 +1443,4 @@ def scene_server(v, N, marks):
 
 
 SCENES = {"x_server": scene_server, "x_route": scene_route, "x_gpu": scene_gpu, "x_laptop": scene_laptop, "x_wafer": scene_wafer, "x_explode": scene_explode, "x_macro": scene_macro, "x_hero": scene_hero,
-          "x_signal": scene_signal, "x_globe": scene_globe, "x_board": scene_board}
+          "x_signal": scene_signal, "x_build": scene_build, "x_globe": scene_globe, "x_board": scene_board}

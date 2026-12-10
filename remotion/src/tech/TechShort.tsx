@@ -16,8 +16,9 @@ const C = { bg: "#050506", white: "#f5f5f7", dim: "#6b6b75", line: "#26262c", bl
 
 type Word = { t0: number; t1: number; text: string; key: boolean };
 type Line = { start: number; end: number; words: Word[] };
-type Scene = { type: string; pose: Pose; note: string; start: number; end: number; marks: number[]; v?: any; frames?: string; nframes?: number; anchors?: number[][][] };
-export type TechProps = { durationInFrames: number; audio: string; mouth: number[]; scenes: Scene[]; lines: Line[] };
+type Scene = { type: string; pose: Pose; note: string; start: number; end: number; marks: number[]; v?: any; frames?: string; nframes?: number; anchors?: number[][][]; chapter?: string; sub?: string };
+// look: 영상마다 바뀌는 화면 스타일. classic(진행자 테키) / editorial(위 단어 선택 상자 + 아래 타임라인) / chapter(단계 번호 + 진행 막대)
+export type TechProps = { durationInFrames: number; audio: string; mouth: number[]; scenes: Scene[]; lines: Line[]; look?: string };
 export const techDefault: TechProps = { durationInFrames: 300, audio: "", mouth: [], scenes: [], lines: [] };
 
 
@@ -131,6 +132,175 @@ const Captions: React.FC<{ lines: Line[] }> = ({ lines }) => {
         );
       })}
     </div>
+  );
+};
+
+// ---------- editorial 자막: 지금 말하는 단어만 흰 글자 + 선택 상자, 지나간 단어는 회색 ----------
+const CaptionsEditorial: React.FC<{ lines: Line[] }> = ({ lines }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = f / fps;
+  const ln = [...lines].reverse().find((l) => l.start <= t + 0.05);
+  if (!ln || t > ln.end + 0.4) return null;
+  return (
+    <div style={{ position: "absolute", top: 170, left: SAFE, width: W - 2 * SAFE, display: "flex", flexWrap: "wrap",
+      justifyContent: "center", gap: "4px 16px", fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.3 }}>
+      {ln.words.map((w, i) => {
+        const shown = t >= w.t0 - 0.02;
+        const now = t >= w.t0 && (t < w.t1 + 0.15 || i === ln.words.length - 1);
+        const p = pop(f, Math.round(w.t0 * fps), fps);
+        if (!shown) return <span key={i} style={{ color: "transparent", opacity: 0 }}>{w.text}</span>;
+        return (
+          <span key={i} style={{ position: "relative", padding: now ? "0 10px" : 0, color: now ? "#fff" : w.key ? "#9cc3ff" : "#7d7f8c",
+            textShadow: "0 0 14px rgba(0,0,0,.95)", transform: `translateY(${(1 - p) * 10}px)` }}>
+            {now && (
+              <span style={{ position: "absolute", inset: "4px 0", border: "3px solid #3b82f6", background: "rgba(59,130,246,.16)",
+                transform: `scaleX(${p})`, transformOrigin: "0 50%" }}>
+                {[["-7px", "-7px"], ["calc(100% - 5px)", "calc(100% - 5px)"]].map(([l, tp], k) => (
+                  <span key={k} style={{ position: "absolute", left: l, top: tp, width: 12, height: 12, borderRadius: 6, background: "#3b82f6", border: "2px solid #fff" }} />
+                ))}
+              </span>
+            )}
+            <span style={{ position: "relative" }}>{w.text}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---------- chapter 자막: 굵은 흰 글자 + 검은 테두리, 핵심어는 노란색 (상자 없음) ----------
+const CaptionsChapter: React.FC<{ lines: Line[] }> = ({ lines }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = f / fps;
+  const ln = [...lines].reverse().find((l) => l.start <= t + 0.05);
+  if (!ln || t > ln.end + 0.4) return null;
+  return (
+    <div style={{ position: "absolute", top: 210, left: SAFE, width: W - 2 * SAFE, display: "flex", flexWrap: "wrap",
+      justifyContent: "center", gap: "2px 18px", fontFamily: SANS, fontWeight: 900, fontSize: 70, lineHeight: 1.25 }}>
+      {ln.words.map((w, i) => {
+        const shown = t >= w.t0 - 0.02;
+        const p = spring({ frame: f - Math.round(w.t0 * fps), fps, config: { damping: 11, stiffness: 220 } });
+        return (
+          <span key={i} style={{ color: w.key ? "#ffd84a" : "#fff", opacity: shown ? 1 : 0, transform: `scale(${shown ? 0.7 + 0.3 * p : 1})`,
+            display: "inline-block", WebkitTextStroke: "10px #000", paintOrder: "stroke fill",
+            filter: "drop-shadow(0 6px 10px rgba(0,0,0,.7))" } as any}>{w.text}</span>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---------- editorial 아래 타임라인: 장면 칸·목소리 파형·단어가 흘러가고 가운데 재생선 ----------
+const Timeline: React.FC<{ mouth: number[]; scenes: Scene[]; lines: Line[] }> = ({ mouth, scenes, lines }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = f / fps;
+  const x0 = SAFE, w = W - 2 * SAFE, top = 1360, cx = w / 2;
+  const pxs = 150;  // 1초 = 150px
+  const X = (sec: number) => cx + (sec - t) * pxs;
+  const words = lines.flatMap((l) => l.words);
+  const bars: React.ReactNode[] = [];
+  for (let d = -Math.ceil(cx / 5); d <= Math.ceil(cx / 5); d++) {
+    const fr = f + d;
+    if (fr < 0 || fr >= mouth.length) continue;
+    const a = Math.max(0.04, Math.min(1, (mouth[fr] || 0) * 1.6));
+    const x = cx + d * 5;
+    bars.push(<rect key={d} x={x - 1.6} y={150 - a * 55} width={3.2} height={a * 110} rx={1.6} fill={d <= 0 ? "#d9b45a" : "#d9b45a88"} />);
+  }
+  const mono = { fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 20, letterSpacing: 2, color: "#ffffff88" } as React.CSSProperties;
+  const cur = scenes.findIndex((s, i) => s.start <= t && t < (scenes[i + 1]?.start ?? 1e9));
+  const star = Array.from({ length: 8 }).map((_, k) => {
+    const a = (k / 8) * Math.PI * 2 + f * 0.03;
+    return <line key={k} x1={cx} y1={-6} x2={cx + Math.cos(a) * 20} y2={-6 + Math.sin(a) * 20} stroke="#ff7a59" strokeWidth={5} strokeLinecap="round" />;
+  });
+  return (
+    <div style={{ position: "absolute", left: x0, top, width: w, height: 330, pointerEvents: "none" }}>
+      <div style={{ ...mono, position: "absolute", left: 0, top: 0 }}>FRAMES</div>
+      <div style={{ ...mono, position: "absolute", left: 0, top: 104 }}>VOICE</div>
+      <div style={{ ...mono, position: "absolute", left: 0, top: 236 }}>WORDS</div>
+      <svg width={w} height={330} style={{ position: "absolute", left: 0, top: 0, overflow: "hidden" }}>
+        <defs>
+          <linearGradient id="tlfade" x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.15" stopColor="#fff" stopOpacity="1" />
+            <stop offset="0.85" stopColor="#fff" stopOpacity="1" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id="tlm"><rect x={0} y={-40} width={w} height={400} fill="url(#tlfade)" /></mask>
+        </defs>
+        <g mask="url(#tlm)">
+          {scenes.map((s, i) => {
+            const a = X(s.start) + 4, b = X(scenes[i + 1]?.start ?? s.end) - 4;
+            if (b < 0 || a > w) return null;
+            return <rect key={i} x={a} y={30} width={Math.max(4, b - a)} height={64} rx={8} fill={i === cur ? "#d9b45a22" : "#ffffff0d"}
+              stroke={i === cur ? "#d9b45a" : "#ffffff33"} strokeWidth={i === cur ? 3 : 1.5} />;
+          })}
+          {bars}
+          {words.map((wd, i) => {
+            const x = X(wd.t0);
+            if (x < -80 || x > w + 80) return null;
+            const now = t >= wd.t0 && t < wd.t1 + 0.1;
+            return <text key={i} x={x} y={282} fontFamily={SANS} fontSize={now ? 30 : 24} fontWeight={now ? 800 : 500}
+              fill={now ? "#fff" : "#ffffff66"}>{wd.text}</text>;
+          })}
+          {Array.from({ length: 40 }).map((_, k) => {
+            const sec = Math.floor(t) - 6 + k * 0.5;
+            const x = X(sec);
+            return x < 0 || x > w ? null : <line key={k} x1={x} y1={318} x2={x} y2={k % 2 ? 324 : 330} stroke="#ffffff44" strokeWidth={2} />;
+          })}
+        </g>
+        <line x1={cx} y1={0} x2={cx} y2={330} stroke="#ffffffcc" strokeWidth={2} />
+        {star}
+        <text x={cx + 12} y={214} fontFamily="DejaVu Sans Mono, monospace" fontSize={20} fill="#ffffffaa">{t.toFixed(2)} s</text>
+      </svg>
+    </div>
+  );
+};
+
+// ---------- chapter: 위 진행 막대 + 왼쪽 아래 단계 배지 ----------
+const Chapters: React.FC<{ scenes: Scene[] }> = ({ scenes }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = f / fps;
+  const chs = scenes.map((s, i) => ({ i, s })).filter((x) => x.s.chapter);
+  if (!chs.length) return null;
+  let k = -1;
+  chs.forEach((c, j) => { if (c.s.start <= t + 0.01) k = j; });
+  const total = chs.length;
+  const mono = { fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 24, letterSpacing: 2, color: "#ffffffaa" } as React.CSSProperties;
+  const bar = (
+    <div style={{ position: "absolute", left: SAFE, top: 118, width: W - 2 * SAFE, pointerEvents: "none" }}>
+      <div style={{ ...mono, marginBottom: 10 }}>{String(Math.max(1, k + 1)).padStart(2, "0")}/{String(total).padStart(2, "0")}</div>
+      <div style={{ display: "flex", gap: 8 }}>
+        {chs.map((c, j) => {
+          const end = chs[j + 1]?.s.start ?? scenes[scenes.length - 1].end;
+          const fill = Math.max(0, Math.min(1, (t - c.s.start) / Math.max(0.1, end - c.s.start)));
+          return <div key={j} style={{ flex: 1, height: 6, borderRadius: 3, background: "#ffffff30", overflow: "hidden" }}>
+            <div style={{ width: `${fill * 100}%`, height: 6, background: j === k ? "#ff6a3d" : "#ffffffdd" }} /></div>;
+        })}
+      </div>
+    </div>
+  );
+  const now = scenes.find((s, i) => s.start <= t && t < (scenes[i + 1]?.start ?? 1e9));
+  if (k < 0 || now?.type === "x_build") return bar;  // 조립 장면은 자기 단계 배지가 있으니 겹치지 않게
+  const c = chs[k].s;
+  const p = spring({ frame: f - Math.round(c.start * fps), fps, config: { damping: 15, stiffness: 160 } });
+  const txt = String(c.chapter);
+  const fs = fitSz(txt, W - 2 * SAFE - 150, 60);
+  return (
+    <>
+      {bar}
+      <div style={{ position: "absolute", left: SAFE, top: 1440, width: W - 2 * SAFE, pointerEvents: "none",
+        transform: `translateX(${(1 - p) * -60}px)`, opacity: Math.min(1, p * 1.3) }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 20, padding: "12px 34px 12px 12px", borderRadius: 60,
+          background: "rgba(24,24,28,0.82)", border: "2px solid #ffffff22" }}>
+          <div style={{ width: 72, height: 72, borderRadius: 36, background: "#ff6a3d", color: "#fff", display: "flex", alignItems: "center",
+            justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 40 }}>{k + 1}</div>
+          <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: fs, color: "#fff", whiteSpace: "nowrap" }}>{txt}</div>
+        </div>
+        {c.sub && <div style={{ ...mono, marginTop: 14, fontSize: 24, color: "#ff8a66", whiteSpace: "nowrap" }}>{c.sub}</div>}
+      </div>
+    </>
   );
 };
 
@@ -761,10 +931,12 @@ const CameraMove: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 // 장면 전환: 장면마다 번쩍·확 줌·밀어내기·휙 중 하나
-const Trans: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
+const TRANS_SET: Record<string, number[]> = { classic: [0, 1, 2, 3, 4, 5], editorial: [1, 2, 2, 1], chapter: [0, 3, 5, 0, 3] };
+const Trans: React.FC<{ i: number; look?: string; children: React.ReactNode }> = ({ i, look = "classic", children }) => {
   const f = useCurrentFrame();
   if (i === 0) return <>{children}</>;
-  const kind = (i * 7 + 3) % 6;
+  const set = TRANS_SET[look] || TRANS_SET.classic;
+  const kind = set[(i * 7 + 3) % set.length];
   const p = interpolate(f, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const e = 1 - Math.pow(1 - p, 3);
   let style: React.CSSProperties = {};
@@ -831,28 +1003,34 @@ const Ambient: React.FC = () => {
   );
 };
 
-export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines }) => {
+export const TechShort: React.FC<TechProps> = ({ audio, mouth, scenes, lines, look = "classic" }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const cur = [...scenes].reverse().find((s) => s.start <= f / fps + 0.001) || scenes[0];
   const m = mouth[f] ?? 0;
+  const classic = look !== "editorial" && look !== "chapter";
+  const bg = look === "editorial" ? "#090c15" : look === "chapter" ? "#0a0a0b" : C.bg;
   return (
-    <AbsoluteFill style={{ background: C.bg }} {...({ "data-qa-root": "1" } as any)}>
+    <AbsoluteFill style={{ background: bg }} {...({ "data-qa-root": "1" } as any)}>
       <QAScan scenes={scenes} />
-      {/* 아주 옅은 격자 */}
-      <AbsoluteFill style={{ backgroundImage: `linear-gradient(${C.line}55 1px, transparent 1px), linear-gradient(90deg, ${C.line}55 1px, transparent 1px)`,
-        backgroundSize: "90px 90px", opacity: 0.5 }} />
-      <Ambient />
+      {/* 아주 옅은 격자 (classic) */}
+      {classic && <AbsoluteFill style={{ backgroundImage: `linear-gradient(${C.line}55 1px, transparent 1px), linear-gradient(90deg, ${C.line}55 1px, transparent 1px)`,
+        backgroundSize: "90px 90px", opacity: 0.5 }} />}
+      {classic && <Ambient />}
       {scenes.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.max(1, Math.round((s.end - s.start) * fps))}>
-          <Trans i={i}>{s.type.startsWith("x_") || s.type.startsWith("photo") || s.type === "video" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
+          <Trans i={i} look={look}>{s.type.startsWith("x_") || s.type.startsWith("photo") || s.type === "video" ? <SceneView s={s} /> : <CameraMove><SceneView s={s} /></CameraMove>}</Trans>
           {(s as any).icon && <IconAt name={(s as any).icon} />}
           {["pop", "boom", "beep"].includes((s as any).sfx) && <Burst at={Math.round((s.marks[0] ?? 0) * fps + 0.35 * fps)} color={(s as any).sfx === "boom" ? "#fb923c" : "#5eead4"} />}
-          {s.note && <div style={{ position: "absolute", left: 500, top: 1650, width: W - SAFE - 500, textAlign: "right", fontFamily: SANS, fontSize: 24, color: "#8a8a96" }}>{s.note}</div>}
+          {s.note && <div style={{ position: "absolute", left: 500, top: look === "editorial" ? 1735 : 1650, width: W - SAFE - 500, textAlign: "right", fontFamily: SANS, fontSize: 24, color: "#8a8a96" }}>{s.note}</div>}
         </Sequence>
       ))}
-      <Captions lines={lines} />
-      {cur && <div style={{ position: "absolute", left: SAFE - 40, top: 1330 }}>
+      {look === "editorial" && <AbsoluteFill style={{ pointerEvents: "none", background: "linear-gradient(transparent 62%, rgba(9,12,21,0.92) 72%, #090c15 100%)" }} />}
+      {look === "chapter" && <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />}
+      {look === "editorial" ? <CaptionsEditorial lines={lines} /> : look === "chapter" ? <CaptionsChapter lines={lines} /> : <Captions lines={lines} />}
+      {look === "editorial" && <Timeline mouth={mouth} scenes={scenes} lines={lines} />}
+      {look === "chapter" && <Chapters scenes={scenes} />}
+      {classic && cur && <div style={{ position: "absolute", left: SAFE - 40, top: 1330 }}>
         <TechBot size={400} pose={cur.pose} mouth={m} frame={f} talking={m > 0.08} react={pop(f, Math.round(cur.start * fps), fps)} />
       </div>}
       {audio ? <Audio src={staticFile(audio)} /> : null}

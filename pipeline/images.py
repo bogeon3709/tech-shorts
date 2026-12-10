@@ -49,22 +49,46 @@ def generate(prompt, style_idx=0, tries=3):
     return last.filter(ImageFilter.GaussianBlur(2)) if last else None
 
 
+MODELS = [m for m in (os.environ.get("IMAGE_MODELS") or "@cf/black-forest-labs/flux-2-klein-9b,@cf/black-forest-labs/flux-1-schnell").split(",") if m]
+_dead = set()  # 이번 실행에서 실패(한도·권한)한 모델은 다시 부르지 않음
+
+
+def _call(model, full, acc, tok, w=1024, h=1024):
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    hd = {"Authorization": f"Bearer {tok}"}
+    if "flux-2" in model:  # FLUX.2 는 multipart 양식으로만 받음
+        r = requests.post(url, headers=hd, files={"prompt": (None, full), "width": (None, str(w)), "height": (None, str(h)),
+                                                  "steps": (None, "8" if "klein" in model else "20")}, timeout=180)
+    else:
+        r = requests.post(url, headers=hd, json={"prompt": full, "steps": 8}, timeout=120)
+    if not r.ok:
+        raise RuntimeError(f"HTTP {r.status_code} {r.text[:200]}")
+    ct = r.headers.get("content-type", "")
+    if ct.startswith("image/"):
+        raw = r.content
+    else:
+        js = r.json()
+        res = js.get("result", js)
+        raw = base64.b64decode(res["image"] if isinstance(res, dict) else res)
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+
 def _once(prompt, style_idx=0):
     acc, tok = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip(), (os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
     if not acc or not tok:
         print("[images] Cloudflare 키 없음")
         return None
     full = f"{prompt}. {STYLES[style_idx % len(STYLES)]}. {RULES}"[:2000]
-    for attempt, body in enumerate(({"prompt": full, "steps": 8}, {"prompt": full}), 1):
-        try:
-            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}",
-                              headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=120)
-            if not r.ok:
-                print(f"[images] 실패 {attempt}/2: HTTP {r.status_code} {r.text[:200]}")
-                continue
-            ct = r.headers.get("content-type", "")
-            raw = r.content if ct.startswith("image/") else base64.b64decode(r.json()["result"]["image"])
-            return Image.open(io.BytesIO(raw)).convert("RGB")
-        except Exception as e:
-            print(f"[images] 실패 {attempt}/2: {str(e)[:200]}")
+    for model in MODELS:
+        if model in _dead:
+            continue
+        for attempt in (1, 2):
+            try:
+                return _call(model, full, acc, tok)
+            except Exception as e:
+                msg = str(e)
+                print(f"[images] {model.split('/')[-1]} 실패 {attempt}/2: {msg[:200]}")
+                if any(k in msg for k in ("HTTP 4", "quota", "limit")):
+                    _dead.add(model)  # 한도·권한 문제면 다음 모델로
+                    break
     return None
