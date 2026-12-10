@@ -1,0 +1,11 @@
+# film 자막·라벨 스타일 기록
+
+편마다 직전 편과 다른 세트를 쓴다 (remotion/src/film/styles.tsx). script.json 의 "style" 로 고름.
+
+| 편 | 세트 |
+|---|---|
+| 2026-12-11_anc (노이즈캔슬링) | select |
+| 2026-12-11_ois (손떨림 방지) | select |
+| 2026-12-11_neuron (뇌세포 컴퓨터) | terminal |
+
+다음 편 후보: marker 또는 pop (terminal 다음이므로 terminal 제외).
