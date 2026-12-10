@@ -2,11 +2,18 @@ import React from "react";
 import { Composition } from "remotion";
 import { TechShort, TechProps, techDefault } from "./tech/TechShort";
 import { TekiProfile, TekiBanner } from "./tech/Brand";
+import { E20261211anc } from "./film/E20261211anc";
+import { FilmProps } from "./film/kit";
+
+const filmDefault: FilmProps = { timing: { duration: 10, lines: [], env: [] }, shots: {}, anchors: {}, audio: "", durationInFrames: 300 };
+const filmMeta = ({ props }: any) => ({ durationInFrames: (props as FilmProps).durationInFrames });
 
 export const Root: React.FC = () => (
   <>
     <Composition id="TechShort" component={TechShort} width={1080} height={1920} fps={30} durationInFrames={techDefault.durationInFrames}
       defaultProps={techDefault} calculateMetadata={({ props }) => ({ durationInFrames: (props as TechProps).durationInFrames })} />
+    <Composition id="Film-2026-12-11-anc" component={E20261211anc} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
     <Composition id="TekiBanner" component={TekiBanner} width={2560} height={1440} fps={30} durationInFrames={1} />
   </>

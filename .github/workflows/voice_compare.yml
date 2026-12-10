@@ -1,0 +1,71 @@
+name: voice-compare
+# 같은 문장을 여러 무료 TTS 로 읽혀 비교용 mp3 를 voice-compare 가지에 저장
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        default: "노이즈캔슬링 이어폰은 소리를 막지 않습니다. 오히려 소리를 하나 더 틉니다. 근데 진짜 어려운 건 속도입니다. 칩은 보통 오십 마이크로초 안에 계산을 끝내야 하거든요."
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts supertonic soundfile
+      - name: Edge TTS (지금 쓰는 것 + 다른 남녀 목소리)
+        env:
+          TEXT: ${{ inputs.text }}
+        run: |
+          mkdir -p s
+          python - <<'PY'
+          import asyncio, edge_tts, os
+          t = os.environ["TEXT"]
+          async def main():
+              for v, r, n in [("ko-KR-HyunsuMultilingualNeural", "+12%", "01_edge_hyunsu_지금"), ("ko-KR-InJoonNeural", "+12%", "02_edge_injoon"),
+                              ("ko-KR-SunHiNeural", "+10%", "03_edge_sunhi_여")]:
+                  await edge_tts.Communicate(t, v, rate=r).save(f"s/{n}.mp3")
+          asyncio.run(main())
+          PY
+      - name: Supertonic 3 (수퍼톤 공개 모델, 남 M1~M5 · 여 F1~F5)
+        env:
+          TEXT: ${{ inputs.text }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from supertonic import TTS
+          t = os.environ["TEXT"]
+          tts = TTS(auto_download=True)
+          for k, v in enumerate(["M1", "M2", "M3", "M4", "M5", "F1", "F2", "F3", "F4", "F5"]):
+              try:
+                  st = tts.get_voice_style(voice_name=v)
+                  wav, dur = tts.synthesize(text=t, voice_style=st, lang="ko", speed=1.12)
+                  p = f"s/{10 + k:02d}_supertonic_{v}.wav"
+                  tts.save_audio(wav, p)
+                  subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-b:a", "128k", p[:-4] + ".mp3"], check=True)
+                  os.remove(p)
+                  print("만듦", v, dur)
+              except Exception as e:
+                  print("실패", v, e)
+          PY
+      - name: 하나로 이어 붙인 비교 파일 (목소리 사이 1초 쉼)
+        run: |
+          cd s; ls
+          ffmpeg -v error -f lavfi -i anullsrc=r=24000:cl=mono -t 1 gap.mp3
+          for f in [0-9]*.mp3; do echo "file '$f'"; echo "file 'gap.mp3'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -ar 24000 -ac 1 -b:a 128k all.mp3 || true
+          rm -f gap.mp3 list.txt
+      - name: voice-compare 가지에 저장
+        run: |
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          entries=""
+          for f in s/*.mp3; do b=$(git hash-object -w "$f"); entries="${entries}100644 blob $b\t$(basename "$f")\n"; done
+          tree=$(printf "$entries" | git mktree)
+          c=$(git commit-tree "$tree" -m "voice compare")
+          git push -qf origin "$c:refs/heads/voice-compare"
