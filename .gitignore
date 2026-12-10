@@ -9,3 +9,4 @@ client_secret*.json
 remotion/node_modules/
 remotion/public/tech/
 film/tests/
+remotion/public/film/

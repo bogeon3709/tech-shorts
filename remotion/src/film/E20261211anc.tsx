@@ -117,7 +117,7 @@ export const E20261211anc: React.FC<FilmProps> = (P) => {
           <SoundLines cx={540} cy={930} on={clamp01(local("hero") / 20)} />
           <SoundLines cx={540} cy={930} on={clamp01((f - at(1)) / 12)} color={T.cool} dir={-1} n={10} seed={4} />
           <Shot id="hero" shots={P.shots} from={0} to={180} local={local("hero")} dur={0} style={{ transform: `scale(${1.08 - 0.04 * clamp01(local("hero") / 160)})` }} />
-          <CounterBox x={540} y={1430} text={f < at(1) ? "−소음" : "+반대 소리"} icon={<IconSpeaker s={76} />} on={sp(f, at(0) + 26)} size={70} />
+          {t >= s(1) - 0.05 && <CounterBox x={540} y={1430} text="+1 소리" icon={<IconSpeaker s={76} />} on={sp(f, at(1) + 4)} size={80} />}
         </>
       )}
 
@@ -235,7 +235,7 @@ export const E20261211anc: React.FC<FilmProps> = (P) => {
           const a = (k / 72) * Math.PI * 2 - Math.PI / 2, long = k % 6 === 0;
           return <line key={k} x1={cx + Math.cos(a) * r} y1={cy + Math.sin(a) * r} x2={cx + Math.cos(a) * (r - (long ? 36 : 18))} y2={cy + Math.sin(a) * (r - (long ? 36 : 18))} stroke={long ? "#fff" : "#ffffff55"} strokeWidth={long ? 3 : 1.5} />;
         });
-        const a0 = -Math.PI / 2, a1 = a0 + (wedge * Math.PI) / 180 * 6; // 보기 쉽게 6배로 그림
+        const a0 = -Math.PI / 2 - (wedge * Math.PI) / 180, a1 = -Math.PI / 2 + (wedge * Math.PI) / 180; // 실제 각도 그대로 (±6°)
         const arc = `M${cx},${cy} L${cx + Math.cos(a0) * (r - 40)},${cy + Math.sin(a0) * (r - 40)} A${r - 40},${r - 40} 0 0 1 ${cx + Math.cos(a1) * (r - 40)},${cy + Math.sin(a1) * (r - 40)} Z`;
         return (
           <>
