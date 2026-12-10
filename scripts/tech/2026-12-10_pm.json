@@ -1,0 +1,396 @@
+{
+ "title": "노트북 속, 부품을 이 순서로 쌓는 이유",
+ "topic": "노트북 내부(메인보드·CPU·SSD·배터리·화면)를 조립 순서로 해부해 각 부품 역할과 배치 이유 설명",
+ "format": "조립",
+ "look": "chapter",
+ "sources": [
+  "https://en.wikipedia.org/wiki/3_nm_process",
+  "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+  "https://www.sabrepc.com/blog/computer-hardware/nvme-ssd-vs-sata-ssd-vs-hdd",
+  "https://poweringautos.com/what-arecells-in-a-laptop-battery/"
+ ],
+ "hashtags": [
+  "#테크",
+  "#노트북",
+  "#컴퓨터구조",
+  "#조립",
+  "#반도체"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "pop",
+   "chapter": "기판 설계",
+   "sub": "부품 6개로 완성",
+   "v": {
+    "object": "laptop",
+    "kicker": "노트북 조립",
+    "title": "텅 빈 상자",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "*텅 빈 상자였다",
+     "tts": "노트북, 사실 텅 빈 상자에서 시작합니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "tap",
+   "v": {
+    "query": "hands removing screws from laptop back cover",
+    "label": "뚜껑 열기"
+   },
+   "lines": [
+    {
+     "cap": "나사부터 *풀면",
+     "tts": "맨 먼저 뚜껑 나사를 다 풀어냅니다."
+    }
+   ]
+  },
+  {
+   "type": "x_build",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "v": {
+    "object": "laptop",
+    "steps": [
+     "기판",
+     "칩",
+     "배터리",
+     "완성"
+    ],
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "*뼈대부터 그려요",
+     "tts": "가장 먼저 기판 위에 회로를 그립니다."
+    },
+    {
+     "cap": "이게 *메인보드",
+     "tts": "이게 바로 메인보드, 노트북의 뼈대죠."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "wow",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "v": {
+    "prompt": "extreme close-up of a CPU chip mounted on a green laptop motherboard with gold pins, no logos or text",
+    "label": "CPU 칩"
+   },
+   "lines": [
+    {
+     "cap": "이게 *진짜 칩",
+     "tts": "이 작은 칩 하나가 모든 계산을 다 합니다."
+    }
+   ]
+  },
+  {
+   "type": "x_wafer",
+   "pose": "think",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "v": {
+    "label": "칩이 태어난 곳"
+   },
+   "lines": [
+    {
+     "cap": "칩은 *웨이퍼 출신",
+     "tts": "칩은 원래 이 둥근 웨이퍼에서 잘려 나와요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "wow",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "bolt",
+   "chapter": "칩 장착",
+   "sub": "나노미터 공정칩",
+   "v": {
+    "mode": "chip",
+    "label": "나노미터 회로"
+   },
+   "lines": [
+    {
+     "cap": "*나노미터 회로",
+     "tts": "삼 나노미터, 머리카락 굵기의 약 삼만분의 일입니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "tap",
+   "chapter": "저장장치",
+   "sub": "0.0001초 안에 읽어요",
+   "v": {
+    "query": "hands installing m.2 nvme ssd into laptop slot",
+    "label": "SSD 끼우기"
+   },
+   "lines": [
+    {
+     "cap": "SSD *끼우면",
+     "tts": "엔브이엠이 저장장치를 슬롯에 꽂아 넣습니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "point",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "v": {
+    "prompt": "extreme close-up of an M.2 NVMe SSD chip on a laptop motherboard, no text or logos",
+    "label": "저장장치"
+   },
+   "lines": [
+    {
+     "cap": "이 칩 안에 *다",
+     "tts": "이 작은 칩 안에 사진, 영상이 다 들어갑니다."
+    }
+   ]
+  },
+  {
+   "type": "m_graph",
+   "pose": "wow",
+   "note": "저장장치 종류마다 달라요",
+   "sfx": "boom",
+   "icon": "bolt",
+   "v": {
+    "points": [
+     120,
+     550,
+     3500,
+     7000
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*훨씬 빨라졌다",
+     "tts": "하드디스크보다 훨씬 빨라졌습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "think",
+   "note": "",
+   "sfx": "",
+   "chapter": "배터리",
+   "sub": "셀 여러 개로 나눠요",
+   "v": {
+    "from": "chip",
+    "to": "battery",
+    "fromLabel": "칩",
+    "toLabel": "배터리",
+    "color": "yellow"
+   },
+   "lines": [
+    {
+     "cap": "근데 *신기한 건",
+     "tts": "근데 진짜 신기한 건 따로 있어요."
+    },
+    {
+     "cap": "*전력이 흐르죠",
+     "tts": "칩이 쓰는 전기, 전부 배터리에서 나옵니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "open",
+   "note": "보통 노트북 기준",
+   "sfx": "",
+   "v": {
+    "prompt": "close-up of laptop lithium-ion battery pouch cells arranged side by side, no text or logos",
+    "label": "배터리 셀"
+   },
+   "lines": [
+    {
+     "cap": "셀이 *여러 개",
+     "tts": "배터리는 보통 셀을 세 개에서 여섯 개 붙여 만들어요."
+    }
+   ]
+  },
+  {
+   "type": "x_laptop",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "check",
+   "v": {
+    "mode": "inside",
+    "labels": [
+     "배터리",
+     "팬",
+     "칩"
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*균형을 맞춰요",
+     "tts": "배터리를 양쪽에 나눠 깔아야 무게가 안 기울죠."
+    }
+   ]
+  },
+  {
+   "type": "wiregrid",
+   "pose": "wow",
+   "note": "",
+   "sfx": "",
+   "icon": "signal",
+   "chapter": "마무리",
+   "sub": "화면·키보드 결합",
+   "v": {
+    "touch": [
+     2,
+     3
+    ],
+    "rowLabel": "가로줄",
+    "colLabel": "세로줄",
+    "label": "트랙패드"
+   },
+   "lines": [
+    {
+     "cap": "*트랙패드도 터치",
+     "tts": "트랙패드도 사실 작은 터치스크린입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "point",
+   "note": "",
+   "sfx": "pop",
+   "v": {
+    "object": "laptop",
+    "layers": [
+     {
+      "label": "유리",
+      "kind": "glass"
+     },
+     {
+      "label": "터치",
+      "kind": "touch"
+     },
+     {
+      "label": "화면",
+      "kind": "oled"
+     },
+     {
+      "label": "틀",
+      "kind": "frame"
+     },
+     {
+      "label": "기판",
+      "kind": "board"
+     },
+     {
+      "label": "뒷판",
+      "kind": "back"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*화면도 층층이",
+     "tts": "화면도 유리, 터치 센서, 패널까지 층층이 쌓죠."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "tap",
+   "v": {
+    "query": "typing hands on laptop keyboard close up",
+    "label": "타이핑"
+   },
+   "lines": [
+    {
+     "cap": "다 끼워 넣으면",
+     "tts": "이제 키보드까지 끼우면 거의 다 끝났죠."
+    }
+   ]
+  },
+  {
+   "type": "photo2",
+   "pose": "wow",
+   "note": "일반적인 비교예요",
+   "sfx": "",
+   "icon": "arrow",
+   "v": {
+    "top": {
+     "prompt": "thick heavy laptop computer from 2010, side view, no text or logos",
+     "label": "예전"
+    },
+    "bottom": {
+     "prompt": "very thin modern laptop computer, side view, no text or logos",
+     "label": "지금"
+    }
+   },
+   "lines": [
+    {
+     "cap": "두께가 *많이 줄었다",
+     "tts": "부품이 작아지면서 두께도 많이 줄었어요."
+    }
+   ]
+  },
+  {
+   "type": "x_build",
+   "pose": "wow",
+   "note": "",
+   "sfx": "boom",
+   "icon": "check",
+   "v": {
+    "object": "laptop",
+    "steps": [
+     "부품",
+     "배선",
+     "완성"
+    ],
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "*부품이 다 모이면",
+     "tts": "부품이 다 모이면, 이게 완성입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "",
+   "v": {
+    "object": "laptop",
+    "kicker": "완성",
+    "title": "이게 노트북",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "*정리하면",
+     "tts": "정리하면, 노트북은 부품을 층층이 쌓은 결과물입니다."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
+}
