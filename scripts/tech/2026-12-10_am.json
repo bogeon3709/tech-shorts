@@ -1,0 +1,442 @@
+{
+ "title": "무선 충전기 안에 보이지 않는 선이 있다",
+ "topic": "무선충전(전자기 유도) 원리와 케이스·속도·배터리 관련 오해 풀기",
+ "format": "오해깨기",
+ "sources": [
+  "https://semiconductor.samsung.com/kr/news-events/tech-blog/redefining-the-future-of-wireless-charging/",
+  "https://en.wikipedia.org/wiki/Inductive_charging",
+  "https://www.batteryuniversity.com/article/bu-412-charging-without-wires/",
+  "https://wpt.tta.or.kr/kor/board/data?viewMode=view&ca=&sel_search=&txt_search=&page=1&idx=24"
+ ],
+ "hashtags": [
+  "#테크랩",
+  "#무선충전",
+  "#전자기유도",
+  "#스마트폰",
+  "#테키"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "pop",
+   "icon": "bolt",
+   "v": {
+    "object": "phone",
+    "kicker": "무선충전 원리",
+    "title": "선이 있다",
+    "color": "blue"
+   },
+   "lines": [
+    {
+     "cap": "*선*이 있다?",
+     "tts": "무선 충전인데, 사실 전선이 있습니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "query": "hand placing smartphone on wireless charging pad",
+    "label": "충전 패드"
+   },
+   "lines": [
+    {
+     "cap": "패드에 올리면",
+     "tts": "충전 패드에 휴대폰을 올리는 순간,"
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "layers": [
+     {
+      "label": "뒷판",
+      "kind": "back"
+     },
+     {
+      "label": "코일",
+      "kind": "coil",
+      "color": "blue"
+     },
+     {
+      "label": "배터리",
+      "kind": "battery"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "뒷판 밑 *코일*",
+     "tts": "뒷판 바로 밑에, 동그란 코일이 있거든요."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "point",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "from": "phone",
+    "to": "battery",
+    "fromLabel": "코일",
+    "toLabel": "자기장",
+    "color": "blue"
+   },
+   "lines": [
+    {
+     "cap": "전기 → *자기장*",
+     "tts": "코일에 전기가 흐르면, 자기장이 생깁니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "glowing blue invisible magnetic field lines radiating from a circular copper induction coil, abstract macro technology photography",
+    "label": "자기장"
+   },
+   "lines": [
+    {
+     "cap": "안 보이는 *자기장*",
+     "tts": "자기장은 눈에 안 보이거든요."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "from": "phone",
+    "to": "battery",
+    "fromLabel": "자기장",
+    "toLabel": "코일",
+    "color": "purple"
+   },
+   "lines": [
+    {
+     "cap": "코일에 닿으면",
+     "tts": "그 자기장이 반대쪽 코일에 닿으면, 전기가 생기죠."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "point",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "close-up of smartphone internal coil glowing with induced blue electric current, abstract technology art",
+    "label": "전기 생성"
+   },
+   "lines": [
+    {
+     "cap": "*전자기 유도*",
+     "tts": "이게 전자기 유도입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_board",
+   "pose": "think",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "labels": [
+     "코일",
+     "칩",
+     "배터리"
+    ],
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "칩이 다듬어요",
+     "tts": "근데 칩이 한번 다듬어서 보냅니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "point",
+   "note": "",
+   "sfx": "tap",
+   "icon": "",
+   "v": {
+    "query": "hand attaching silicone case to smartphone",
+    "label": "케이스"
+   },
+   "lines": [
+    {
+     "cap": "*케이스* 괜찮나?",
+     "tts": "케이스 끼면 충전 안 된다, 반은 맞습니다."
+    }
+   ]
+  },
+  {
+   "type": "photo2",
+   "pose": "open",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "top": {
+     "prompt": "thin transparent silicone phone case on smartphone back, close-up",
+     "label": "얇은케이스"
+    },
+    "bottom": {
+     "prompt": "thick metal phone case on smartphone back, close-up",
+     "label": "금속케이스"
+    }
+   },
+   "lines": [
+    {
+     "cap": "얇으면 통과해요",
+     "tts": "얇으면 괜찮지만 두꺼우면 막습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "x",
+   "v": {
+    "object": "phone",
+    "kicker": "케이스 미신",
+    "title": "반은 맞다",
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "그래서 느려져요",
+     "tts": "그래서 충전이 느려지거나 멈춥니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "point",
+   "note": "",
+   "sfx": "tap",
+   "icon": "",
+   "v": {
+    "query": "hand plugging in smartphone charging cable",
+    "label": "유선 충전"
+   },
+   "lines": [
+    {
+     "cap": "유선이 더 빨라요",
+     "tts": "무선이 유선보다 느리다는 말, 거의 맞습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "wow",
+   "note": "제조사 발표 기준 범위",
+   "sfx": "boom",
+   "icon": "clock",
+   "v": {
+    "from": "phone",
+    "to": "battery",
+    "fromLabel": "유선 30W",
+    "toLabel": "무선 15W",
+    "color": "yellow"
+   },
+   "lines": [
+    {
+     "cap": "*30W* 대 15W",
+     "tts": "유선은 삼십 와트인데, 무선은 절반도 안 됩니다."
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "wow",
+   "note": "",
+   "sfx": "",
+   "icon": "arrow",
+   "v": {
+    "layers": [
+     {
+      "label": "뒷판",
+      "kind": "back"
+     },
+     {
+      "label": "코일",
+      "kind": "coil",
+      "color": "purple"
+     },
+     {
+      "label": "기판",
+      "kind": "board"
+     },
+     {
+      "label": "배터리",
+      "kind": "battery"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*신기한* 사실",
+     "tts": "근데 진짜 신기한 건 따로 있습니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "beep",
+   "icon": "check",
+   "v": {
+    "query": "electric toothbrush charging stand on bathroom counter",
+    "label": "전동 칫솔"
+   },
+   "lines": [
+    {
+     "cap": "*칫솔*도 비슷해요",
+     "tts": "전동 칫솔도 물 때문에, 원리는 비슷합니다."
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "think",
+   "note": "",
+   "sfx": "",
+   "icon": "thermo",
+   "v": {
+    "layers": [
+     {
+      "label": "뒷판",
+      "kind": "back"
+     },
+     {
+      "label": "코일",
+      "kind": "coil",
+      "color": "red"
+     },
+     {
+      "label": "배터리",
+      "kind": "battery"
+     },
+     {
+      "label": "기판",
+      "kind": "board"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*배터리* 더 닳나?",
+     "tts": "무선 충전하면 배터리가 더 빨리 닳는다, 반은 맞아요."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "smartphone back slightly warm with a soft orange heat tint while charging wirelessly, thermal art style",
+    "label": "열이 남"
+   },
+   "lines": [
+    {
+     "cap": "조금 따뜻해져요",
+     "tts": "그 사이 폰은 조금 따뜻해지고요."
+    }
+   ]
+  },
+  {
+   "type": "m_graph",
+   "pose": "point",
+   "note": "보통 치 무선충전 기준",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "points": [
+     85,
+     80,
+     75,
+     70
+    ]
+   },
+   "lines": [
+    {
+     "cap": "*효율*이 떨어져요",
+     "tts": "전기를 주고받는 사이에 효율이 떨어지거든요."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "think",
+   "note": "",
+   "sfx": "beep",
+   "icon": "thermo",
+   "v": {
+    "object": "phone",
+    "kicker": "열과 배터리",
+    "title": "온도 조절",
+    "color": "red"
+   },
+   "lines": [
+    {
+     "cap": "온도 재며 조절",
+     "tts": "그래서 온도를 재면서 속도를 조절합니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "open",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "prompt": "two glowing coils facing each other transmitting blue light energy between them, clean abstract tech illustration",
+    "label": "코일 두 개"
+   },
+   "lines": [
+    {
+     "cap": "정리하면",
+     "tts": "정리하면, 무선 충전은 선이 없는 게 아니라,"
+    },
+    {
+     "cap": "*코일* 두 개",
+     "tts": "코일 두 개가 마주 보고 있는 겁니다."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
+}
