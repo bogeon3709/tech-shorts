@@ -49,9 +49,12 @@ def voice(ep):
     lines = sp["lines"]
     wav, starts, total = tts.synthesize([ln["tts"] for ln in lines], str(d / "raw.mp3"))
     ends = starts[1:] + [total]
+    if not any(tts.LAST_WORDS):  # 단어 시각을 안 주는 목소리(Supertonic) → 음성 인식으로 단어 시각 맞춤
+        al = align_words(wav, starts, ends, " ".join(ln["tts"] for ln in lines))
+        tts.LAST_WORDS[:] = al if al else [[] for _ in lines]
     out = []
     for k, (ln, a, b) in enumerate(zip(lines, starts, ends)):
-        spoken = tts.LAST_WORDS[k] if k < len(tts.LAST_WORDS) else None
+        spoken = (tts.LAST_WORDS[k] if k < len(tts.LAST_WORDS) else None) or None
         end_speech = spoken[-1][2] if spoken else b - tts.GAP
         out.append({"i": k, "start": round(a, 3), "end": round(end_speech, 3), "next": round(b, 3), "tts": ln["tts"],
                     "words": word_times(ln["cap"], a, end_speech, spoken),
@@ -64,6 +67,24 @@ def voice(ep):
     print(f"[film] 음성 {total:.1f}초, {len(out)}줄")
     for ln in out:
         print(f"  {ln['start']:6.2f}~{ln['end']:6.2f}  {ln['tts']}")
+
+
+def align_words(wav, starts, ends, script):
+    """Whisper(무료, CPU)로 단어별 실제 발음 시각을 찾아 줄마다 [(단어, 시작, 끝)] 로 나눔. 실패하면 None."""
+    try:
+        from faster_whisper import WhisperModel
+        model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+        segs, _ = model.transcribe(wav, language="ko", word_timestamps=True, initial_prompt=script[:800],
+                                   vad_filter=False, beam_size=5)
+        words = [(w.word.strip(), float(w.start), float(w.end)) for sg in segs for w in (sg.words or []) if w.word.strip()]
+    except Exception as e:
+        print(f"[film] 단어 시각 맞추기 실패(글자 수 비율로 대신): {str(e)[:200]}")
+        return None
+    out = []
+    for a, b in zip(starts, ends):
+        out.append([w for w in words if a - 0.08 <= (w[1] + w[2]) / 2 < b - 0.02])
+    print(f"[film] 단어 시각 맞춤: 인식 단어 {len(words)}개")
+    return out
 
 
 # ---------------------------------------------------------------- 3D

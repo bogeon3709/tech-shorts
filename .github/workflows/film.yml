@@ -51,7 +51,7 @@ jobs:
       - name: 설치
         run: |
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && break; sleep 15; done
-          pip install -q -r requirements.txt supertonic soundfile
+          pip install -q -r requirements.txt supertonic soundfile faster-whisper
       - name: 음성 만들기
         run: python -m pipeline.film voice "${{ inputs.ep }}"
       - name: 저장소에 저장
@@ -75,7 +75,7 @@ jobs:
       - name: 설치
         run: |
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 15; done
-          pip install -q -r requirements.txt bpy supertonic soundfile
+          pip install -q -r requirements.txt bpy supertonic soundfile faster-whisper
       - name: 음성이 없으면 만들기 + 3D 표시 점
         id: p
         run: |
