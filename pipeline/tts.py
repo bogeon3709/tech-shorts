@@ -29,7 +29,60 @@ SAY = {
 _KEYS = sorted(SAY, key=len, reverse=True)
 
 
+# 겹받침 발음 (다국어 음성이 '얇은' 같은 겹받침을 글자대로 읽어 어색함 → 소리 나는 대로 바꿔 읽힘)
+# 받침 번호: ㄳ3 ㄵ5 ㄶ6 ㄺ9 ㄻ10 ㄼ11 ㄽ12 ㄾ13 ㄿ14 ㅀ15 ㅄ18 / 초성 번호: ㄱ0 ㄴ2 ㄷ3 ㄹ5 ㅁ6 ㅂ7 ㅅ9 ㅆ10 ㅇ11 ㅈ12 ㅌ16 ㅍ17
+_LIAISON = {3: (1, 10), 5: (4, 12), 6: (0, 2), 9: (8, 0), 10: (8, 6), 11: (8, 7), 12: (8, 10),
+            13: (8, 16), 14: (8, 17), 15: (0, 5), 18: (17, 10)}      # 뒤가 모음: (남는 받침, 넘어가는 초성)
+_SIMPLE = {3: 1, 5: 4, 6: 4, 9: 1, 10: 16, 11: 8, 12: 8, 13: 8, 14: 17, 15: 8, 18: 17}  # 뒤가 자음·끝
+_TENSE = {0: 1, 3: 4, 7: 8, 9: 10, 12: 13}      # ㄱㄷㅂㅅㅈ → 된소리
+_ASPIR = {0: 15, 3: 16, 12: 14, 9: 10}          # ㄶ·ㅀ 뒤 ㄱㄷㅈ → 거센소리
+
+
+def _parts(ch):
+    n = ord(ch) - 0xAC00
+    return (n // 588, (n % 588) // 28, n % 28) if 0 <= n < 11172 else None
+
+
+def _join_syl(c, v, j):
+    return chr(0xAC00 + c * 588 + v * 28 + j)
+
+
+def fix_batchim(text):
+    """겹받침 글자를 소리 나는 대로: 얇은→얄븐, 넓다→널따, 없어→업써, 읽는→잉는, 많다→만타, 여덟→여덜"""
+    s = list(text)
+    for i, ch in enumerate(s):
+        p = _parts(ch)
+        if not p or p[2] not in _SIMPLE:
+            continue
+        c, v, j = p
+        nxt = _parts(s[i + 1]) if i + 1 < len(s) else None
+        if nxt and nxt[0] == 11:                       # 뒤가 모음 → 뒷소리가 넘어감
+            keep, cho = _LIAISON[j]
+            s[i] = _join_syl(c, v, keep)
+            s[i + 1] = _join_syl(cho, nxt[1], nxt[2])
+            continue
+        jj = _SIMPLE[j]
+        if j == 11 and c == 7 and v == 0:              # 밟 → 밥
+            jj = 17
+        if j == 9 and nxt and nxt[0] == 0:             # 읽고 → 일꼬
+            jj = 8
+        if nxt:
+            nc = nxt[0]
+            if j in (6, 15):
+                nc = _ASPIR.get(nc, nc)
+            else:
+                nc = _TENSE.get(nc, nc)
+                if jj == 1 and nc in (2, 6):           # 읽는 → 잉는
+                    jj = 21
+                if jj == 17 and nc in (2, 6):          # 없는 → 엄는
+                    jj = 16
+            s[i + 1] = _join_syl(nc, nxt[1], nxt[2])
+        s[i] = _join_syl(c, v, jj)
+    return "".join(s)
+
+
 def speakable(text):
+    text = fix_batchim(text)
     for k in _KEYS:
         text = text.replace(k, SAY[k])
     text = re.sub(r"(?<![\d.])-(\d)", r"마이너스 \1", text)   # -6.4% -> 마이너스 6.4%

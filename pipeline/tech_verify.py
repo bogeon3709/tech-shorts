@@ -163,7 +163,19 @@ def check(spec):
     yo_lines = [x for x in ends if x.endswith("요")]
     if ends and len(yo_lines) / len(ends) > 0.45:
         bad = " / ".join(yo_lines[:8])
-        e.append(f"SOFT '~요'로 끝나는 줄이 {len(yo_lines)}/{len(ends)}줄 → 이 중 절반 이상을 '~죠'·'~입니다'·'~습니다'·명사 끝·연결 어미(~는데, ~해서)로 바꾸기: {bad}")
+        e.append(f"SOFT '~요'로 끝나는 줄이 {len(yo_lines)}/{len(ends)}줄 → 이 중 절반 이상을 '~죠'·'~입니다'·'~습니다'·'~거든요'·명사 끝으로 바꾸기 (연결 어미로 문장을 늘이지 말 것): {bad}")
+    # 문장 리듬: 끝없이 이어지는 문장(~는데, ~는데, ~해서,) 막기
+    raw = [str(ln.get("tts", "")).strip() for s_ in sc for ln in (s_.get("lines") or [])]
+    cont = [x.endswith(",") or re.search(r"(는데|해서|하고|하며|면서|으면|니까)$", x) is not None for x in raw]
+    for k in range(1, len(cont)):
+        if cont[k] and cont[k - 1]:
+            e.append(f"SOFT 연결 줄이 연달아 나옴 → 둘째 줄에서 문장을 끝내기: '{raw[k - 1]}' / '{raw[k]}'")
+            break
+    if raw and sum(cont) / len(raw) > 0.5:
+        e.append(f"SOFT 문장이 안 끝나는 줄이 {sum(cont)}/{len(raw)}줄 → 절반 이상을 마침표로 끝나는 완결 문장으로")
+    nde = sum(x.count("는데") for x in raw)
+    if nde > 2:
+        e.append(f"SOFT '~는데'를 {nde}번 씀 (2번 이하로, 문장을 끝내거나 다른 어미로)")
     if sc and sc[0].get("lines"):
         first = sc[0]["lines"][0].get("tts", "")
         if any(first.startswith(b) or b in first[:12] for b in OPENING_BAN):

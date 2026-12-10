@@ -50,6 +50,19 @@ def already_uploaded(day, slot):
                for x in text.splitlines() if x.strip())
 
 
+def topic_ideas(slot):
+    """prompts/topic_ideas.md 에서 이 시간대 태그가 붙은 후보만 골라 프롬프트에 붙인다."""
+    p = ROOT / "prompts" / "topic_ideas.md"
+    if not p.exists():
+        return ""
+    rows = [x.split("]", 1)[1].strip() for x in p.read_text(encoding="utf-8").splitlines()
+            if x.startswith(f"[{slot}]")]
+    if not rows:
+        return ""
+    return ("\n## 주제 후보 (사용자가 좋다고 한 주제. 시간대 방향의 생활 원리 주제와 이 후보 중 더 끌리는 쪽을 고른다."
+            " 최근에 다룬 것과 겹치면 건너뛴다. 제목은 더 끌리게 다듬어도 된다)\n" + "\n".join(f"- {r}" for r in rows) + "\n")
+
+
 def write(day, slot, out, errors=None, spec=None, tag=""):
     (_, label, guide) = SLOTS[slot]
     tmpl = (ROOT / "prompts" / "tech_script.md").read_text(encoding="utf-8")
@@ -59,6 +72,8 @@ def write(day, slot, out, errors=None, spec=None, tag=""):
                + "\n\n## 이전 대본\n" + json.dumps(spec, ensure_ascii=False))
     prompt = tmpl.format(date=day.isoformat(), weekday=WEEK[day.weekday()], slot_label=label, slot_guide=guide,
                          previous=previous(day), fix=fix)
+    if not errors:
+        prompt += topic_ideas(slot)
     try:
         b = buzz.collect() if not errors else None
         if b:
