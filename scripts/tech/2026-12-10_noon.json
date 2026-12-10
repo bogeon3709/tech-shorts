@@ -1,0 +1,339 @@
+{
+ "title": "그래픽카드 메모리가 사실 두 종류라고?",
+ "topic": "그래픽카드 메모리 GDDR와 HBM의 구조·속도 차이, AI발 HBM 품절이 게임용 그래픽카드 가격에 주는 영향",
+ "format": "대결",
+ "sources": [
+  "https://www.spheron.network/blog/nvidia-rtx-5090-specs/",
+  "https://www.origin-ic.com/blog/hbm-memory-vs-gddr6-gpu-gaming-ai/48275",
+  "https://datawavelab.com/hbm-what-is-guide/",
+  "https://mlq.ai/academy/advanced-packaging-and-hbm-memory/hbm-vs-gddr-vs-lpddr-memory-for-ai/"
+ ],
+ "hashtags": [
+  "#테크",
+  "#그래픽카드",
+  "#GPU",
+  "#HBM",
+  "#GDDR",
+  "#반도체"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "boom",
+   "icon": "bolt",
+   "v": {
+    "object": "gpu",
+    "kicker": "그래픽카드 속",
+    "title": "메모리 대결",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "메모리가 *두 종류",
+     "tts": "그래픽카드 메모리는 사실 두 종류입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_gpu",
+   "pose": "point",
+   "note": "",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "mode": "explode",
+    "labels": [
+     "팬",
+     "방열판",
+     "GPU 칩",
+     "뒷판"
+    ]
+   },
+   "lines": [
+    {
+     "cap": "하나는 *GDDR",
+     "tts": "하나는 지디디알, 하나는 에이치비엠이죠."
+    }
+   ]
+  },
+  {
+   "type": "photo2",
+   "pose": "open",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "top": {
+     "prompt": "close-up of a graphics card circuit board with small square memory chips surrounding the GPU die",
+     "label": "GDDR"
+    },
+    "bottom": {
+     "prompt": "macro photo of stacked silicon memory dies mounted directly beside a GPU die on a silicon interposer",
+     "label": "HBM"
+    }
+   },
+   "lines": [
+    {
+     "cap": "생긴 것부터 *다름",
+     "tts": "생긴 것부터 완전히 다르죠."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "think",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "chip",
+    "label": "GDDR 배치"
+   },
+   "lines": [
+    {
+     "cap": "GDDR은 *옆에",
+     "tts": "지디디알은 칩 옆 기판에 나란히 앉습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_board",
+   "pose": "point",
+   "note": "",
+   "sfx": "tap",
+   "icon": "",
+   "v": {
+    "labels": [
+     "GPU",
+     "GDDR",
+     "GDDR"
+    ],
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "1라운드, *구조",
+     "tts": "일 라운드는 구조 대결, 신호가 멀리 돌아갑니다."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "wow",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "chip",
+    "label": "HBM 적층",
+    "lit": 2
+   },
+   "lines": [
+    {
+     "cap": "HBM은 *쌓아서",
+     "tts": "에이치비엠은 칩 위에 층층이 쌓거든요."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "wow",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "extreme macro photo of silicon dies stacked vertically connected by thousands of tiny copper micro bumps",
+    "label": "적층 구조"
+   },
+   "lines": [
+    {
+     "cap": "거리가 가까워 *승리",
+     "tts": "거리가 훨씬 가까워서 일 라운드는 에이치비엠 승리입니다."
+    }
+   ]
+  },
+  {
+   "type": "m_graph",
+   "pose": "think",
+   "note": "그래픽카드별 대역폭, 제조사 발표 기준",
+   "sfx": "boom",
+   "icon": "clock",
+   "v": {
+    "points": [
+     672,
+     1008,
+     1792,
+     3350
+    ]
+   },
+   "lines": [
+    {
+     "cap": "2라운드, *속도",
+     "tts": "근데 진짜 차이는 속도에서 납니다."
+    }
+   ]
+  },
+  {
+   "type": "x_gpu",
+   "pose": "wow",
+   "note": "제조사 발표 기준",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "spin",
+    "label": "RTX 5090"
+   },
+   "lines": [
+    {
+     "cap": "GDDR7 *1.8TB/s",
+     "tts": "알티엑스 오천구십은 일 초에 일 점 팔 테라바이트입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_server",
+   "pose": "wow",
+   "note": "엔비디아 발표 기준",
+   "sfx": "boom",
+   "icon": "bolt",
+   "v": {
+    "label": "H100"
+   },
+   "lines": [
+    {
+     "cap": "H100 *3.3TB/s",
+     "tts": "에이치백은 일 초에 삼 점 삼 테라바이트죠."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "point",
+   "note": "메모리 스택 기준",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "from": "chip",
+    "to": "chip",
+    "fromLabel": "폭 32비트",
+    "toLabel": "폭 1024비트",
+    "color": "blue"
+   },
+   "lines": [
+    {
+     "cap": "통로 *폭이 다름",
+     "tts": "통로 폭 자체가 서른두 배나 넓거든요."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "tap",
+   "icon": "",
+   "v": {
+    "query": "gamer hands on keyboard and mouse playing video game at night",
+    "label": "게임할 때"
+   },
+   "lines": [
+    {
+     "cap": "게임엔 *GDDR",
+     "tts": "그래서 게임용 그래픽카드엔 지디디알을 씁니다."
+    }
+   ]
+  },
+  {
+   "type": "x_server",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "label": "HBM 서버"
+   },
+   "lines": [
+    {
+     "cap": "AI엔 *HBM",
+     "tts": "에이아이 서버엔 비싸도 에이치비엠을 넣습니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "rows of advanced memory chips being manufactured in a semiconductor clean room",
+    "label": "품절 사태"
+   },
+   "lines": [
+    {
+     "cap": "요즘 *HBM 품절",
+     "tts": "요즘 에이치비엠이 모자라서 난리입니다."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "wow",
+   "note": "",
+   "sfx": "boom",
+   "icon": "x",
+   "v": {
+    "from": "chip",
+    "to": "gpu",
+    "fromLabel": "HBM 부족",
+    "toLabel": "게임카드값",
+    "color": "red"
+   },
+   "lines": [
+    {
+     "cap": "여파가 *게임카드까지",
+     "tts": "그 여파가 게임용 그래픽카드 가격까지 밀어 올리죠."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "open",
+   "note": "",
+   "sfx": "shutter",
+   "icon": "",
+   "v": {
+    "prompt": "hands holding and inspecting a graphics card close up in a home desk setup"
+   },
+   "lines": [
+    {
+     "cap": "결국 *역할이 다름",
+     "tts": "결국 둘 다 필요해서 역할이 나뉜 겁니다."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "boom",
+   "icon": "check",
+   "v": {
+    "object": "gpu",
+    "kicker": "",
+    "title": "역할이 다르다",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "정리하면,",
+     "tts": "정리하면, 게임엔 지디디알, 에이아이엔 에이치비엠입니다."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
+}
