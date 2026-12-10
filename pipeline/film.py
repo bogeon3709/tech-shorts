@@ -267,7 +267,7 @@ def final(ep, frames, upload=False):
     counts = {p.name: len(list(p.glob("*.*"))) for p in Path(frames or "/nonexistent").glob("*") if p.is_dir()}
     anc = json.loads((d / "voice" / "anchors.json").read_text()) if (d / "voice" / "anchors.json").exists() else {}
     props = {"timing": tm, "shots": {s["id"]: {"n": counts.get(s["id"], 0), "png": bool(s.get("transparent"))} for s in shots(ep)},
-             "anchors": anc, "audio": "film/audio.wav", "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
+             "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
     pj = work / "props.json"
     pj.write_text(json.dumps(props, ensure_ascii=False))
     comp = "Film-" + ep.replace("_", "-")
