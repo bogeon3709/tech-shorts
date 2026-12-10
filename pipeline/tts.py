@@ -68,7 +68,9 @@ def fix_batchim(text):
             jj = 8
         if nxt:
             nc = nxt[0]
-            if j in (6, 15):
+            if jj == 8 and nc == 2:                    # 닳는→달른, 넓네→널레 (ㄹ 뒤 ㄴ은 ㄹ로)
+                nc = 5
+            elif j in (6, 15):
                 nc = _ASPIR.get(nc, nc)
             else:
                 nc = _TENSE.get(nc, nc)

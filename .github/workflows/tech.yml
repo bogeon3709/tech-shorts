@@ -203,6 +203,19 @@ jobs:
         run: |
           git config user.name "tech-bot"
           git config user.email "tech-bot@users.noreply.github.com"
+          # 최신 main 으로 바꾸면 방금 추가한 업로드 기록 줄이 지워지므로, 먼저 빼 두었다가 다시 붙인다
+          cp history/tech_uploads.jsonl /tmp/hist_run.jsonl 2>/dev/null || : > /tmp/hist_run.jsonl
           git checkout -qf main
+          git pull -q --rebase || true
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("history/tech_uploads.jsonl"); p.parent.mkdir(exist_ok=True)
+          have = set(x.strip() for x in p.read_text(encoding="utf-8").splitlines()) if p.exists() else set()
+          new = [x for x in Path("/tmp/hist_run.jsonl").read_text(encoding="utf-8").splitlines() if x.strip() and x.strip() not in have]
+          if new:
+              with open(p, "a", encoding="utf-8") as f:
+                  f.write("".join(x.strip() + "\n" for x in new))
+              print(f"[기록] {len(new)}줄 추가")
+          PY
           git add history scripts 2>/dev/null || true
           git diff --cached --quiet || { git commit -q -m "기록: ${{ inputs.slot }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done; }
