@@ -161,7 +161,7 @@ def sheet(cands, path):
 
 
 # ---------------------------------------------------------------- 한 장면의 후보 모으기
-def gather(sc, i, d, avoid, query=None, prompt=None, fake=False):
+def gather(sc, i, d, avoid, query=None, prompt=None, fake=False, ai=True):
     v = sc.get("v") or {}
     t = sc["type"]
     q = query or v.get("query") or v.get("search") or ""
@@ -178,7 +178,8 @@ def gather(sc, i, d, avoid, query=None, prompt=None, fake=False):
         ext = ".mp4" if c["kind"] == "video" else ".jpg"
         if _download(c, Path(d) / f"cand_s{i}_{len(got)}{'_' + str(abs(hash(q)) % 999)}{ext}"):
             got.append(c)
-    if not fake:
+    # AI 그림은 무료 한도(하루 1만 뉴런, 4편이 나눠 씀)가 있어: 실제 사진이 2장 미만이거나 2차(사진이 안 맞았을 때)에만 그린다
+    if not fake and (ai or len(got) < 2):
         from . import images
         img = images.generate(ai_prompt, style_idx=i)
         if img is not None:
@@ -196,7 +197,8 @@ Read 도구로 각 장면의 후보 그림 파일을 직접 열어 보고, 그 �
 1. 대사가 말하는 바로 그 물건·상황이 보여야 한다. 이어폰 속을 말하는데 휴대폰이 보이면 탈락. 비슷한 다른 물건도 탈락.
 2. 실제 사진(영상·사진)이 AI 그림보다 낫다. 단 내용이 맞을 때만. AI 그림이 더 정확하면 AI.
 3. 탈락: 브랜드 로고·제품 이름 글씨가 또렷이 보임, 사람 얼굴이 크게 나옴, 화질이 나쁨, 이상하게 일그러진 AI 그림, 글자가 많은 그림.
-4. 맞는 게 하나도 없으면 고르지 말고(pick: null) 더 잘 찾을 **영어 검색어**(2~4단어, 구체적인 물건 이름)와 **AI 그림 설명**(영어, 구체적으로)을 새로 준다.
+4. "그나마 가깝다", "비슷한 분위기" 수준이면 고르지 않는다. 시청자가 보고 바로 "아 그거" 할 만큼 맞을 때만 고른다.
+5. 맞는 게 하나도 없으면 고르지 말고(pick: null) 더 잘 찾을 **영어 검색어**(2~4단어, 구체적인 물건 이름)와 **AI 그림 설명**(영어, 구체적으로)을 새로 준다.
 
 장면 목록:
 {items}
@@ -254,7 +256,7 @@ def choose(spec, d, fallback, fake=False):
         for i in todo:
             sc = spec["scenes"][i]
             h = hints.get(i, {})
-            cands = gather(sc, i, d, avoid, h.get("query"), h.get("prompt"), fake)
+            cands = gather(sc, i, d, avoid, h.get("query"), h.get("prompt"), fake, ai=rnd > 1)
             if cands:
                 jobs.append({"i": i, "sc": sc, "cands": cands, "sheet": sheet(cands, d / f"sheet_s{i}_{rnd}.jpg")})
         if not jobs:
