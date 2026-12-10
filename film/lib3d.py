@@ -422,7 +422,7 @@ def earbud_materials():
     M["ceramic"] = principled("ceramic", (0.62, 0.52, 0.38), rough=0.5)
     M["flex"] = principled("flex", (0.95, 0.5, 0.08), rough=0.3, transm=0.25, sss=0.2, sss_radius=(1, 0.5, 0.2), coat=0.4)
     M["diaphragm"] = add_bump(principled("diaph", (0.55, 0.57, 0.6), rough=0.25, metal=0.6, coat=0.5), "noise", 50, 0.08, 0.004)
-    M["magnet"] = principled("magnet", (0.32, 0.33, 0.36), rough=0.35, metal=1.0)
+    M["magnet"] = principled("magnet", (0.62, 0.63, 0.66), rough=0.3, metal=1.0)
     M["black"] = principled("blk", (0.01, 0.01, 0.012), rough=0.4)
     return M
 
@@ -614,3 +614,306 @@ PART_LIST = [  # (이름, 만드는 함수) 위(귀 쪽)에서 아래(바깥)로
     ("tip", part_tip), ("filter", part_filter), ("imic", part_inner_mic), ("driver", part_driver),
     ("board", part_board), ("battery", part_battery), ("omic", part_outer_mic),
 ]
+
+
+# ================================================================ 스마트폰 카메라 모듈 (OIS 편). 1 단위 = 1 mm, 광축 = +Z
+def cam_materials():
+    M = earbud_materials()
+    M["lens_glass"] = principled("lensg", (0.98, 0.99, 1.0), rough=0.0, transm=1.0, ior=1.6, spec=0.6)
+    b = _bsdf(M["lens_glass"])
+    b.inputs["Thin Film Thickness"].default_value = 420.0   # 반사 방지 코팅: 보랏빛·초록빛 반사
+    b.inputs["Thin Film IOR"].default_value = 1.38
+    M["lens_inner"] = principled("lensin", (0.9, 0.95, 1.0), rough=0.02, transm=1.0, ior=1.52)
+    _bsdf(M["lens_inner"]).inputs["Thin Film Thickness"].default_value = 300.0
+    M["barrel"] = add_bump(principled("barrel", (0.018, 0.018, 0.02), rough=0.55, spec=0.35), "noise", 140, 0.06, 0.003)
+    M["holder"] = add_bump(principled("holder", (0.04, 0.04, 0.045), rough=0.6), "noise", 90, 0.04, 0.003)
+    M["ir"] = principled("ir", (0.55, 0.75, 1.0), rough=0.02, transm=0.92, ior=1.5)
+    _bsdf(M["ir"]).inputs["Thin Film Thickness"].default_value = 650.0
+    M["die"] = principled("die", (0.05, 0.05, 0.07), rough=0.12, metal=0.8)
+    _bsdf(M["die"]).inputs["Thin Film Thickness"].default_value = 520.0   # 센서 화소면 무지갯빛
+    _bsdf(M["die"]).inputs["Thin Film IOR"].default_value = 1.9
+    M["die_edge"] = principled("diee", (0.3, 0.32, 0.35), rough=0.35, metal=0.7)
+    M["can"] = add_bump(principled("can", (0.78, 0.78, 0.8), rough=0.28, metal=1.0), "lines", 260, 0.06, 0.002)
+    M["ceramic_dark"] = principled("cerd", (0.09, 0.08, 0.075), rough=0.6)
+    M["coil"] = add_bump(principled("coil", (0.95, 0.5, 0.3), rough=0.22, metal=1.0), "lines", 900, 0.25, 0.003)
+    M["fr4"] = add_bump(principled("fr4", (0.03, 0.06, 0.05), rough=0.35, coat=0.6, coat_rough=0.1), "noise", 300, 0.02, 0.001)
+    M["phone_glass"] = add_bump(principled("pglass", (0.035, 0.045, 0.06), rough=0.42, coat=1.0, coat_rough=0.18, spec=0.5), "noise", 30, 0.02, 0.002)
+    M["phone_frame"] = add_bump(principled("pframe", (0.55, 0.56, 0.6), rough=0.22, metal=1.0), "lines", 120, 0.04, 0.002)
+    M["bump_glass"] = principled("bglass", (0.02, 0.02, 0.025), rough=0.05, coat=1.0, coat_rough=0.01)
+    M["ring"] = principled("ring", (0.62, 0.63, 0.67), rough=0.15, metal=1.0)
+    M["flash"] = principled("flash", (1.0, 0.95, 0.8), rough=0.3, transm=0.4, sss=0.4, sss_radius=(1, 0.9, 0.6))
+    M["glow_blue"] = glow("gblue", (0.3, 0.55, 1.0), 6.0)
+    M["ceramic"] = add_bump(principled("ceramic2", (0.13, 0.095, 0.06), rough=0.5), "noise", 400, 0.05, 0.002)
+    return M
+
+
+def _ring_plate(name, outer, inner, th, z, mat, parent, square=True, verts=64):
+    """가운데 둥근 구멍이 뚫린 판 (렌즈 홀더 윗면·차폐 캔 윗면)."""
+    if square:
+        p = box(outer, outer, th, loc=(0, 0, z), mat=mat, parent=None, bevel=min(0.25, th * 0.4), name=name)
+    else:
+        p = cyl(outer / 2, th, loc=(0, 0, z), mat=mat, parent=None, name=name, verts=verts)
+    hole = cyl(inner, th * 4, loc=(0, 0, z), name=name + "_hole", verts=verts)
+    md = p.modifiers.new("hole", "BOOLEAN")
+    md.operation = "DIFFERENCE"
+    md.object = hole
+    md.solver = "EXACT"
+    if p.modifiers.get("bv"):  # 구멍 뚫은 뒤 모서리 다듬기
+        p.modifiers.move(p.modifiers.find("bv"), len(p.modifiers) - 1)
+    hole.hide_render = hole.hide_viewport = True
+    p.parent = parent
+    hole.parent = p
+    hole.location = (0, 0, 0)
+    return p
+
+
+def cam_lens(M, parent):
+    """렌즈 통: 검은 통 + 맨 앞 유리(코팅) + 안쪽 여러 장의 렌즈 (위에서 보면 겹겹이 보임)."""
+    r = empty("p_lens", parent=parent)
+    lathe([(2.5, 0.0), (2.5, 2.6), (2.35, 2.75), (2.0, 3.0), (1.75, 3.05), (1.72, 2.9)], "barrel", M["barrel"], r, thickness=0.25)
+    for k in range(5):  # 통 둘레 홈
+        torus(2.52, 0.04, loc=(0, 0, 0.4 + k * 0.42), mat=M["barrel"], parent=r, name=f"groove{k}")
+    # 맨 앞 렌즈 (볼록)
+    lathe([(0.0, 2.98), (0.6, 2.95), (1.15, 2.86), (1.6, 2.72), (1.7, 2.6), (1.7, 2.45), (0.0, 2.55)], "front", M["lens_glass"], r, steps=96)
+    # 안쪽 렌즈들 + 검은 간격 고리
+    for k, (z, rr) in enumerate(((2.0, 1.85), (1.45, 2.0), (0.9, 2.15), (0.4, 2.25))):
+        lathe([(0.0, z + 0.14), (rr * 0.6, z + 0.1), (rr, z), (rr, z - 0.1), (0.0, z - 0.04)], f"el{k}", M["lens_inner"], r, steps=64)
+        torus(rr + 0.05, 0.06, loc=(0, 0, z - 0.05), mat=M["black"], parent=r, name=f"spacer{k}")
+    return r
+
+
+def cam_carrier(M, parent):
+    """렌즈 받침(캐리어) + 옆면 자석 4개. 렌즈 통이 이 안에 꽂힘."""
+    r = empty("p_carrier", parent=parent)
+    _ring_plate("carrier", 7.0, 2.6, 1.6, 0.0, M["holder"], r)
+    for k in range(4):
+        a = k * math.pi / 2
+        mg = box(4.4, 0.75, 1.3, loc=(math.cos(a) * 3.85, math.sin(a) * 3.85, 0.0), rot=(0, 0, a + math.pi / 2), mat=M["magnet"], parent=r, bevel=0.06, name=f"magnet{k}")
+        # 자석 극 표시: 반쪽만 살짝 다른 색 (N/S)
+        box(2.15, 0.02, 1.25, loc=(math.cos(a) * 4.24 - math.sin(a) * 1.08, math.sin(a) * 4.24 + math.cos(a) * 1.08, 0.0),
+            rot=(0, 0, a + math.pi / 2), mat=M["darkmetal"], parent=r, name=f"pole{k}")
+    # 모서리 스프링 선 (렌즈를 매다는 가는 선)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        curve_tube([(math.cos(a) * 4.3, math.sin(a) * 4.3, 0.75), (math.cos(a) * 4.6, math.sin(a) * 4.6, -0.5), (math.cos(a) * 4.7, math.sin(a) * 4.7, -1.8)],
+                   radius=0.035, name=f"wire{k}", mat=M["chrome"], parent=r)
+    return r
+
+
+def cam_coils(M, parent):
+    """코일 판: 초록 기판 사각 틀 + 구리 코일 4개 + 코일 안 홀 센서 2개."""
+    r = empty("p_coils", parent=parent)
+    _ring_plate("coilboard", 10.0, 3.0, 0.35, 0.0, M["fr4"], r)
+    for k in range(4):
+        a = k * math.pi / 2
+        c = empty(f"coil{k}", loc=(math.cos(a) * 3.85, math.sin(a) * 3.85, 0.28), parent=r)
+        c.rotation_euler = (0, 0, a + math.pi / 2)
+        for j in range(8):  # 납작한 경주로 모양으로 감긴 구리선 (두 겹)
+            for lay in (0, 1):
+                t_ = torus(1.0, 0.075, mat=M["coil"], parent=c, name=f"coil{k}_{j}_{lay}", seg=72)
+                t_.scale = (2.05 - j * 0.12, 0.95 - j * 0.085, 1.0)
+                t_.location.z = lay * 0.14
+            t_.location.z = 0.0
+        # 아래 금색 패드
+        box(0.5, 0.3, 0.02, loc=(math.cos(a) * 4.7, math.sin(a) * 4.7, 0.19), rot=(0, 0, a), mat=M["gold"], parent=r, name=f"cpad{k}")
+    hall = []
+    for k in (0, 1):  # 코일 가운데 작은 검은 칩 = 홀 센서 (X, Y)
+        a = k * math.pi / 2
+        h = box(0.7, 0.55, 0.35, loc=(math.cos(a) * 3.85, math.sin(a) * 3.85, 0.4), rot=(0, 0, a), mat=M["chip"], parent=r, bevel=0.03, name=f"hall{k}")
+        hall.append(h)
+    return r
+
+
+def cam_filter(M, parent):
+    r = empty("p_filter", parent=parent)
+    box(6.4, 5.4, 0.25, mat=M["ir"], parent=r, bevel=0.04, name="irglass")
+    _f = box(7.4, 6.4, 0.3, loc=(0, 0, -0.05), mat=M["holder"], parent=r, bevel=0.05, name="irframe")
+    hole = box(6.0, 5.0, 2.0, name="irframe_hole")
+    md = _f.modifiers.new("h", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = hole; md.solver = "EXACT"
+    hole.hide_render = hole.hide_viewport = True
+    return r
+
+
+def cam_sensor(M, parent):
+    """이미지 센서: 세라믹 받침 + 무지갯빛 화소면 + 금선 연결 + 기판."""
+    r = empty("p_sensor", parent=parent)
+    box(8.4, 7.4, 0.5, loc=(0, 0, -0.25), mat=M["ceramic_dark"], parent=r, bevel=0.06, name="pkg")
+    box(6.2, 4.8, 0.12, loc=(0, 0, 0.06), mat=M["die_edge"], parent=r, bevel=0.02, name="die_base")
+    box(5.4, 4.0, 0.02, loc=(0, 0, 0.13), mat=M["die"], parent=r, name="die")
+    for side in (-1, 1):  # 금선 (양쪽)
+        for k in range(18):
+            y = -2.2 + k * 4.4 / 17
+            x0 = side * 3.0
+            curve_tube([(x0, y, 0.12), (x0 + side * 0.35, y, 0.45), (x0 + side * 0.75, y, 0.02)], radius=0.018, name=f"bond{side}{k}", mat=M["gold"], parent=r)
+            box(0.18, 0.12, 0.02, loc=(x0 + side * 0.78, y, 0.01), mat=M["gold"], parent=r, name=f"bpad{side}{k}")
+    return r
+
+
+def cam_board(M, parent):
+    """맨 아래 기판 + 연성 기판 꼬리 + 커넥터."""
+    r = empty("p_board", parent=parent)
+    box(10.6, 10.6, 0.6, mat=M["fr4"], parent=r, bevel=0.08, name="mb")
+    rnd = random.Random(7)
+    for k in range(14):
+        x, y = rnd.uniform(-4.7, 4.7), rnd.choice((-1, 1)) * rnd.uniform(4.45, 4.8)
+        if rnd.random() < 0.5:
+            x, y = y, x
+        box(0.4, 0.2, 0.2, loc=(x, y, 0.4), rot=(0, 0, rnd.choice((0, math.pi / 2))), mat=M["ceramic"], parent=r, name=f"mcmp{k}")
+    curve_tube([(0, 5.2, 0.0), (0, 8, -0.4), (0, 11.5, -1.2), (0, 14, -1.4)], name="cam_flex", mat=M["flex"], parent=r, flat=(4.2, 0.12))
+    box(4.6, 2.2, 0.7, loc=(0, 14.6, -1.2), mat=M["darkmetal"], parent=r, bevel=0.08, name="conn")
+    return r
+
+
+def cam_can(M, parent):
+    """금속 차폐 덮개 (윗면에 렌즈 구멍)."""
+    r = empty("p_can", parent=parent)
+    _ring_plate("can_top", 10.4, 2.85, 0.25, 2.8, M["can"], r)
+    for k in range(4):
+        a = k * math.pi / 2
+        box(10.4, 0.2, 5.6, loc=(math.cos(a) * 5.1, math.sin(a) * 5.1, 0.12), rot=(0, 0, a + math.pi / 2), mat=M["can"], parent=r, bevel=0.06, name=f"canw{k}")
+    return r
+
+
+CAM_PARTS = [  # 위(빛 들어오는 쪽) → 아래
+    ("can", cam_can), ("lens", cam_lens), ("carrier", cam_carrier), ("coils", cam_coils),
+    ("filter", cam_filter), ("sensor", cam_sensor), ("board", cam_board),
+]
+CAM_Z = {"can": 3.3, "lens": 3.1, "carrier": 4.3, "coils": 2.75, "filter": 1.85, "sensor": 1.05, "board": 0.3}  # 조립 상태 높이
+
+
+def make_cam_module(M, parent=None, skip=()):
+    """조립된 카메라 모듈. 반환 {이름: holder}"""
+    hs = {}
+    for nm, fn in CAM_PARTS:
+        if nm in skip:
+            continue
+        h = empty("cm_" + nm, loc=(0, 0, CAM_Z[nm]), parent=parent)
+        fn(M, h)
+        hs[nm] = h
+    return hs
+
+
+def rrect(w, h, r, th, loc=(0, 0, 0), mat=None, parent=None, name="rrect", edge=0.0, seg=12):
+    """둥근 모서리 직사각형 판 (폰 몸체·카메라 섬). edge = 위아래 모서리 둥글기."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    pts = []
+    for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for k in range(seg + 1):
+            a = math.radians(a0 + 90 * k / seg)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    bot = [bm.verts.new((x, y, -th / 2)) for x, y in pts]
+    top = [bm.verts.new((x, y, th / 2)) for x, y in pts]
+    bm.faces.new(bot[::-1])
+    bm.faces.new(top)
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((bot[i], bot[j], top[j], top[i]))
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    if edge:
+        bv = ob.modifiers.new("bv", "BEVEL")
+        bv.width = edge
+        bv.segments = 5
+        bv.limit_method = "ANGLE"
+        bv.angle_limit = math.radians(60)
+    ob.modifiers.new("wn", "WEIGHTED_NORMAL")
+    ob = link(ob, parent, mat)
+    return ob
+
+
+# ---------------------------------------------------------------- 일반적인 스마트폰 (특정 제품 아님). 1 단위 = 1 cm
+def make_phone(M, parent=None):
+    r = empty("phone", parent=parent)
+    W_, H_, T_ = 7.4, 15.4, 0.78
+    rrect(W_, H_, 0.95, T_, mat=M["phone_frame"], parent=r, name="ph_frame", edge=0.2)
+    rrect(W_ - 0.1, H_ - 0.1, 0.9, 0.03, loc=(0, 0, -T_ / 2 - 0.006), mat=M["phone_glass"], parent=r, name="ph_back", edge=0.012)
+    rrect(W_ - 0.1, H_ - 0.1, 0.9, 0.03, loc=(0, 0, T_ / 2 + 0.006), mat=M["bump_glass"], parent=r, name="ph_front", edge=0.012)
+    # 뒷면 카메라 섬 (뒷면 = -Z)
+    bx, by = -1.75, 5.25
+    rrect(3.3, 3.3, 0.8, 0.16, loc=(bx, by, -T_ / 2 - 0.08), mat=M["phone_glass"], parent=r, name="ph_bump", edge=0.06)
+    for k, (dx, dy) in enumerate(((-0.72, 0.72), (-0.72, -0.72), (0.75, 0.0))):
+        cx, cy = bx + dx, by + dy
+        z = -T_ / 2 - 0.16
+        cyl(0.62, 0.14, loc=(cx, cy, z - 0.05), mat=M["ring"], parent=r, bevel=0.03, name=f"ph_ring{k}")
+        cyl(0.52, 0.02, loc=(cx, cy, z - 0.12), mat=M["bump_glass"], parent=r, name=f"ph_glass{k}")
+        lens = sphere(0.36, loc=(cx, cy, z - 0.07), scale=(1, 1, 0.35), mat=M["lens_glass"], parent=r, name=f"ph_lens{k}")
+        cyl(0.4, 0.02, loc=(cx, cy, z - 0.06), mat=M["black"], parent=r, name=f"ph_dark{k}")
+        torus(0.3, 0.025, loc=(cx, cy, z - 0.1), mat=M["darkmetal"], parent=r, name=f"ph_in{k}")
+    cyl(0.17, 0.04, loc=(bx + 0.75, by + 1.05, -T_ / 2 - 0.17), mat=M["flash"], parent=r, name="ph_flash")
+    # 옆 버튼
+    for k, (yy, ll) in enumerate(((3.0, 1.6), (1.0, 1.0))):
+        box(0.08, ll, 0.32, loc=(W_ / 2 + 0.03, yy, 0), mat=M["phone_frame"], parent=r, bevel=0.03, name=f"ph_btn{k}")
+    r["cam"] = (bx + 0.75 - 0.0, by, -T_ / 2 - 0.2)
+    return r
+
+
+def glow_add(name, color, strength=2.0):
+    """반투명하게 더해지는 빛 (빛줄기·광선): 뒤가 비쳐 보임."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs[0].default_value = (*color, 1)
+    e.inputs[1].default_value = strength
+    ad = nt.nodes.new("ShaderNodeAddShader")
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(tr.outputs[0], ad.inputs[0])
+    nt.links.new(e.outputs[0], ad.inputs[1])
+    nt.links.new(ad.outputs[0], o.inputs[0])
+    try:
+        m.blend_method = "BLEND"
+    except Exception:
+        pass
+    return m
+
+
+def make_mainboard(M, parent=None, seed=11):
+    """폰 주기판 조각 (초접사용): 검은 기판 + 가운데 자이로 칩 + 주변 부품. 반환 (root, 자이로 칩)"""
+    r = empty("mainboard", parent=parent)
+    rnd = random.Random(seed)
+    box(16, 12, 0.5, loc=(0, 0, -0.25), mat=M["pcb"], parent=r, bevel=0.05, name="mbd")
+    # 자이로 칩 (LGA 패키지 3 x 2.5 x 0.9 mm): 몸통 + 윗면 + 1번 핀 점
+    g = box(3.0, 2.5, 0.8, loc=(0, 0, 0.42), mat=M["chip"], parent=r, bevel=0.06, name="gyro")
+    box(2.9, 2.4, 0.01, loc=(0, 0, 0.825), mat=M["chip_top"], parent=r, name="gyro_top")
+    cyl(0.12, 0.012, loc=(-1.15, -0.9, 0.83), mat=M["darkmetal"], parent=r, name="gyro_dot", verts=24)
+    for k in range(7):  # 아래 금색 패드가 살짝 보임
+        for sgn in (-1, 1):
+            box(0.22, 0.32, 0.03, loc=(-1.2 + k * 0.4, sgn * 1.3, 0.02), mat=M["gold"], parent=r, name=f"gp{k}{sgn}")
+    # 주변 부품: 다른 칩·저항·축전기·차폐 캔 조각
+    box(4.2, 3.6, 0.9, loc=(-5.6, 2.8, 0.45), mat=M["can"], parent=r, bevel=0.08, name="shield")
+    box(2.4, 2.4, 0.6, loc=(5.0, -2.6, 0.3), mat=M["chip"], parent=r, bevel=0.05, name="ic2")
+    box(1.6, 1.2, 0.5, loc=(4.6, 3.0, 0.25), mat=M["chip"], parent=r, bevel=0.05, name="ic3")
+    for k in range(70):
+        while True:
+            x, y = rnd.uniform(-7.5, 7.5), rnd.uniform(-5.6, 5.6)
+            if abs(x) > 2.2 or abs(y) > 1.9:
+                if not (-7.8 < x < -3.4 and 0.9 < y < 4.7) and not (3.6 < x < 6.3 and -3.9 < y < -1.3):
+                    break
+        rot = rnd.choice((0, math.pi / 2))
+        L_, W_ = rnd.choice(((0.6, 0.3), (0.4, 0.2), (1.0, 0.5)))
+        body = M["ceramic"] if rnd.random() < 0.6 else M["chip"]
+        box(L_ * 0.6, W_, W_, loc=(x, y, W_ / 2), rot=(0, 0, rot), mat=body, parent=r, name=f"mc{k}")
+        for s_ in (-1, 1):
+            dx, dy = (s_ * L_ * 0.4, 0) if rot == 0 else (0, s_ * L_ * 0.4)
+            box(L_ * 0.2, W_ * 1.02, W_ * 1.02, loc=(x + dx, y + dy, W_ / 2), rot=(0, 0, rot), mat=M["chrome"], parent=r, name=f"mce{k}{s_}")
+    trace = principled("trace", (0.03, 0.034, 0.04), rough=0.25, coat=0.6, coat_rough=0.1)
+    for k in range(46):  # 기판 위 배선 (살짝 솟은 선)
+        x, y = rnd.uniform(-7.5, 7.5), rnd.uniform(-5.6, 5.6)
+        if abs(x) < 2.3 and abs(y) < 2.0:
+            continue
+        horiz = rnd.random() < 0.5
+        ln = rnd.uniform(1.0, 4.0)
+        box(ln if horiz else 0.09, 0.09 if horiz else ln, 0.012, loc=(x, y, 0.006), mat=trace, parent=r, name=f"tr{k}")
+    for k in range(26):  # 금색 비아·시험점
+        x, y = rnd.uniform(-7.5, 7.5), rnd.uniform(-5.6, 5.6)
+        if abs(x) > 2 or abs(y) > 1.8:
+            cyl(0.12, 0.01, loc=(x, y, 0.005), mat=M["gold"], parent=r, name=f"via{k}", verts=16)
+    return r, g

@@ -1,0 +1,6 @@
+[
+ {"id": "phone", "script": "shot_phone.py", "frames": 360, "transparent": true, "samples": 96, "cost": 1.0},
+ {"id": "explode", "script": "shot_explode.py", "frames": 440, "transparent": true, "samples": 80, "cost": 1.15},
+ {"id": "shift", "script": "shot_shift.py", "frames": 270, "transparent": true, "samples": 96, "cost": 1.3},
+ {"id": "gyro", "script": "shot_gyro.py", "frames": 150, "transparent": false, "samples": 128, "cost": 2.9}
+]

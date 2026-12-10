@@ -61,18 +61,31 @@ export const Grain: React.FC<{ o?: number }> = ({ o = 0.05 }) => {
 
 // ---------------------------------------------------------------- 위쪽 자막: 짧은 구절씩, 지난 단어 회색, 지금 단어 흰색, 핵심어는 선택 상자
 type Phrase = { words: Word[]; t0: number; t1: number };
-export const phrases = (tm: Timing, maxChars = 11, maxWords = 3): Phrase[] => {
+const plen = (ws: Word[]) => ws.reduce((s, x) => s + x.text.length + 1, 0) - 1;
+// 줄마다 2~3단어 묶음으로 나눔. 한 단어만 남는 묶음은 옆 묶음에 붙여서 "한 단어만 뜨는 순간"이 없게 한다.
+export const phrases = (tm: Timing, maxChars = 13, maxWords = 3): Phrase[] => {
   const out: Phrase[] = [];
   for (const ln of tm.lines) {
+    const groups: Word[][] = [];
     let cur: Word[] = [];
-    const push = () => { if (cur.length) out.push({ words: cur, t0: cur[0].t0, t1: 0 }); cur = []; };
+    const push = () => { if (cur.length) groups.push(cur); cur = []; };
     for (const w of ln.words) {
-      const len = cur.reduce((s, x) => s + x.text.length + 1, 0) + w.text.length;
+      const len = plen(cur) + 1 + w.text.length;
       if (cur.length && (len > maxChars || cur.length >= maxWords)) push();
       cur.push(w);
-      if (/[,.?!]$/.test(w.text)) push();
+      if (/[,.?!]$/.test(w.text) && cur.length >= 2) push();
     }
     push();
+    for (let i = 0; i < groups.length; i++) {
+      if (groups[i].length !== 1 || groups.length === 1) continue;
+      const prev = groups[i - 1], next = groups[i + 1];
+      const canNext = next && plen(groups[i]) + 1 + plen(next) <= maxChars + 6;
+      const canPrev = prev && plen(prev) + 1 + plen(groups[i]) <= maxChars + 6;
+      if (canNext && (!canPrev || /[,.?!]$/.test(prev?.[prev.length - 1]?.text || ""))) { groups[i + 1] = [...groups[i], ...next]; groups.splice(i, 1); i--; }
+      else if (canPrev) { prev.push(...groups[i]); groups.splice(i, 1); i--; }
+      else if (next) { groups[i + 1] = [...groups[i], ...next]; groups.splice(i, 1); i--; }
+    }
+    for (const g of groups) out.push({ words: g, t0: g[0].t0, t1: 0 });
   }
   for (let i = 0; i < out.length; i++) out[i].t1 = i + 1 < out.length ? out[i + 1].t0 : out[i].words[out[i].words.length - 1].t1 + 0.6;
   return out;
@@ -101,10 +114,10 @@ export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?
         const shown = t >= w.t0 - 0.03;
         const now = t >= w.t0 - 0.03 && (t < w.t1 || i === p.words.length - 1);
         const ps_ = sp(f, fr(w.t0), FPS, 20, 260);
-        const col = !shown ? "transparent" : now || w.key ? T.text : T.dim;
+        const col = !shown ? "rgba(244,245,247,0.28)" : now || w.key ? T.text : T.dim2;
         return (
-          <span key={i} style={{ position: "relative", color: col, padding: w.key && shown ? "0 12px" : 0, opacity: shown ? 1 : 0,
-            textShadow: "0 2px 18px rgba(0,0,0,0.8)" }}>
+          <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 12px" : 0,
+            textShadow: shown ? "0 2px 18px rgba(0,0,0,0.85)" : "none" }}>
             {w.key && shown && (
               <span style={{ position: "absolute", inset: "6px 0 2px 0", border: `2.5px solid ${T.blue}`, background: "rgba(61,123,255,0.14)",
                 transform: `scaleX(${ps_})`, transformOrigin: "0 50%" }}>
@@ -175,7 +188,7 @@ export const Stopwatch: React.FC<{ x: number; y: number; r: number; p: number; l
   const a = p * Math.PI * 2 - Math.PI / 2;
   return (
     <div style={{ position: "absolute", left: x - r, top: y - r - r * 0.18, width: 2 * r, height: 2 * r * 1.18, opacity: Math.min(1, on * 1.4),
-      transform: `scale(${0.85 + 0.15 * on})` }}>
+      transform: `perspective(1400px) rotateX(14deg) rotateY(-12deg) scale(${0.85 + 0.15 * on})`, filter: "drop-shadow(0 40px 50px rgba(0,0,0,0.65))" }}>
       <svg width={2 * r} height={2 * r * 1.18} viewBox={`0 ${-r * 0.18 * 2} ${2 * r} ${2 * r * 1.18}`} style={{ overflow: "visible" }}>
         <defs>
           <radialGradient id="swf" cx="50%" cy="40%" r="60%"><stop offset="0" stopColor="#2a2f3a" /><stop offset="1" stopColor="#0d0f14" /></radialGradient>
@@ -187,6 +200,8 @@ export const Stopwatch: React.FC<{ x: number; y: number; r: number; p: number; l
         {ticks}
         <line x1={r} y1={r} x2={r + r * 0.78 * Math.cos(a)} y2={r + r * 0.78 * Math.sin(a)} stroke={T.spark} strokeWidth={4} strokeLinecap="round" />
         <circle cx={r} cy={r} r={r * 0.06} fill={T.spark} />
+        <path d={`M${r * 0.22},${r * 0.7} A${r * 0.86},${r * 0.86} 0 0 1 ${r * 1.5},${r * 0.24} Q${r * 0.9},${r * 0.36} ${r * 0.22},${r * 0.7} Z`} fill="#ffffff" opacity={0.09} />
+        <circle cx={r} cy={r} r={r * 0.92} fill="none" stroke="#000" strokeOpacity={0.5} strokeWidth={r * 0.05} />
         {unit && <text x={r} y={r * 1.42} textAnchor="middle" fontFamily={MONO} fontSize={r * 0.17} fill="#ffffffcc">{unit}</text>}
       </svg>
       {label && <div style={{ position: "absolute", left: 0, width: 2 * r, top: 2 * r * 1.18 + 8, textAlign: "center", fontFamily: MONO, fontSize: 26, color: T.dim2 }}>{label}</div>}
@@ -195,23 +210,27 @@ export const Stopwatch: React.FC<{ x: number; y: number; r: number; p: number; l
 };
 
 // ---------------------------------------------------------------- 고정폭 라벨 + 지시선 (glass.layer 처럼)
-export const MonoTag: React.FC<{ ax: number; ay: number; x: number; y: number; text: string; sub?: string; on: number; color?: string; align?: "left" | "right" }> =
-  ({ ax, ay, x, y, text, sub, on, color = T.gold2, align = "left" }) => {
+export const MonoTag: React.FC<{ ax: number; ay: number; x: number; y: number; text: string; sub?: string; on: number; color?: string; align?: "left" | "right"; size?: number }> =
+  ({ ax, ay, x, y, text, sub, on, color = T.gold2, align = "left", size = 42 }) => {
     if (on <= 0.01) return null;
-    const tw = Math.max(textW(text, 30, 700, MONO), sub ? textW(sub, 24, 500, SANS) : 0) + 8;
-    const bx = align === "left" ? x : x - tw;
-    const lx = align === "left" ? x - 12 : x + 12;
-    const dash = 600;
+    const subSize = Math.round(size * 0.78);
+    const tw = Math.max(textW(text, size, 700, MONO), sub ? textW(sub, subSize, 600, SANS) : 0) + 44;
+    const bx = Math.max(SAFE, Math.min(W - SAFE - tw, align === "left" ? x : x - tw));
+    const lx = bx + (ax < bx ? 0 : tw);
+    const ly = y + size * 0.75;
+    const dash = 900;
     return (
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
-          <circle cx={ax} cy={ay} r={7 * on} fill={color} />
-          <circle cx={ax} cy={ay} r={18 * on} fill="none" stroke={color} strokeWidth={2} opacity={0.5} />
-          <path d={`M${ax},${ay} L${lx},${y + 20} `} stroke={color} strokeWidth={2} fill="none" strokeDasharray={dash} strokeDashoffset={dash * (1 - on)} />
+          <circle cx={ax} cy={ay} r={9 * on} fill={color} />
+          <circle cx={ax} cy={ay} r={24 * on} fill="none" stroke={color} strokeWidth={2.5} opacity={0.5} />
+          <path d={`M${ax},${ay} L${(ax + lx) / 2},${ly} L${lx},${ly}`} stroke={color} strokeWidth={2.5} fill="none" strokeDasharray={dash} strokeDashoffset={dash * (1 - on)} />
         </svg>
-        <div style={{ position: "absolute", left: bx, top: y, opacity: on, transform: `translateX(${(1 - on) * (align === "left" ? 16 : -16)}px)` }}>
-          <div style={{ fontFamily: MONO, fontSize: 30, fontWeight: 700, color, whiteSpace: "nowrap", textAlign: align }}>{text}</div>
-          {sub && <div style={{ fontFamily: SANS, fontSize: 25, fontWeight: 500, color: T.dim2, marginTop: 4, whiteSpace: "nowrap", textAlign: align }}>{sub}</div>}
+        <div style={{ position: "absolute", left: bx, top: y, width: tw, padding: "12px 22px 14px", boxSizing: "border-box", borderRadius: 16,
+          background: "rgba(12,14,20,0.78)", border: `1.5px solid ${color}55`, boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
+          opacity: on, transform: `translateY(${(1 - on) * 14}px)` }}>
+          <div style={{ fontFamily: MONO, fontSize: size, fontWeight: 700, color, whiteSpace: "nowrap", lineHeight: 1.1 }}>{text}</div>
+          {sub && <div style={{ fontFamily: SANS, fontSize: subSize, fontWeight: 600, color: "#e6e8ec", marginTop: 6, whiteSpace: "nowrap" }}>{sub}</div>}
         </div>
       </div>
     );
@@ -296,4 +315,115 @@ export const EnvBars: React.FC<{ env: number[]; f: number; w: number; h: number;
       bars.push(<rect key={d} x={x - 1.5} y={h / 2 - (a * h) / 2} width={3} height={a * h} rx={1.5} fill={color} opacity={d <= 0 ? 1 : 0.55} />);
     }
     return <svg width={w} height={h} style={{ overflow: "visible" }}>{bars}</svg>;
+  };
+
+// ---------------------------------------------------------------- 매끈하게 흘러드는 빛줄기 (흩어진 곡선 대신): 바깥 → 목표점으로 모임
+export const FlowLines: React.FC<{ to: number[]; from?: number[][]; on: number; color?: string; n?: number; spread?: number; width?: number; speed?: number }> =
+  ({ to, from, on, color = T.gold2, n = 9, spread = 520, width = 3, speed = 1 }) => {
+    const f = useCurrentFrame();
+    if (on <= 0.01) return null;
+    const src = from || Array.from({ length: n }).map((_, k) => [to[0] + (k - (n - 1) / 2) * (spread / Math.max(1, n - 1)) * 2, 300]);
+    return (
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: on, filter: `drop-shadow(0 0 10px ${color})` }}>
+        <defs>
+          <linearGradient id="flg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={0} /><stop offset="0.55" stopColor={color} stopOpacity={0.55} /><stop offset="1" stopColor={color} stopOpacity={1} /></linearGradient>
+        </defs>
+        {src.map(([x1, y1], k) => {
+          const cx = x1 + (to[0] - x1) * 0.15, cy = y1 + (to[1] - y1) * 0.62;
+          const d = `M${x1},${y1} Q${cx},${cy} ${to[0]},${to[1]}`;
+          return (
+            <g key={k}>
+              <path d={d} fill="none" stroke="url(#flg)" strokeWidth={width * 0.6} strokeLinecap="round" opacity={0.45} />
+              <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeDasharray="60 420" strokeDashoffset={-f * 8 * speed + k * 53} />
+            </g>
+          );
+        })}
+      </svg>
+    );
+  };
+
+// ---------------------------------------------------------------- 입체 판 (2D 그림을 비스듬히 세워 깊이감)
+export const Tilt: React.FC<{ rx?: number; ry?: number; rz?: number; z?: number; on?: number; children: React.ReactNode; style?: React.CSSProperties }> =
+  ({ rx = 18, ry = -10, rz = 0, z = 0, on = 1, children, style }) => (
+    <AbsoluteFill style={{ perspective: 1800, ...style }}>
+      <AbsoluteFill style={{ transform: `translateZ(${z}px) rotateX(${rx * on}deg) rotateY(${ry * on}deg) rotateZ(${rz}deg) translateY(${(1 - on) * 80}px)`,
+        transformStyle: "preserve-3d", opacity: Math.min(1, on * 1.4) }}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+
+// ---------------------------------------------------------------- 편집 타임라인 (고침: 단어 줄 겹침 없음·글씨 크게·FRAMES 썸네일 칸)
+export type RigTrack = { name: string; fn: (u: number) => number; color: string; on?: number; h?: number };
+export const TimelineRig: React.FC<{ t: number; f: number; tracks: RigTrack[]; words: { t: number; text: string }[]; thumbs?: string[]; label?: string;
+  on: number; top?: number; tilt?: number; pxs?: number; region?: { a: number; b: number; text: string; on: number } }> =
+  ({ t, f, tracks, words, thumbs = [], label, on, top = 520, tilt = 1, pxs = 300, region }) => {
+    const x0 = SAFE - 40, w = W - 2 * x0, gutter = 200;
+    const rows = tracks.map((tr) => tr.h ?? 150);
+    const ytr = rows.map((_, i) => rows.slice(0, i).reduce((a, b) => a + b, 0));
+    const trH = rows.reduce((a, b) => a + b, 0);
+    const thumbH = thumbs.length ? 150 : 0;
+    // 단어 줄: 지금 단어를 먼저 놓고, 겹치는 단어는 건너뜀
+    const px = (tt: number) => w / 2 + (tt - t) * pxs;
+    const cur = words.findIndex((wd, i) => wd.t <= t + 0.02 && (words[i + 1] ? words[i + 1].t > t + 0.02 : true));
+    const order = words.map((_, i) => i).sort((a, b) => (a === cur ? -1 : b === cur ? 1 : Math.abs(a - cur) - Math.abs(b - cur)));
+    const placed: [number, number][] = [];
+    const wordEls: React.ReactNode[] = [];
+    for (const i of order) {
+      const wd = words[i], now = i === cur;
+      const x = px(wd.t), fs = now ? 44 : 34;
+      const ww = textW(wd.text, fs, now ? 800 : 600);
+      if (x < gutter || x + ww > w - 10) continue;
+      if (placed.some(([l, r]) => x < r + 24 && x + ww > l - 24)) continue;
+      placed.push([x, x + ww]);
+      wordEls.push(<text key={i} x={x} y={62} fontFamily={SANS} fontSize={fs} fontWeight={now ? 800 : 600} fill={now ? "#fff" : "#ffffff70"}>{wd.text}</text>);
+    }
+    const rx = lerp(0, 22, tilt), rz = lerp(0, -2.5, tilt);
+    return (
+      <div style={{ position: "absolute", left: x0, top, width: w, height: trH + 330, perspective: 1700, opacity: Math.min(1, on * 1.3) }}>
+        <div style={{ position: "absolute", inset: 0, transform: `rotateX(${rx}deg) rotateZ(${rz}deg) translateY(${(1 - on) * 70}px)`, transformStyle: "preserve-3d" }}>
+          <div style={{ position: "absolute", inset: "-40px -20px -20px -20px", borderRadius: 28, background: "linear-gradient(180deg, rgba(24,28,38,0.86), rgba(12,14,20,0.92))",
+            border: "1.5px solid #ffffff18", boxShadow: "0 60px 120px rgba(0,0,0,0.6)" }} />
+          {label && <div style={{ position: "absolute", left: 44, top: -30, fontFamily: MONO, fontSize: 26, color: T.dim2, letterSpacing: 1 }}>{label}</div>}
+          {thumbs.length > 0 && (
+            <div style={{ position: "absolute", left: 0, top: 30, width: w, height: thumbH }}>
+              <div style={{ position: "absolute", left: 44, top: 52, fontFamily: MONO, fontSize: 26, color: T.dim, letterSpacing: 2 }}>FRAMES</div>
+              <div style={{ position: "absolute", left: gutter, right: 10, top: 6, height: thumbH - 24, overflow: "hidden", borderRadius: 10 }}>
+                {thumbs.map((src, k) => {
+                  const tw = 118, gap = 10;
+                  const xx = ((k * (tw + gap) - (t * pxs * 0.5)) % (thumbs.length * (tw + gap)) + thumbs.length * (tw + gap)) % (thumbs.length * (tw + gap)) - tw;
+                  return <Img key={k} src={src} style={{ position: "absolute", left: xx, top: 0, width: tw, height: thumbH - 24, objectFit: "cover", borderRadius: 8,
+                    border: "1.5px solid #ffffff22", background: "#0e1118" }} />;
+                })}
+              </div>
+            </div>
+          )}
+          {tracks.map((tr, k) => {
+            const h = rows[k], yy = 30 + thumbH + ytr[k];
+            return (
+              <div key={k} style={{ position: "absolute", left: 0, top: yy, width: w, height: h, opacity: tr.on ?? 1 }}>
+                <div style={{ position: "absolute", left: 44, top: 14, width: gutter - 50, fontFamily: MONO, fontSize: 26, fontWeight: 700, color: tr.color, letterSpacing: 1, lineHeight: 1.25, whiteSpace: "pre-line" }}>{tr.name}</div>
+                <div style={{ position: "absolute", left: gutter - 10, right: 0, top: 0, borderTop: `1px solid ${T.line}` }} />
+                <svg width={w - gutter} height={h} style={{ position: "absolute", left: gutter, top: 0 }}>
+                  <path d={wavePath(w - gutter, h - 28, (u) => tr.fn(u * ((w - gutter) / pxs) + t - (w / 2 - gutter) / pxs))} fill="none" stroke={tr.color} strokeWidth={4.5}
+                    strokeLinejoin="round" transform="translate(0,14)" style={{ filter: `drop-shadow(0 0 7px ${tr.color}aa)` }} />
+                </svg>
+              </div>
+            );
+          })}
+          <div style={{ position: "absolute", left: 0, top: 30 + thumbH + trH, width: w, height: 90 }}>
+            <div style={{ position: "absolute", left: 44, top: 30, fontFamily: MONO, fontSize: 26, color: T.dim, letterSpacing: 2 }}>WORDS</div>
+            <div style={{ position: "absolute", left: gutter - 10, right: 0, top: 0, borderTop: `1px solid ${T.line}` }} />
+            <svg width={w} height={90} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{wordEls}</svg>
+          </div>
+          {region && region.on > 0.01 && (
+            <div style={{ position: "absolute", left: px(region.a), width: (region.b - region.a) * pxs, top: 30 + thumbH - 6, height: trH + 12,
+              border: `3px solid ${T.gold2}`, background: "rgba(242,210,122,0.10)", borderRadius: 12, opacity: region.on }}>
+              <div style={{ position: "absolute", left: 12, top: -50, fontFamily: MONO, fontSize: 30, fontWeight: 700, color: T.gold2, whiteSpace: "nowrap" }}>{region.text}</div>
+            </div>
+          )}
+          <div style={{ position: "absolute", left: w / 2 - 1.5, top: 0, width: 3, height: 30 + thumbH + trH + 90, background: "#ffffffd8", boxShadow: "0 0 14px #fff8" }} />
+          <Spark x={w / 2} y={-6} f={f} s={1.0} />
+          <div style={{ position: "absolute", left: w / 2 + 14, top: 36 + thumbH + trH - 44, fontFamily: MONO, fontSize: 26, color: T.dim2 }}>{t.toFixed(2)} s</div>
+        </div>
+      </div>
+    );
   };
