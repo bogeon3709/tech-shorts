@@ -56,7 +56,7 @@ def voice(ep):
                     "words": word_times(ln["cap"], a, end_speech, spoken),
                     "spoken": [[w, round(x, 3), round(y, 3)] for w, x, y in (spoken or [])]})
     env = mouth_curve(wav, total)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", "-ac", "1", str(d / "voice.wav")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", "-ac", "1", str(d / "voice.flac")], check=True)
     (d / "timing.json").write_text(json.dumps({"duration": round(total, 3), "lines": out, "env": env}, ensure_ascii=False, indent=1))
     for f in d.glob("raw*"):
         f.unlink()
@@ -167,7 +167,9 @@ def final(ep, frames, upload=False):
     work.mkdir(parents=True, exist_ok=True)
     # 소리: 목소리 + 잔잔한 배경음 (목소리 나올 때 작아짐)
     from . import sfx
-    mixed = sfx.mix(str(d / "voice" / "voice.wav"), [(0.05, "ding")], tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
+    vw = work / "voice.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "voice" / "voice.flac"), str(vw)], check=True)
+    mixed = sfx.mix(str(vw), [(0.05, "ding")], tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
     shutil.copy(mixed, pub / "audio.wav")
     if frames and Path(frames).is_dir():
         (pub / "3d").symlink_to(Path(frames).resolve())
