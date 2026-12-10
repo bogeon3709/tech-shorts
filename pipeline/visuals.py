@@ -283,7 +283,7 @@ def choose(spec, d, fallback, fake=False):
         todo = left + [i for i in todo if i not in {j["i"] for j in jobs} and i not in left]
     for i in todo:  # 두 번 다 못 고름 → 그 편 물체의 3D 장면
         sc = spec["scenes"][i]
-        sc["type"], sc["v"] = fallback(spec, (sc.get("v") or {}).get("label", ""))
+        sc["type"], sc["v"] = fallback(spec, (sc.get("v") or {}).get("label", ""), sc=sc)
         sc["note"] = ""
         print(f"[visuals] 장면 {i}: 끝내 맞는 그림이 없어 3D 장면 {sc['type']} 로")
     for f in d.glob("cand_*"):

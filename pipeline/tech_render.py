@@ -48,9 +48,26 @@ def main_object(spec):
     return "phone"
 
 
-def fallback(spec, label=""):
-    """그림·영상이 실패한 장면을 대신할 3D 장면. 같은 장면이 반복되지 않게 돌려 가며 고른다."""
-    obj = main_object(spec)
+GUESS = [("earbud", "earbuds"), ("earphone", "earbuds"), ("이어폰", "earbuds"), ("battery", "battery"), ("배터리", "battery"), ("셀", "battery"),
+         ("graphics card", "gpu"), ("gpu", "gpu"), ("그래픽카드", "gpu"), ("watch", "watch"), ("시계", "watch"), ("card", "card"), ("카드", "card"),
+         ("lens", "lens"), ("camera", "lens"), ("렌즈", "lens"), ("카메라", "lens"), ("router", "router"), ("공유기", "router"), ("와이파이", "router"),
+         ("tower", "tower"), ("기지국", "tower"), ("chip", "chip"), ("cpu", "chip"), ("칩", "chip"), ("ssd", "chip"), ("laptop", "laptop"),
+         ("노트북", "laptop"), ("phone", "phone"), ("휴대폰", "phone"), ("스마트폰", "phone")]
+
+
+def guess_object(sc, default):
+    """장면이 실제로 말하는 물체 (대사·이름표·그림 설명에서). 못 찾으면 그 편 주인공 물체."""
+    v = sc.get("v") or {}
+    text = " ".join([str(v.get(k, "")) for k in ("label", "prompt", "query")] + [ln.get("tts", "") for ln in sc.get("lines", [])]).lower()
+    for k, o in GUESS:
+        if k in text:
+            return o
+    return default
+
+
+def fallback(spec, label="", sc=None):
+    """그림·영상이 실패한 장면을 대신할 3D 장면. 장면이 말하는 물체로, 같은 장면이 반복되지 않게 돌려 가며 고른다."""
+    obj = guess_object(sc, main_object(spec)) if sc else main_object(spec)
     n = spec.setdefault("_fb", 0)
     spec["_fb"] = n + 1
     opts = [("x_hero", {"object": obj, "kicker": "", "title": "", "color": ["teal", "orange", "purple"][n % 3]}),
@@ -91,7 +108,7 @@ def make_photos(spec, work, fake=False):
                     break
                 img.save(fp, quality=92)
             if not ok:
-                sc["type"], sc["v"] = fallback(spec)
+                sc["type"], sc["v"] = fallback(spec, sc=sc)
                 print(f"[photo] 장면 {i} 비교 그림 실패 → 3D 장면 {sc['type']}")
             continue
         if sc.get("type") != "photo":
