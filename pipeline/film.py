@@ -1,0 +1,234 @@
+"""새 방식(film): 편마다 전용 디자인·전용 3D 장면으로 만드는 영상.
+
+python -m pipeline.film voice EP          # 음성 + 줄·단어 시각 → film/episodes/EP/voice/
+python -m pipeline.film plan EP N         # 3D 렌더를 N 조각으로 나눈 목록 (JSON)
+python -m pipeline.film render EP OUT --chunk k/N [--res 100 --samples 64]
+python -m pipeline.film final EP FRAMES [--upload]   # 화면 합치기(Remotion) + 비공개 업로드
+
+편 폴더 film/episodes/EP/:
+  script.json   대본 (lines: cap/tts)
+  shots.json    3D 장면 목록 [{"id": "hero", "script": "shot_hero.py", "frames": 240, "transparent": true}, ...]
+  shot_*.py     블렌더 장면: build() → update(frame) 를 돌려줌
+  voice/        음성·시각 (voice 단계 결과)
+화면 코드: remotion/src/film/EP.tsx (Root 에 Film-EP 로 등록)
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILM = ROOT / "film"
+RDIR = ROOT / "remotion"
+FPS = 30
+
+
+def ep_dir(ep):
+    return FILM / "episodes" / ep
+
+
+def load(ep):
+    return json.loads((ep_dir(ep) / "script.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- 음성
+def voice(ep):
+    from . import tts
+    from .tech_render import word_times
+    from .remotion_util import mouth_curve
+    sp = load(ep)
+    d = ep_dir(ep) / "voice"
+    d.mkdir(parents=True, exist_ok=True)
+    tts.VOICES = [sp.get("voice", "ko-KR-HyunsuMultilingualNeural")]
+    tts.RATE = sp.get("rate", "+12%")
+    tts.GAP = sp.get("gap", 0.22)
+    lines = sp["lines"]
+    wav, starts, total = tts.synthesize([ln["tts"] for ln in lines], str(d / "raw.mp3"))
+    ends = starts[1:] + [total]
+    out = []
+    for k, (ln, a, b) in enumerate(zip(lines, starts, ends)):
+        spoken = tts.LAST_WORDS[k] if k < len(tts.LAST_WORDS) else None
+        end_speech = spoken[-1][2] if spoken else b - tts.GAP
+        out.append({"i": k, "start": round(a, 3), "end": round(end_speech, 3), "next": round(b, 3), "tts": ln["tts"],
+                    "words": word_times(ln["cap"], a, end_speech, spoken),
+                    "spoken": [[w, round(x, 3), round(y, 3)] for w, x, y in (spoken or [])]})
+    env = mouth_curve(wav, total)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", "-ac", "1", str(d / "voice.wav")], check=True)
+    (d / "timing.json").write_text(json.dumps({"duration": round(total, 3), "lines": out, "env": env}, ensure_ascii=False, indent=1))
+    for f in d.glob("raw*"):
+        f.unlink()
+    print(f"[film] 음성 {total:.1f}초, {len(out)}줄")
+    for ln in out:
+        print(f"  {ln['start']:6.2f}~{ln['end']:6.2f}  {ln['tts']}")
+
+
+# ---------------------------------------------------------------- 3D
+def shots(ep):
+    p = ep_dir(ep) / "shots.json"
+    return json.loads(p.read_text()) if p.exists() else []
+
+
+def plan(ep, n):
+    """(장면 id, 프레임) 목록을 무게(장면별 cost)를 고려해 n 조각으로."""
+    jobs = [(s["id"], f, s.get("cost", 1.0)) for s in shots(ep) for f in range(s["frames"])]
+    if not jobs:
+        return []
+    total = sum(c for *_, c in jobs)
+    per = total / max(1, n)
+    parts, cur, acc = [], [], 0.0
+    for sid, f, c in jobs:
+        cur.append((sid, f))
+        acc += c
+        if acc >= per and len(parts) < n - 1:
+            parts.append(cur)
+            cur, acc = [], 0.0
+    if cur:
+        parts.append(cur)
+    return parts
+
+
+def _load_shot(ep, s):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"shot_{s['id']}", ep_dir(ep) / s["script"])
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def render(ep, out, chunk="0/1", res=100, samples=None, only=None):
+    import bpy
+    sys.path.insert(0, str(ROOT))
+    from film import lib3d
+    k, n = (int(x) for x in chunk.split("/"))
+    parts = plan(ep, n)
+    todo = only if only is not None else (parts[k] if k < len(parts) else [])
+    info = {s["id"]: s for s in shots(ep)}
+    cur, update = None, None
+    t0 = time.time()
+    for j, (sid, f) in enumerate(todo):
+        s = info[sid]
+        if sid != cur:
+            mod = _load_shot(ep, s)
+            update = mod.build(s)
+            lib3d.render_setup(samples=samples or s.get("samples", 64), transparent=s.get("transparent", False), res=res)
+            cur = sid
+        d = Path(out) / sid
+        d.mkdir(parents=True, exist_ok=True)
+        update(f)
+        bpy.context.view_layer.update()
+        ext = "png" if s.get("transparent") else "jpg"
+        bpy.context.scene.render.filepath = str(d / f"{f:04d}.{ext}")
+        bpy.ops.render.render(write_still=True)
+        if j % 5 == 0:
+            el = time.time() - t0
+            print(f"[film3d] {j + 1}/{len(todo)} ({el / (j + 1):.1f}초/장)", flush=True)
+    print(f"[film3d] 끝 {len(todo)}장 {time.time() - t0:.0f}초")
+
+
+def anchors(ep):
+    """3D 장면의 표시 점(부품 위치 등)을 화면 좌표로 → voice/anchors.json (Remotion 라벨용)."""
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    for s in shots(ep):
+        mod = _load_shot(ep, s)
+        update = mod.build(s)
+        names = getattr(mod, "ANCHORS", [])
+        if not names:
+            continue
+        sc = bpy.context.scene
+        W, H = sc.render.resolution_x, sc.render.resolution_y
+        tr = {nm: [] for nm in names}
+        for f in range(s["frames"]):
+            update(f)
+            bpy.context.view_layer.update()
+            for nm in names:
+                ob = bpy.data.objects[nm]
+                p = world_to_camera_view(sc, sc.camera, ob.matrix_world.translation)
+                tr[nm].append([round(p.x * 1080, 1), round((1 - p.y) * 1080 * H / W, 1)])
+        out[s["id"]] = tr
+    (ep_dir(ep) / "voice" / "anchors.json").write_text(json.dumps(out))
+    print(f"[film] 표시 점: {', '.join(f'{k}({len(v)})' for k, v in out.items())}")
+
+
+# ---------------------------------------------------------------- 합치기·올리기
+def final(ep, frames, upload=False):
+    sp = load(ep)
+    d = ep_dir(ep)
+    tm = json.loads((d / "voice" / "timing.json").read_text())
+    pub = RDIR / "public" / "film"
+    if pub.exists():
+        shutil.rmtree(pub)
+    pub.mkdir(parents=True)
+    work = ROOT / "out" / f"film_{ep}"
+    work.mkdir(parents=True, exist_ok=True)
+    # 소리: 목소리 + 잔잔한 배경음 (목소리 나올 때 작아짐)
+    from . import sfx
+    mixed = sfx.mix(str(d / "voice" / "voice.wav"), [(0.05, "ding")], tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
+    shutil.copy(mixed, pub / "audio.wav")
+    if frames and Path(frames).is_dir():
+        (pub / "3d").symlink_to(Path(frames).resolve())
+    counts = {p.name: len(list(p.glob("*.*"))) for p in Path(frames or "/nonexistent").glob("*") if p.is_dir()}
+    anc = json.loads((d / "voice" / "anchors.json").read_text()) if (d / "voice" / "anchors.json").exists() else {}
+    props = {"timing": tm, "shots": {s["id"]: {"n": counts.get(s["id"], 0), "png": bool(s.get("transparent"))} for s in shots(ep)},
+             "anchors": anc, "audio": "film/audio.wav", "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
+    pj = work / "props.json"
+    pj.write_text(json.dumps(props, ensure_ascii=False))
+    comp = "Film-" + ep.replace("_", "-")
+    mp4 = work / "video.mp4"
+    cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(mp4), "--props", str(pj), "--codec", "h264", "--crf", "16",
+           "--concurrency", os.environ.get("RCONC", "4")]
+    if os.environ.get("REMOTION_BROWSER"):
+        cmd += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
+    subprocess.run(cmd, cwd=RDIR, check=True, timeout=5400)
+    thumb = work / "thumb.jpg"
+    subprocess.run(["npx", "remotion", "still", "src/index.ts", comp, str(thumb), "--frame", "45", "--props", str(pj),
+                    "--image-format", "jpeg"] + (["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []),
+                   cwd=RDIR, check=True, timeout=600)
+    sheet(mp4, work / "review.jpg")
+    if upload:
+        from . import youtube
+        desc = "\n".join([sp["topic"], "", "📌 출처", *[f"- {u}" for u in sp.get("sources", [])], "",
+                          "숫자와 사실은 공개 자료로 확인한 내용이며, 특정 제품의 구매를 권하지 않습니다.", "",
+                          " ".join(sp.get("hashtags", []) + ["#shorts"])])
+        tags = [t.lstrip("#") for t in sp.get("hashtags", [])] + ["테크", "IT", "테키랩"]
+        vid = youtube.upload(str(mp4), {"title": sp["title"][:95], "description": desc[:4800], "tags": tags[:20]},
+                             privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=str(thumb), category="28")
+        print(f"[film] 업로드 완료: https://youtube.com/shorts/{vid} (비공개)")
+        (work / "video_id.txt").write_text(str(vid))
+
+
+def sheet(video, path, n=24, per_row=6):
+    from PIL import Image
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]).decode())
+    tmp = Path(path).parent / "_sh"
+    tmp.mkdir(exist_ok=True)
+    ims = []
+    for i in range(n):
+        fp = tmp / f"{i:02d}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{dur * (i + 0.5) / n:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=270:-1", str(fp)], check=True)
+        ims.append(Image.open(fp).convert("RGB"))
+    w, h = ims[0].size
+    out = Image.new("RGB", (w * per_row, h * ((n + per_row - 1) // per_row)))
+    for i, im in enumerate(ims):
+        out.paste(im, ((i % per_row) * w, (i // per_row) * h))
+    out.save(path, quality=85)
+
+
+if __name__ == "__main__":
+    cmd, ep = sys.argv[1], sys.argv[2]
+    arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+    if cmd == "voice":
+        voice(ep)
+    elif cmd == "plan":
+        print(json.dumps(list(range(len(plan(ep, int(sys.argv[3])))))))
+    elif cmd == "render":
+        render(ep, sys.argv[3], arg("--chunk", "0/1"), int(arg("--res", 100)), int(arg("--samples", 0)) or None)
+    elif cmd == "anchors":
+        anchors(ep)
+    elif cmd == "final":
+        final(ep, sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else None, "--upload" in sys.argv)
