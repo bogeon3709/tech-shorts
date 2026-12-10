@@ -163,13 +163,43 @@ def _join(wavs, out):
                    check=True)
 
 
+_ST = {}
+
+
+def _supertonic(texts, voice, raws):
+    """Supertonic (수퍼톤 공개 모델, 무료·상업 가능, CPU). voice = 'supertonic:M5'. 단어 시각은 없음."""
+    from supertonic import TTS
+    if "tts" not in _ST:
+        _ST["tts"] = TTS(auto_download=True)
+    tts = _ST["tts"]
+    style = tts.get_voice_style(voice_name=voice.split(":", 1)[1])
+    speed = SPEED
+    for t, p in zip(texts, raws):
+        wav, _ = tts.synthesize(text=t, voice_style=style, lang="ko", speed=speed)
+        tts.save_audio(wav, p + ".wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p + ".wav", p], check=True)
+        os.remove(p + ".wav")
+        WORDS[p] = []
+
+
+SPEED = 1.12  # Supertonic 말 빠르기 (0.7~2.0)
+
+
 def synthesize(lines, path):
     """lines: 읽을 문장 목록 -> (음성 파일 경로, 줄별 시작 시각, 전체 길이)"""
     base = os.path.splitext(path)[0]
     texts = [speakable(t) for t in lines]
     raws = [f"{base}_{i:02d}.mp3" for i in range(len(texts))]
     ok = False
-    for voice in VOICES:
+    if VOICES and VOICES[0].startswith("supertonic:"):
+        try:
+            _supertonic(texts, VOICES[0], raws)
+            print(f"[tts] Supertonic {VOICES[0]} 빠르기 {SPEED}")
+            ok = True
+        except Exception as e:
+            print(f"[tts] Supertonic 실패 → Edge 로: {str(e)[:200]}")
+        VOICES[:] = [v for v in VOICES if not v.startswith("supertonic:")] or ["ko-KR-HyunsuMultilingualNeural"]
+    for voice in ([] if ok else VOICES):
         try:
             asyncio.run(_edge_all(texts, voice, raws))
             print(f"[tts] Edge TTS {voice} {RATE}")

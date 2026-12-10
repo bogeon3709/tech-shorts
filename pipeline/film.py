@@ -44,6 +44,7 @@ def voice(ep):
     d.mkdir(parents=True, exist_ok=True)
     tts.VOICES = [sp.get("voice", "ko-KR-HyunsuMultilingualNeural")]
     tts.RATE = sp.get("rate", "+12%")
+    tts.SPEED = sp.get("speed", 1.12)
     tts.GAP = sp.get("gap", 0.22)
     lines = sp["lines"]
     wav, starts, total = tts.synthesize([ln["tts"] for ln in lines], str(d / "raw.mp3"))
