@@ -489,3 +489,37 @@ export const E20261211ois: React.FC<FilmProps> = (P) => {
     </AbsoluteFill>
   );
 };
+
+// ---------------------------------------------------------------- 썸네일 (클릭 유도): 폰 카메라 초근접 + 큰 글씨 + 렌즈를 가리키는 화살표
+export const ThumbOis: React.FC<FilmProps> = (P) => {
+  const n = P.shots.phone?.n || 0;
+  const k = Math.min(Math.max(0, n - 1), 165);
+  const cam = pick(P.anchors?.phone?.a_cam, k) || [600, 900];
+  const stroke = (c: string, w: number) => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: "stroke fill" as any });
+  return (
+    <AbsoluteFill style={{ background: T.bg, fontFamily: SANS }}>
+      <Backdrop hue="#24366a" />
+      {/* 렌즈 뒤 강한 빛 */}
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${cam[0]}px ${cam[1]}px, rgba(255,210,120,0.55) 0px, rgba(255,170,80,0.18) 260px, transparent 560px)` }} />
+      <Shot id="phone" shots={P.shots} from={k} to={k} local={0} dur={0} style={{ transform: "scale(1.12)", transformOrigin: `${cam[0]}px ${cam[1]}px` }} />
+      {/* 렌즈 둘레 표시 + 움직임 화살표 */}
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <circle cx={cam[0]} cy={cam[1]} r={150} fill="none" stroke="#ff3b3b" strokeWidth={12} style={{ filter: "drop-shadow(0 0 18px #ff3b3b)" }} />
+        {[-1, 1].map((d) => (
+          <path key={d} d={`M${cam[0] + d * 190},${cam[1]} l${d * 110},0 m${-d * 40},-38 l${d * 40},38 l${-d * 40},38`} fill="none" stroke="#ffe14a" strokeWidth={16}
+            strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }} />
+        ))}
+      </svg>
+      {/* 위: 큰 글씨 */}
+      <div style={{ position: "absolute", left: SAFE - 20, width: W - 2 * SAFE + 40, top: 150, textAlign: "center", lineHeight: 1.08 }}>
+        <div style={{ fontSize: 112, fontWeight: 900, color: "#fff", letterSpacing: -3, ...stroke("#000", 14), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>폰 카메라 렌즈가</div>
+        <div style={{ fontSize: 150, fontWeight: 900, color: "#ffe14a", letterSpacing: -4, ...stroke("#000", 16), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>움직인다?!</div>
+      </div>
+      {/* 아래: 작은 띠 */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1500, display: "flex", justifyContent: "center" }}>
+        <div style={{ padding: "18px 40px", borderRadius: 18, background: "#ff3b3b", fontSize: 58, fontWeight: 900, color: "#fff", transform: "rotate(-2deg)",
+          boxShadow: "0 18px 40px rgba(0,0,0,0.55)" }}>찍는 순간 몰래 벌어지는 일</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

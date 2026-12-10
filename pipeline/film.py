@@ -278,9 +278,13 @@ def final(ep, frames, upload=False):
         cmd += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
     subprocess.run(cmd, cwd=RDIR, check=True, timeout=5400)
     thumb = work / "thumb.jpg"
-    subprocess.run(["npx", "remotion", "still", "src/index.ts", comp, str(thumb), "--frame", "45", "--props", str(pj),
-                    "--image-format", "jpeg"] + (["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []),
-                   cwd=RDIR, check=True, timeout=600)
+    br = ["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []
+    # 편 전용 썸네일(Thumb-EP)이 있으면 그걸, 없으면 영상 1.5초 장면
+    r = subprocess.run(["npx", "remotion", "still", "src/index.ts", "Thumb-" + ep.replace("_", "-"), str(thumb), "--frame", "0", "--props", str(pj),
+                        "--image-format", "jpeg", "--jpeg-quality", "92"] + br, cwd=RDIR, timeout=600)
+    if r.returncode != 0:
+        subprocess.run(["npx", "remotion", "still", "src/index.ts", comp, str(thumb), "--frame", "45", "--props", str(pj),
+                        "--image-format", "jpeg"] + br, cwd=RDIR, check=True, timeout=600)
     sheet(mp4, work / "review.jpg")
     if upload:
         from . import youtube

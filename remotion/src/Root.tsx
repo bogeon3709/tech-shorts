@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { TechShort, TechProps, techDefault } from "./tech/TechShort";
 import { TekiProfile, TekiBanner } from "./tech/Brand";
 import { E20261211anc } from "./film/E20261211anc";
-import { E20261211ois } from "./film/E20261211ois";
+import { E20261211ois, ThumbOis } from "./film/E20261211ois";
 import { FilmProps } from "./film/kit";
 
 const filmDefault: FilmProps = { timing: { duration: 10, lines: [], env: [] }, shots: {}, anchors: {}, audio: "", durationInFrames: 300 };
@@ -17,6 +17,7 @@ export const Root: React.FC = () => (
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Film-2026-12-11-ois" component={E20261211ois} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-11-ois" component={ThumbOis} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
     <Composition id="TekiBanner" component={TekiBanner} width={2560} height={1440} fps={30} durationInFrames={1} />
   </>
