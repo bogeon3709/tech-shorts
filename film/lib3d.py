@@ -917,3 +917,159 @@ def make_mainboard(M, parent=None, seed=11):
         if abs(x) > 2 or abs(y) > 1.8:
             cyl(0.12, 0.01, loc=(x, y, 0.005), mat=M["gold"], parent=r, name=f"via{k}", verts=16)
     return r, g
+
+
+# ---------------------------------------------------------------- 생물(뉴런) 편: 신경세포·다전극 칩·배양 상자. 1 단위 = 약 10 µm (뉴런), 칩·상자는 cm
+def pulse_mat(name, base=(0.95, 0.78, 0.62), pulse=(0.36, 0.95, 0.76), sss=0.85, speed_node=None):
+    """반투명 세포 재질 + 몸체(원점)에서 바깥으로 퍼지는 전기 신호 빛.
+    재질의 'phase' 값(0~)을 프레임마다 바꾸면 신호가 퍼져 나감. 물체마다 Object Info 의 Random 으로 시작점이 다름."""
+    m = principled(name, base, rough=0.42, sss=sss, sss_radius=(1.0, 0.5, 0.3), coat=0.25, coat_rough=0.25, spec=0.4, transm=0.15)
+    m.node_tree.nodes["Principled BSDF"].inputs["Subsurface Scale"].default_value = 0.06
+    nt = m.node_tree
+    b = _bsdf(m)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"
+    nt.links.new(tc.outputs["Object"], ln.inputs[0])
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    ph = nt.nodes.new("ShaderNodeValue"); ph.name = "phase"; ph.outputs[0].default_value = 0.0
+    # x = fract(dist * 0.12 - phase + rand)  → 0.9~1 구간이 밝은 띠
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; m1.inputs[1].default_value = 0.12
+    nt.links.new(ln.outputs["Value"], m1.inputs[0])
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "SUBTRACT"
+    nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(ph.outputs[0], m2.inputs[1])
+    spread = nt.nodes.new("ShaderNodeValue"); spread.name = "spread"; spread.outputs[0].default_value = 1.0
+    rs = nt.nodes.new("ShaderNodeMath"); rs.operation = "MULTIPLY"
+    nt.links.new(oi.outputs["Random"], rs.inputs[0]); nt.links.new(spread.outputs[0], rs.inputs[1])
+    m3 = nt.nodes.new("ShaderNodeMath"); m3.operation = "ADD"
+    nt.links.new(m2.outputs[0], m3.inputs[0]); nt.links.new(rs.outputs[0], m3.inputs[1])
+    fr_ = nt.nodes.new("ShaderNodeMath"); fr_.operation = "FRACT"
+    nt.links.new(m3.outputs[0], fr_.inputs[0])
+    band = nt.nodes.new("ShaderNodeMapRange")
+    band.interpolation_type = "SMOOTHERSTEP"
+    band.inputs["From Min"].default_value = 0.8
+    band.inputs["From Max"].default_value = 1.0
+    nt.links.new(fr_.outputs[0], band.inputs["Value"])
+    gain = nt.nodes.new("ShaderNodeValue"); gain.name = "gain"; gain.outputs[0].default_value = 14.0
+    st = nt.nodes.new("ShaderNodeMath"); st.operation = "MULTIPLY"
+    nt.links.new(band.outputs[0], st.inputs[0]); nt.links.new(gain.outputs[0], st.inputs[1])
+    b.inputs["Emission Color"].default_value = (*pulse, 1)
+    nt.links.new(st.outputs[0], b.inputs["Emission Strength"])
+    add_bump(m, "noise", 6.0, 0.25, 0.08)
+    return m
+
+
+def set_phase(mats, v, gain=None, spread=None):
+    for m in mats:
+        if spread is not None and m.node_tree.nodes.get("spread"):
+            m.node_tree.nodes["spread"].outputs[0].default_value = spread
+        nd = m.node_tree.nodes.get("phase")
+        if nd:
+            nd.outputs[0].default_value = v
+        if gain is not None and m.node_tree.nodes.get("gain"):
+            m.node_tree.nodes["gain"].outputs[0].default_value = gain
+
+
+def tapered_tube(points, r0, r1, name="neurite", mat=None, parent=None):
+    """끝으로 갈수록 가늘어지는 부드러운 관 (가지돌기·축삭)."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    spl = cu.splines.new("BEZIER")
+    spl.bezier_points.add(len(points) - 1)
+    n = len(points)
+    for k, (bp, p) in enumerate(zip(spl.bezier_points, points)):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+        bp.radius = r0 + (r1 - r0) * (k / max(1, n - 1)) ** 0.8
+    cu.bevel_depth = 1.0
+    cu.bevel_resolution = 4
+    cu.resolution_u = 10
+    cu.use_fill_caps = True
+    ob = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(ob)
+    if mat is not None:
+        cu.materials.append(mat)
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def make_neuron(rnd, loc, mat, parent=None, name="nr", size=1.0, n_dend=6, reach=9.0, flat=0.25, axon=True):
+    """신경세포 하나: 메타볼 몸체(가지 시작 부분이 매끈하게 붙음) + 가늘어지는 가지돌기·가지 + 긴 축삭.
+    원점 = 몸체 가운데 (신호 빛이 여기서 퍼짐). 반환 (root, [관 물체들])"""
+    root = empty(name, loc=loc, parent=parent)
+    els = [{"co": (0, 0, 0), "r": 1.9 * size, "stiff": 2.0, "type": "ELLIPSOID", "size": (1.0, 0.88, 0.6)}]
+    tubes = []
+    a0 = rnd.uniform(0, math.tau)
+    dirs = []
+    for k in range(n_dend + (1 if axon else 0)):
+        a = a0 + k * math.tau / (n_dend + 1) + rnd.uniform(-0.35, 0.35)
+        dirs.append(a)
+    for k, a in enumerate(dirs):
+        is_ax = axon and k == len(dirs) - 1
+        d = Vector((math.cos(a), math.sin(a), 0))
+        els.append({"co": tuple(d * 1.5 * size), "r": 0.6 * size, "stiff": 1.4})
+        L_ = (reach * (2.2 if is_ax else rnd.uniform(0.55, 1.0))) * size
+        steps = 9 if is_ax else 6
+        p = d * 1.6 * size
+        pts = [tuple(p)]
+        ang = a
+        for s in range(steps):
+            ang += rnd.uniform(-0.32, 0.32)
+            p = p + Vector((math.cos(ang), math.sin(ang), 0)) * (L_ / steps)
+            p.z = -0.35 * size + flat * math.sin(s * 1.3 + k) * size  # 바닥(칩)에 붙어 기어감
+            pts.append(tuple(p))
+        r0 = (0.2 if is_ax else 0.26) * size
+        tubes.append(tapered_tube(pts, r0, 0.035 * size, name=f"{name}_d{k}", mat=mat, parent=root))
+        # 곁가지
+        for b_ in range(0 if is_ax else rnd.randint(1, 2)):
+            j = rnd.randint(2, len(pts) - 2)
+            q = Vector(pts[j])
+            ang2 = ang + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.1)
+            bpts = [tuple(q)]
+            for s in range(4):
+                ang2 += rnd.uniform(-0.3, 0.3)
+                q = q + Vector((math.cos(ang2), math.sin(ang2), 0)) * (L_ * 0.12)
+                q.z = -0.38 * size
+                bpts.append(tuple(q))
+            tubes.append(tapered_tube(bpts, 0.13 * size, 0.03 * size, name=f"{name}_b{k}{b_}", mat=mat, parent=root))
+    soma = metaball_mesh(name + "_soma", els, resolution=0.08 * size, threshold=0.6, mat=mat, parent=root)
+    # 몸체 안 핵 (살짝 비쳐 보임)
+    sphere(0.6 * size, loc=(0.15 * size, 0.05 * size, 0.1 * size), scale=(1, 0.9, 0.7), mat=mat, parent=root, name=name + "_nuc", seg=24)
+    return root, tubes + [soma]
+
+
+def bio_materials():
+    M = {}
+    M["sub"] = add_bump(principled("substrate", (0.035, 0.04, 0.05), rough=0.25, coat=0.8, coat_rough=0.04, spec=0.6), "noise", 30, 0.04, 0.01)
+    M["gold"] = add_bump(principled("pad_gold", (1.0, 0.76, 0.42), rough=0.22, metal=1.0), "noise", 80, 0.1, 0.004)
+    M["trace"] = principled("trace", (0.75, 0.6, 0.4), rough=0.3, metal=1.0)
+    M["glass"] = principled("glass", (0.95, 0.97, 1.0), rough=0.02, transm=1.0, ior=1.5)
+    M["medium"] = principled("medium", (1.0, 0.55, 0.62), rough=0.2, transm=1.0, ior=1.33)  # 분홍 배양액
+    M["shell"] = add_bump(principled("shell", (0.88, 0.89, 0.9), rough=0.35, coat=0.3, coat_rough=0.2), "noise", 120, 0.03, 0.002)
+    M["dark"] = principled("dark", (0.02, 0.022, 0.026), rough=0.35, metal=0.3)
+    M["metal"] = add_bump(principled("metal", (0.75, 0.76, 0.78), rough=0.28, metal=1.0), "lines", 200, 0.06, 0.003)
+    M["pcb"] = add_bump(principled("pcb", (0.02, 0.06, 0.05), rough=0.3, coat=0.7, coat_rough=0.08), "noise", 90, 0.05, 0.003)
+    M["tube"] = principled("tubing", (0.92, 0.92, 0.95), rough=0.08, transm=0.85, ior=1.4)
+    M["led"] = glow("led", (0.36, 0.95, 0.76), 6.0)
+    M["pink_glow"] = glow("pinkglow", (1.0, 0.45, 0.55), 3.0)
+    return M
+
+
+def make_electrode_grid(M, n=8, pitch=3.0, pad=1.1, parent=None, z=0.0, traces=True):
+    """다전극 배열(MEA): 금색 정사각 패드 n×n + 바깥으로 나가는 가는 배선. 반환 {(i,j): 패드}"""
+    r = empty("mea", parent=parent)
+    pads = {}
+    half = (n - 1) * pitch / 2
+    for i in range(n):
+        for j in range(n):
+            x, y = -half + i * pitch, -half + j * pitch
+            pads[(i, j)] = box(pad, pad, 0.06, loc=(x, y, z + 0.03), mat=M["gold"], parent=r, bevel=0.02, name=f"pad{i}_{j}")
+            if traces:
+                # 가장 가까운 바깥쪽으로 배선
+                if abs(x) >= abs(y):
+                    ex = math.copysign(half + pitch * 2.0, x)
+                    box(abs(ex - x), 0.12, 0.02, loc=((ex + x) / 2, y + 0.4, z + 0.01), mat=M["trace"], parent=r, name=f"tr{i}_{j}")
+                else:
+                    ey = math.copysign(half + pitch * 2.0, y)
+                    box(0.12, abs(ey - y), 0.02, loc=(x + 0.4, (ey + y) / 2, z + 0.01), mat=M["trace"], parent=r, name=f"tr{i}_{j}")
+    return r, pads

@@ -2,6 +2,9 @@
 // 각 편(EP.tsx)이 이 조각들을 골라 그 편만의 구성으로 쓴다.
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ACC, useBlink, useLook } from "./styles";
+export { FilmStyle, LOOKS } from "./styles";
+export type { Look } from "./styles";
 
 export const W = 1080, H = 1920, SAFE = 110, FPS = 30;
 export const SANS = "'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif";
@@ -14,7 +17,7 @@ export const T = {
 export type Word = { t0: number; t1: number; text: string; key: boolean };
 export type Line = { i: number; start: number; end: number; next: number; tts: string; words: Word[] };
 export type Timing = { duration: number; lines: Line[]; env: number[] };
-export type FilmProps = { timing: Timing; shots: Record<string, { n: number; png: boolean }>; anchors: Record<string, Record<string, number[][]>>; audio: string; durationInFrames: number };
+export type FilmProps = { timing: Timing; shots: Record<string, { n: number; png: boolean }>; anchors: Record<string, Record<string, number[][]>>; audio: string; durationInFrames: number; style?: string };
 
 export const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 export const eo = (x: number) => { const t = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - t, 3); };
@@ -101,23 +104,77 @@ const Handles: React.FC<{ c: string }> = ({ c }) => (
 
 export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?: (t: number) => boolean }> = ({ tm, top = 150, size = 76, hide }) => {
   const f = useCurrentFrame();
+  const look = useLook();
+  const blink = useBlink();
   const t = f / FPS;
   const ps = React.useMemo(() => phrases(tm), [tm]);
   const p = [...ps].reverse().find((x) => x.t0 <= t + 0.02);
   if (!p || t > p.t1 || (hide && hide(t))) return null;
   const inP = sp(f, fr(p.t0), FPS, 18, 220);
+  const acc = ACC[look].key;
+  const lastShown = p.words.reduce((k, w, i) => (t >= w.t0 - 0.03 ? i : k), -1);
   return (
     <div style={{ position: "absolute", left: SAFE, top, width: W - 2 * SAFE, display: "flex", flexWrap: "wrap", justifyContent: "center",
-      gap: "4px 20px", fontFamily: SANS, fontSize: size, fontWeight: 700, lineHeight: 1.28, letterSpacing: -1,
-      transform: `translateY(${(1 - inP) * 14}px)`, opacity: Math.min(1, inP * 1.5) }}>
+      gap: look === "marker" ? "10px 22px" : "4px 20px", fontFamily: SANS, fontSize: size, fontWeight: look === "pop" ? 800 : 700, lineHeight: 1.28, letterSpacing: -1,
+      transform: look === "pop" ? "none" : `translateY(${(1 - inP) * 14}px)`, opacity: look === "pop" ? 1 : Math.min(1, inP * 1.5) }}>
+      {look === "terminal" && (
+        <span style={{ fontFamily: MONO, color: acc, fontWeight: 700, marginRight: -6, textShadow: `0 0 18px ${acc}88`, opacity: Math.min(1, inP * 2) }}>›</span>
+      )}
       {p.words.map((w, i) => {
         const shown = t >= w.t0 - 0.03;
         const now = t >= w.t0 - 0.03 && (t < w.t1 || i === p.words.length - 1);
         const ps_ = sp(f, fr(w.t0), FPS, 20, 260);
+        const shadow = shown ? "0 2px 18px rgba(0,0,0,0.85)" : "none";
+        if (look === "marker") {
+          const col = !shown ? "rgba(244,245,247,0.28)" : now ? T.text : T.dim2;
+          return (
+            <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 14px" : 0, textShadow: w.key ? "none" : shadow }}>
+              {w.key && shown && (
+                <span style={{ position: "absolute", left: 0, right: 0, top: "16%", bottom: "6%", background: acc, borderRadius: "10px 4px 12px 5px",
+                  transform: `skewX(-8deg) rotate(-1.2deg) scaleX(${ps_})`, transformOrigin: "0 50%", boxShadow: `0 6px 24px ${acc}55` }} />
+              )}
+              <span style={{ position: "relative", color: w.key && shown ? T.text : col }}>{w.text}</span>
+              {w.key && shown && (
+                <span style={{ position: "absolute", left: 14, top: 0, color: "#14161c", clipPath: `inset(-10% ${Math.max(0, (1 - ps_) * 100)}% -10% -10%)` }}>{w.text}</span>
+              )}
+            </span>
+          );
+        }
+        if (look === "terminal") {
+          const col = !shown ? "rgba(244,245,247,0.22)" : w.key ? acc : now ? T.text : T.dim2;
+          const br = (side: "l" | "r") => (
+            <span style={{ position: "absolute", top: "10%", bottom: "4%", width: 14, [side === "l" ? "left" : "right"]: -2,
+              borderTop: `3px solid ${acc}`, borderBottom: `3px solid ${acc}`, [side === "l" ? "borderLeft" : "borderRight"]: `3px solid ${acc}`,
+              opacity: ps_, transform: `translateX(${(1 - ps_) * (side === "l" ? 10 : -10)}px)` } as React.CSSProperties} />
+          );
+          return (
+            <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 16px" : 0,
+              textShadow: shown ? (w.key ? `0 0 22px ${acc}66, 0 2px 14px rgba(0,0,0,0.9)` : shadow) : "none" }}>
+              {w.key && shown && <>{br("l")}{br("r")}</>}
+              <span style={{ position: "relative" }}>{w.text}</span>
+              {i === lastShown && blink && (
+                <span style={{ position: "absolute", right: -30, top: "18%", width: 18, height: "66%", background: acc, opacity: 0.9 }} />
+              )}
+            </span>
+          );
+        }
+        if (look === "pop") {
+          const up = shown ? ps_ : 0;
+          const col = !shown ? "rgba(244,245,247,0)" : w.key ? acc : now ? T.text : T.dim2;
+          return (
+            <span key={i} style={{ position: "relative", color: col, display: "inline-block", textShadow: shadow,
+              transform: `translateY(${(1 - up) * 46}px) scale(${(0.7 + 0.3 * up) * (now ? 1.06 : 1)})`, opacity: Math.min(1, up * 1.6) }}>
+              {w.text}
+              {w.key && shown && (
+                <span style={{ position: "absolute", left: 2, right: 2, bottom: 2, height: 10, borderRadius: 5, background: acc,
+                  transform: `scaleX(${sp(f, fr(w.t0) + 3, FPS, 18, 240)})`, transformOrigin: "0 50%", boxShadow: `0 0 16px ${acc}88` }} />
+              )}
+            </span>
+          );
+        }
         const col = !shown ? "rgba(244,245,247,0.28)" : now || w.key ? T.text : T.dim2;
         return (
-          <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 12px" : 0,
-            textShadow: shown ? "0 2px 18px rgba(0,0,0,0.85)" : "none" }}>
+          <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 12px" : 0, textShadow: shadow }}>
             {w.key && shown && (
               <span style={{ position: "absolute", inset: "6px 0 2px 0", border: `2.5px solid ${T.blue}`, background: "rgba(61,123,255,0.14)",
                 transform: `scaleX(${ps_})`, transformOrigin: "0 50%" }}>
@@ -211,26 +268,52 @@ export const Stopwatch: React.FC<{ x: number; y: number; r: number; p: number; l
 
 // ---------------------------------------------------------------- 고정폭 라벨 + 지시선 (glass.layer 처럼)
 export const MonoTag: React.FC<{ ax: number; ay: number; x: number; y: number; text: string; sub?: string; on: number; color?: string; align?: "left" | "right"; size?: number }> =
-  ({ ax, ay, x, y, text, sub, on, color = T.gold2, align = "left", size = 42 }) => {
+  ({ ax, ay, x, y, text, sub, on, color: color0, align = "left", size = 42 }) => {
+    const look = useLook();
     if (on <= 0.01) return null;
+    const color = color0 && look === "select" ? color0 : ACC[look].tag;
     const subSize = Math.round(size * 0.78);
-    const tw = Math.max(textW(text, size, 700, MONO), sub ? textW(sub, subSize, 600, SANS) : 0) + 44;
+    const label = look === "terminal" ? `// ${text}` : text;
+    const tFont = look === "marker" || look === "pop" ? SANS : MONO;
+    const tWeight = look === "marker" || look === "pop" ? 800 : 700;
+    const padX = look === "terminal" ? 30 : 22;
+    const tw = Math.max(textW(label, size, tWeight, tFont), sub ? textW(sub, subSize, 600, SANS) : 0) + 2 * padX + (look === "pop" ? 8 : 0);
     const bx = Math.max(SAFE, Math.min(W - SAFE - tw, align === "left" ? x : x - tw));
     const lx = bx + (ax < bx ? 0 : tw);
     const ly = y + size * 0.75;
     const dash = 900;
+    const lineC = look === "marker" ? "#ffffff" : look === "pop" ? T.spark : color;
+    // 지시선 모양: select = 꺾인 사선 / marker = 점선 곡선 / terminal = 직각 / pop = 곧은 선
+    const midX = (ax + lx) / 2;
+    const d = look === "terminal" ? `M${ax},${ay} L${ax},${ly} L${lx},${ly}`
+      : look === "marker" ? `M${ax},${ay} Q${ax},${ly} ${lx},${ly}`
+      : look === "pop" ? `M${ax},${ay} L${lx},${ly}`
+      : `M${ax},${ay} L${midX},${ly} L${lx},${ly}`;
+    const box: React.CSSProperties =
+      look === "marker" ? { borderRadius: 60, background: "#f6f4ee", border: "none", boxShadow: "0 14px 36px rgba(0,0,0,0.55)" }
+      : look === "terminal" ? { borderRadius: 6, background: "rgba(8,14,14,0.84)", border: `1.5px solid ${color}44`, borderLeft: `6px solid ${color}`, boxShadow: `0 16px 40px rgba(0,0,0,0.55), 0 0 30px ${color}22` }
+      : look === "pop" ? { borderRadius: 14, background: T.spark, border: "3px solid #fff", boxShadow: "0 16px 36px rgba(0,0,0,0.55)" }
+      : { borderRadius: 16, background: "rgba(12,14,20,0.78)", border: `1.5px solid ${color}55`, boxShadow: "0 16px 40px rgba(0,0,0,0.5)" };
+    const enter = look === "pop" ? `translateY(${(1 - on) * 30}px) rotate(${-2.5 * on}deg) scale(${0.7 + 0.3 * on})`
+      : look === "terminal" ? `translateX(${(1 - on) * (ax < bx ? -20 : 20)}px)` : `translateY(${(1 - on) * 14}px)`;
+    const shownChars = look === "terminal" ? Math.round(label.length * clamp01(on * 1.25)) : label.length;
     return (
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
-          <circle cx={ax} cy={ay} r={9 * on} fill={color} />
-          <circle cx={ax} cy={ay} r={24 * on} fill="none" stroke={color} strokeWidth={2.5} opacity={0.5} />
-          <path d={`M${ax},${ay} L${(ax + lx) / 2},${ly} L${lx},${ly}`} stroke={color} strokeWidth={2.5} fill="none" strokeDasharray={dash} strokeDashoffset={dash * (1 - on)} />
+          {look === "terminal"
+            ? <rect x={ax - 9 * on} y={ay - 9 * on} width={18 * on} height={18 * on} fill="none" stroke={lineC} strokeWidth={3} />
+            : look === "marker" ? <circle cx={ax} cy={ay} r={11 * on} fill="none" stroke={lineC} strokeWidth={4} />
+            : <circle cx={ax} cy={ay} r={9 * on} fill={lineC} />}
+          {look === "select" && <circle cx={ax} cy={ay} r={24 * on} fill="none" stroke={lineC} strokeWidth={2.5} opacity={0.5} />}
+          {look === "terminal" && <circle cx={ax} cy={ay} r={3} fill={lineC} />}
+          <path d={d} stroke={lineC} strokeWidth={look === "pop" ? 4 : 2.5} fill="none" strokeLinecap="round"
+            strokeDasharray={look === "marker" ? "2 12" : dash} strokeDashoffset={look === "marker" ? 0 : dash * (1 - on)} opacity={look === "marker" ? on : 1} />
         </svg>
-        <div style={{ position: "absolute", left: bx, top: y, width: tw, padding: "12px 22px 14px", boxSizing: "border-box", borderRadius: 16,
-          background: "rgba(12,14,20,0.78)", border: `1.5px solid ${color}55`, boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
-          opacity: on, transform: `translateY(${(1 - on) * 14}px)` }}>
-          <div style={{ fontFamily: MONO, fontSize: size, fontWeight: 700, color, whiteSpace: "nowrap", lineHeight: 1.1 }}>{text}</div>
-          {sub && <div style={{ fontFamily: SANS, fontSize: subSize, fontWeight: 600, color: "#e6e8ec", marginTop: 6, whiteSpace: "nowrap" }}>{sub}</div>}
+        <div style={{ position: "absolute", left: bx, top: y, width: tw, padding: `12px ${padX}px 14px`, boxSizing: "border-box", ...box, opacity: Math.min(1, on * 1.3), transform: enter }}>
+          <div style={{ fontFamily: tFont, fontSize: size, fontWeight: tWeight, color, whiteSpace: "nowrap", lineHeight: 1.1, letterSpacing: tFont === SANS ? -1 : 0 }}>
+            {label.slice(0, shownChars)}
+          </div>
+          {sub && <div style={{ fontFamily: SANS, fontSize: subSize, fontWeight: 600, color: ACC[look].tagSub, marginTop: 6, whiteSpace: "nowrap", opacity: look === "terminal" ? clamp01(on * 2 - 0.8) : 1 }}>{sub}</div>}
         </div>
       </div>
     );

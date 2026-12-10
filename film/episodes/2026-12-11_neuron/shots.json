@@ -1,0 +1,6 @@
+[
+ {"id": "box", "script": "shot_box.py", "frames": 300, "transparent": true, "samples": 96, "cost": 1.0},
+ {"id": "neurons", "script": "shot_neurons.py", "frames": 330, "transparent": false, "samples": 96, "cost": 3.5},
+ {"id": "grow", "script": "shot_grow.py", "frames": 240, "transparent": false, "samples": 96, "cost": 1.0},
+ {"id": "chip", "script": "shot_chip.py", "frames": 240, "transparent": false, "samples": 96, "cost": 2.4}
+]
