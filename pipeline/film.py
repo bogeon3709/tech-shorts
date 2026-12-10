@@ -59,6 +59,8 @@ def voice(ep):
         out.append({"i": k, "start": round(a, 3), "end": round(end_speech, 3), "next": round(b, 3), "tts": ln["tts"],
                     "words": word_times(ln["cap"], a, end_speech, spoken),
                     "spoken": [[w, round(x, 3), round(y, 3)] for w, x, y in (spoken or [])]})
+    if any(ln["spoken"] for ln in out):
+        realign_caps(out, [ln["cap"] for ln in lines])
     env = mouth_curve(wav, total)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", "-ac", "1", str(d / "voice.flac")], check=True)
     (d / "timing.json").write_text(json.dumps({"duration": round(total, 3), "lines": out, "env": env}, ensure_ascii=False, indent=1))
@@ -67,6 +69,64 @@ def voice(ep):
     print(f"[film] 음성 {total:.1f}초, {len(out)}줄")
     for ln in out:
         print(f"  {ln['start']:6.2f}~{ln['end']:6.2f}  {ln['tts']}")
+
+
+def realign_caps(out, caps):
+    """자막 단어 시각을 글자 단위로 맞춤: 전체 대본 글자 ↔ 음성 인식 글자를 한 번에 대응시켜
+    (줄 경계에서 단어가 옆 줄로 넘어가도, 숫자 표기가 달라도) 각 단어가 실제로 들리는 순간에 뜨게 함."""
+    import difflib
+    sp_c, sp_t = [], []
+    for ln in out:
+        for w, a, b in ln["spoken"]:
+            w = "".join(ch for ch in w if ch.isalnum())
+            for k, ch in enumerate(w):
+                sp_c.append(ch)
+                sp_t.append(a + (b - a) * k / max(1, len(w)))
+    if not sp_c:
+        return
+    cw = []  # (줄, 단어 번호, 글자 시작 위치)
+    cc = []
+    for li, cap in enumerate(caps):
+        for wi, w in enumerate(cap.split()):
+            cw.append((li, wi, len(cc)))
+            cc.extend(ch for ch in w.replace("*", "") if ch.isalnum())
+    tmap = [None] * len(cc)
+    for blk in difflib.SequenceMatcher(None, cc, sp_c, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            tmap[blk.a + k] = sp_t[blk.b + k]
+    # 맞춘 글자가 없는 곳은 앞뒤로 보간
+    known = [i for i, v in enumerate(tmap) if v is not None]
+    for i in range(len(tmap)):
+        if tmap[i] is None:
+            lo = max((k for k in known if k < i), default=None)
+            hi = min((k for k in known if k > i), default=None)
+            if lo is not None and hi is not None:
+                tmap[i] = tmap[lo] + (tmap[hi] - tmap[lo]) * (i - lo) / (hi - lo)
+            else:
+                tmap[i] = tmap[lo] if lo is not None else tmap[hi]
+    for n, (li, wi, c0) in enumerate(cw):
+        ln = out[li]
+        t = tmap[c0] if c0 < len(tmap) else ln["end"]
+        lo = out[li]["start"] - 0.05
+        hi = out[li]["end"] - 0.05
+        ln["words"][wi]["t0"] = round(max(lo, min(hi, t)), 3)
+    for ln in out:
+        ws = ln["words"]
+        for j in range(1, len(ws)):  # 앞 단어보다 먼저 뜨지 않게
+            ws[j]["t0"] = max(ws[j]["t0"], ws[j - 1]["t0"] + 0.04)
+        for j in range(len(ws)):
+            ws[j]["t1"] = round(ws[j + 1]["t0"] if j + 1 < len(ws) else ln["end"], 3)
+
+
+def realign(ep):
+    """저장된 timing.json 의 인식 결과로 자막 시각만 다시 맞춤 (음성은 그대로)."""
+    sp = load(ep)
+    p = ep_dir(ep) / "voice" / "timing.json"
+    tm = json.loads(p.read_text())
+    realign_caps(tm["lines"], [ln["cap"] for ln in sp["lines"]])
+    p.write_text(json.dumps(tm, ensure_ascii=False, indent=1))
+    for ln in tm["lines"]:
+        print(" ".join(f"{w['text']}@{w['t0']:.2f}" for w in ln["words"]))
 
 
 def align_words(wav, starts, ends, script):
@@ -261,6 +321,8 @@ if __name__ == "__main__":
         print(json.dumps(list(range(len(plan(ep, int(sys.argv[3])))))))
     elif cmd == "render":
         render(ep, sys.argv[3], arg("--chunk", "0/1"), int(arg("--res", 100)), int(arg("--samples", 0)) or None)
+    elif cmd == "realign":
+        realign(ep)
     elif cmd == "anchors":
         anchors(ep)
     elif cmd == "final":
