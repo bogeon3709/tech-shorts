@@ -431,16 +431,15 @@ def earbud_materials():
 # 실제 비율 (mm): 머리 약 22 x 18 x 20, 줄기 길이 약 21 · 폭 7.5, 이어팁 지름 약 12.  1 단위 = 11 mm
 def surface_hit(ob, origin, direction):
     """물체 안쪽 점에서 바깥 방향으로 쏴서 겉면 위치·법선을 찾음 (부품을 겉면에 딱 붙이기)."""
+    # 좌표는 모두 이어폰 root 기준 (껍데기는 root 안에서 변환 없음)
     dg = bpy.context.evaluated_depsgraph_get()
     ev = ob.evaluated_get(dg)
-    mw = ob.matrix_world
-    inv = mw.inverted()
-    o = inv @ Vector(origin)
+    o = Vector(origin)
     far = o + Vector(direction).normalized() * 10
     ok, loc, nor, _ = ev.ray_cast(far, (o - far).normalized())
     if not ok:
         return Vector(origin), Vector(direction).normalized()
-    return mw @ loc, (mw.to_3x3() @ nor).normalized()
+    return loc, nor.normalized()
 
 
 def extreme(ob, axis):
@@ -451,7 +450,7 @@ def extreme(ob, axis):
         d = v.co.dot(axis)
         if d > best:
             best, bp = d, v.co.copy()
-    return ob.matrix_world @ bp
+    return bp
 
 
 def make_earbud(M, parent=None, name="bud", tip=True):
