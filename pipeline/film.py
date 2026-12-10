@@ -74,7 +74,12 @@ def align_words(wav, starts, ends, script):
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(wav, language="ko", word_timestamps=True, initial_prompt=script[:800],
+        # 파일 대신 소리 데이터를 직접 넘김 (faster-whisper 와 av 판 차이로 파일 열기가 실패하는 경우가 있음)
+        import numpy as np
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        audio = np.frombuffer(raw, dtype=np.float32)
+        segs, _ = model.transcribe(audio, language="ko", word_timestamps=True, initial_prompt=script[:800],
                                    vad_filter=False, beam_size=5)
         words = [(w.word.strip(), float(w.start), float(w.end)) for sg in segs for w in (sg.words or []) if w.word.strip()]
     except Exception as e:
