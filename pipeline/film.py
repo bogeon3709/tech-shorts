@@ -191,7 +191,11 @@ def final(ep, frames, upload=False):
     from . import sfx
     vw = work / "voice.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "voice" / "voice.flac"), str(vw)], check=True)
-    mixed = sfx.mix(str(vw), [(0.05, "ding")], tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
+    ev = [(0.05, "ding")]
+    for li, off, kind in sp.get("sfx", []):  # [줄 번호, 그 줄 시작에서 몇 초 뒤, 소리 종류]
+        if li < len(tm["lines"]):
+            ev.append((max(0.0, tm["lines"][li]["start"] + off), kind))
+    mixed = sfx.mix(str(vw), ev, tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
     shutil.copy(mixed, pub / "audio.wav")
     if frames and Path(frames).is_dir():
         (pub / "3d").symlink_to(Path(frames).resolve())
