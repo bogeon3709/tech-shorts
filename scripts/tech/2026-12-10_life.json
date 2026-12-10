@@ -1,0 +1,401 @@
+{
+ "title": "노이즈캔슬링 이어폰, 사실 소리를 안 지웁니다",
+ "topic": "노이즈캔슬링(ANC) 이어폰이 소음을 상쇄하는 원리와 처리 속도(약 30마이크로초), 저음·고음별 차단률 차이",
+ "format": "숫자추적",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Active_noise_control",
+  "https://physicstribune.com/waves/noise-cancelling-headphones/",
+  "https://sakamaka.kr/articles/ta-anc-noise-cancelling-how-it-works",
+  "https://audiotechexpert.com/what-is-active-noise-cancellation-how-it-works/"
+ ],
+ "hashtags": [
+  "#테크",
+  "#노이즈캔슬링",
+  "#이어폰",
+  "#테키랩",
+  "#꿀팁"
+ ],
+ "scenes": [
+  {
+   "type": "x_hero",
+   "pose": "wow",
+   "note": "",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "object": "earbuds",
+    "kicker": "매일 쓰는",
+    "title": "노이즈캔슬링",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "소리 *안 지운다",
+     "tts": "노이즈캔슬링 이어폰은 소리를 지우지 않습니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "query": "person wearing wireless earbuds on subway",
+    "label": "지하철"
+   },
+   "lines": [
+    {
+     "cap": "지하철서 *조용해짐",
+     "tts": "지하철서 이어폰 끼면 갑자기 조용해지죠."
+    }
+   ]
+  },
+  {
+   "type": "x_explode",
+   "pose": "open",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "layers": [
+     {
+      "label": "겉 케이스",
+      "kind": "frame"
+     },
+     {
+      "label": "기판",
+      "kind": "board"
+     },
+     {
+      "label": "배터리",
+      "kind": "battery"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cap": "이어폰 *분해하면",
+     "tts": "이어폰 안을 열어보면 이렇게 생겼습니다."
+    }
+   ]
+  },
+  {
+   "type": "waves",
+   "pose": "point",
+   "note": "",
+   "sfx": "beep",
+   "icon": "signal",
+   "v": {
+    "mode": "cancel",
+    "labels": [
+     "바깥 소음",
+     "반대 파형",
+     "합치면"
+    ],
+    "result": "조용"
+   },
+   "lines": [
+    {
+     "cap": "반대 *파형 만든다",
+     "tts": "바깥 소음과 똑같은 파형을 거꾸로 만듭니다."
+    }
+   ]
+  },
+  {
+   "type": "m_wave",
+   "pose": "think",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "cancel"
+   },
+   "lines": [
+    {
+     "cap": "파형끼리 *상쇄",
+     "tts": "두 파형이 만나면 서로 지워지거든요."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "point",
+   "note": "확대한 그림이에요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "chip",
+    "label": "디에스피 칩"
+   },
+   "lines": [
+    {
+     "cap": "바로 *디에스피 칩",
+     "tts": "바로 이어폰 속 디에스피 칩."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "point",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "extreme close-up of earbud microphone mesh hole, product photography, no logo",
+    "label": "마이크"
+   },
+   "lines": [
+    {
+     "cap": "마이크가 *먼저 듣는다",
+     "tts": "귀 바깥쪽 마이크가 소음을 먼저 듣습니다."
+    }
+   ]
+  },
+  {
+   "type": "m_bits",
+   "pose": "think",
+   "note": "",
+   "sfx": "tap",
+   "icon": "",
+   "v": {
+    "bits": "10110010"
+   },
+   "lines": [
+    {
+     "cap": "소리를 *숫자로",
+     "tts": "소리를 숫자로 바꿔서 칩한테 보내죠."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "from": "earbuds",
+    "to": "chip",
+    "fromLabel": "마이크",
+    "toLabel": "칩",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "마이크→칩 *신호",
+     "tts": "마이크에서 칩으로, 신호가 날아갑니다."
+    }
+   ]
+  },
+  {
+   "type": "x_board",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "labels": [
+     "마이크",
+     "칩",
+     "스피커"
+    ],
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "칩이 *뒤집어서 전송",
+     "tts": "칩은 소리를 뒤집어서 스피커로 보냅니다."
+    }
+   ]
+  },
+  {
+   "type": "x_macro",
+   "pose": "wow",
+   "note": "일반적인 ANC 칩 기준, 제품마다 다름",
+   "sfx": "boom",
+   "icon": "clock",
+   "v": {
+    "mode": "chip",
+    "label": "30마이크로초"
+   },
+   "lines": [
+    {
+     "cap": "*100만분의 30초 안에",
+     "tts": "이 계산, 백만분의 삼십 초 안에 끝납니다."
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "wow",
+   "note": "AI로 만든 이미지예요, 대략적인 비교",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "extreme close-up macro photography of human eye blinking, eyelash detail",
+    "label": "눈 깜빡임"
+   },
+   "lines": [
+    {
+     "cap": "눈 깜빡임보다 *수천배",
+     "tts": "눈 깜빡이는 시간보다 수천 배 빠릅니다."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "think",
+   "note": "",
+   "sfx": "pop",
+   "icon": "",
+   "v": {
+    "object": "earbuds",
+    "kicker": "근데",
+    "title": "진짜 신기한 건",
+    "color": "orange"
+   },
+   "lines": [
+    {
+     "cap": "근데 *진짜 신기한 건",
+     "tts": "근데 진짜 신기한 건 따로 있습니다."
+    }
+   ]
+  },
+  {
+   "type": "x_signal",
+   "pose": "think",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "from": "earbuds",
+    "to": "chip",
+    "fromLabel": "소리",
+    "toLabel": "칩",
+    "color": "red"
+   },
+   "lines": [
+    {
+     "cap": "속도가 *늦어지면",
+     "tts": "이 속도가 아주 조금만 늦어지면,"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "prompt": "abstract digital illustration of two sound waves misaligned and colliding, dark background, glowing lines",
+    "label": "타이밍 어긋남"
+   },
+   "lines": [
+    {
+     "cap": "반대파형 *엉뚱한 곳",
+     "tts": "반대 파형이 엉뚱한 자리를 때리는 겁니다."
+    }
+   ]
+  },
+  {
+   "type": "waves",
+   "pose": "point",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "mode": "cancel",
+    "labels": [
+     "저음 파도",
+     "반대 파도",
+     "거의 겹침"
+    ],
+    "result": "90% 차단"
+   },
+   "lines": [
+    {
+     "cap": "저음은 *거의 다 지움",
+     "tts": "저음은 파도가 느려서, 반대 파도가 거의 겹칩니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "저주파 소음 기준, 제품별로 다름",
+   "sfx": "beep",
+   "icon": "check",
+   "v": {
+    "query": "airplane cabin window engine hum ambient",
+    "label": "저음"
+   },
+   "lines": [
+    {
+     "cap": "엔진소리 *90% 차단",
+     "tts": "엔진 같은 저음은 구십 퍼센트까지 지워지는데,"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "pose": "think",
+   "note": "AI로 만든 이미지예요, 고주파 소리 기준",
+   "sfx": "",
+   "icon": "x",
+   "v": {
+    "prompt": "abstract digital illustration of fast short sound waves representing human voice, colorful glowing lines",
+    "label": "고음"
+   },
+   "lines": [
+    {
+     "cap": "목소리는 *30%만",
+     "tts": "목소리처럼 빠른 소리는 삼십 퍼센트밖에 못 지웁니다."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "pose": "open",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "query": "hand tapping shoulder of person wearing earbuds subway"
+   },
+   "lines": [
+    {
+     "cap": "옆사람 소리는 *들림",
+     "tts": "옆사람이 부르는 소리는, 이어폰을 껴도 들립니다."
+    }
+   ]
+  },
+  {
+   "type": "x_hero",
+   "pose": "open",
+   "note": "",
+   "sfx": "",
+   "icon": "",
+   "v": {
+    "object": "earbuds",
+    "kicker": "정리하면",
+    "title": "노이즈캔슬링",
+    "color": "teal"
+   },
+   "lines": [
+    {
+     "cap": "소리를 없애는 게 *아니라",
+     "tts": "정리하면, 노이즈캔슬링은 소리를 없애는 게 아니라,"
+    },
+    {
+     "cap": "*반대 소리로 상쇄",
+     "tts": "반대 소리로 상쇄하는 기술입니다."
+    }
+   ]
+  }
+ ],
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "+20%"
+}
