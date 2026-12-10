@@ -198,7 +198,7 @@ def final(ep, frames, upload=False):
                           "숫자와 사실은 공개 자료로 확인한 내용이며, 특정 제품의 구매를 권하지 않습니다.", "",
                           " ".join(sp.get("hashtags", []) + ["#shorts"])])
         tags = [t.lstrip("#") for t in sp.get("hashtags", [])] + ["테크", "IT", "테키랩"]
-        vid = youtube.upload(str(mp4), {"title": sp["title"][:95], "description": desc[:4800], "tags": tags[:20]},
+        vid = youtube.upload(str(mp4), {"title": (os.environ.get("TITLE_PREFIX", "") + sp["title"])[:95], "description": desc[:4800], "tags": tags[:20]},
                              privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=str(thumb), category="28")
         print(f"[film] 업로드 완료: https://youtube.com/shorts/{vid} (비공개)")
         (work / "video_id.txt").write_text(str(vid))

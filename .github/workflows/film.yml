@@ -26,6 +26,9 @@ on:
       frames_run:
         description: "예전 실행(run_id)의 3D 그림을 다시 씀 (비우면 새로 그림)"
         default: ""
+      title_prefix:
+        description: "제목 앞에 붙일 말 (예: [1차본] )"
+        default: ""
 
 permissions:
   contents: write
@@ -147,6 +150,7 @@ jobs:
       - name: 합치기·올리기
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TITLE_PREFIX: ${{ inputs.title_prefix }}
         run: |
           ls frames | head; for d in frames/*; do echo "$d $(ls $d | wc -l)"; done
           python -m pipeline.film final "${{ inputs.ep }}" frames ${{ inputs.upload == true && '--upload' || '' }}
