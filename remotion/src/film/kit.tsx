@@ -3,6 +3,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ACC, useBlink, useLook } from "./styles";
+import { FilmQA } from "./FilmQA";
 export { FilmStyle, LOOKS } from "./styles";
 export type { Look } from "./styles";
 
@@ -102,7 +103,13 @@ const Handles: React.FC<{ c: string }> = ({ c }) => (
   </>
 );
 
-export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?: (t: number) => boolean }> = ({ tm, top = 150, size = 76, hide }) => {
+export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?: (t: number) => boolean }> = (p) => (
+  <>
+    <FilmQA starts={p.tm.lines.map((l) => l.start)} end={p.tm.duration} />
+    <CaptionsInner {...p} />
+  </>
+);
+const CaptionsInner: React.FC<{ tm: Timing; top?: number; size?: number; hide?: (t: number) => boolean }> = ({ tm, top = 150, size = 76, hide }) => {
   const f = useCurrentFrame();
   const look = useLook();
   const blink = useBlink();
@@ -130,7 +137,7 @@ export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?
           return (
             <span key={i} style={{ position: "relative", color: col, padding: w.key ? "0 14px" : 0, textShadow: w.key ? "none" : shadow }}>
               {w.key && shown && (
-                <span style={{ position: "absolute", left: 0, right: 0, top: "16%", bottom: "6%", background: acc, borderRadius: "10px 4px 12px 5px",
+                <span data-qa-skip="1" style={{ position: "absolute", left: 0, right: 0, top: "16%", bottom: "6%", background: acc, borderRadius: "10px 4px 12px 5px",
                   transform: `skewX(-8deg) rotate(-1.2deg) scaleX(${ps_})`, transformOrigin: "0 50%", boxShadow: `0 6px 24px ${acc}55` }} />
               )}
               <span style={{ position: "relative", color: w.key && shown ? T.text : col }}>{w.text}</span>
@@ -153,7 +160,7 @@ export const Captions: React.FC<{ tm: Timing; top?: number; size?: number; hide?
               {w.key && shown && <>{br("l")}{br("r")}</>}
               <span style={{ position: "relative" }}>{w.text}</span>
               {i === lastShown && blink && (
-                <span style={{ position: "absolute", right: -30, top: "18%", width: 18, height: "66%", background: acc, opacity: 0.9 }} />
+                <span data-qa-skip="1" style={{ position: "absolute", right: -30, top: "18%", width: 18, height: "66%", background: acc, opacity: 0.9 }} />
               )}
             </span>
           );
@@ -495,15 +502,15 @@ export const TimelineRig: React.FC<{ t: number; f: number; tracks: RigTrack[]; w
           <div style={{ position: "absolute", left: 0, top: 30 + thumbH + trH, width: w, height: 90 }}>
             <div style={{ position: "absolute", left: 44, top: 30, fontFamily: MONO, fontSize: 26, color: T.dim, letterSpacing: 2 }}>WORDS</div>
             <div style={{ position: "absolute", left: gutter - 10, right: 0, top: 0, borderTop: `1px solid ${T.line}` }} />
-            <svg width={w} height={90} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{wordEls}</svg>
+            <svg width={w - 150} height={90} viewBox={`75 0 ${w - 150} 90`} style={{ position: "absolute", left: 75, top: 0, overflow: "hidden" }}>{wordEls}</svg>
           </div>
           {region && region.on > 0.01 && (
             <div style={{ position: "absolute", left: px(region.a), width: (region.b - region.a) * pxs, top: 30 + thumbH - 6, height: trH + 12,
               border: `3px solid ${T.gold2}`, background: "rgba(242,210,122,0.10)", borderRadius: 12, opacity: region.on }}>
-              <div style={{ position: "absolute", left: 12, top: -50, fontFamily: MONO, fontSize: 30, fontWeight: 700, color: T.gold2, whiteSpace: "nowrap" }}>{region.text}</div>
+              <div style={{ position: "absolute", left: 12, top: 8, padding: "2px 10px", borderRadius: 6, background: "rgba(12,14,20,0.85)", fontFamily: MONO, fontSize: 28, fontWeight: 700, color: T.gold2, whiteSpace: "nowrap" }}>{region.text}</div>
             </div>
           )}
-          <div style={{ position: "absolute", left: w / 2 - 1.5, top: 0, width: 3, height: 30 + thumbH + trH + 90, background: "#ffffffd8", boxShadow: "0 0 14px #fff8" }} />
+          <div data-qa-skip="1" style={{ position: "absolute", left: w / 2 - 1.5, top: 0, width: 3, height: 30 + thumbH + trH + 90, background: "#ffffffd8", boxShadow: "0 0 14px #fff8" }} />
           <Spark x={w / 2} y={-6} f={f} s={1.0} />
           <div style={{ position: "absolute", left: w / 2 + 14, top: 36 + thumbH + trH - 44, fontFamily: MONO, fontSize: 26, color: T.dim2 }}>{t.toFixed(2)} s</div>
         </div>

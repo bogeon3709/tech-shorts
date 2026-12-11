@@ -42,6 +42,12 @@
 - `python film/tools/pvall.py EP 15` (3D 15프레임마다 25%) → `python film/tools/fill.py /tmp/pvall film/episodes/EP/shots.json` 후 /tmp/pvall 안 심볼릭 링크를 복사본으로 바꿈 (Remotion 이 링크를 못 읽음: `find . -type l` 로 cp).
 - `python -m pipeline.film anchors EP` → `python film/tools/pvfilm.py EP /tmp/pvall 0.25` → /tmp/pvwork/sheet.jpg 장면 모음을 보고 고친다 (겹침·빈 화면·글자 잘림·작은 글씨). `--thumb` 로 썸네일, `--still 1580` 로 한 장.
 
+## 5-1. 화면 자동 검사 (필수, 12/12 추가)
+- 모든 film 화면에 FilmQA 가 들어 있음 (Captions 안). 5프레임마다 글자가 ① 좌우 안전 여백 밖 ② 화면 위·아래 밖 ③ 다른 그림·글자에 덮임 ④ 그림이 글자를 반쯤 걸침 을 찾음.
+- `film/tools/pvfilm.py` 미리보기 끝에 `[QA] 통과` 가 나와야 push 한다. 몇 건이라도 나오면 고친다 (일부러 겹치는 표시만 data-qa-skip).
+- 서버 film.final 도 같은 검사를 하고, 하나라도 있으면 **업로드하지 않고 실패**한다 (qa.txt). 3D 그림이 98% 미만이어도 업로드 안 함.
+- 자동 검사가 못 보는 것 (✕·화살표가 엉뚱한 곳을 가리킴, 숫자·그림이 말과 안 맞음)은 사람 눈 대신 내가 본다: 장면마다 핵심 단어 시각의 정지 화면을 50% 크기로 뽑아 하나씩 크게 보고, "이 표시가 가리키는 곳이 맞나 / 말과 그림이 맞나" 를 확인한 뒤에 올린다.
+
 ## 6. 올리기
 - 커밋 메시지 끝에 Co-Authored-By 줄. main 에 push.
 - `gh api repos/bogeon3709/tech-shorts/actions/workflows/film.yml/dispatches -X POST -f ref=main -f 'inputs[ep]=<편>' -f 'inputs[stage]=full' -f 'inputs[upload]=true' -f 'inputs[chunks]=40'`

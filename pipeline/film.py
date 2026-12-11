@@ -242,6 +242,26 @@ def anchors(ep):
 
 
 # ---------------------------------------------------------------- 합치기·올리기
+def qa_problems(log):
+    """Remotion 로그의 QA_OVERFLOW 줄 (FilmQA) → 문제 목록 (프레임 번호 포함, 같은 글자·같은 문제는 한 번)."""
+    import re as _re
+    out, seen = [], set()
+    for line in log.splitlines():
+        if "QA_OVERFLOW " not in line:
+            continue
+        body = _re.sub(r"\x1b\[[0-9;]*m", "", line).split("QA_OVERFLOW ", 1)[1]
+        try:
+            d = json.loads(body[: body.rindex("}") + 1])
+        except Exception:
+            out.append(body[-200:])
+            continue
+        for b in d.get("bad", []):
+            if b not in seen:
+                seen.add(b)
+                out.append(f"{d.get('frame')}프레임: {b}")
+    return out
+
+
 def final(ep, frames, upload=False, only_props=False):
     sp = load(ep)
     d = ep_dir(ep)
@@ -283,7 +303,19 @@ def final(ep, frames, upload=False, only_props=False):
            "--concurrency", os.environ.get("RCONC", "4")]
     if os.environ.get("REMOTION_BROWSER"):
         cmd += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
-    subprocess.run(cmd, cwd=RDIR, check=True, timeout=5400)
+    cmd += ["--log", "verbose"]
+    r = subprocess.run(cmd, cwd=RDIR, capture_output=True, text=True, timeout=5400)
+    if r.returncode != 0:
+        print("\n".join((r.stdout + r.stderr).splitlines()[-40:]))
+        raise subprocess.CalledProcessError(r.returncode, "remotion render")
+    problems = qa_problems(r.stdout + r.stderr)
+    (work / "qa.txt").write_text("\n".join(problems) or "OK", encoding="utf-8")
+    if problems:
+        print("[film] 화면 검사 실패 — 업로드 안 함:")
+        for p_ in problems[:40]:
+            print("   ", p_)
+        raise SystemExit(f"[film] 화면 검사 {len(problems)}건 (글자 잘림·겹침). 고친 뒤 다시 실행")
+    print("[film] 화면 검사 통과 (글자 잘림·겹침 없음)")
     thumb = work / "thumb.jpg"
     br = ["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []
     # 편 전용 썸네일(Thumb-EP)이 있으면 그걸, 없으면 영상 1.5초 장면

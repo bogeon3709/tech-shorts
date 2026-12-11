@@ -12,7 +12,9 @@ export type Look = "select" | "marker" | "terminal" | "pop";
 export const LOOKS: Look[] = ["select", "marker", "terminal", "pop"];
 export const LookCtx = React.createContext<Look>("select");
 export const FilmStyle: React.FC<{ look?: Look; children: React.ReactNode }> = ({ look = "select", children }) => (
-  <LookCtx.Provider value={LOOKS.includes(look) ? look : "select"}>{children}</LookCtx.Provider>
+  <LookCtx.Provider value={LOOKS.includes(look) ? look : "select"}>
+    <div data-qa-root="1" style={{ position: "absolute", inset: 0 }}>{children}</div>
+  </LookCtx.Provider>
 );
 export const useLook = () => React.useContext(LookCtx);
 

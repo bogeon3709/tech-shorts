@@ -68,8 +68,8 @@ const Donut: React.FC<{ p: number; on: number; y?: number }> = ({ p, on, y = 700
 const ManyCables: React.FC<{ f: number; on: number; n: number }> = ({ f, on, n }) => (
   <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: on }}>
     <rect x={0} y={560} width={150} height={900} fill="#22303f" /><rect x={W - 150} y={560} width={150} height={900} fill="#22303f" />
-    <text x={75} y={540} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={T.dim2}>대륙 A</text>
-    <text x={W - 75} y={540} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={T.dim2}>대륙 B</text>
+    <text x={SAFE + 10} y={540} textAnchor="start" fontFamily={MONO} fontSize={30} fill={T.dim2}>대륙 A</text>
+    <text x={W - SAFE - 10} y={540} textAnchor="end" fontFamily={MONO} fontSize={30} fill={T.dim2}>대륙 B</text>
     {Array.from({ length: n }).map((_, k) => {
       const y0 = 600 + rnd(k) * 820, y1 = 600 + rnd(k + 50) * 820, ym = (y0 + y1) / 2 + (rnd(k + 9) - 0.5) * 300;
       const show = clamp01(on * 1.4 - k / n);
@@ -100,7 +100,7 @@ const HoseCompare: React.FC<{ on: number; f: number }> = ({ on, f }) => (
 // 태평양 건너기: 두 해안 사이 빛 한 알 + 초시계
 const Crossing: React.FC<{ f: number; t0: number; on: number }> = ({ f, t0, on }) => {
   const u = clamp01((f - t0) / 40);
-  const x0 = SAFE + 40, x1 = W - SAFE - 40, y = 820;
+  const x0 = SAFE + 80, x1 = W - SAFE - 80, y = 820;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: on }}>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
@@ -108,7 +108,7 @@ const Crossing: React.FC<{ f: number; t0: number; on: number }> = ({ f, t0, on }
         {[x0, x1].map((x, k) => <rect key={k} x={x - 50} y={y - 120} width={100} height={120} rx={10} fill="#22303f" />)}
         <text x={x0} y={y - 140} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={40} fill="#fff">아시아</text>
         <text x={x1} y={y - 140} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={40} fill="#fff">미국</text>
-        <text x={540} y={y + 140} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={40} fill={T.dim2}>약 10,000 km</text>
+        <text x={540} y={y + 230} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={40} fill={T.dim2}>약 10,000 km</text>
         {(() => {
           const x = lerp(x0, x1, eo(u)), yy = y + 160 * 2 * eo(u) * (1 - eo(u)) * 1.0;
           return <g><circle cx={x} cy={yy} r={44} fill={SEA} opacity={0.3} style={{ filter: "blur(10px)" }} /><circle cx={x} cy={yy} r={16} fill="#e8fbff" /></g>;
@@ -124,7 +124,7 @@ const SharkCard: React.FC<{ f: number; on: number; zero: number }> = ({ f, on, z
   <Tilt rx={6} ry={-10} on={on}>
     <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 560, height: 560, borderRadius: 20, overflow: "hidden", background: "linear-gradient(180deg,#0e4660,#06202e)",
       boxShadow: "0 50px 100px rgba(0,0,0,0.7)", border: "2px solid #ffffff22" }}>
-      <svg width={W - 2 * SAFE} height={560} viewBox="0 0 860 560">
+      <svg width={W - 2 * SAFE} height={560} viewBox="0 0 860 560" {...({ "data-qa-skip": "1" } as any)}>
         <path d="M0,430 Q430,400 860,440" stroke="#111" strokeWidth={18} fill="none" />
         <g transform={`translate(${380 + Math.sin(f / 12) * 12},${330 + Math.sin(f / 7) * 6}) rotate(${-8 + Math.sin(f / 9) * 4})`} fill="#5d7684">
           <path d="M-260,0 C-160,-70 40,-80 150,-30 L230,20 C150,40 40,60 -120,40 Z" />
@@ -160,7 +160,7 @@ const Reroute: React.FC<{ f: number; on: number; cut: number }> = ({ f, on, cut 
                 {/* 끊긴 줄: 가운데가 벌어지고 양 끝이 살짝 처짐, ✕ 는 정확히 끊긴 자리 */}
                 <path d={`M${xa},${y} L${mid - gap / 2},${y + 10}`} stroke="#ff4a4a" strokeWidth={8} strokeLinecap="round" />
                 <path d={`M${mid + gap / 2},${y + 10} L${xb},${y}`} stroke="#ff4a4a" strokeWidth={8} strokeLinecap="round" />
-                <circle cx={mid} cy={y + 6} r={46} fill="rgba(255,74,74,0.16)" />
+                <circle cx={mid} cy={y + 6} r={60} fill="rgba(255,74,74,0.16)" />
               </>
             ) : (
               <line x1={xa} y1={y} x2={xb} y2={y} stroke="#5fb8d8" strokeWidth={8} opacity={0.8} />
@@ -197,7 +197,7 @@ const SatVsCable: React.FC<{ f: number; on: number }> = ({ f, on }) => {
         <text x={540} y={925} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46} fill="#cfe0ff">위성 인터넷</text>
         <text x={540} y={1600} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46} fill={SEA}>해저 케이블</text>
       </svg>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1640, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 170, color: GOLD,
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1600, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 160, color: GOLD,
         opacity: 0.75 + 0.25 * Math.sin(f / 6), textShadow: "0 0 40px rgba(255,216,74,0.6)" }}>?</div>
     </div>
   );

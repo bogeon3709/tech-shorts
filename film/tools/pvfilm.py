@@ -32,7 +32,12 @@ if "--thumb" in sys.argv:
     subprocess.run(["npx", "remotion", "still", "src/index.ts", "Thumb-" + ep.replace("_", "-"), "/tmp/pvwork/thumb.jpg", "--frame", "0", "--props", str(work / "props.json"),
                     "--image-format", "jpeg"] + br, cwd=film.RDIR, check=True)
     sys.exit()
-subprocess.run(["npx", "remotion", "render", "src/index.ts", comp, str(work / "pv.mp4"), "--props", str(work / "props.json"), "--scale", scale,
-                "--codec", "h264", "--crf", "26", "--concurrency", "2"] + br, cwd=film.RDIR, check=True)
+r = subprocess.run(["npx", "remotion", "render", "src/index.ts", comp, str(work / "pv.mp4"), "--props", str(work / "props.json"), "--scale", scale,
+                "--codec", "h264", "--crf", "26", "--concurrency", "2", "--log", "verbose"] + br, cwd=film.RDIR, capture_output=True, text=True)
+if r.returncode != 0:
+    print("\n".join((r.stdout + r.stderr).splitlines()[-30:])); sys.exit(1)
+qa = film.qa_problems(r.stdout + r.stderr)
+print("[QA]", "통과" if not qa else f"{len(qa)}건")
+for q in qa: print("  ", q)
 film.sheet(work / "pv.mp4", work / "sheet.jpg", n=48, per_row=8)
 print("done")
