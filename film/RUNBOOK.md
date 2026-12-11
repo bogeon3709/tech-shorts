@@ -38,6 +38,12 @@
 - 썸네일: 큰 글씨 2줄 + 빨간 원/딱지, 클릭 유도하되 사실 그대로.
 - `npx tsc --noEmit -p .` 통과.
 
+## 4-1. 끝까지 보게 하는 장치 (필수, 12/12 사용자 "사람들이 흥미있게 계속 볼 수 있게")
+- 첫 2초 안에 결과(가장 신기한 장면)를 먼저 보여 줌 → 그다음 "어떻게?" 설명. 0초부터 화면이 있어야 함 (첫 줄 시작 전 빈 화면 금지).
+- 자막 핵심 단어(*)마다 화면이 살짝 툭 다가옴(punch), 장면 안에서 천천히 다가감(drift) — E20261212wifi.tsx 의 punch·drift 참고.
+- 3초 넘게 그대로인 장면 금지: 2D 그림 장면도 움직임·등장 순서를 넣음.
+- 끝 장면은 첫 화면으로 되돌아가 반복 재생이 이어지게 (끝 프레임 ≈ 0프레임).
+
 ## 5. 전체 미리보기 (20분)
 - `python film/tools/pvall.py EP 15` (3D 15프레임마다 25%) → `python film/tools/fill.py /tmp/pvall film/episodes/EP/shots.json` 후 /tmp/pvall 안 심볼릭 링크를 복사본으로 바꿈 (Remotion 이 링크를 못 읽음: `find . -type l` 로 cp).
 - `python -m pipeline.film anchors EP` → `python film/tools/pvfilm.py EP /tmp/pvall 0.25` → /tmp/pvwork/sheet.jpg 장면 모음을 보고 고친다 (겹침·빈 화면·글자 잘림·작은 글씨). `--thumb` 로 썸네일, `--still 1580` 로 한 장.
