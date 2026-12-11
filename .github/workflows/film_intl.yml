@@ -10,6 +10,9 @@ on:
       frames_run:
         description: "3D 그림을 가져올 film 실행 번호 (영어 썸네일용)"
         required: true
+permissions:
+  contents: write
+  actions: read
 jobs:
   intl:
     runs-on: ubuntu-latest

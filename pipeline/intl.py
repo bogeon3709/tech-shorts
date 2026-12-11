@@ -73,7 +73,8 @@ def apply(ep, vid):
                 "localizations": {**cur.get("localizations", {}), "en": {"title": en["title"][:95], "description": en.get("description", "")[:4800]}}}
         yt.videos().update(part="snippet,localizations", body=body).execute()
         print("[intl] 영어 제목·설명 붙임:", en["title"])
-    have = {c["snippet"]["language"] for c in yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])}
+    have = {c["snippet"]["language"] for c in yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])
+            if c["snippet"].get("trackKind", "standard").lower() != "asr"}  # 유튜브 자동 인식 자막은 따로 셈
     for lang, name in (("ko", "한국어"), ("en", "English")):
         f = work / f"{lang}.srt"
         if not f.exists() or lang in have:
