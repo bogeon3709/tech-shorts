@@ -69,6 +69,17 @@ def voice(ep):
     print(f"[film] 음성 {total:.1f}초, {len(out)}줄")
     for ln in out:
         print(f"  {ln['start']:6.2f}~{ln['end']:6.2f}  {ln['tts']}")
+    import re as _re
+    clipped = []
+    for ln in out:
+        last = _re.sub(r"[^가-힣a-zA-Z0-9]", "", ln["tts"].split()[-1])[:2]
+        heard = _re.sub(r"[^가-힣a-zA-Z0-9]", "", "".join(w for w, a_, b_ in ln.get("spoken", [])))
+        if last and heard and not heard.endswith(last[:1]) and last not in heard[-6:]:
+            clipped.append(f"{ln['i']}: '{ln['tts']}' → 들림 '…{heard[-8:]}'")
+    if clipped:
+        print("[film] ⚠ 줄 끝 글자가 안 들림 (잘림 의심) — 직접 확인하고 고칠 것:")
+        for c in clipped:
+            print("   ", c)
 
 
 def realign_caps(out, caps):

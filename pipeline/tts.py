@@ -139,7 +139,9 @@ async def _edge_all(texts, voice, paths):
 def _trim(src, dst):
     """앞뒤 무음 제거 -> wav"""
     sil = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", f"{sil},areverse,{sil},areverse",
+    # 끝은 더 낮은 문턱(-60dB)·여유 0.12초로 잘라 마지막 글자 꼬리가 잘리지 않게 (12/12 '전파'의 '파' 잘림)
+    sil_end = "silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.12"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", f"{sil},areverse,{sil_end},areverse",
                     "-ar", str(SR), "-ac", "1", dst], check=True)
     return _duration(dst)
 
