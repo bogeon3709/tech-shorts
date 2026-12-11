@@ -74,7 +74,7 @@ jobs:
           python-version: "3.13"
       - name: 설치
         run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 15; done
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libgles2 libopengl0 > /dev/null && break; sleep 15; done
           pip install -q -r requirements.txt bpy supertonic soundfile faster-whisper
       - name: 음성이 없으면 만들기 + 3D 표시 점
         id: p
@@ -106,7 +106,7 @@ jobs:
           python-version: "3.13"
       - name: 블렌더 설치
         run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 15; done
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libgles2 libopengl0 > /dev/null && break; sleep 15; done
           pip install -q bpy
       - name: 3D 그리기 (조각 ${{ matrix.k }})
         run: |

@@ -38,6 +38,10 @@ def ocean(seed=1, size=(80, 140), res=0.35, mist=(1.0, 38.0), sun_rot=(0.32, 0.1
     ctree = bpy.data.node_groups.new("fog_comp", "CompositorNodeTree")
     ctree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     sc.compositing_node_group = ctree
+    try:
+        sc.render.compositor_device = "CPU"
+    except Exception:
+        pass
     rl = ctree.nodes.new("CompositorNodeRLayers")
     mx = ctree.nodes.new("ShaderNodeMix")
     mx.data_type = "RGBA"
