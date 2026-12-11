@@ -269,6 +269,11 @@ def final(ep, frames, upload=False, only_props=False):
     props = {"timing": tm, "shots": {s["id"]: {"n": counts.get(s["id"], 0), "png": bool(s.get("transparent"))} for s in shots(ep)},
              "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
     pj = work / "props.json"
+    # 3D 그림이 빠졌으면 올리지 않음 (12/11 조각 실패 상태로 빈 영상이 올라간 일)
+    for sh in shots(ep):
+        have = props["shots"].get(sh["id"], {}).get("n", 0)
+        if have < sh["frames"] * 0.98:
+            raise SystemExit(f"[film] 3D 그림 부족: {sh['id']} {have}/{sh['frames']}장 — 렌더가 덜 끝남, 업로드 안 함")
     pj.write_text(json.dumps(props, ensure_ascii=False))
     if only_props:
         return

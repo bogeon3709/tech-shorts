@@ -120,7 +120,7 @@ jobs:
 
   final:
     needs: [prep, render3d]
-    if: always() && needs.prep.result == 'success' && needs.render3d.result != 'cancelled'
+    if: always() && needs.prep.result == 'success' && (needs.render3d.result == 'success' || needs.render3d.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
