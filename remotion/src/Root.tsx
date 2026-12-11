@@ -6,6 +6,7 @@ import { E20261211anc } from "./film/E20261211anc";
 import { E20261211ois, ThumbOis } from "./film/E20261211ois";
 import { E20261211neuron, ThumbNeuron } from "./film/E20261211neuron";
 import { E20261211cable, ThumbCable } from "./film/E20261211cable";
+import { E20261212wifi, ThumbWifi } from "./film/E20261212wifi";
 import { E20261211qr, ThumbQr } from "./film/E20261211qr";
 import { FilmStyles } from "./film/StyleSheet";
 import { QATest } from "./film/QATest";
@@ -32,7 +33,10 @@ export const Root: React.FC = () => (
 <Composition id="Film-2026-12-11-cable" component={E20261211cable} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2026-12-11-cable" component={ThumbCable} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
-        <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
+        <Composition id="Film-2026-12-12-wifi" component={E20261212wifi} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-12-wifi" component={ThumbWifi} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
     <Composition id="TekiBanner" component={TekiBanner} width={2560} height={1440} fps={30} durationInFrames={1} />
