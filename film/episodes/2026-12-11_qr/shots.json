@@ -1,0 +1,34 @@
+[
+ {
+  "id": "tear",
+  "script": "shot_tear.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 64,
+  "cost": 1.0
+ },
+ {
+  "id": "go",
+  "script": "shot_go.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 64,
+  "cost": 1.0
+ },
+ {
+  "id": "finder",
+  "script": "shot_finder.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 64,
+  "cost": 1.0
+ },
+ {
+  "id": "repair",
+  "script": "shot_repair.py",
+  "frames": 270,
+  "transparent": false,
+  "samples": 64,
+  "cost": 1.0
+ }
+]

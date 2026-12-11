@@ -7,5 +7,6 @@
 | 2026-12-11_anc (노이즈캔슬링) | select |
 | 2026-12-11_ois (손떨림 방지) | select |
 | 2026-12-11_neuron (뇌세포 컴퓨터) | terminal |
+| 2026-12-11_qr (QR코드) | pop |
 
-다음 편 후보: marker 또는 pop (terminal 다음이므로 terminal 제외).
+다음 편 후보: select 또는 marker (pop 다음이므로 pop 제외).
