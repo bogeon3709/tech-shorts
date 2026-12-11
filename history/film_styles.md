@@ -10,3 +10,4 @@
 | 2026-12-11_qr (QR코드) | pop |
 
 다음 편 후보: select 또는 marker (pop 다음이므로 pop 제외).
+| 2026-12-11_cable (해저 케이블) | marker |

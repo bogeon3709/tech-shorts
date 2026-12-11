@@ -1,0 +1,6 @@
+[
+ {"id": "seafloor", "script": "shot_seafloor.py", "frames": 300, "transparent": false, "samples": 128, "cost": 2.0},
+ {"id": "section", "script": "shot_section.py", "frames": 300, "transparent": false, "samples": 128, "cost": 1.0},
+ {"id": "anchor", "script": "shot_anchor.py", "frames": 240, "transparent": false, "samples": 128, "cost": 2.5},
+ {"id": "grapnel", "script": "shot_grapnel.py", "frames": 240, "transparent": false, "samples": 128, "cost": 2.0}
+]
