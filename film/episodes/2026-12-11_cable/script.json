@@ -1,0 +1,131 @@
+{
+ "id": "2026-12-11_cable",
+ "title": "인터넷은 사실 바다 밑으로 다닌다",
+ "topic": "해저 케이블: 대륙 간 데이터 99% 이상, 사용 중 약 570개 (TeleGeography 2025), 깊은 바다 구간 굵기 정원 호스, 머리카락 굵기 유리 섬유에 레이저 빛, 유리 속 빛 약 20만 km/s (태평양 약 1만 km → 약 0.05초), 상어 물기 신화 (2007~2014 물고기 원인 고장 0건, ISCPC), 원인 대부분 어선·닻, 고장 연 150~200건 (ICPC), 수리선 갈고리로 끌어 올려 이음",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "sources": [
+  "https://blog.telegeography.com/how-many-submarine-cables-are-there-anyway",
+  "https://resources.telegeography.com/2023-mythbusting-part-3",
+  "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+  "https://www.iscpc.org/news/media-enquiries/"
+ ],
+ "hashtags": [
+  "#해저케이블",
+  "#인터넷",
+  "#광섬유",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "해외 사이트를 열 때마다, 내 데이터는 *바다 *밑바닥을 지나갑니다.",
+   "tts": "해외 사이트를 열 때마다, 내 데이터는 바다 밑바닥을 지나갑니다."
+  },
+  {
+   "cap": "위성이 아니라, *바다 밑 *케이블로요.",
+   "tts": "위성이 아니라, 바다 밑 케이블로요."
+  },
+  {
+   "cap": "대륙 사이를 오가는 데이터의 *99% 이상이 이 길로 다닙니다.",
+   "tts": "대륙 사이를 오가는 데이터의 구십구 퍼센트 이상이 이 길로 다닙니다."
+  },
+  {
+   "cap": "지금 쓰이는 케이블만 *약 *570개.",
+   "tts": "지금 쓰이는 케이블만 약 오백칠십 개."
+  },
+  {
+   "cap": "그런데 이 케이블, 생각보다 *엄청 얇습니다.",
+   "tts": "그런데 이 케이블, 생각보다 엄청 얇습니다."
+  },
+  {
+   "cap": "깊은 바다에선 굵기가 *정원 호스 정도.",
+   "tts": "깊은 바다에선 굵기가 정원 호스 정도."
+  },
+  {
+   "cap": "안에서 데이터를 나르는 건 *머리카락만 한 *유리 실.",
+   "tts": "안에서 데이터를 나르는 건 머리카락만 한 유리 실."
+  },
+  {
+   "cap": "여기에 *레이저 빛을 쏘아 신호를 보냅니다.",
+   "tts": "여기에 레이저 빛을 쏘아 신호를 보냅니다."
+  },
+  {
+   "cap": "빛은 유리 속에서 1초에 *약 *20만 km.",
+   "tts": "빛은 유리 속에서 일 초에 약 이십만 킬로미터."
+  },
+  {
+   "cap": "태평양을 건너는 데 *0.05초면 충분하죠.",
+   "tts": "태평양을 건너는 데 영 점 영오 초면 충분하죠."
+  },
+  {
+   "cap": "그럼 이렇게 얇은 케이블, *누가 끊을까요?",
+   "tts": "그럼 이렇게 얇은 케이블, 누가 끊을까요?"
+  },
+  {
+   "cap": "상어가 케이블을 무는 *영상이 유명해졌지만,",
+   "tts": "상어가 케이블을 무는 영상이 유명해졌지만,"
+  },
+  {
+   "cap": "물고기 때문에 끊긴 건 2007년부터 8년간 *0건.",
+   "tts": "물고기 때문에 끊긴 건 이천칠 년부터 팔 년간 영 건."
+  },
+  {
+   "cap": "진짜 범인은 *어선의 그물과 *배의 닻입니다.",
+   "tts": "진짜 범인은 어선의 그물과 배의 닻입니다."
+  },
+  {
+   "cap": "이런 고장이 1년에 *150~200번이나 납니다.",
+   "tts": "이런 고장이 일 년에 백오십에서 이백 번이나 납니다."
+  },
+  {
+   "cap": "그래도 인터넷이 안 끊기는 건, 길이 *여러 개라서죠.",
+   "tts": "그래도 인터넷이 안 끊기는 건, 길이 여러 개라서죠."
+  },
+  {
+   "cap": "끊어지면 *수리선이 출동해서,",
+   "tts": "끊어지면 수리선이 출동해서,"
+  },
+  {
+   "cap": "갈고리로 케이블을 *끌어 올려 배 위에서 *이어 붙입니다.",
+   "tts": "갈고리로 케이블을 끌어 올려 배 위에서 이어 붙입니다."
+  },
+  {
+   "cap": "정리하면, 인터넷은 하늘이 아니라 *바다 밑 *빛으로 이어져 있습니다.",
+   "tts": "정리하면, 인터넷은 하늘이 아니라 바다 밑 빛으로 이어져 있습니다."
+  },
+  {
+   "cap": "그럼 우주의 *위성 인터넷은, 이 케이블을 이길 수 있을까요?",
+   "tts": "그럼 우주의 위성 인터넷은, 이 케이블을 이길 수 있을까요?"
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "The internet actually runs under the sea",
+  "description": "Over 99% of data between continents travels through hair-thin glass fibers inside undersea cables about as wide as a garden hose. Who breaks them, and how are they fixed?\n\nSources:\n- https://blog.telegeography.com/how-many-submarine-cables-are-there-anyway\n- https://resources.telegeography.com/2023-mythbusting-part-3\n- https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions\n- https://www.iscpc.org/news/media-enquiries/\n\n#undersea #internet #fiberoptic #tech #shorts",
+  "lines": [
+   "Every time you open a foreign website, your data travels along the bottom of the sea.",
+   "Not by satellite, but through undersea cables.",
+   "Over 99% of data between continents takes this route.",
+   "About 570 cable systems are in service today.",
+   "But these cables are surprisingly thin.",
+   "In the deep ocean, they're about as wide as a garden hose.",
+   "Inside, the data rides on glass fibers as thin as a hair.",
+   "Laser light is fired through them to carry the signal.",
+   "In glass, light travels about 200,000 km per second.",
+   "Crossing the Pacific takes about 0.05 seconds.",
+   "So who cuts these thin cables?",
+   "A video of a shark biting a cable went viral,",
+   "but fish caused zero cable faults over eight years from 2007.",
+   "The real culprits are fishing nets and ship anchors.",
+   "Cables break 150 to 200 times a year.",
+   "The internet stays up because there are many routes.",
+   "When one breaks, a repair ship heads out,",
+   "hooks the cable up from the seabed, and splices it on deck.",
+   "In short: the internet is connected not through the sky, but by light under the sea.",
+   "So could satellite internet ever beat these cables?"
+  ]
+ }
+}
