@@ -147,6 +147,7 @@ const SharkCard: React.FC<{ f: number; on: number; zero: number }> = ({ f, on, z
 // 길이 여러 개: 한 줄이 끊겨도 빛은 다른 줄로
 const Reroute: React.FC<{ f: number; on: number; cut: number }> = ({ f, on, cut }) => {
   const ys = [700, 860, 1020, 1180];
+  const xa = SAFE + 40, xb = W - SAFE - 40, mid = (xa + xb) / 2, gap = 70;
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: on }}>
       <rect x={SAFE - 30} y={620} width={70} height={660} rx={10} fill="#22303f" /><rect x={W - SAFE - 40} y={620} width={70} height={660} rx={10} fill="#22303f" />
@@ -154,15 +155,24 @@ const Reroute: React.FC<{ f: number; on: number; cut: number }> = ({ f, on, cut 
         const broken = k === 1 && cut > 0.5;
         return (
           <g key={k}>
-            <line x1={SAFE + 40} y1={y} x2={W - SAFE - 40} y2={y} stroke={broken ? "#ff4a4a" : "#5fb8d8"} strokeWidth={8} strokeDasharray={broken ? "300 60 2000" : "none"} opacity={0.8} />
+            {broken ? (
+              <>
+                {/* 끊긴 줄: 가운데가 벌어지고 양 끝이 살짝 처짐, ✕ 는 정확히 끊긴 자리 */}
+                <path d={`M${xa},${y} L${mid - gap / 2},${y + 10}`} stroke="#ff4a4a" strokeWidth={8} strokeLinecap="round" />
+                <path d={`M${mid + gap / 2},${y + 10} L${xb},${y}`} stroke="#ff4a4a" strokeWidth={8} strokeLinecap="round" />
+                <circle cx={mid} cy={y + 6} r={46} fill="rgba(255,74,74,0.16)" />
+              </>
+            ) : (
+              <line x1={xa} y1={y} x2={xb} y2={y} stroke="#5fb8d8" strokeWidth={8} opacity={0.8} />
+            )}
             {!broken && Array.from({ length: 4 }).map((_, j) => {
               const u = ((f / 30 + j / 4 + k * 0.13) % 1);
-              return <circle key={j} cx={lerp(SAFE + 40, W - SAFE - 40, u)} cy={y} r={11} fill="#e8fbff" style={{ filter: `drop-shadow(0 0 10px ${SEA})` }} />;
+              return <circle key={j} cx={lerp(xa, xb, u)} cy={y} r={11} fill="#e8fbff" style={{ filter: `drop-shadow(0 0 10px ${SEA})` }} />;
             })}
           </g>
         );
       })}
-      {cut > 0.5 && <text x={540} y={ys[1] + 18} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={80} fill="#ff4a4a">✕</text>}
+      {cut > 0.5 && <text x={mid} y={ys[1] + 6} textAnchor="middle" dominantBaseline="central" fontFamily={SANS} fontWeight={900} fontSize={72} fill="#ff4a4a">✕</text>}
     </svg>
   );
 };
@@ -184,7 +194,7 @@ const SatVsCable: React.FC<{ f: number; on: number }> = ({ f, on }) => {
         <path d="M-20,1420 Q540,1500 1100,1410" fill="none" stroke="#0a0b0d" strokeWidth={46} />
         <path d="M-20,1420 Q540,1500 1100,1410" fill="none" stroke={SEA} strokeWidth={8} strokeDasharray="26 44" strokeDashoffset={-f * 4} style={{ filter: `drop-shadow(0 0 12px ${SEA})` }} />
         <text x={540} y={1090} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={150} fill="#fff" style={{ filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.6))" }}>VS</text>
-        <text x={540} y={690} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46} fill="#cfe0ff">위성 인터넷</text>
+        <text x={540} y={925} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46} fill="#cfe0ff">위성 인터넷</text>
         <text x={540} y={1600} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46} fill={SEA}>해저 케이블</text>
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1640, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 170, color: GOLD,
