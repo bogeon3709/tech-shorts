@@ -160,7 +160,8 @@ jobs:
           w="out/film_${{ inputs.ep }}"
           git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
           b1=$(git hash-object -w "$w/review.jpg"); b2=$(git hash-object -w "$w/thumb.jpg")
-          tree=$(printf "100644 blob %s\treview.jpg\n100644 blob %s\tthumb.jpg\n" "$b1" "$b2" | git mktree)
+          extra=""; [ -f "$w/thumb_en.jpg" ] && extra=$(printf "100644 blob %s\tthumb_en.jpg" "$(git hash-object -w "$w/thumb_en.jpg")")
+          tree=$( (printf "100644 blob %s\treview.jpg\n100644 blob %s\tthumb.jpg\n" "$b1" "$b2"; [ -n "$extra" ] && echo "$extra") | git mktree)
           c=$(git commit-tree "$tree" -m "film review ${{ inputs.ep }} ${{ github.run_id }}")
           git push -qf origin "$c:refs/heads/film-qa"
       - uses: actions/upload-artifact@v4

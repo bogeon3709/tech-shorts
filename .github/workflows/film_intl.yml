@@ -1,0 +1,52 @@
+name: film-intl
+# 이미 올린 film 편에 영어 제목·설명 + 한국어·영어 자막을 붙이고, 영어 썸네일을 film-qa 가지에 올림
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        required: true
+      video_id:
+        required: true
+      frames_run:
+        description: "3D 그림을 가져올 film 실행 번호 (영어 썸네일용)"
+        required: true
+jobs:
+  intl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 설치
+        run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null && break; sleep 15; done
+          pip install -q -r requirements.txt pillow
+          (cd remotion && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ inputs.frames_run }}-*
+          merge-multiple: true
+          path: frames/
+          run-id: ${{ inputs.frames_run }}
+          github-token: ${{ github.token }}
+      - name: 영어 썸네일·정보·자막
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python -m pipeline.intl thumb "${{ inputs.ep }}" frames
+          python -m pipeline.intl apply "${{ inputs.ep }}" "${{ inputs.video_id }}"
+      - name: 영어 썸네일 (film-qa 가지)
+        run: |
+          w="out/film_${{ inputs.ep }}"
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          git fetch -q origin film-qa || true
+          b=$(git hash-object -w "$w/thumb_en.jpg")
+          base=$(git ls-tree origin/film-qa 2>/dev/null | grep -v thumb_en.jpg || true)
+          tree=$( (echo "$base"; printf "100644 blob %s\tthumb_en.jpg\n" "$b") | grep -v '^$' | git mktree)
+          c=$(git commit-tree "$tree" -m "film intl ${{ inputs.ep }}")
+          git push -qf origin "$c:refs/heads/film-qa"

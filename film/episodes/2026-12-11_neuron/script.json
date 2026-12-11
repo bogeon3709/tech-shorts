@@ -272,5 +272,31 @@
    2.6,
    "ding"
   ]
- ]
+ ],
+ "en": {
+  "title": "They put human brain cells inside a computer",
+  "description": "A computer with living human neurons instead of a CPU: about 200,000 lab-grown brain cells on an electrode chip learned to play the 1993 shooter DOOM (badly). How do cells \"see\" the screen, and why does it matter?\n\nSources:\n- https://www.scientificamerican.com/article/how-human-neurons-on-a-chip-learned-to-play-doom/\n- https://www.pcgamer.com/hardware/a-petri-dish-of-human-neurons-has-learned-to-play-doom-the-cells-play-a-lot-like-a-beginner-whos-never-seen-a-computer-and-in-fairness-they-havent\n- https://theregister.com/2026/03/08/neurons_doom\n- https://www.techradar.com/computing/can-it-play-doom-this-biocomputer-built-on-human-brain-cells-just-learned-to-shoot-demons-but-not-everyones-convinced\n\n#biocomputer #neurons #brainchip #tech #shorts",
+  "lines": [
+   "This computer has living human brain cells instead of a CPU.",
+   "And right now, these cells are playing a game.",
+   "The game: DOOM, released in 1993.",
+   "About 200,000 brain cells grown on a chip are playing it.",
+   "But these cells weren't taken from anyone's brain.",
+   "Blood or skin cells were turned back into stem cells,",
+   "then grown into nerve cells — neurons.",
+   "So how do cells with no eyes see the screen?",
+   "The bottom of the chip is packed with electrodes.",
+   "When an enemy appears on the left, the left electrodes send a pulse.",
+   "If the cells respond with one pattern, they shoot. Another pattern, they move.",
+   "Play well: a regular signal. Play badly: random noise.",
+   "The cells change to reduce that noise.",
+   "How good are they? They die a lot.",
+   "Even the developers say it's absolutely not an esports champion.",
+   "Still, they learned to find enemies and shoot.",
+   "Even crazier is the power. A human brain runs on about 20 watts.",
+   "One estimate says chips need at least a million times more power for similar computing.",
+   "In short: living neurons can learn through electrical signals.",
+   "So one day, will we use computers that run on brain cells?"
+  ]
+ }
 }

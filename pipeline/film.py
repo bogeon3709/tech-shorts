@@ -242,7 +242,7 @@ def anchors(ep):
 
 
 # ---------------------------------------------------------------- 합치기·올리기
-def final(ep, frames, upload=False):
+def final(ep, frames, upload=False, only_props=False):
     sp = load(ep)
     d = ep_dir(ep)
     tm = json.loads((d / "voice" / "timing.json").read_text())
@@ -270,6 +270,8 @@ def final(ep, frames, upload=False):
              "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
     pj = work / "props.json"
     pj.write_text(json.dumps(props, ensure_ascii=False))
+    if only_props:
+        return
     comp = "Film-" + ep.replace("_", "-")
     mp4 = work / "video.mp4"
     cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(mp4), "--props", str(pj), "--codec", "h264", "--crf", "16",
@@ -286,6 +288,11 @@ def final(ep, frames, upload=False):
         subprocess.run(["npx", "remotion", "still", "src/index.ts", comp, str(thumb), "--frame", "45", "--props", str(pj),
                         "--image-format", "jpeg"] + br, cwd=RDIR, check=True, timeout=600)
     sheet(mp4, work / "review.jpg")
+    from . import intl
+    try:
+        intl.thumb(ep, frames)  # 영어 썸네일 (Studio 언어 탭에 올림)
+    except Exception as e:
+        print("[intl] 영어 썸네일 실패:", e)
     if upload:
         from . import youtube
         desc = "\n".join([sp["topic"], "", "📌 출처", *[f"- {u}" for u in sp.get("sources", [])], "",
@@ -296,6 +303,10 @@ def final(ep, frames, upload=False):
                              privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=str(thumb), category="28")
         print(f"[film] 업로드 완료: https://youtube.com/shorts/{vid} (비공개)")
         (work / "video_id.txt").write_text(str(vid))
+        try:
+            intl.apply(ep, vid)  # 영어 제목·설명 + 한국어·영어 자막
+        except Exception as e:
+            print("[intl] 영어 정보·자막 실패:", e)
 
 
 def sheet(video, path, n=24, per_row=6):

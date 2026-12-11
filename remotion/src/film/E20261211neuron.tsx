@@ -553,6 +553,7 @@ export const E20261211neuron: React.FC<FilmProps> = (P) => {
 
 // ---------------------------------------------------------------- 썸네일: 뉴런 초접사 + 게임 화면 + 큰 글씨
 export const ThumbNeuron: React.FC<FilmProps> = (P) => {
+  const en = P.lang === "en";
   const n = P.shots.neurons?.n || 0;
   const k = Math.min(Math.max(0, n - 1), 300);
   const m = pick(P.anchors?.neurons?.a_main, k) || [540, 1100];
@@ -568,11 +569,11 @@ export const ThumbNeuron: React.FC<FilmProps> = (P) => {
         <circle cx={m[0]} cy={m[1]} r={130} fill="none" stroke="#ff3b3b" strokeWidth={12} style={{ filter: "drop-shadow(0 0 18px #ff3b3b)" }} />
       </svg>
       <div style={{ position: "absolute", left: SAFE - 20, width: W - 2 * SAFE + 40, top: 150, textAlign: "center", lineHeight: 1.08 }}>
-        <div style={{ fontSize: 104, fontWeight: 900, color: "#fff", letterSpacing: -3, ...stroke("#000", 14), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>컴퓨터 속에</div>
-        <div style={{ fontSize: 140, fontWeight: 900, color: MINT, letterSpacing: -4, ...stroke("#000", 16), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>진짜 뇌세포?!</div>
+        <div style={{ fontSize: en ? 92 : 104, fontWeight: 900, color: "#fff", letterSpacing: en ? -1 : -3, ...stroke("#000", 14), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "INSIDE THIS COMPUTER:" : "컴퓨터 속에"}</div>
+        <div style={{ fontSize: en ? 124 : 140, fontWeight: 900, color: MINT, letterSpacing: en ? -2 : -4, ...stroke("#000", 16), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "REAL BRAIN CELLS?!" : "진짜 뇌세포?!"}</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1560, display: "flex", justifyContent: "center" }}>
-        <div style={{ padding: "18px 40px", borderRadius: 18, background: "#ff3b3b", fontSize: 58, fontWeight: 900, color: "#fff", transform: "rotate(-2deg)", boxShadow: "0 18px 40px rgba(0,0,0,0.55)" }}>게임까지 하고 있다</div>
+        <div style={{ padding: "18px 40px", borderRadius: 18, background: "#ff3b3b", fontSize: 58, fontWeight: 900, color: "#fff", transform: "rotate(-2deg)", boxShadow: "0 18px 40px rgba(0,0,0,0.55)" }}>{en ? "...and they play games" : "게임까지 하고 있다"}</div>
       </div>
     </AbsoluteFill>
   );

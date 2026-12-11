@@ -17,7 +17,7 @@ export const T = {
 export type Word = { t0: number; t1: number; text: string; key: boolean };
 export type Line = { i: number; start: number; end: number; next: number; tts: string; words: Word[] };
 export type Timing = { duration: number; lines: Line[]; env: number[] };
-export type FilmProps = { timing: Timing; shots: Record<string, { n: number; png: boolean }>; anchors: Record<string, Record<string, number[][]>>; audio: string; durationInFrames: number; style?: string };
+export type FilmProps = { timing: Timing; shots: Record<string, { n: number; png: boolean }>; anchors: Record<string, Record<string, number[][]>>; audio: string; durationInFrames: number; style?: string; lang?: string };
 
 export const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 export const eo = (x: number) => { const t = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - t, 3); };

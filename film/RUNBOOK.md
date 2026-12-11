@@ -22,6 +22,7 @@
 - cap = 화면 자막(핵심어 앞에 *), tts = 읽는 글. **숫자·영어 약자·기호는 tts 에 한글로 풀어 쓴다** (1993년 → 천구백구십삼 년, CPU → 씨피유, 20W → 이십 와트, e스포츠 → 이스포츠).
 - 음성은 **한 번만** 만든다: film.yml stage=voice (서버, 약 2분. 이 세션에선 TTS 모델 다운로드가 막힘). 받아쓰기(whisper)가 '뇌→내', '뉴런→유론' 처럼 적는 건 받아쓰기 오류라 무시한다. 다시 만드는 건 숫자 읽기가 실제로 틀렸을 때만.
 - "style": 직전 편과 다른 세트 (select / marker / terminal / pop). history/film_styles.md 에 한 줄 추가.
+- **"en"**: 영어 제목·설명·줄마다 영어 번역 (앞 편 script.json 참고). 업로드 때 영어 제목·설명 + 한국어·영어 자막이 자동으로 붙고, 영어 썸네일(thumb_en.jpg)은 film-qa 가지에 올라감 → 사용자가 Studio 언어 탭에 올림. 썸네일 컴포넌트는 P.lang === "en" 이면 영어 글자.
 - sfx 큐: 앞 편처럼 [줄, 초, 종류] (whoosh, pop, tap, beep, boom, ding).
 
 ## 3. 3D 장면 (40분) — shot_*.py + shots.json
