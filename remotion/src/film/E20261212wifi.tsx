@@ -182,28 +182,45 @@ export const E20261212wifi: React.FC<FilmProps> = (P) => {
   const scene = (k: K) => inLine(SC[k][0], SC[k][1]);
   const local = (k: K) => f - at(SC[k][0]);
   const len = (k: K) => fr((SC[k][1] + 1 < n ? s(SC[k][1] + 1) : tm.duration) - s(SC[k][0]));
-  const cuts = (Object.keys(SC) as K[]).map((k) => at(SC[k][0])).filter((x) => x > 0);
+  const cuts = [...(Object.keys(SC) as K[]).map((k) => at(SC[k][0])), at(1)].filter((x) => x > 0);
   const look = (P.style as Look) || "select";
+  // 핵심 단어(자막의 *) 마다 화면이 살짝 툭 다가옴 → 2~3초마다 변화
+  const keyTs = React.useMemo(() => tm.lines.flatMap((l) => l.words.filter((w) => w.key).map((w) => w.t0)), [tm]);
+  const punch = 1 + keyTs.reduce((acc, k0) => (t >= k0 && t < k0 + 0.6 ? Math.max(acc, 0.035 * Math.exp(-(t - k0) / 0.16)) : acc), 0);
+  // 장면 안에서 천천히 다가감 (정지 화면 느낌 없애기)
+  const sceneStart = [...cuts, 0].filter((c) => c <= f).reduce((a, b) => Math.max(a, b), 0);
+  const drift = 1 + 0.045 * ease((f - sceneStart) / 150);
   const shade = <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,9,14,0.78) 0%, transparent 25%, transparent 70%, rgba(6,9,14,0.82) 100%)" }} />;
 
   return (
     <FilmStyle look={look}>
       <AbsoluteFill style={{ background: T.bg, fontFamily: SANS }}>
         <Backdrop hue="#142a44" />
+        <div style={{ position: "absolute", inset: 0, transform: `scale(${(punch * drift).toFixed(4)})`, transformOrigin: "50% 48%" }}>
 
-        {/* 1. 카메라 없는 방 → 와이파이가 자세를 그림 */}
-        {scene("open") && (() => {
-          const l = local("open");
-          const k = Math.min(150, l * 1.0);
-          const r = pick(anc.room?.a_router, k) || [200, 900], pr = pick(anc.room?.a_person, k) || [600, 1000];
+        {/* 1. 카메라 없는 방 (0초부터) → 둘째 줄: 결과(와이파이가 본 색칠된 몸)를 먼저 보여 줌 */}
+        {t < s(2) - 0.05 && (() => {
           const two = t >= s(1) - 0.05;
+          if (!two) {
+            const k = Math.min(150, f);
+            const r = pick(anc.room?.a_router, k) || [200, 900];
+            return (
+              <>
+                <Shot id="room" shots={P.shots} from={0} local={k} dur={0} />
+                <Ripples x={r[0]} y={r[1]} f={f} on={0.5} max={900} />
+                {shade}
+                <NoCam on={sp(f, 4)} />
+              </>
+            );
+          }
+          const l1 = f - at(1);
+          const k = Math.min(299, 200 + l1);
+          const p1 = pick(anc.pose?.a_p1, k) || [540, 1000];
           return (
             <>
-              <Shot id="room" shots={P.shots} from={0} local={k} dur={0} />
-              <Ripples x={r[0]} y={r[1]} f={f} on={two ? 1 : 0.4} max={900} />
+              <Shot id="pose" shots={P.shots} from={0} local={k} dur={0} />
               {shade}
-              {!two && <NoCam on={sp(f, at(0) + 6)} />}
-              {two && <MonoTag ax={pr[0]} ay={pr[1]} x={pr[0] - 470} y={pr[1] + 360} text="POSE · 자세" sub="와이파이로 추정 중" on={sp(f, fr(wordT(1, "자세")) - 4)} />}
+              <MonoTag ax={p1[0]} ay={p1[1]} x={SAFE} y={1380} text="WIFI VIEW" sub="와이파이가 본 사람" on={sp(f, fr(wordT(1, "자세")) - 4)} />
             </>
           );
         })()}
@@ -321,19 +338,22 @@ export const E20261212wifi: React.FC<FilmProps> = (P) => {
           );
         })()}
 
-        {/* 11. 끝 질문 */}
+        {/* 11. 끝 질문 → 첫 화면으로 되돌아감 (쇼츠 반복 재생이 자연스럽게 이어지도록) */}
         {scene("end") && (() => {
           const l = local("end");
-          const k = Math.min(299, 150 + l * 0.8);
+          const total = Math.max(1, fr(tm.duration + 1.2) - at(20));
+          const k = Math.max(0, Math.round(150 * (1 - ease(l / total))));
+          const tailOut = 1 - clamp01((t - (L(tm, 20).end + 0.25)) / 0.4);
           return (
             <>
-              <Shot id="room" shots={P.shots} from={0} local={k} dur={0} style={{ filter: "brightness(0.6)" }} />
+              <Shot id="room" shots={P.shots} from={0} local={k} dur={0} style={{ filter: `brightness(${lerp(1, 0.6, tailOut)})` }} />
               {shade}
-              <Guard f={f - at(20)} on={sp(f, at(20))} b={sp(f, fr(wordT(20, "엿보")) - 4)} />
+              <Guard f={f - at(20)} on={sp(f, at(20)) * tailOut} b={sp(f, fr(wordT(20, "엿보")) - 4)} />
             </>
           );
         })()}
 
+        </div>
         {cuts.map((c) => <LightSweep key={c} at={c - 4} dur={12} />)}
         <Captions tm={tm} />
         <Grain o={0.06} />
