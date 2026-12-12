@@ -12,23 +12,23 @@
   "script": "shot_finger.py",
   "frames": 390,
   "transparent": false,
-  "samples": 64,
-  "cost": 1.15
+  "samples": 40,
+  "cost": 1.1
  },
  {
   "id": "anchor",
   "script": "shot_anchor.py",
   "frames": 240,
   "transparent": false,
-  "samples": 64,
-  "cost": 0.5
+  "samples": 96,
+  "cost": 0.6
  },
  {
   "id": "layers",
   "script": "shot_layers.py",
   "frames": 150,
   "transparent": false,
-  "samples": 48,
-  "cost": 1.4
+  "samples": 64,
+  "cost": 0.75
  }
 ]

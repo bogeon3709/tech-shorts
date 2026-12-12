@@ -92,6 +92,22 @@ def build(s):
     for sxn in (-1, 1):
         L.cyl(0.09, 0.05, loc=(sxn * 0.74, -0.35, -0.25), rot=(0, math.radians(90), 0), verts=24, mat=steel, name=f"gear{sxn}")
         L.curve_tube([(sxn * 0.55, -0.6, -0.35), (sxn * 0.75, -0.35, -0.25), (sxn * 0.8, 0.1, -0.3)], radius=0.018, name=f"rod{sxn}", mat=steel)
+    # 피부 위 배양액 방울 + 뒤쪽 흐린 실험실 불빛
+    import random as _r
+    rnd = _r.Random(12)
+    dm = bpy.data.materials.new("fdrop"); dm.use_nodes = True
+    dp = dm.node_tree.nodes["Principled BSDF"]; dp.inputs["Transmission Weight"].default_value = 1.0; dp.inputs["Roughness"].default_value = 0.0; dp.inputs["IOR"].default_value = 1.33
+    for k in range(40):
+        x = rnd.uniform(-0.55, 0.55); z = rnd.uniform(-0.7, 0.7)
+        if (x / 0.62) ** 2 + (z / 0.78) ** 2 > 0.85:
+            continue
+        yy = -math.sqrt(max(0.0, 1 - (x / 0.8) ** 2 - (z / 1.04) ** 2)) * 0.9 - 0.06
+        o = L.sphere(rnd.uniform(0.008, 0.02), loc=(x, yy, z), mat=dm, name=f"fd{k}", seg=12)
+        o.scale = (1, 0.55, 1)
+        o.parent = face
+    bkm = [L.glow("fb1", (0.45, 0.7, 1.0), 5.0), L.glow("fb2", (1.0, 0.6, 0.45), 4.0)]
+    for k in range(18):
+        L.sphere(0.06, loc=(rnd.uniform(-5, 5), rnd.uniform(3, 7), rnd.uniform(-2, 3)), mat=bkm[k % 2], name=f"fbk{k}", seg=12)
     L.empty("a_mouth", loc=(0.0, -1.0, -0.42)); L.empty("a_cheek", loc=(0.36, -0.9, -0.12)); L.empty("a_eye", loc=(0.3, -0.85, 0.25)); L.empty("a_metal", loc=(0.7, -0.1, 0.4))
     L.area("key", (-1.6, -2.6, 1.6), (0, -0.5, 0), 45, 1.2, (1.0, 0.86, 0.78))
     L.area("rim", (1.8, 0.8, 0.8), (0, 0, 0), 35, 0.8, (0.55, 0.7, 1.0))
