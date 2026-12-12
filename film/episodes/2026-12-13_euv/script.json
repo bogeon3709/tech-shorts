@@ -23,8 +23,8 @@
  ],
  "lines": [
   {
-   "cap": "1초에 *5만 번. 이 기계는 쇳물 방울을 *터뜨립니다.",
-   "tts": "일 초에 오만 번. 이 기계는 쇳물 방울을 터뜨립니다."
+   "cap": "이 기계는 1초에 *5만 번 *폭발합니다.",
+   "tts": "이 기계는 일 초에 오만 번 폭발합니다."
   },
   {
    "cap": "그 폭발에서 나온 빛으로, 당신 폰의 *칩을 찍어 내죠.",
@@ -101,6 +101,10 @@
   {
    "cap": "그 빛을 만드는 건, 지금도 *1초에 5만 번의 폭발입니다.",
    "tts": "그 빛을 만드는 건, 지금도 일 초에 오만 번의 폭발입니다."
+  },
+  {
+   "cap": "*좋아요 누르시고, 궁금한 기술은 *댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요.",
+   "tts": "좋아요 누르시고, 궁금한 기술은 댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요."
   }
  ],
  "sfx": [],
@@ -108,7 +112,7 @@
   "title": "Light hotter than the sun",
   "description": "Inside an EUV lithography machine: molten tin drops are hit by lasers 50,000 times a second, becoming plasma hotter than the sun's surface. That light prints the chips in your phone.\n\nSources:\n- https://www.asml.com/discover/hot-machines\n- https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html\n- https://www.zeiss.com/semiconductor-manufacturing-technology/c/deutscher-zukunftspreis-euv.html\n- https://www.aol.com/articles/explainer-250-million-asml-printer-050227041.html\n- https://www.trumpf.com/en_CN/anwendungen/euv-lithography/\n\n#EUV #semiconductor #ASML #chips #tech #shorts",
   "lines": [
-   "50,000 times a second, this machine blows up drops of molten metal.",
+   "This machine explodes 50,000 times a second.",
    "And with the light from those blasts, it prints the chip in your phone.",
    "It's the size of a bus and weighs about 150 tons.",
    "One costs about 250 million dollars.",
@@ -127,7 +131,8 @@
    "The light then prints the circuit pattern onto a silicon wafer.",
    "A finished machine is packed into about 40 containers and flown by cargo jet.",
    "In short, the chip in your hand was printed with light hotter than the sun.",
-   "And making that light, right now, are 50,000 blasts every second."
+   "And making that light, right now, are 50,000 blasts every second.",
+   "Hit like, and drop a tech question in the comments — I might make it next."
   ]
  }
 }
