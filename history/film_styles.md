@@ -12,3 +12,4 @@
 다음 편 후보: select 또는 marker (pop 다음이므로 pop 제외).
 | 2026-12-11_cable (해저 케이블) | marker |
 | 2026-12-12_wifi (와이파이 센싱) | select |
+| 2026-12-12_zeroclick (제로클릭 스파이웨어) | terminal |

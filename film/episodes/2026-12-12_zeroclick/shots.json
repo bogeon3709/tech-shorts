@@ -1,0 +1,5 @@
+[
+ {"id": "phone", "script": "shot_phone.py", "frames": 300, "transparent": false, "samples": 96, "cost": 2.6},
+ {"id": "file", "script": "shot_file.py", "frames": 240, "transparent": false, "samples": 96, "cost": 1.0},
+ {"id": "spy", "script": "shot_spy.py", "frames": 240, "transparent": false, "samples": 96, "cost": 1.0}
+]

@@ -5,7 +5,7 @@
  "voice": "supertonic:M5",
  "rate": "+12%",
  "speed": 1.12,
- "style": "pop",
+ "style": "terminal",
  "sources": [
   "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
   "https://www.malwarebytes.com/blog/news/2021/08/latest-iphone-exploit-forcedenrty-used-to-launch-pegasus-attack-against-bahraini-activists",
