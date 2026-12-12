@@ -19,6 +19,8 @@ def sm(x):
 
 def build(s):
     L.reset(1080, 1920)
+    _c = bpy.context.scene.cycles
+    _c.max_bounces = 5; _c.glossy_bounces = 3; _c.diffuse_bounces = 2; _c.transmission_bounces = 2; _c.transparent_max_bounces = 4
     L.world("studio_small_09", strength=0.015, rot=1.0, bg=(0.001, 0.001, 0.003))
     rnd = random.Random(3)
     L.bloom(threshold=1.0, strength=0.9, size=0.7)
@@ -108,9 +110,23 @@ def build(s):
     N = s["frames"]
     V = 3.2 / 24.0  # 방울 속도 (단위/프레임): 노즐→초점 24프레임
 
-    def update(f):
+    def eff(f):
+        """0~299 보통 속도 / 300~599 한 번의 폭발을 아주 느리게 (팬케이크·플라스마 단계에 프레임 더 줌)."""
+        if f < 300:
+            return f
+        g = f - 300
+        ph = 10.0
+        for rate, until in ((0.25, 34.0), (0.1, 46.0), (0.21, 70.0)):
+            need = (until - ph) / rate
+            if g <= need:
+                return OFF + 5 * PERIOD + ph + g * rate
+            g -= need; ph = until
+        return OFF + 5 * PERIOD + ph
+
+    def update(f0):
+        f = eff(f0)
+        slow = f0 >= 300
         ph = (f - OFF) % PERIOD
-        cyc = (f - OFF) // PERIOD
         # 방울 줄: PERIOD/3 간격으로 계속 떨어짐 (폭발하는 건 매 3번째... 단순화: 모든 방울이 초점을 지나며 3개 중 1개만 터짐)
         for k, o in enumerate(drops):
             t = (f - OFF + k * (PERIOD / 3.0)) % (PERIOD * 10 / 3.0)
@@ -141,10 +157,10 @@ def build(s):
             u = (ph - 34) / 24.0
             e = math.exp(-u * 4.0)
             plasma.scale = [0.4 + 2.2 * sm(min(1, u * 3))] * 3
-            pl_m.node_tree.nodes["Emission"].inputs[1].default_value = 220 * e
+            pl_m.node_tree.nodes["Emission"].inputs[1].default_value = 130 * e
             shell.scale = [0.5 + 4.5 * sm(u)] * 3
             sh_m.node_tree.nodes["E"].inputs[1].default_value = 4 * e
-            pl_light.energy = 9000 * e
+            pl_light.energy = 6000 * e
         else:
             plasma.scale = (0.001,) * 3; shell.scale = (0.001,) * 3
             pl_m.node_tree.nodes["Emission"].inputs[1].default_value = 0
@@ -160,10 +176,17 @@ def build(s):
                 o.scale = (c, c, max(0.05, sp * 3))
             else:
                 o.location = (0, 0, -50)
-        u = f / (N - 1); e = sm(u)
-        ang = math.radians(38 - 22 * e)
-        r = 6.0 - 1.8 * e
-        p = Vector((r * math.sin(ang) + 0.8, -r * math.cos(ang), 0.9 - 0.5 * e))
-        L.aim(cam, p, Vector((-0.4, 0, 0.1)))
+        if not slow:
+            u = f0 / 299.0; e = sm(u)
+            ang = math.radians(38 - 22 * e)
+            r = 6.0 - 1.8 * e
+            p = Vector((r * math.sin(ang) + 0.8, -r * math.cos(ang), 0.9 - 0.5 * e))
+            L.aim(cam, p, Vector((-0.4, 0, 0.1)))
+        else:
+            u = (f0 - 300) / 299.0; e = sm(u)
+            ang = math.radians(70 - 50 * e)
+            r = 2.2 - 0.5 * e
+            p = Vector((r * math.sin(ang) + 0.3, -r * math.cos(ang), 0.35 - 0.2 * e))
+            L.aim(cam, p, Vector((-0.05, 0, 0.0)))
         cam.data.dof.focus_distance = (p - Vector((0, 0, 0))).length
     return update

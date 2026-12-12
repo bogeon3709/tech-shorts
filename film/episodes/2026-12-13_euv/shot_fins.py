@@ -17,6 +17,8 @@ def sm(x):
 
 def build(s):
     L.reset(1080, 1920)
+    _c = bpy.context.scene.cycles
+    _c.max_bounces = 5; _c.glossy_bounces = 3; _c.diffuse_bounces = 2; _c.transmission_bounces = 2; _c.transparent_max_bounces = 4
     L.world("studio_small_09", strength=0.04, rot=0.6, bg=(0.002, 0.002, 0.004))
     L.bloom(threshold=1.0, strength=0.7, size=0.6)
     try:

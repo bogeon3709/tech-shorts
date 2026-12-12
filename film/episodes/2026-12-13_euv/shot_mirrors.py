@@ -27,6 +27,8 @@ def mirror_mat(name, th):
 
 def build(s):
     L.reset(1080, 1920)
+    _c = bpy.context.scene.cycles
+    _c.max_bounces = 5; _c.glossy_bounces = 3; _c.diffuse_bounces = 2; _c.transmission_bounces = 2; _c.transparent_max_bounces = 4
     L.world("studio_small_09", strength=0.03, rot=1.8, bg=(0.002, 0.002, 0.005))
     try:
         bpy.context.scene.view_settings.look = "AgX - Punchy"
@@ -111,21 +113,21 @@ def build(s):
         return pts[-1]
 
     def update(f):
-        t = sm(min(1.0, f / 240.0))
+        t = sm(min(1.0, f / 340.0))
         beam.data.bevel_factor_end = max(0.001, t); halo.data.bevel_factor_end = max(0.001, t)
         hp = at(t)
         head.location = hp; hlo.location = hp; ah.location = hp
-        landed = f >= 236
+        landed = f >= 336
         slit_m.node_tree.nodes["Emission"].inputs[1].default_value = 20.0 if landed else 0.0
-        slit.location.y = -2.2 + 4.4 * ((f - 236) / 64.0) if landed else -2.2
+        slit.location.y = -2.2 + 4.4 * ((f - 336) / 84.0) if landed else -2.2
         # 카메라: 빔 머리를 비스듬히 뒤따라감
         u = f / (N - 1); e = sm(u)
         back = at(max(0.0, t - 0.1))
         side = Vector((-1.6, -2.6, 1.4)) * (1.0 + 0.6 * math.sin(u * 3.1))
         p = back + side
-        if f > 200:
-            k2 = sm((f - 200) / 100)
+        if f > 290:
+            k2 = sm((f - 290) / 110)
             p = p.lerp(Vector((-4.5, -6.0, 2.5)), k2)
-        tgt = at(min(1.0, t + 0.05)).lerp(Vector((0, 0, -2.6)), sm((f - 215) / 85))
+        tgt = at(min(1.0, t + 0.05)).lerp(Vector((0, 0, -2.6)), sm((f - 310) / 100))
         L.aim(cam, p, tgt); cam.data.dof.focus_distance = (p - tgt).length
     return update

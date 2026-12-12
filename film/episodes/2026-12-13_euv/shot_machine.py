@@ -17,6 +17,8 @@ def sm(x):
 
 def build(s):
     L.reset(1080, 1920)
+    _c = bpy.context.scene.cycles
+    _c.max_bounces = 5; _c.glossy_bounces = 3; _c.diffuse_bounces = 2; _c.transmission_bounces = 2; _c.transparent_max_bounces = 4
     L.world("studio_small_09", strength=0.05, rot=1.0, bg=(0.02, 0.018, 0.01))
     rnd = random.Random(2)
     # 바닥: 구멍 타일 (체커 + 점 패턴)
