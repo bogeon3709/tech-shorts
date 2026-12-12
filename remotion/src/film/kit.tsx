@@ -517,3 +517,18 @@ export const TimelineRig: React.FC<{ t: number; f: number; tracks: RigTrack[]; w
       </div>
     );
   };
+
+// 댓글 유도 카드 (12/13~ 모든 편 마지막 줄에): <CommentCTA f={f} at={마지막 줄 시작 프레임} lang={P.lang} />
+export const CommentCTA: React.FC<{ f: number; at: number; lang?: string; y?: number; out?: number }> = ({ f, at, lang, y = 1330, out = 1 }) => {
+  const on = sp(f, at + 4) * out;
+  const en = lang === "en";
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", opacity: on, transform: `translateY(${(1 - on) * 30}px)` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "20px 36px", borderRadius: 20, background: "#ffffff", boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
+        transform: `rotate(-1.5deg) scale(${0.9 + 0.1 * on})` }}>
+        <svg width={64} height={64} viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth={2.2} strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /><circle cx={9} cy={10.5} r={0.9} fill="#111" /><circle cx={12.5} cy={10.5} r={0.9} fill="#111" /><circle cx={16} cy={10.5} r={0.9} fill="#111" /></svg>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: en ? 50 : 58, color: "#111", lineHeight: 1.1 }}>{en ? "Next topic? Comment!" : "다음 주제는 댓글로"}</div>
+      </div>
+    </div>
+  );
+};
