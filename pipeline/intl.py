@@ -68,7 +68,9 @@ def apply(ep, vid):
     if en.get("title"):
         cur = yt.videos().list(part="snippet,localizations", id=vid).execute()["items"][0]
         sn = cur["snippet"]
-        body = {"id": vid, "snippet": {"title": sn["title"], "description": sn.get("description", ""), "categoryId": sn.get("categoryId", "28"),
+        # 대본의 한국어 제목이 바뀌었으면(업로드 뒤 제목 변경) 그것으로 맞춤
+        ko_title = (os.environ.get("TITLE_PREFIX", "") + sp.get("title", "")).strip()[:95] or sn["title"]
+        body = {"id": vid, "snippet": {"title": ko_title, "description": sn.get("description", ""), "categoryId": sn.get("categoryId", "28"),
                                        "tags": sn.get("tags", []), "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
                 "localizations": {**cur.get("localizations", {}), "en": {"title": en["title"][:95], "description": en.get("description", "")[:4800]}}}
         yt.videos().update(part="snippet,localizations", body=body).execute()

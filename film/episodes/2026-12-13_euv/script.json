@@ -1,6 +1,6 @@
 {
  "id": "2026-12-13_euv",
- "title": "1초에 5만 번 터뜨려 칩을 만든다",
+ "title": "태양보다 뜨거운 빛으로 당신 폰을 찍는다",
  "topic": "EUV 노광장비: 13.5nm 극자외선, 공기·유리에 흡수 → 진공·거울. 주석 방울 초속 70m, 약한 펄스로 팬케이크 모양, 강한 펄스로 약 50만 K 플라스마(태양 표면보다 뜨거움, ASML), 1초 5만 번(ASML·TRUMPF·Reuters). 거울을 독일 크기로 키워도 최대 굴곡 0.1mm, 달 위 탁구공 맞힐 정밀도(ZEISS). 버스 크기 150톤, 약 2억5천만 달러, 컨테이너 약 40개·747 화물기 운송, ASML 독점(Reuters 2026-01).",
  "voice": "supertonic:M5",
  "rate": "+12%",
@@ -105,7 +105,7 @@
  ],
  "sfx": [],
  "en": {
-  "title": "It blows up metal 50,000 times a second to make your chip",
+  "title": "Your phone's chip is printed with light hotter than the sun",
   "description": "Inside an EUV lithography machine: molten tin drops are hit by lasers 50,000 times a second, becoming plasma hotter than the sun's surface. That light prints the chips in your phone.\n\nSources:\n- https://www.asml.com/discover/hot-machines\n- https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html\n- https://www.zeiss.com/semiconductor-manufacturing-technology/c/deutscher-zukunftspreis-euv.html\n- https://www.aol.com/articles/explainer-250-million-asml-printer-050227041.html\n- https://www.trumpf.com/en_CN/anwendungen/euv-lithography/\n\n#EUV #semiconductor #ASML #chips #tech #shorts",
   "lines": [
    "50,000 times a second, this machine blows up drops of molten metal.",
