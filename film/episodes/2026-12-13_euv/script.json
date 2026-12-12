@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-13_euv",
+ "title": "1초에 5만 번 터뜨려 칩을 만든다",
+ "topic": "EUV 노광장비: 13.5nm 극자외선, 공기·유리에 흡수 → 진공·거울. 주석 방울 초속 70m, 약한 펄스로 팬케이크 모양, 강한 펄스로 약 50만 K 플라스마(태양 표면보다 뜨거움, ASML), 1초 5만 번(ASML·TRUMPF·Reuters). 거울을 독일 크기로 키워도 최대 굴곡 0.1mm, 달 위 탁구공 맞힐 정밀도(ZEISS). 버스 크기 150톤, 약 2억5천만 달러, 컨테이너 약 40개·747 화물기 운송, ASML 독점(Reuters 2026-01).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://www.asml.com/discover/hot-machines",
+  "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html",
+  "https://www.zeiss.com/semiconductor-manufacturing-technology/c/deutscher-zukunftspreis-euv.html",
+  "https://www.aol.com/articles/explainer-250-million-asml-printer-050227041.html",
+  "https://www.trumpf.com/en_CN/anwendungen/euv-lithography/"
+ ],
+ "hashtags": [
+  "#EUV",
+  "#반도체",
+  "#ASML",
+  "#노광장비",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "1초에 *5만 번. 이 기계는 쇳물 방울을 *터뜨립니다.",
+   "tts": "일 초에 오만 번. 이 기계는 쇳물 방울을 터뜨립니다."
+  },
+  {
+   "cap": "그 폭발에서 나온 빛으로, 당신 폰의 *칩을 찍어 내죠.",
+   "tts": "그 폭발에서 나온 빛으로, 당신 폰의 칩을 찍어 내죠."
+  },
+  {
+   "cap": "크기는 *버스만 하고, 무게는 약 *150톤입니다.",
+   "tts": "크기는 버스만 하고, 무게는 약 백오십 톤입니다."
+  },
+  {
+   "cap": "한 대 값은 약 *2억 5천만 달러, *3천억 원이 넘죠.",
+   "tts": "한 대 값은 약 이억 오천만 달러, 삼천억 원이 넘죠."
+  },
+  {
+   "cap": "이걸 만드는 회사는 세상에 *딱 하나, 네덜란드의 *ASML입니다.",
+   "tts": "이걸 만드는 회사는 세상에 딱 하나, 네덜란드의 에이에스엠엘입니다."
+  },
+  {
+   "cap": "칩 회로가 너무 작아서, *아주 짧은 빛이 필요하거든요.",
+   "tts": "칩 회로가 너무 작아서, 아주 짧은 빛이 필요하거든요."
+  },
+  {
+   "cap": "그게 파장 *13.5나노미터의 *극자외선입니다.",
+   "tts": "그게 파장 십삼점오 나노미터의 극자외선입니다."
+  },
+  {
+   "cap": "이 빛을 만들려고, 녹인 *주석 방울을 초속 *70미터로 쏩니다.",
+   "tts": "이 빛을 만들려고, 녹인 주석 방울을 초속 칠십 미터로 쏩니다."
+  },
+  {
+   "cap": "먼저 약한 레이저가 방울을 *팬케이크처럼 납작하게 펴고,",
+   "tts": "먼저 약한 레이저가 방울을 팬케이크처럼 납작하게 펴고,"
+  },
+  {
+   "cap": "곧바로 센 레이저가 때리면, 온도는 약 *50만 도까지 올라갑니다.",
+   "tts": "곧바로 센 레이저가 때리면, 온도는 약 오십만 도까지 올라갑니다."
+  },
+  {
+   "cap": "*태양 표면보다 훨씬 뜨거운 *플라스마가 되는 거죠.",
+   "tts": "태양 표면보다 훨씬 뜨거운 플라스마가 되는 거죠."
+  },
+  {
+   "cap": "거기서 나온 빛이 극자외선이고, 이걸 *1초에 5만 번 반복합니다.",
+   "tts": "거기서 나온 빛이 극자외선이고, 이걸 일 초에 오만 번 반복합니다."
+  },
+  {
+   "cap": "문제는, 이 빛이 *공기와 *유리에 다 먹힌다는 겁니다.",
+   "tts": "문제는, 이 빛이 공기와 유리에 다 먹힌다는 겁니다."
+  },
+  {
+   "cap": "그래서 기계 속은 *진공이고, 렌즈 대신 *거울로 빛을 보냅니다.",
+   "tts": "그래서 기계 속은 진공이고, 렌즈 대신 거울로 빛을 보냅니다."
+  },
+  {
+   "cap": "이 거울을 *독일 땅만큼 키워도, 가장 높은 굴곡은 *0.1밀리미터라고 하죠.",
+   "tts": "이 거울을 독일 땅만큼 키워도, 가장 높은 굴곡은 영점일 밀리미터라고 하죠."
+  },
+  {
+   "cap": "만든 회사 말로는, 달 위의 *탁구공도 맞힐 정밀도랍니다.",
+   "tts": "만든 회사 말로는, 달 위의 탁구공도 맞힐 정밀도랍니다."
+  },
+  {
+   "cap": "거울을 지난 빛은 회로 그림을 *실리콘 판 위에 새깁니다.",
+   "tts": "거울을 지난 빛은 회로 그림을 실리콘 판 위에 새깁니다."
+  },
+  {
+   "cap": "다 만든 기계는 컨테이너 약 *40개에 나눠, *화물기로 옮기죠.",
+   "tts": "다 만든 기계는 컨테이너 약 사십 개에 나눠, 화물기로 옮기죠."
+  },
+  {
+   "cap": "정리하면, 당신 손안의 칩은 *태양보다 뜨거운 빛으로 찍혔습니다.",
+   "tts": "정리하면, 당신 손안의 칩은 태양보다 뜨거운 빛으로 찍혔습니다."
+  },
+  {
+   "cap": "그 빛을 만드는 건, 지금도 *1초에 5만 번의 폭발입니다.",
+   "tts": "그 빛을 만드는 건, 지금도 일 초에 오만 번의 폭발입니다."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "It blows up metal 50,000 times a second to make your chip",
+  "description": "Inside an EUV lithography machine: molten tin drops are hit by lasers 50,000 times a second, becoming plasma hotter than the sun's surface. That light prints the chips in your phone.\n\nSources:\n- https://www.asml.com/discover/hot-machines\n- https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html\n- https://www.zeiss.com/semiconductor-manufacturing-technology/c/deutscher-zukunftspreis-euv.html\n- https://www.aol.com/articles/explainer-250-million-asml-printer-050227041.html\n- https://www.trumpf.com/en_CN/anwendungen/euv-lithography/\n\n#EUV #semiconductor #ASML #chips #tech #shorts",
+  "lines": [
+   "50,000 times a second, this machine blows up drops of molten metal.",
+   "And with the light from those blasts, it prints the chip in your phone.",
+   "It's the size of a bus and weighs about 150 tons.",
+   "One costs about 250 million dollars.",
+   "Only one company in the world makes it: ASML in the Netherlands.",
+   "Chip circuits are so small they need extremely short light.",
+   "That's extreme ultraviolet, with a wavelength of 13.5 nanometers.",
+   "To make it, drops of molten tin are fired at 70 meters per second.",
+   "First, a weak laser flattens each drop like a pancake,",
+   "then a powerful laser hits it, heating it to about 500,000 degrees.",
+   "It becomes a plasma far hotter than the surface of the sun.",
+   "The light it gives off is EUV, and this repeats 50,000 times a second.",
+   "The problem: this light is absorbed by air and glass.",
+   "So the inside is a vacuum, and mirrors guide the light instead of lenses.",
+   "Scaled to the size of Germany, its biggest bump would be just 0.1 mm.",
+   "Its maker says it's precise enough to hit a ping-pong ball on the Moon.",
+   "The light then prints the circuit pattern onto a silicon wafer.",
+   "A finished machine is packed into about 40 containers and flown by cargo jet.",
+   "In short, the chip in your hand was printed with light hotter than the sun.",
+   "And making that light, right now, are 50,000 blasts every second."
+  ]
+ }
+}
