@@ -313,11 +313,11 @@ export const ThumbEuv: React.FC<FilmProps> = (P) => {
       <Shot id="blast" shots={P.shots} from={0} local={k} dur={0} style={{ transform: "scale(1.15)", transformOrigin: "540px 1000px" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,4,10,0.85) 0%, transparent 38%, transparent 72%, rgba(5,4,10,0.6) 100%)" }} />
       <div style={{ position: "absolute", left: SAFE - 20, width: W - 2 * SAFE + 40, top: 150, textAlign: "center", lineHeight: 1.08 }}>
-        <div style={{ fontSize: en ? 100 : 128, fontWeight: 900, color: "#fff", letterSpacing: -2, ...stroke("#000", 14), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "50,000 BLASTS" : "1초에 5만 번"}</div>
-        <div style={{ fontSize: en ? 96 : 118, fontWeight: 900, color: PUR, letterSpacing: -3, ...stroke("#000", 16), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "A SECOND" : "터뜨려 칩을 만든다"}</div>
+        <div style={{ fontSize: en ? 120 : 140, fontWeight: 900, color: "#fff", letterSpacing: -2, ...stroke("#000", 14), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "HOTTER" : "태양보다"}</div>
+        <div style={{ fontSize: en ? 104 : 150, fontWeight: 900, color: PUR, letterSpacing: -3, ...stroke("#000", 16), textShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>{en ? "THAN THE SUN" : "뜨거운 빛"}</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1600, display: "flex", justifyContent: "center" }}>
-        <div style={{ padding: "18px 40px", borderRadius: 18, background: ORG, fontSize: en ? 52 : 58, fontWeight: 900, color: "#1a1206", transform: "rotate(-2deg)", boxShadow: "0 18px 40px rgba(0,0,0,0.55)" }}>{en ? "light hotter than the sun" : "태양보다 뜨거운 빛"}</div>
+        <div style={{ padding: "18px 40px", borderRadius: 18, background: ORG, fontSize: en ? 52 : 58, fontWeight: 900, color: "#1a1206", transform: "rotate(-2deg)", boxShadow: "0 18px 40px rgba(0,0,0,0.55)" }}>{en ? "50,000 blasts a second" : "1초에 5만 번 폭발"}</div>
       </div>
     </AbsoluteFill>
   );

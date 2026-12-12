@@ -55,6 +55,13 @@ def thumb(ep, frames):
     r = subprocess.run(["npx", "remotion", "still", "src/index.ts", "Thumb-" + ep.replace("_", "-"), str((work / "thumb_en.jpg").resolve()), "--frame", "0",
                         "--props", str(pe.resolve()), "--image-format", "jpeg", "--jpeg-quality", "92"] + br, cwd=film.RDIR, timeout=600)
     print("[intl] 영어 썸네일", "완료" if r.returncode == 0 else "실패")
+    # 한국어 썸네일도 다시 그림 (업로드 뒤 썸네일 글씨를 바꾼 경우 apply 가 올림)
+    pk = work / "props_ko.json"
+    props["lang"] = "ko"
+    pk.write_text(json.dumps(props, ensure_ascii=False))
+    r = subprocess.run(["npx", "remotion", "still", "src/index.ts", "Thumb-" + ep.replace("_", "-"), str((work / "thumb.jpg").resolve()), "--frame", "0",
+                        "--props", str(pk.resolve()), "--image-format", "jpeg", "--jpeg-quality", "92"] + br, cwd=film.RDIR, timeout=600)
+    print("[intl] 한국어 썸네일", "완료" if r.returncode == 0 else "실패")
 
 
 def apply(ep, vid):
@@ -84,6 +91,13 @@ def apply(ep, vid):
         yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": lang, "name": name, "isDraft": False}},
                              media_body=MediaFileUpload(str(f), mimetype="application/octet-stream")).execute()
         print(f"[intl] 자막 올림: {lang}")
+    tk = work / "thumb.jpg"
+    if tk.exists():
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(tk), mimetype="image/jpeg")).execute()
+            print("[intl] 한국어 썸네일 올림")
+        except Exception as ex:
+            print("[intl] 썸네일 올리기 실패(채널 인증 전이면 Studio 에서 직접):", str(ex)[:200])
 
 
 if __name__ == "__main__":

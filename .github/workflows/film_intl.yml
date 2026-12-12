@@ -49,7 +49,8 @@ jobs:
           git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
           git fetch -q origin film-qa || true
           b=$(git hash-object -w "$w/thumb_en.jpg")
-          base=$(git ls-tree origin/film-qa 2>/dev/null | grep -v thumb_en.jpg || true)
-          tree=$( (echo "$base"; printf "100644 blob %s\tthumb_en.jpg\n" "$b") | grep -v '^$' | git mktree)
+          k=$(git hash-object -w "$w/thumb.jpg")
+          base=$(git ls-tree origin/film-qa 2>/dev/null | grep -v -e thumb_en.jpg -e 'thumb.jpg' || true)
+          tree=$( (echo "$base"; printf "100644 blob %s\tthumb_en.jpg\n" "$b"; printf "100644 blob %s\tthumb.jpg\n" "$k") | grep -v '^$' | git mktree)
           c=$(git commit-tree "$tree" -m "film intl ${{ inputs.ep }}")
           git push -qf origin "$c:refs/heads/film-qa"
