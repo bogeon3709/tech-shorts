@@ -83,8 +83,8 @@
    "tts": "언젠가 로봇이, 당신과 똑같은 피부로 웃을지도 모릅니다."
   },
   {
-   "cap": "*좋아요 누르시고, 궁금한 기술은 *댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요.",
-   "tts": "좋아요 누르시고, 궁금한 기술은 댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요."
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
   }
  ],
  "sfx": [],
@@ -107,7 +107,7 @@
    "For now it looks more like a pink blob than a face,",
    "but the team's next goals are sweat glands, blood vessels, and nerves.",
    "Someday a robot may smile with skin just like yours.",
-   "Hit like, and drop a tech question in the comments — I might make it next."
+   "Subscribe, hit like, and comment a tech question — I might make it next."
   ]
  }
 }

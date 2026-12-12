@@ -527,7 +527,7 @@ export const CommentCTA: React.FC<{ f: number; at: number; lang?: string; y?: nu
       <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "20px 36px", borderRadius: 20, background: "#ffffff", boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
         transform: `rotate(-1.5deg) scale(${0.9 + 0.1 * on})` }}>
         <svg width={60} height={60} viewBox="0 0 24 24" fill="none" stroke="#e53935" strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7" /></svg>
-        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: en ? 46 : 52, color: "#111", lineHeight: 1.15 }}>{en ? <>Like 👍<br />Next topic? Comment!</> : <>좋아요 누르고<br />다음 주제는 댓글로</>}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: en ? 46 : 52, color: "#111", lineHeight: 1.15 }}>{en ? <>Subscribe & Like<br />Next topic? Comment!</> : <>구독·좋아요 누르고<br />다음 주제는 댓글로</>}</div>
       </div>
     </div>
   );
