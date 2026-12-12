@@ -15,3 +15,4 @@
 | 2026-12-12_zeroclick (제로클릭 스파이웨어) | terminal |
 | 2026-12-12_hdd (하드디스크 헤드) | marker |
 | 2026-12-13_euv (EUV 노광장비) | pop |
+| 2026-12-13_skin (로봇 피부) | select |

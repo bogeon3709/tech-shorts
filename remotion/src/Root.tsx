@@ -10,6 +10,7 @@ import { E20261212wifi, ThumbWifi } from "./film/E20261212wifi";
 import { E20261212zeroclick, ThumbZeroclick } from "./film/E20261212zeroclick";
 import { E20261212hdd, ThumbHdd } from "./film/E20261212hdd";
 import { E20261213euv, ThumbEuv } from "./film/E20261213euv";
+import { E20261213skin, ThumbSkin } from "./film/E20261213skin";
 import { E20261211qr, ThumbQr } from "./film/E20261211qr";
 import { FilmStyles } from "./film/StyleSheet";
 import { QATest } from "./film/QATest";
@@ -48,6 +49,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2026-12-13-euv" component={E20261213euv} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2026-12-13-euv" component={ThumbEuv} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2026-12-13-skin" component={E20261213skin} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-13-skin" component={ThumbSkin} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
