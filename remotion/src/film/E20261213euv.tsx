@@ -4,7 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import {
-  Backdrop, Captions, CounterBox, FilmProps, FilmStyle, FPS, Grain, L, LightSweep, Look, MONO, MonoTag,
+  Backdrop, Captions, CommentCTA, CounterBox, FilmProps, FilmStyle, FPS, Grain, L, LightSweep, Look, MONO, MonoTag,
   SANS, SAFE, Shot, T, W, clamp01, ease, fr, lerp, sp,
 } from "./kit";
 
@@ -80,7 +80,7 @@ export const E20261213euv: React.FC<FilmProps> = (P) => {
   const wf = (li: number, needle: string) => fr(wordT(li, needle));
   const lineLen = (i: number) => fr((i + 1 < n ? s(i + 1) : tm.duration) - s(i));
   const SC = {
-    open: [0, 0], chip: [1, 1], machine: [2, 3], asml: [4, 4], small: [5, 6], drops: [7, 7], slow: [8, 10], rep: [11, 11], mirrors: [12, 15], wafer: [16, 16], ship: [17, 17], sum: [18, 18], end: [19, 19],
+    open: [0, 0], chip: [1, 1], machine: [2, 3], asml: [4, 4], small: [5, 6], drops: [7, 7], slow: [8, 10], rep: [11, 11], mirrors: [12, 15], wafer: [16, 16], ship: [17, 17], sum: [18, 18], end: [19, 20],
   } as const;
   type K = keyof typeof SC;
   const scene = (k: K) => inLine(SC[k][0], SC[k][1]);
@@ -91,9 +91,11 @@ export const E20261213euv: React.FC<FilmProps> = (P) => {
   const cuts = (Object.keys(SC) as K[]).map((k) => at(SC[k][0])).filter((x) => x > 0);
   const look = (P.style as Look) || "pop";
   const keyTs = React.useMemo(() => tm.lines.flatMap((l) => l.words.filter((w) => w.key).map((w) => w.t0)), [tm]);
-  const punch = 1 + keyTs.reduce((acc, k0) => (t >= k0 && t < k0 + 0.6 ? Math.max(acc, 0.035 * Math.exp(-(t - k0) / 0.16)) : acc), 0);
+  const punch = 1; // 화면 전체 줌 금지 (울렁거림)
+  void keyTs;
   const sceneStart = [...cuts, 0].filter((c) => c <= f).reduce((a, b) => Math.max(a, b), 0);
-  const drift = 1 + 0.045 * ease((f - sceneStart) / 150);
+  const drift = 1; // 3D 카메라가 움직이므로 drift 끔
+  void sceneStart;
   const shade = <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,4,10,0.8) 0%, transparent 25%, transparent 70%, rgba(5,4,10,0.82) 100%)" }} />;
   const dim = <AbsoluteFill style={{ background: "rgba(5,4,10,0.55)" }} />;
   const OPEN_K = 40; // 첫 화면 = 방울이 초점에 닿기 직전 (끝에서 여기로 돌아옴)
@@ -106,13 +108,25 @@ export const E20261213euv: React.FC<FilmProps> = (P) => {
         <div style={{ position: "absolute", inset: 0, transform: `scale(${(punch * drift).toFixed(4)})`, transformOrigin: "50% 48%" }}>
 
         {/* 1. 0초: 방울이 터짐 (결과 먼저) */}
-        {scene("open") && (
-          <>
-            <Shot id="blast" shots={P.shots} from={0} local={span("open", OPEN_K, 165)} dur={0} />
-            {shade}
-            <CounterBox x={540} y={1400} text="1초에 50,000번" on={f < 2 ? 1 : sp(f, 0)} size={88} color={PUR} />
-          </>
-        )}
+        {scene("open") && (() => {
+          // 0~0.9초: 방울이 납작해지고 번쩍 / 0.9~2초: 초근접 슬로모션 폭발 / 그다음: 연속 폭발
+          const k = f < 27 ? OPEN_K + f : f < 60 ? 400 + (f - 27) * 2.1 : Math.min(299, 100 + (f - 60) * 1.4);
+          const hook = 1 - clamp01((t - 2.8) / 0.3);
+          return (
+            <>
+              <Shot id="blast" shots={P.shots} from={0} local={k} dur={0} />
+              {shade}
+              {hook > 0 && (
+                <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 760, textAlign: "center", opacity: hook,
+                  transform: `scale(${f < 3 ? 1 : 0.92 + 0.08 * sp(f, 0)})` }}>
+                  <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" as any,
+                    textShadow: "0 12px 40px rgba(0,0,0,0.8)" }}>태양보다<br /><span style={{ color: PUR }}>뜨겁다</span></div>
+                </div>
+              )}
+              <CounterBox x={540} y={1400} text="1초에 50,000번" on={f < 2 ? 1 : sp(f, 0)} size={88} color={PUR} />
+            </>
+          );
+        })()}
 
         {/* 2. 당신 폰의 칩 */}
         {scene("chip") && (() => {
@@ -275,19 +289,18 @@ export const E20261213euv: React.FC<FilmProps> = (P) => {
           </>
         )}
 
-        {/* 13. 끝 → 첫 장면(방울이 초점에 닿기 직전)으로 되돌아감 */}
+        {/* 13. 끝(마지막 두 줄: 5만 번의 폭발 → 좋아요·댓글) → 첫 장면으로 되돌아감 */}
         {scene("end") && (() => {
           const l = local("end");
           const total = Math.max(1, fr(tm.duration + 1.2) - at(19));
           const k = Math.round(lerp(4, OPEN_K, ease(l / total)));
-          const tailOut = 1 - clamp01((t - (L(tm, 19).end + 0.25)) / 0.4);
+          const tailOut = 1 - clamp01((t - (L(tm, 20).end + 0.25)) / 0.4);
           return (
             <>
               <Shot id="blast" shots={P.shots} from={0} local={k} dur={0} />
               {shade}
-              <div style={{ opacity: tailOut }}>
-                <CounterBox x={540} y={1400} text="1초에 50,000번" on={sp(f, wf(19, "5만") - 3)} size={88} color={PUR} />
-              </div>
+              {t < s(20) - 0.05 && <CounterBox x={540} y={1400} text="1초에 50,000번" on={sp(f, wf(19, "5만") - 3)} size={88} color={PUR} />}
+              {t >= s(20) - 0.05 && <CommentCTA f={f} at={at(20)} lang={P.lang} out={tailOut} />}
             </>
           );
         })()}
