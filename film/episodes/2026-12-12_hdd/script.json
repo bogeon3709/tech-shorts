@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-12_hdd",
+ "title": "먼지 한 톨에 하드디스크가 죽는 이유",
+ "topic": "하드디스크 헤드 비행 높이: 현대 10nm 미만(2011년 약 5nm), 읽기 소자는 약 1nm. 부품사(TDK 계열) 비유: 보잉 737이 땅 위 0.5mm. 7200rpm 가장자리 시속 120km 넘음. 공기 베어링(원판 회전이 만든 공기 방석). 먼지는 틈의 1000배 이상, 연기 입자·지문도 걸림. 헤드 크래시: 긁힘, 복구 어려움. 헬륨 밀봉 드라이브(2015~). 노트북용 자유 낙하 센서. 1956 RAMAC 51µm.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Flying_height",
+  "https://www.magnecomp.tdk.com/Education/edu?view=05",
+  "https://en.wikipedia.org/wiki/Head_crash",
+  "https://brendangregg.com/blog/2021-05-09/poor-disk-performance.html",
+  "https://rossmanngroup.com/technical-reference/how-hard-drive-heads-work"
+ ],
+ "hashtags": [
+  "#하드디스크",
+  "#헤드크래시",
+  "#데이터",
+  "#백업",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 바늘이 원판에 닿으면, 하드디스크는 *끝장날 수 있습니다.",
+   "tts": "이 바늘이 원판에 닿으면, 하드디스크는 끝장날 수 있습니다."
+  },
+  {
+   "cap": "하드디스크 속 바늘은, 원판에 *닿지 않고 *날고 있거든요.",
+   "tts": "하드디스크 속 바늘은, 원판에 닿지 않고 날고 있거든요."
+  },
+  {
+   "cap": "그 높이는 *10나노미터도 안 됩니다.",
+   "tts": "그 높이는 십 나노미터도 안 됩니다."
+  },
+  {
+   "cap": "머리카락 굵기의 *수천분의 일이죠.",
+   "tts": "머리카락 굵기의 수천분의 일이죠."
+  },
+  {
+   "cap": "크기를 키우면, 여객기가 땅에서 *0.5밀리 위를 나는 셈입니다.",
+   "tts": "크기를 키우면, 여객기가 땅에서 영점오 밀리 위를 나는 셈입니다."
+  },
+  {
+   "cap": "그 아래 원판은 1분에 *7,200번 돌고,",
+   "tts": "그 아래 원판은 일 분에 칠천이백 번 돌고,"
+  },
+  {
+   "cap": "가장자리는 *시속 120킬로미터가 넘습니다.",
+   "tts": "가장자리는 시속 백이십 킬로미터가 넘습니다."
+  },
+  {
+   "cap": "원판이 돌면 *공기가 바늘 밑으로 밀려 들어가,",
+   "tts": "원판이 돌면 공기가 바늘 밑으로 밀려 들어가,"
+  },
+  {
+   "cap": "바늘을 살짝 띄워 줍니다. *공기 방석인 셈이죠.",
+   "tts": "바늘을 살짝 띄워 줍니다. 공기 방석인 셈이죠."
+  },
+  {
+   "cap": "그런데 이 틈에 *먼지가 끼면 어떻게 될까요?",
+   "tts": "그런데 이 틈에 먼지가 끼면 어떻게 될까요?"
+  },
+  {
+   "cap": "먼지 알갱이는 이 틈보다 *천 배 넘게 클 수 있습니다.",
+   "tts": "먼지 알갱이는 이 틈보다 천 배 넘게 클 수 있습니다."
+  },
+  {
+   "cap": "*연기 알갱이나 *지문 자국에도 걸릴 수 있는 높이죠.",
+   "tts": "연기 알갱이나 지문 자국에도 걸릴 수 있는 높이죠."
+  },
+  {
+   "cap": "부딪히면 바늘이 원판을 *긁어 버립니다. 이걸 *헤드 크래시라고 하죠.",
+   "tts": "부딪히면 바늘이 원판을 긁어 버립니다. 이걸 헤드 크래시라고 하죠."
+  },
+  {
+   "cap": "긁힌 자리의 데이터는 *되살리기 어렵습니다.",
+   "tts": "긁힌 자리의 데이터는 되살리기 어렵습니다."
+  },
+  {
+   "cap": "그래서 큰 하드디스크는 *헬륨을 채우고 꽉 막아 버리기도 합니다.",
+   "tts": "그래서 큰 하드디스크는 헬륨을 채우고 꽉 막아 버리기도 합니다."
+  },
+  {
+   "cap": "노트북 하드엔 떨어지는 순간을 감지해 *바늘을 대피시키는 센서도 있죠.",
+   "tts": "노트북 하드엔 떨어지는 순간을 감지해 바늘을 대피시키는 센서도 있죠."
+  },
+  {
+   "cap": "1956년 첫 하드디스크의 틈은 *51마이크로미터였습니다.",
+   "tts": "천구백오십육 년 첫 하드디스크의 틈은 오십일 마이크로미터였습니다."
+  },
+  {
+   "cap": "지금은 그보다 *약 만 배 좁아졌습니다.",
+   "tts": "지금은 그보다 약 만 배 좁아졌습니다."
+  },
+  {
+   "cap": "정리하면, 당신 사진은 지금도 *먼지보다 좁은 틈 위를 날고 있습니다.",
+   "tts": "정리하면, 당신 사진은 지금도 먼지보다 좁은 틈 위를 날고 있습니다."
+  },
+  {
+   "cap": "그럼 그 사진, *백업은 해 두셨나요?",
+   "tts": "그럼 그 사진, 백업은 해 두셨나요?"
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "Why one speck of dust can kill a hard drive",
+  "description": "Inside a hard drive, the head flies less than 10 nanometers above a platter spinning 7,200 times a minute — like a jet flying 0.5 mm above the ground. Here's what happens when dust gets in.\n\nSources:\n- https://en.wikipedia.org/wiki/Flying_height\n- https://www.magnecomp.tdk.com/Education/edu?view=05\n- https://en.wikipedia.org/wiki/Head_crash\n- https://brendangregg.com/blog/2021-05-09/poor-disk-performance.html\n- https://rossmanngroup.com/technical-reference/how-hard-drive-heads-work\n\n#harddrive #headcrash #data #backup #tech #shorts",
+  "lines": [
+   "If this needle touches the platter, the hard drive can be finished.",
+   "Because the needle inside a hard drive doesn't touch the disk — it flies.",
+   "Its height is less than 10 nanometers.",
+   "That's a few thousandths of a human hair.",
+   "Scaled up, it's like a passenger jet flying 0.5 mm above the ground.",
+   "The platter below spins 7,200 times a minute,",
+   "and its edge moves faster than 120 km/h.",
+   "As it spins, air is pushed under the needle,",
+   "lifting it slightly — a cushion of air.",
+   "But what if dust gets into this gap?",
+   "A dust particle can be over a thousand times bigger than the gap.",
+   "Even a smoke particle or a fingerprint can be in the way.",
+   "If it hits, the head scrapes the platter. That's called a head crash.",
+   "Data on the scratched area is hard to recover.",
+   "That's why some big drives are filled with helium and sealed shut.",
+   "Some laptop drives even have a sensor that parks the needle when they fall.",
+   "In 1956, the first hard drive's gap was 51 micrometers.",
+   "Today it's about ten thousand times narrower.",
+   "In short, your photos are flying over a gap smaller than dust right now.",
+   "So — have you backed them up?"
+  ]
+ }
+}
