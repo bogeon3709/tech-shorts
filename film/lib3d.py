@@ -1073,3 +1073,49 @@ def make_electrode_grid(M, n=8, pitch=3.0, pad=1.1, parent=None, z=0.0, traces=T
                     ey = math.copysign(half + pitch * 2.0, y)
                     box(0.12, abs(ey - y), 0.02, loc=(x + 0.4, (ey + y) / 2, z + 0.01), mat=M["trace"], parent=r, name=f"tr{i}_{j}")
     return r, pads
+
+
+def bloom(threshold=1.0, strength=0.6, size=0.5, kind="BLOOM"):
+    """합성 단계에서 밝은 부분 번짐(빛 번짐). Blender 5 합성 노드 그룹 사용. 실패해도 렌더는 계속."""
+    sc = bpy.context.scene
+    try:
+        ct = bpy.data.node_groups.new("bloom_comp", "CompositorNodeTree")
+        ct.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        sc.compositing_node_group = ct
+        try:
+            sc.render.compositor_device = "CPU"
+        except Exception:
+            pass
+        rl = ct.nodes.new("CompositorNodeRLayers")
+        gl = ct.nodes.new("CompositorNodeGlare")
+        go = ct.nodes.new("NodeGroupOutput")
+
+        def setin(name, val, alt=None):
+            for key in (name, alt):
+                if key and key in gl.inputs:
+                    try:
+                        gl.inputs[key].default_value = val
+                        return True
+                    except Exception:
+                        pass
+            return False
+
+        if "Type" in gl.inputs:
+            try:
+                gl.inputs["Type"].default_value = "Bloom" if kind == "BLOOM" else "Fog Glow"
+            except Exception:
+                pass
+        else:
+            try:
+                gl.glare_type = kind
+            except Exception:
+                pass
+        setin("Threshold", threshold)
+        setin("Strength", strength)
+        setin("Size", size)
+        ct.links.new(rl.outputs["Image"], gl.inputs["Image"])
+        ct.links.new(gl.outputs[0], go.inputs[0])
+        return True
+    except Exception as ex:
+        print("[bloom] skip:", ex)
+        return False
