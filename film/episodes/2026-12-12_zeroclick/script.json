@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-12_zeroclick",
+ "title": "문자 한 통에 폰이 털렸다",
+ "topic": "제로클릭 스파이웨어: 2021 Citizen Lab(토론토대) FORCEDENTRY — iMessage 로 보낸 가짜 그림(PDF/JBIG2를 .gif로 위장) 처리 빈틈(CVE-2021-30860), NSO그룹 페가수스, 사우디 활동가 폰에서 발견, 애플 패치 2021-09-13. 2019 왓츠앱 통화 기능 빈틈으로 약 1,400명 노림(받지 않아도), 2024-12 법원 NSO 책임 인정. 능력: 메시지·사진·위치·마이크·카메라(보도). 대상은 기자·활동가 등 특정 인물. 방어: 업데이트, 아이폰 잠금 모드",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
+  "https://www.malwarebytes.com/blog/news/2021/08/latest-iphone-exploit-forcedenrty-used-to-launch-pegasus-attack-against-bahraini-activists",
+  "https://techcrunch.com/2025/05/06/nso-group-must-pay-more-than-167-million-in-damages-to-whatsapp-for-spyware-campaign",
+  "https://www.bleepingcomputer.com/news/legal/nso-group-fined-167m-for-spyware-attacks-on-1-400-whatsapp-users/",
+  "https://support.apple.com/en-us/105120"
+ ],
+ "hashtags": [
+  "#제로클릭",
+  "#해킹",
+  "#스파이웨어",
+  "#보안",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "아무것도 안 눌렀습니다. 그런데 *폰이 넘어갔습니다.",
+   "tts": "아무것도 안 눌렀습니다. 그런데 폰이 넘어갔습니다."
+  },
+  {
+   "cap": "링크도, 앱 설치도 없이, *문자 한 통 받았을 뿐이죠.",
+   "tts": "링크도, 앱 설치도 없이, 문자 한 통 받았을 뿐이죠."
+  },
+  {
+   "cap": "2021년, 캐나다 *토론토대 연구소가 실제로 찾아낸 해킹입니다.",
+   "tts": "이천이십일 년, 캐나다 토론토대 연구소가 실제로 찾아낸 해킹입니다."
+  },
+  {
+   "cap": "이름은 *포스드엔트리, 강제 침입이라는 뜻이죠.",
+   "tts": "이름은 포스드 엔트리, 강제 침입이라는 뜻이죠."
+  },
+  {
+   "cap": "이스라엘 회사 *NSO그룹이 만든 스파이웨어, *페가수스였습니다.",
+   "tts": "이스라엘 회사 엔에스오 그룹이 만든 스파이웨어, 페가수스였습니다."
+  },
+  {
+   "cap": "수법은 이랬습니다. 문자에 *가짜 그림 파일을 숨겨 보냅니다.",
+   "tts": "수법은 이랬습니다. 문자에 가짜 그림 파일을 숨겨 보냅니다."
+  },
+  {
+   "cap": "폰은 그 그림을 보여 주려고, *알아서 열어 보죠.",
+   "tts": "폰은 그 그림을 보여 주려고, 알아서 열어 보죠."
+  },
+  {
+   "cap": "그 순간, 그림을 읽는 프로그램의 *빈틈이 터집니다.",
+   "tts": "그 순간, 그림을 읽는 프로그램의 빈틈이 터집니다."
+  },
+  {
+   "cap": "주인은 *화면을 보지도 않았는데,",
+   "tts": "주인은 화면을 보지도 않았는데,"
+  },
+  {
+   "cap": "폰은 이미 *남의 명령을 따르고 있었습니다.",
+   "tts": "폰은 이미 남의 명령을 따르고 있었습니다."
+  },
+  {
+   "cap": "그럼 뭘 볼 수 있었을까요?",
+   "tts": "그럼 뭘 볼 수 있었을까요?"
+  },
+  {
+   "cap": "*메시지, *사진, *위치, 그리고 *마이크와 카메라까지 켤 수 있다고 알려져 있죠.",
+   "tts": "메시지, 사진, 위치, 그리고 마이크와 카메라까지 켤 수 있다고 알려져 있죠."
+  },
+  {
+   "cap": "2019년엔 왓츠앱 *부재중 전화로 약 *1,400명이 노려졌습니다.",
+   "tts": "이천십구 년엔 왓츠앱 부재중 전화로 약 천사백 명이 노려졌습니다."
+  },
+  {
+   "cap": "전화를 *받지 않아도 깔릴 수 있었던 겁니다.",
+   "tts": "전화를 받지 않아도 깔릴 수 있었던 겁니다."
+  },
+  {
+   "cap": "왓츠앱은 소송을 냈고, 미국 법원은 *NSO의 책임을 인정했습니다.",
+   "tts": "왓츠앱은 소송을 냈고, 미국 법원은 엔에스오의 책임을 인정했습니다."
+  },
+  {
+   "cap": "그럼 나도 위험할까요? 대부분은 *아닙니다.",
+   "tts": "그럼 나도 위험할까요? 대부분은 아닙니다."
+  },
+  {
+   "cap": "이런 공격은 아주 비싸서, *기자나 *인권운동가 같은 특정 인물을 노립니다.",
+   "tts": "이런 공격은 아주 비싸서, 기자나 인권운동가 같은 특정 인물을 노립니다."
+  },
+  {
+   "cap": "그래도 지키는 법은 간단합니다. *업데이트를 바로 하는 겁니다.",
+   "tts": "그래도 지키는 법은 간단합니다. 업데이트를 바로 하는 겁니다."
+  },
+  {
+   "cap": "아이폰엔 *잠금 모드라는 비상용 보호 기능도 있습니다.",
+   "tts": "아이폰엔 잠금 모드라는 비상용 보호 기능도 있습니다."
+  },
+  {
+   "cap": "정리하면, 요즘 해킹은 *클릭이 없어도 시작될 수 있습니다.",
+   "tts": "정리하면, 요즘 해킹은 클릭이 없어도 시작될 수 있습니다."
+  },
+  {
+   "cap": "그럼 지금 당신 폰, *마지막 업데이트는 언제였나요?",
+   "tts": "그럼 지금 당신 폰, 마지막 업데이트는 언제였나요?"
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "One text, zero clicks: phone hacked",
+  "description": "A real zero-click hack: no link, no tap — one message was enough. What FORCEDENTRY and Pegasus did, who was targeted, and how to protect yourself.\n\nSources:\n- https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/\n- https://www.malwarebytes.com/blog/news/2021/08/latest-iphone-exploit-forcedenrty-used-to-launch-pegasus-attack-against-bahraini-activists\n- https://techcrunch.com/2025/05/06/nso-group-must-pay-more-than-167-million-in-damages-to-whatsapp-for-spyware-campaign\n- https://www.bleepingcomputer.com/news/legal/nso-group-fined-167m-for-spyware-attacks-on-1-400-whatsapp-users/\n- https://support.apple.com/en-us/105120\n\n#zeroclick #spyware #security #tech #shorts",
+  "lines": [
+   "I didn't tap anything. But my phone was taken over.",
+   "No link, no app install — I just received one message.",
+   "In 2021, a University of Toronto lab found this hack in the wild.",
+   "It's called FORCEDENTRY — meaning forced entry.",
+   "It was Pegasus, spyware made by Israel's NSO Group.",
+   "Here's how: a fake image file is hidden in a message.",
+   "The phone opens it automatically to show it.",
+   "At that moment, a flaw in the image-reading software is triggered.",
+   "The owner never even looked at the screen,",
+   "but the phone was already following someone else's orders.",
+   "So what could they see?",
+   "Messages, photos, location — and reportedly even the mic and camera.",
+   "In 2019, about 1,400 people were targeted through WhatsApp missed calls.",
+   "It could install even if the call wasn't answered.",
+   "WhatsApp sued, and a US court held NSO liable.",
+   "So am I at risk? For most people, no.",
+   "These attacks are very expensive, aimed at specific people like journalists and activists.",
+   "Still, protection is simple: update right away.",
+   "iPhones also have an emergency protection called Lockdown Mode.",
+   "In short: today, a hack can start without a single click.",
+   "So when did you last update your phone?"
+  ]
+ }
+}
