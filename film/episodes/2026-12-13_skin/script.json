@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-13_skin",
+ "title": "로봇에게 진짜 사람 피부를 입혔다",
+ "topic": "도쿄대 다케우치 쇼지 연구팀: 2022.6 Matter — 로봇 손가락을 사람 진피 섬유아세포+콜라겐 용액에 담가 피부가 수축하며 밀착, 물 튕김, 상처 + 콜라겐 시트로 아묾. 2024.6.26 Cell Reports Physical Science — 사람 피부 인대에서 착안한 V자 구멍(천공형 앵커)+콜라겐 젤(플라스마 처리로 구멍에 스며듦)로 배양 피부를 로봇 얼굴에 고정, 당겨서 웃게 함(찢어지지 않음). 결과물은 사람 얼굴보다 분홍색 덩어리(만화 캐릭터) 같음. 남은 과제: 주름, 두꺼운 표피, 땀샘·피지샘·모공·혈관·지방·신경, 표정 근육.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "sources": [
+  "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00360.html",
+  "https://www.eurekalert.org/news-releases/1049030",
+  "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00225.html",
+  "https://www.eurekalert.org/news-releases/954611",
+  "https://www.smithsonianmag.com/smart-news/researchers-make-a-smiling-robotic-face-from-living-skin-180984613/"
+ ],
+ "hashtags": [
+  "#로봇",
+  "#인공피부",
+  "#바이오하이브리드",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 피부, *살아 있습니다.",
+   "tts": "이 피부, 살아 있습니다."
+  },
+  {
+   "cap": "사람 세포로 키워서, *로봇 얼굴에 입혔거든요.",
+   "tts": "사람 세포로 키워서, 로봇 얼굴에 입혔거든요."
+  },
+  {
+   "cap": "만든 곳은 일본 *도쿄대 연구팀입니다.",
+   "tts": "만든 곳은 일본 도쿄대 연구팀입니다."
+  },
+  {
+   "cap": "시작은 2022년, *로봇 손가락이었죠.",
+   "tts": "시작은 이천이십이 년, 로봇 손가락이었죠."
+  },
+  {
+   "cap": "사람 피부 세포와 *콜라겐 물에 손가락을 담가 두자,",
+   "tts": "사람 피부 세포와 콜라겐 물에 손가락을 담가 두자,"
+  },
+  {
+   "cap": "피부가 쪼그라들며 손가락에 *딱 달라붙었습니다.",
+   "tts": "피부가 쪼그라들며 손가락에 딱 달라붙었습니다."
+  },
+  {
+   "cap": "상처를 내고 콜라겐 패치를 붙이자, *상처가 아물었죠.",
+   "tts": "상처를 내고 콜라겐 패치를 붙이자, 상처가 아물었죠."
+  },
+  {
+   "cap": "그런데 얼굴은 훨씬 어렵습니다. 웃으면 피부가 *찢어지거든요.",
+   "tts": "그런데 얼굴은 훨씬 어렵습니다. 웃으면 피부가 찢어지거든요."
+  },
+  {
+   "cap": "해답은 우리 몸에 있었습니다. 피부를 붙잡는 *인대죠.",
+   "tts": "해답은 우리 몸에 있었습니다. 피부를 붙잡는 인대죠."
+  },
+  {
+   "cap": "연구팀은 로봇 얼굴에 *V자 구멍을 뚫고,",
+   "tts": "연구팀은 로봇 얼굴에 브이 자 구멍을 뚫고,"
+  },
+  {
+   "cap": "젤을 스며들게 해서, 피부를 구멍마다 *꽉 묶었습니다.",
+   "tts": "젤을 스며들게 해서, 피부를 구멍마다 꽉 묶었습니다."
+  },
+  {
+   "cap": "그리고 당기자, 피부가 찢어지지 않고 *웃었습니다.",
+   "tts": "그리고 당기자, 피부가 찢어지지 않고 웃었습니다."
+  },
+  {
+   "cap": "아직은 사람 얼굴보다 *분홍색 덩어리에 가깝지만,",
+   "tts": "아직은 사람 얼굴보다 분홍색 덩어리에 가깝지만,"
+  },
+  {
+   "cap": "연구팀의 다음 과제는 *땀샘, *혈관, 그리고 *신경입니다.",
+   "tts": "연구팀의 다음 과제는 땀샘, 혈관, 그리고 신경입니다."
+  },
+  {
+   "cap": "언젠가 로봇이, 당신과 *똑같은 피부로 웃을지도 모릅니다.",
+   "tts": "언젠가 로봇이, 당신과 똑같은 피부로 웃을지도 모릅니다."
+  },
+  {
+   "cap": "*좋아요 누르시고, 궁금한 기술은 *댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요.",
+   "tts": "좋아요 누르시고, 궁금한 기술은 댓글로 남겨 주세요. 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "They put real human skin on a robot",
+  "description": "Researchers at the University of Tokyo grew living skin from human cells and anchored it to a robot face — then made it smile. Here's how.\n\nSources:\n- https://www.u-tokyo.ac.jp/focus/en/press/z0508_00360.html\n- https://www.eurekalert.org/news-releases/1049030\n- https://www.u-tokyo.ac.jp/focus/en/press/z0508_00225.html\n- https://www.eurekalert.org/news-releases/954611\n- https://www.smithsonianmag.com/smart-news/researchers-make-a-smiling-robotic-face-from-living-skin-180984613/\n\n#robot #livingskin #biohybrid #science #tech #shorts",
+  "lines": [
+   "This skin is alive.",
+   "It was grown from human cells and put on a robot face.",
+   "It was made by a team at the University of Tokyo.",
+   "It started in 2022 with a robot finger.",
+   "They dipped the finger in human skin cells and collagen,",
+   "and the skin shrank tight around it.",
+   "They cut it, added a collagen patch, and the wound healed.",
+   "But a face is much harder. Smiling tears the skin.",
+   "The answer was in our bodies: the ligaments that hold skin in place.",
+   "The team drilled V-shaped holes in the robot face,",
+   "let gel seep in, and tied the skin into every hole.",
+   "Then they pulled — and the skin smiled without tearing.",
+   "For now it looks more like a pink blob than a face,",
+   "but the team's next goals are sweat glands, blood vessels, and nerves.",
+   "Someday a robot may smile with skin just like yours.",
+   "Hit like, and drop a tech question in the comments — I might make it next."
+  ]
+ }
+}
