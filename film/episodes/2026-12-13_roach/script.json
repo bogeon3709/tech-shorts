@@ -1,0 +1,108 @@
+{
+ "id": "2026-12-13_roach",
+ "title": "사람이 조종하는 바퀴벌레",
+ "topic": "사이보그 바퀴벌레: 2025.3.28 미얀마 규모 7.7 지진, 3.30 싱가포르 SCDF 구조대(Operation Lionheart)와 NTU·HTX 사이보그 바퀴벌레 10마리 투입(무너진 좁은 틈 수색). 마다가스카르 바퀴벌레 약 6cm. 배낭이 꽁무니 감각 기관에 신호 → 방향 전환, 스스로 걸어 전력 적게(Reuters 인용). RIKEN 2022 두께 4µm(머리카락 1/25) 유기 태양전지. NTU 자동 조립 1분 8초, 4마리 무리가 장애물 구역 80% 이상을 10.5분에. 2026 Nature Communications 잠수복: 물속·저산소 최대 3시간.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "terminal",
+ "sources": [
+  "https://www.ntu.edu.sg/news/detail/ai-powered-robot-assembles-search-and-rescue-cyborg-insects",
+  "https://www.psd.gov.sg/challenge/articles/from-lab-to-rubble--how-cyborg-cockroaches-saved-lives/",
+  "https://www.riken.jp/en/news_pubs/research_news/pr/2022/20220905_2/index.html",
+  "https://www.rnz.co.nz/news/top/475303/japanese-researchers-develop-solar-cell-backpacks-for-controllable-cyborg-cockroaches",
+  "https://www.eurekalert.org/news-releases/1133983"
+ ],
+ "hashtags": [
+  "#사이보그",
+  "#바퀴벌레",
+  "#구조",
+  "#지진",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 바퀴벌레, *사람이 조종합니다.",
+   "tts": "이 바퀴벌레, 사람이 조종합니다."
+  },
+  {
+   "cap": "등에 *전자 배낭을 메고, 지진 현장에 *투입됐거든요.",
+   "tts": "등에 전자 배낭을 메고, 지진 현장에 투입됐거든요."
+  },
+  {
+   "cap": "2025년 3월, *미얀마 규모 7.7 지진.",
+   "tts": "이천이십오 년 삼월, 미얀마 규모 칠 점 칠 지진."
+  },
+  {
+   "cap": "싱가포르 구조대와 함께, *사이보그 바퀴벌레 10마리가 갔습니다.",
+   "tts": "싱가포르 구조대와 함께, 사이보그 바퀴벌레 열 마리가 갔습니다."
+  },
+  {
+   "cap": "사람도 로봇도 못 들어가는, *무너진 틈 사이로요.",
+   "tts": "사람도 로봇도 못 들어가는, 무너진 틈 사이로요."
+  },
+  {
+   "cap": "몸길이 약 *6센티, 마다가스카르 바퀴벌레죠.",
+   "tts": "몸길이 약 육 센티, 마다가스카르 바퀴벌레죠."
+  },
+  {
+   "cap": "배낭이 꽁무니 *감각 기관에 전기 신호를 보내면,",
+   "tts": "배낭이 꽁무니 감각 기관에 전기 신호를 보내면,"
+  },
+  {
+   "cap": "바퀴벌레가 원하는 *방향으로 몸을 틉니다.",
+   "tts": "바퀴벌레가 원하는 방향으로 몸을 틉니다."
+  },
+  {
+   "cap": "걷는 힘은 바퀴벌레 *자기 다리라서, 전기는 아주 조금만 듭니다.",
+   "tts": "걷는 힘은 바퀴벌레 자기 다리라서, 전기는 아주 조금만 듭니다."
+  },
+  {
+   "cap": "일본 연구팀은 *머리카락 25분의 1 두께 태양전지까지 붙였죠.",
+   "tts": "일본 연구팀은 머리카락 이십오 분의 일 두께 태양전지까지 붙였죠."
+  },
+  {
+   "cap": "이제는 로봇 팔이 배낭을 붙이는 데 *1분 8초.",
+   "tts": "이제는 로봇 팔이 배낭을 붙이는 데 일 분 팔 초."
+  },
+  {
+   "cap": "네 마리가 *무리 지어, 장애물 구역의 80% 넘게를 10분 반 만에 훑었습니다.",
+   "tts": "네 마리가 무리 지어, 장애물 구역의 팔십 퍼센트 넘게를 십 분 반 만에 훑었습니다."
+  },
+  {
+   "cap": "최근엔 물속에서도 버티는 *잠수복까지 나왔습니다. 최대 *3시간이죠.",
+   "tts": "최근엔 물속에서도 버티는 잠수복까지 나왔습니다. 최대 세 시간이죠."
+  },
+  {
+   "cap": "무너진 건물 속에서 당신을 찾아낼 건, *바퀴벌레일지도 모릅니다.",
+   "tts": "무너진 건물 속에서 당신을 찾아낼 건, 바퀴벌레일지도 모릅니다."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "This cockroach is controlled by humans",
+  "description": "Cyborg cockroaches with electronic backpacks were sent into the 2025 Myanmar earthquake zone to search the rubble. Here's how they're steered — and what's next.\n\nSources:\n- https://www.ntu.edu.sg/news/detail/ai-powered-robot-assembles-search-and-rescue-cyborg-insects\n- https://www.psd.gov.sg/challenge/articles/from-lab-to-rubble--how-cyborg-cockroaches-saved-lives/\n- https://www.riken.jp/en/news_pubs/research_news/pr/2022/20220905_2/index.html\n- https://www.rnz.co.nz/news/top/475303/japanese-researchers-develop-solar-cell-backpacks-for-controllable-cyborg-cockroaches\n- https://www.eurekalert.org/news-releases/1133983\n\n#cyborg #cockroach #rescue #earthquake #tech #shorts",
+  "lines": [
+   "This cockroach is being controlled by a human.",
+   "It wore an electronic backpack and was sent into an earthquake zone.",
+   "March 2025: a magnitude 7.7 earthquake in Myanmar.",
+   "Ten cyborg cockroaches went in with Singapore's rescue team.",
+   "Into collapsed gaps that neither people nor robots could enter.",
+   "They're Madagascar cockroaches, about 6 cm long.",
+   "The backpack sends electrical signals to sensory organs at the rear,",
+   "and the cockroach turns where they want.",
+   "Its own legs do the walking, so it needs very little power.",
+   "A Japanese team even added a solar cell 1/25 the width of a hair.",
+   "Now a robot arm attaches the backpack in 1 minute 8 seconds.",
+   "A swarm of four covered over 80% of an obstacle zone in 10.5 minutes.",
+   "Now there's even a diving suit that lets them last up to 3 hours underwater.",
+   "The one who finds you under a collapsed building might be a cockroach.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
