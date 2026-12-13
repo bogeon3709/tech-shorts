@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-14_voice",
+ "title": "죽은 사람 목소리, 3초면 돌아온다",
+ "topic": "AI 목소리 복원: 2022.6 아마존 re:MARS 알렉사 시연 — 아이가 '할머니가 오즈의 마법사 마저 읽어 줄 수 있어?' → 돌아가신 할머니 목소리로 읽음, 1분 미만 녹음(로힛 프라사드). 2023.1 마이크로소프트 VALL-E — 3초 샘플로 목소리·감정 흉내, 소리를 코덱 조각(토큰)으로. 한국 딥브레인AI 리메모리2(2024.1) — 사진 한 장과 10초 음성으로 AI 고인, 결혼식에서 돌아가신 부모 축하 영상 사례. 딥페이크·사기 우려(Fortune).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "sources": [
+  "https://www.npr.org/2022/06/23/1107079194/amazon-alexa-dead-relatives-voice",
+  "https://www.cnbc.com/2022/06/22/amazon-demonstrates-alexa-mimicking-the-voice-of-a-deceased-relative.html",
+  "https://en.wikipedia.org/wiki/VALL-E",
+  "https://www.theregister.com/2023/01/12/microsoft_valle_ai/",
+  "https://www.itworld.co.kr/article/3573876/",
+  "https://fortune.com/2022/06/23/amazons-plan-for-alexa-to-mimic-anyones-voice-raises-fears-it-will-be-used-for-deepfakes-and-scams/"
+ ],
+ "hashtags": [
+  "#AI목소리",
+  "#보이스클로닝",
+  "#그리프테크",
+  "#딥페이크",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 목소리의 주인은, *이미 세상에 없습니다.",
+   "tts": "이 목소리의 주인은, 이미 세상에 없습니다."
+  },
+  {
+   "cap": "AI가 *죽은 사람의 목소리를 되살린 거죠.",
+   "tts": "에이아이가 죽은 사람의 목소리를 되살린 거죠."
+  },
+  {
+   "cap": "2022년, 아마존이 *인공지능 스피커로 보여 준 장면입니다.",
+   "tts": "이천이십이 년, 아마존이 인공지능 스피커로 보여 준 장면입니다."
+  },
+  {
+   "cap": "아이가 묻습니다. 할머니가 *오즈의 마법사, 마저 읽어 줄 수 있어?",
+   "tts": "아이가 묻습니다. 할머니가 오즈의 마법사, 마저 읽어 줄 수 있어?"
+  },
+  {
+   "cap": "그러자 스피커가, *할머니 목소리로 읽기 시작합니다.",
+   "tts": "그러자 스피커가, 할머니 목소리로 읽기 시작합니다."
+  },
+  {
+   "cap": "필요한 녹음은, *1분도 안 됐다고 하죠.",
+   "tts": "필요한 녹음은, 일 분도 안 됐다고 하죠."
+  },
+  {
+   "cap": "그런데 이듬해, 마이크로소프트 연구진은 이걸 *3초로 줄였습니다.",
+   "tts": "그런데 이듬해, 마이크로소프트 연구진은 이걸 삼 초로 줄였습니다."
+  },
+  {
+   "cap": "목소리 *3초만 있으면, 말투와 *감정까지 흉내 냅니다.",
+   "tts": "목소리 삼 초만 있으면, 말투와 감정까지 흉내 냅니다."
+  },
+  {
+   "cap": "AI는 목소리를 아주 작은 *소리 조각으로 쪼개고,",
+   "tts": "에이아이는 목소리를 아주 작은 소리 조각으로 쪼개고,"
+  },
+  {
+   "cap": "그 조각을 이어 붙여, *한 번도 한 적 없는 말을 만들어 냅니다.",
+   "tts": "그 조각을 이어 붙여, 한 번도 한 적 없는 말을 만들어 냅니다."
+  },
+  {
+   "cap": "한국에도, *사진 한 장과 10초 목소리로 고인을 만드는 서비스가 나왔습니다.",
+   "tts": "한국에도, 사진 한 장과 십 초 목소리로 고인을 만드는 서비스가 나왔습니다."
+  },
+  {
+   "cap": "결혼식 날, *돌아가신 부모님이 영상으로 축하 인사를 하기도 했죠.",
+   "tts": "결혼식 날, 돌아가신 부모님이 영상으로 축하 인사를 하기도 했죠."
+  },
+  {
+   "cap": "하지만 같은 기술은, *가짜 가족 목소리 사기에도 쓰일 수 있습니다.",
+   "tts": "하지만 같은 기술은, 가짜 가족 목소리 사기에도 쓰일 수 있습니다."
+  },
+  {
+   "cap": "이제 목소리만으로는, *진짜인지 알 수 없는 시대입니다.",
+   "tts": "이제 목소리만으로는, 진짜인지 알 수 없는 시대입니다."
+  },
+  {
+   "cap": "당신이라면, *떠난 사람의 목소리를 다시 듣고 싶으신가요?",
+   "tts": "당신이라면, 떠난 사람의 목소리를 다시 듣고 싶으신가요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "A dead person's voice, back in 3 seconds",
+  "description": "In 2022 an AI speaker read a bedtime story in a late grandmother's voice. Now three seconds of audio is enough to clone a voice. How it works — and why it's unsettling.\n\nSources:\n- https://www.npr.org/2022/06/23/1107079194/amazon-alexa-dead-relatives-voice\n- https://www.cnbc.com/2022/06/22/amazon-demonstrates-alexa-mimicking-the-voice-of-a-deceased-relative.html\n- https://en.wikipedia.org/wiki/VALL-E\n- https://www.theregister.com/2023/01/12/microsoft_valle_ai/\n- https://www.itworld.co.kr/article/3573876/\n- https://fortune.com/2022/06/23/amazons-plan-for-alexa-to-mimic-anyones-voice-raises-fears-it-will-be-used-for-deepfakes-and-scams/\n\n#AIvoice #voicecloning #grieftech #deepfake #tech #shorts",
+  "lines": [
+   "The owner of this voice is no longer alive.",
+   "AI brought a dead person's voice back.",
+   "This is what Amazon showed with its AI speaker in 2022.",
+   "A child asks: can Grandma finish reading me The Wizard of Oz?",
+   "And the speaker starts reading in Grandma's voice.",
+   "It reportedly needed less than a minute of recording.",
+   "The next year, Microsoft researchers cut it to three seconds.",
+   "With just three seconds, it mimics tone and even emotion.",
+   "AI breaks a voice into tiny pieces of sound,",
+   "then stitches them into words that person never said.",
+   "In Korea, a service recreates the deceased from one photo and ten seconds of voice.",
+   "At one wedding, late parents even gave a congratulatory message on video.",
+   "But the same tech could be used in scams with fake family voices.",
+   "Now a voice alone can't tell you what's real.",
+   "Would you want to hear a lost loved one's voice again?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
