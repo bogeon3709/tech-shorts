@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-15_pig",
+ "title": "사람 몸에 돼지 신장을 넣었더니",
+ "topic": "돼지 신장 이종이식: 2024.3.16 MGH(보스턴) 리처드 슬레이먼(62) — 세계 첫 산 사람에게 유전자 편집 돼지 신장, eGenesis 69개 편집(당 항원 유전자 3개 제거, 사람 유전자 7개 삽입, 돼지 내재 레트로바이러스 59개 비활성화), 수술 직후 소변 생성. 2025.1.25 팀 앤드루스(66) 271일 투석 없이(기록), 이후 사람 신장 이식(Lancet). 미국 신장 대기자 10만 명 이상.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://www.npr.org/sections/health-shots/2024/03/21/1239790816/first-pig-kidney-human-transplant",
+  "https://www.nature.com/articles/s41587-024-02223-1",
+  "https://lifespan.io/news/first-transplantation-of-a-pig-kidney-into-a-human/",
+  "https://www.hawaiitribune-herald.com/?p=318649",
+  "https://www.nbcnewyork.com/news/national-international/pig-kidney-record-271-days-human-body/6544124/",
+  "https://pubmed.ncbi.nlm.nih.gov/39927618/"
+ ],
+ "hashtags": [
+  "#이종이식",
+  "#돼지신장",
+  "#유전자편집",
+  "#크리스퍼",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "지금 이 사람 몸 안에서, *돼지 신장이 일하고 있습니다.",
+   "tts": "지금 이 사람 몸 안에서, 돼지 신장이 일하고 있습니다."
+  },
+  {
+   "cap": "농담이 아닙니다. *진짜 돼지의 장기예요.",
+   "tts": "농담이 아닙니다. 진짜 돼지의 장기예요."
+  },
+  {
+   "cap": "2024년 3월, 미국 보스턴의 *한 병원.",
+   "tts": "이천이십사 년 삼 월, 미국 보스턴의 한 병원."
+  },
+  {
+   "cap": "환자 몸에, *유전자를 고친 돼지의 신장이 들어갑니다.",
+   "tts": "환자 몸에, 유전자를 고친 돼지의 신장이 들어갑니다."
+  },
+  {
+   "cap": "원래 돼지 장기는, 사람 몸에 들어가는 순간 *공격당합니다.",
+   "tts": "원래 돼지 장기는, 사람 몸에 들어가는 순간 공격당합니다."
+  },
+  {
+   "cap": "면역이 돼지 세포의 *설탕 껍질을 적으로 알아보거든요.",
+   "tts": "면역이 돼지 세포의 설탕 껍질을 적으로 알아보거든요."
+  },
+  {
+   "cap": "그래서 과학자들은, 돼지 유전자를 *69군데나 고쳤습니다.",
+   "tts": "그래서 과학자들은, 돼지 유전자를 육십구 군데나 고쳤습니다."
+  },
+  {
+   "cap": "문제 유전자 *3개는 지우고, 사람 유전자 *7개는 넣고,",
+   "tts": "문제 유전자 세 개는 지우고, 사람 유전자 일곱 개는 넣고,"
+  },
+  {
+   "cap": "돼지 DNA에 숨은 *바이러스 59개까지 꺼 버렸죠.",
+   "tts": "돼지 디엔에이에 숨은 바이러스 오십구 개까지 꺼 버렸죠."
+  },
+  {
+   "cap": "혈관을 잇자, 신장은 수술 직후 *소변을 만들기 시작했습니다.",
+   "tts": "혈관을 잇자, 신장은 수술 직후 소변을 만들기 시작했습니다."
+  },
+  {
+   "cap": "그리고 이듬해, 다른 환자는 돼지 신장으로 *271일을 버텼습니다.",
+   "tts": "그리고 이듬해, 다른 환자는 돼지 신장으로 이백칠십일 일을 버텼습니다."
+  },
+  {
+   "cap": "투석 없이 9개월, *사람 신장을 받을 때까지 버틴 거죠.",
+   "tts": "투석 없이 구 개월, 사람 신장을 받을 때까지 버틴 거죠."
+  },
+  {
+   "cap": "미국에서만, 신장을 기다리는 사람이 *10만 명이 넘습니다.",
+   "tts": "미국에서만, 신장을 기다리는 사람이 십만 명이 넘습니다."
+  },
+  {
+   "cap": "언젠가 장기는, 기다리는 게 아니라 *키워서 받는 날이 올지도 모릅니다.",
+   "tts": "언젠가 장기는, 기다리는 게 아니라 키워서 받는 날이 올지도 모릅니다."
+  },
+  {
+   "cap": "당신이라면, *돼지 신장 받으시겠어요?",
+   "tts": "당신이라면, 돼지 신장 받으시겠어요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "They put a pig kidney in a living human",
+  "description": "In 2024 surgeons put a gene-edited pig kidney into a living patient. 69 edits made it possible. A year later, one patient lived 271 days on one.\n\nSources:\n- https://www.npr.org/sections/health-shots/2024/03/21/1239790816/first-pig-kidney-human-transplant\n- https://www.nature.com/articles/s41587-024-02223-1\n- https://lifespan.io/news/first-transplantation-of-a-pig-kidney-into-a-human/\n- https://www.hawaiitribune-herald.com/?p=318649\n- https://www.nbcnewyork.com/news/national-international/pig-kidney-record-271-days-human-body/6544124/\n- https://pubmed.ncbi.nlm.nih.gov/39927618/\n\n#xenotransplant #pigkidney #CRISPR #tech #shorts",
+  "lines": [
+   "Right now, inside this man's body, a pig kidney is doing the work.",
+   "No joke. It's a real pig organ.",
+   "March 2024, a hospital in Boston.",
+   "A gene-edited pig kidney goes into a patient.",
+   "Normally a pig organ gets attacked the moment it enters a human.",
+   "Our immune system spots the sugar coating on pig cells as an enemy.",
+   "So scientists made 69 edits to the pig's genes.",
+   "Three problem genes removed, seven human genes added,",
+   "and 59 viruses hidden in pig DNA switched off.",
+   "Once connected, the kidney started making urine right after surgery.",
+   "The next year, another patient lived 271 days on a pig kidney.",
+   "Nine months without dialysis, until a human kidney came.",
+   "In the US alone, over 100,000 people are waiting for a kidney.",
+   "One day, organs might be grown, not waited for.",
+   "Would you take a pig kidney?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
