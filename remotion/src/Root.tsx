@@ -13,6 +13,7 @@ import { E20261213euv, ThumbEuv } from "./film/E20261213euv";
 import { E20261213skin, ThumbSkin } from "./film/E20261213skin";
 import { E20261213roach, ThumbRoach } from "./film/E20261213roach";
 import { E20261214voice, ThumbVoice } from "./film/E20261214voice";
+import { E20261215pig, ThumbPig } from "./film/E20261215pig";
 import { E20261211qr, ThumbQr } from "./film/E20261211qr";
 import { FilmStyles } from "./film/StyleSheet";
 import { QATest } from "./film/QATest";
@@ -60,6 +61,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2026-12-14-voice" component={E20261214voice} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2026-12-14-voice" component={ThumbVoice} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2026-12-15-pig" component={E20261215pig} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-15-pig" component={ThumbPig} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />

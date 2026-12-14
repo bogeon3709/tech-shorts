@@ -1,0 +1,34 @@
+[
+ {
+  "id": "kidney",
+  "script": "shot_kidney.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 48,
+  "cost": 1.0
+ },
+ {
+  "id": "dna",
+  "script": "shot_dna.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 48,
+  "cost": 0.5
+ },
+ {
+  "id": "cell",
+  "script": "shot_cell.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 48,
+  "cost": 0.85
+ },
+ {
+  "id": "queue",
+  "script": "shot_queue.py",
+  "frames": 320,
+  "transparent": false,
+  "samples": 64,
+  "cost": 0.45
+ }
+]
