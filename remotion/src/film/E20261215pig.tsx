@@ -40,7 +40,7 @@ export const E20261215pig: React.FC<FilmProps> = (P) => {
   const S = (id: string, k: number) => <Shot id={id} shots={P.shots} from={0} local={k} dur={0} />;
 
   let body: React.ReactNode = null;
-  const cnt = (li: number, from: number, to: number, needle: string, dur = 24) => Math.round(lerp(from, to, ease(clamp01((f - wf(li, needle) + 6) / dur))));
+  const cnt = (li: number, from: number, to: number, needle: string, dur = 24) => Math.round(lerp(from, to, ease(clamp01((f - Math.min(wf(li, needle) - 6, at(li) + 12)) / Math.max(dur, wf(li, needle) - at(li))))));
   if (cur === 0) {
     // 0~0.8초 신장에 피가 돎 / 0.8~1.6초 항체 공격 세포 / 이후 다시 신장 (붉게 살아남)
     const k = f < 24 ? OPEN_K + f : f < 48 ? 120 + (f - 24) : Math.min(230, 144 + (f - 48) * 0.8);
@@ -52,8 +52,8 @@ export const E20261215pig: React.FC<FilmProps> = (P) => {
         {shade}
         {hook > 0 && (
           <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 640, textAlign: "center", opacity: hook }}>
-            <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: en ? 106 : 120, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" as any,
-              textShadow: "0 12px 40px rgba(0,0,0,0.8)" }}>{tx("돼지 신장이", "A PIG KIDNEY")}<br /><span style={{ color: PINK }}>{tx("사람 몸에서 일한다", "INSIDE A HUMAN")}</span></div>
+            <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: en ? 100 : 112, lineHeight: 1.08, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" as any,
+              textShadow: "0 12px 40px rgba(0,0,0,0.8)" }}>{tx("돼지 신장이", "A PIG KIDNEY")}<br /><span style={{ color: PINK }}>{tx("사람 몸 안에서", "INSIDE A HUMAN")}</span><br />{tx("일한다", "IS WORKING")}</div>
           </div>
         )}
       </>
