@@ -1,0 +1,26 @@
+[
+ {
+  "id": "jelly",
+  "script": "shot_jelly.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 40,
+  "cost": 0.77
+ },
+ {
+  "id": "hat",
+  "script": "shot_hat.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 40,
+  "cost": 1.0
+ },
+ {
+  "id": "swarm",
+  "script": "shot_swarm.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 40,
+  "cost": 0.82
+ }
+]
