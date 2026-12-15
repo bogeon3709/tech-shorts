@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-16_jelly",
+ "title": "해파리에 심장 박동기를 달았더니",
+ "topic": "칼텍 Dabiri·Xu 2020 Science Advances: 보름달물해파리에 2cm 전자 박동기(나무 가시로 고정), 3배 빠른 박동 → 3배 빠른 수영(2→~6cm/s), 에너지 2배, 수영 로봇보다 1000배 이상 효율, 뇌·알려진 통증 수용체 없음, 스트레스 점액 없음, 떼면 원래대로. 2024 Anuszczyk·Dabiri: 3D 프린트 '모자'(forebody)+박동기 → 4.5배, 짐 운반, 마리당 약 20달러, 6m 수조. 목표: 심해 온도·염분·산소 측정.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "sources": [
+  "https://lindecenter.caltech.edu/news/bionic-jellyfish-swim-faster-and-more-efficiently",
+  "https://www.scientificamerican.com/article/cyborg-jellyfish-could-one-day-explore-the-ocean/",
+  "https://www.eurekalert.org/news-releases/1036031",
+  "https://phys.org/news/2024-02-bionic-jellyfish-ocean-exploration.pdf",
+  "https://www.aps.org/apsnews/2024/04/mudskippers-jellyfish-inspire-robot-designs"
+ ],
+ "hashtags": [
+  "#사이보그해파리",
+  "#해파리",
+  "#바이오하이브리드",
+  "#칼텍",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 해파리, 지금 *기계가 헤엄치게 하고 있습니다.",
+   "tts": "이 해파리, 지금 기계가 헤엄치게 하고 있습니다."
+  },
+  {
+   "cap": "뇌도 없는 해파리 몸에, *전자 장치를 달았거든요.",
+   "tts": "뇌도 없는 해파리 몸에, 전자 장치를 달았거든요."
+  },
+  {
+   "cap": "2020년, 미국 *칼텍 연구팀.",
+   "tts": "이천이십 년, 미국 칼텍 연구팀."
+  },
+  {
+   "cap": "해파리 몸에 *동전만 한 장치를 꽂았습니다.",
+   "tts": "해파리 몸에 동전만 한 장치를 꽂았습니다."
+  },
+  {
+   "cap": "심장 박동기처럼, *전기 신호로 몸을 움찔하게 만든 거죠.",
+   "tts": "심장 박동기처럼, 전기 신호로 몸을 움찔하게 만든 거죠."
+  },
+  {
+   "cap": "그러자 해파리가 *3배 빨라졌습니다.",
+   "tts": "그러자 해파리가 세 배 빨라졌습니다."
+  },
+  {
+   "cap": "더 놀라운 건, 힘은 *2배밖에 안 썼다는 거예요.",
+   "tts": "더 놀라운 건, 힘은 두 배밖에 안 썼다는 거예요."
+  },
+  {
+   "cap": "수영 로봇보다 *천 배 넘게 효율적이었죠.",
+   "tts": "수영 로봇보다 천 배 넘게 효율적이었죠."
+  },
+  {
+   "cap": "아프지 않냐고요? 해파리는 *뇌도, 통증 신경도 없습니다.",
+   "tts": "아프지 않냐고요? 해파리는 뇌도, 통증 신경도 없습니다."
+  },
+  {
+   "cap": "장치를 떼자, *원래대로 헤엄쳤고요.",
+   "tts": "장치를 떼자, 원래대로 헤엄쳤고요."
+  },
+  {
+   "cap": "그리고 2024년, 해파리 머리에 *3D 프린터 모자를 씌웠습니다.",
+   "tts": "그리고 이천이십사 년, 해파리 머리에 쓰리디 프린터 모자를 씌웠습니다."
+  },
+  {
+   "cap": "속도는 *4.5배, 짐까지 싣고 헤엄칩니다.",
+   "tts": "속도는 사 점 오 배, 짐까지 싣고 헤엄칩니다."
+  },
+  {
+   "cap": "한 마리 만드는 데 드는 돈은, *약 20달러.",
+   "tts": "한 마리 만드는 데 드는 돈은, 약 이십 달러."
+  },
+  {
+   "cap": "목표는 사람이 못 가는 *깊은 바다의 온도와 산소를 재는 겁니다.",
+   "tts": "목표는 사람이 못 가는 깊은 바다의 온도와 산소를 재는 겁니다."
+  },
+  {
+   "cap": "언젠가 바다를 지키는 건, *해파리 군단일지도 모릅니다.",
+   "tts": "언젠가 바다를 지키는 건, 해파리 군단일지도 모릅니다."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "They put a pacemaker on a jellyfish",
+  "description": "Caltech engineers strapped a tiny pacemaker onto brainless moon jellyfish: 3x faster for only 2x the energy. In 2024, a 3D-printed hat pushed it to 4.5x.\n\nSources:\n- https://lindecenter.caltech.edu/news/bionic-jellyfish-swim-faster-and-more-efficiently\n- https://www.scientificamerican.com/article/cyborg-jellyfish-could-one-day-explore-the-ocean/\n- https://www.eurekalert.org/news-releases/1036031\n- https://phys.org/news/2024-02-bionic-jellyfish-ocean-exploration.pdf\n- https://www.aps.org/apsnews/2024/04/mudskippers-jellyfish-inspire-robot-designs\n\n#cyborg #jellyfish #biohybrid #tech #shorts",
+  "lines": [
+   "This jellyfish is being swum by a machine.",
+   "Scientists strapped electronics onto a brainless jellyfish.",
+   "2020, a team at Caltech.",
+   "They pinned a coin-sized device onto its body.",
+   "Like a pacemaker, electric pulses make the body contract.",
+   "And the jellyfish got three times faster.",
+   "Even crazier, it used only twice the energy.",
+   "Over a thousand times more efficient than swimming robots.",
+   "Does it hurt? Jellyfish have no brain and no known pain receptors.",
+   "Remove the device, and it swims normally again.",
+   "Then in 2024, they gave it a 3D-printed hat.",
+   "4.5 times faster, even carrying a payload.",
+   "Cost per jellyfish: about 20 dollars.",
+   "The goal: measure temperature and oxygen in the deep ocean where we can't go.",
+   "One day, an army of jellyfish may guard our oceans.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
