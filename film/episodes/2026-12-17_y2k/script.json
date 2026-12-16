@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-17_y2k",
+ "title": "2000년 되면 핵전쟁 난다던 그 버그",
+ "topic": "Y2K: 두 자리 연도(99→00 = 1900). 공포: ATM·전력·비행기. 미·러 '2000년 전략 안정 센터' 피터슨 공군기지(콜로라도), 1999.12.30~2000.1.15, 러시아 장교 약 18~19명이 미군과 나란히 미사일 경보 데이터 확인(컴퓨터 오류를 공격으로 오인 방지). 전 세계 비용 약 3천억 달러(UN 3~5천억). 일본 이시카와현 원전 방사선 장비 고장, 예비로 문제없음. 2038년 1월 19일 03:14:07 UTC 32비트 유닉스 시간 2,147,483,647초 넘침 → 1901년 12월 13일.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "terminal",
+ "sources": [
+  "https://www.washingtontimes.com/news/1999/dec/27/19991227-123510-1642r/",
+  "https://en.wikipedia.org/wiki/Center_for_Year_2000_Strategic_Stability",
+  "https://www.npr.org/1999/12/29/1068469/russia-and-u-s-y2k-alliance",
+  "https://theconversation.com/if-you-think-the-millennium-bug-was-a-hoax-here-comes-a-history-lesson-129042",
+  "https://www.nationalgeographic.org/encyclopedia/Y2K-bug/",
+  "https://www.kaspersky.co.uk/blog/mitigating-y2k38-vulnerability-in-organization/29969/"
+ ],
+ "hashtags": [
+  "#Y2K",
+  "#밀레니엄버그",
+  "#2038년문제",
+  "#핵전쟁",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "1999년 마지막 밤, *세상이 끝난다는 소문이 돌았습니다.",
+   "tts": "천구백구십구 년 마지막 밤, 세상이 끝난다는 소문이 돌았습니다."
+  },
+  {
+   "cap": "자정이 되면, *핵미사일이 저절로 날아간다고요.",
+   "tts": "자정이 되면, 핵미사일이 저절로 날아간다고요."
+  },
+  {
+   "cap": "범인은 컴퓨터 날짜, *딱 두 자리 숫자였습니다.",
+   "tts": "범인은 컴퓨터 날짜, 딱 두 자리 숫자였습니다."
+  },
+  {
+   "cap": "옛날 컴퓨터는 1999년을, 그냥 *99로 저장했거든요.",
+   "tts": "옛날 컴퓨터는 천구백구십구 년을, 그냥 구십구로 저장했거든요."
+  },
+  {
+   "cap": "그럼 2000년은 *00, 컴퓨터는 이걸 *1900년으로 읽습니다.",
+   "tts": "그럼 이천 년은 공공, 컴퓨터는 이걸 천구백 년으로 읽습니다."
+  },
+  {
+   "cap": "은행이 멈추고, 비행기가 떨어지고, *전기가 끊긴다는 공포.",
+   "tts": "은행이 멈추고, 비행기가 떨어지고, 전기가 끊긴다는 공포."
+  },
+  {
+   "cap": "그래서 미국은, 냉전의 적 *러시아 장교들을 자기 기지로 불렀습니다.",
+   "tts": "그래서 미국은, 냉전의 적 러시아 장교들을 자기 기지로 불렀습니다."
+  },
+  {
+   "cap": "콜로라도의 한 건물에서, 두 나라 군인이 *나란히 앉아 미사일 화면을 지켜봤죠.",
+   "tts": "콜로라도의 한 건물에서, 두 나라 군인이 나란히 앉아 미사일 화면을 지켜봤죠."
+  },
+  {
+   "cap": "컴퓨터 오류를 *진짜 핵 공격으로 착각하지 않으려고요.",
+   "tts": "컴퓨터 오류를 진짜 핵 공격으로 착각하지 않으려고요."
+  },
+  {
+   "cap": "전 세계가 이 버그를 고치는 데 쓴 돈은, *약 3천억 달러.",
+   "tts": "전 세계가 이 버그를 고치는 데 쓴 돈은, 약 삼천억 달러."
+  },
+  {
+   "cap": "그리고 자정. 세상은, *멀쩡했습니다.",
+   "tts": "그리고 자정. 세상은, 멀쩡했습니다."
+  },
+  {
+   "cap": "일본의 한 원전에선 방사선 감시 장비가 멈췄지만, *예비 장비가 막았죠.",
+   "tts": "일본의 한 원전에선 방사선 감시 장비가 멈췄지만, 예비 장비가 막았죠."
+  },
+  {
+   "cap": "그런데 진짜는 따로 있습니다. *2038년 1월 19일.",
+   "tts": "그런데 진짜는 따로 있습니다. 이천삼십팔 년 일 월 십구 일."
+  },
+  {
+   "cap": "컴퓨터 시계 숫자가 *21억 초에서 꽉 차 버리는 날이죠.",
+   "tts": "컴퓨터 시계 숫자가 이십일억 초에서 꽉 차 버리는 날이죠."
+  },
+  {
+   "cap": "그 순간 일부 컴퓨터는, *1901년으로 돌아갑니다.",
+   "tts": "그 순간 일부 컴퓨터는, 천구백일 년으로 돌아갑니다."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "en": {
+  "title": "The bug that was supposed to start a nuclear war in 2000",
+  "description": "Y2K: two-digit years made 2000 look like 1900. The US even invited Russian officers to sit beside its own to watch missile warnings at midnight. And the real one is 2038.\n\nSources:\n- https://www.washingtontimes.com/news/1999/dec/27/19991227-123510-1642r/\n- https://en.wikipedia.org/wiki/Center_for_Year_2000_Strategic_Stability\n- https://www.npr.org/1999/12/29/1068469/russia-and-u-s-y2k-alliance\n- https://theconversation.com/if-you-think-the-millennium-bug-was-a-hoax-here-comes-a-history-lesson-129042\n- https://www.nationalgeographic.org/encyclopedia/Y2K-bug/\n- https://www.kaspersky.co.uk/blog/mitigating-y2k38-vulnerability-in-organization/29969/\n\n#Y2K #Y2038 #history #tech #shorts",
+  "lines": [
+   "On the last night of 1999, a rumor said the world would end.",
+   "At midnight, nuclear missiles would fly on their own.",
+   "The culprit: computer dates, just two digits.",
+   "Old computers stored 1999 as just 99.",
+   "So 2000 became 00, and computers read it as 1900.",
+   "Fear that banks would freeze, planes would fall, power would cut.",
+   "So the US invited its Cold War rival's officers onto its own base.",
+   "In Colorado, officers from both nations sat side by side watching missile screens.",
+   "So no one would mistake a glitch for a real nuclear attack.",
+   "The world spent about 300 billion dollars fixing the bug.",
+   "Then midnight. The world was fine.",
+   "At a Japanese nuclear plant, radiation monitors failed, but backups held.",
+   "But the real one is coming. January 19, 2038.",
+   "The day a computer clock counter maxes out at 2.1 billion seconds.",
+   "In that second, some computers jump back to 1901.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
