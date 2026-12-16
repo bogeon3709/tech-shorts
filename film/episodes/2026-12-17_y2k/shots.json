@@ -1,0 +1,26 @@
+[
+ {
+  "id": "warroom",
+  "script": "shot_warroom.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 48,
+  "cost": 1.0
+ },
+ {
+  "id": "silo",
+  "script": "shot_silo.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 64,
+  "cost": 0.69
+ },
+ {
+  "id": "digits",
+  "script": "shot_digits.py",
+  "frames": 420,
+  "transparent": false,
+  "samples": 64,
+  "cost": 0.47
+ }
+]
