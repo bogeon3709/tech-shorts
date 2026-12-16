@@ -1,6 +1,6 @@
 {
  "id": "2026-12-17_y2k",
- "title": "2000년 되면 핵전쟁 난다던 그 버그",
+ "title": "핵전쟁 막으려고 적국 장교를 불렀다",
  "topic": "Y2K: 두 자리 연도(99→00 = 1900). 공포: ATM·전력·비행기. 미·러 '2000년 전략 안정 센터' 피터슨 공군기지(콜로라도), 1999.12.30~2000.1.15, 러시아 장교 약 18~19명이 미군과 나란히 미사일 경보 데이터 확인(컴퓨터 오류를 공격으로 오인 방지). 전 세계 비용 약 3천억 달러(UN 3~5천억). 일본 이시카와현 원전 방사선 장비 고장, 예비로 문제없음. 2038년 1월 19일 03:14:07 UTC 32비트 유닉스 시간 2,147,483,647초 넘침 → 1901년 12월 13일.",
  "voice": "supertonic:M5",
  "rate": "+12%",
@@ -90,7 +90,7 @@
  ],
  "sfx": [],
  "en": {
-  "title": "The bug that was supposed to start a nuclear war in 2000",
+  "title": "To stop a nuclear war, they invited the enemy in",
   "description": "Y2K: two-digit years made 2000 look like 1900. The US even invited Russian officers to sit beside its own to watch missile warnings at midnight. And the real one is 2038.\n\nSources:\n- https://www.washingtontimes.com/news/1999/dec/27/19991227-123510-1642r/\n- https://en.wikipedia.org/wiki/Center_for_Year_2000_Strategic_Stability\n- https://www.npr.org/1999/12/29/1068469/russia-and-u-s-y2k-alliance\n- https://theconversation.com/if-you-think-the-millennium-bug-was-a-hoax-here-comes-a-history-lesson-129042\n- https://www.nationalgeographic.org/encyclopedia/Y2K-bug/\n- https://www.kaspersky.co.uk/blog/mitigating-y2k38-vulnerability-in-organization/29969/\n\n#Y2K #Y2038 #history #tech #shorts",
   "lines": [
    "On the last night of 1999, a rumor said the world would end.",
