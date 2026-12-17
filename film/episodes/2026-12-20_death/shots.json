@@ -1,0 +1,42 @@
+[
+ {
+  "id": "pig",
+  "script": "shot_pig.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "brain",
+  "script": "shot_brain.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "cells",
+  "script": "shot_cells.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "flow",
+  "script": "shot_flow.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "cryo",
+  "script": "shot_cryo.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ }
+]

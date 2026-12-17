@@ -239,6 +239,7 @@ def anchors(ep):
             continue
         sc = bpy.context.scene
         W, H = sc.render.resolution_x, sc.render.resolution_y
+        OW = 1920 if load(ep).get("format") == "long" else 1080   # 화면(Remotion) 가로 픽셀
         tr = {nm: [] for nm in names}
         for f in range(s["frames"]):
             update(f)
@@ -246,7 +247,7 @@ def anchors(ep):
             for nm in names:
                 ob = bpy.data.objects[nm]
                 p = world_to_camera_view(sc, sc.camera, ob.matrix_world.translation)
-                tr[nm].append([round(p.x * 1080, 1), round((1 - p.y) * 1080 * H / W, 1)])
+                tr[nm].append([round(p.x * OW, 1), round((1 - p.y) * OW * H / W, 1)])
         out[s["id"]] = tr
     (ep_dir(ep) / "voice" / "anchors.json").write_text(json.dumps(out))
     print(f"[film] 표시 점: {', '.join(f'{k}({len(v)})' for k, v in out.items())}")
@@ -298,7 +299,8 @@ def final(ep, frames, upload=False, only_props=False):
     counts = {p.name: len(list(p.glob("*.*"))) for p in Path(frames or "/nonexistent").glob("*") if p.is_dir()}
     anc = json.loads((d / "voice" / "anchors.json").read_text()) if (d / "voice" / "anchors.json").exists() else {}
     props = {"timing": tm, "shots": {s["id"]: {"n": counts.get(s["id"], 0), "png": bool(s.get("transparent"))} for s in shots(ep)},
-             "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * FPS)}
+             "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * FPS),
+             "caps": [l.get("cap", "") for l in sp.get("lines", [])]}
     pj = work / "props.json"
     # 3D 그림이 빠졌으면 올리지 않음 (12/11 조각 실패 상태로 빈 영상이 올라간 일)
     for sh in shots(ep):
@@ -315,7 +317,7 @@ def final(ep, frames, upload=False, only_props=False):
     if os.environ.get("REMOTION_BROWSER"):
         cmd += ["--browser-executable", os.environ["REMOTION_BROWSER"]]
     cmd += ["--log", "verbose"]
-    r = subprocess.run(cmd, cwd=RDIR, capture_output=True, text=True, timeout=5400)
+    r = subprocess.run(cmd, cwd=RDIR, capture_output=True, text=True, timeout=5400 if sp.get("format") != "long" else 4 * 3600)
     if r.returncode != 0:
         print("\n".join((r.stdout + r.stderr).splitlines()[-40:]))
         raise subprocess.CalledProcessError(r.returncode, "remotion render")
@@ -343,13 +345,20 @@ def final(ep, frames, upload=False, only_props=False):
         print("[intl] 영어 썸네일 실패:", e)
     if upload:
         from . import youtube
-        desc = "\n".join([sp["topic"], "", "📌 출처", *[f"- {u}" for u in sp.get("sources", [])], "",
+        long_ = sp.get("format") == "long"
+        chap = []
+        if long_ and sp.get("chapters"):
+            for c in sp["chapters"]:
+                sec = 0 if c["at"] == 0 else int(tm["lines"][c["at"]]["start"])
+                chap.append(f"{sec // 60}:{sec % 60:02d} {c['name']}")
+        desc = "\n".join(([sp.get("desc", ""), ""] if sp.get("desc") else []) + (["⏱ 챕터", *chap, ""] if chap else []) +
+                         ([] if long_ else [sp["topic"], ""]) + ["📌 출처", *[f"- {u}" for u in sp.get("sources", [])], "",
                           "숫자와 사실은 공개 자료로 확인한 내용이며, 특정 제품의 구매를 권하지 않습니다.", "",
-                          " ".join(sp.get("hashtags", []) + ["#shorts"])])
+                          " ".join(sp.get("hashtags", []) + ([] if long_ else ["#shorts"]))])
         tags = [t.lstrip("#") for t in sp.get("hashtags", [])] + ["테크", "IT", "테키랩"]
         vid = youtube.upload(str(mp4), {"title": (os.environ.get("TITLE_PREFIX", "") + sp["title"])[:95], "description": desc[:4800], "tags": tags[:20]},
                              privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=str(thumb), category="28")
-        print(f"[film] 업로드 완료: https://youtube.com/shorts/{vid} (비공개)")
+        print(f"[film] 업로드 완료: https://youtube.com/{'watch?v=' if sp.get('format') == 'long' else 'shorts/'}{vid} (비공개)")
         (work / "video_id.txt").write_text(str(vid))
         try:
             intl.apply(ep, vid)  # 영어 제목·설명 + 한국어·영어 자막

@@ -26,8 +26,8 @@
  ],
  "topic": "예일대 세스탄 연구팀 BrainEx(2019 Nature: 도축장 돼지 머리 약 300개, 사후 4시간 뒤 뇌 32개 관류, 6시간 세포 기능, 의식 관련 뇌파 없음·신경 차단제 포함)와 OrganEx(2022 Nature: 사후 1시간 돼지 전신, 에크모 대비, 심장 전기 활동·수축, 간·신장 세포 기능, 머리·목 자발적 근육 움직임, 의식 활동 없음), 알코어 냉동보존(영하 196도 액체질소, 200명 이상, 머리만 100명 이상, 할 피니, 되살린 사례 없음), 호주 시설 250년 10%. 죽음의 정의.",
  "voice": "supertonic:M5",
- "rate": "+12%",
- "speed": 1.12,
+ "rate": "+0%",
+ "speed": 1.0,
  "style": "terminal",
  "sources": [
   "https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death",

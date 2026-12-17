@@ -122,7 +122,7 @@ jobs:
     needs: [prep, render3d]
     if: always() && needs.prep.result == 'success' && (needs.render3d.result == 'success' || needs.render3d.result == 'skipped')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
