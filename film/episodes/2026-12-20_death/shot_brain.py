@@ -72,7 +72,6 @@ def build(s):
     rim = L.area("rim", (0.5, 0.9, 0.6), (0, 0, 0.1), 50, 0.6, (0.4, 0.7, 1.0)); rim.visible_camera = False; rim.visible_glossy = False
     under = bpy.data.lights.new("under", "POINT"); under.energy = 8; under.color = (0.6, 0.85, 1.0); under.shadow_soft_size = 0.1
     uo = bpy.data.objects.new("under", under); bpy.context.collection.objects.link(uo); uo.location = (0, 0, 0.02)
-    PT.haze(0.02, size=(4, 3, 1.6), loc=(0, 0.3, 0.6))
     cam = L.camera((-0.55, -0.75, 0.45), (0, 0, 0.1), lens=50, fstop=2.0, focus=0.9)
     N = 420
 

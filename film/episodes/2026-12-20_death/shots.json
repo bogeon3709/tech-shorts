@@ -5,7 +5,7 @@
   "frames": 720,
   "transparent": false,
   "samples": 32,
-  "cost": 1.0
+  "cost": 0.8
  },
  {
   "id": "brain",
@@ -13,7 +13,7 @@
   "frames": 720,
   "transparent": false,
   "samples": 32,
-  "cost": 1.0
+  "cost": 0.85
  },
  {
   "id": "cells",
@@ -21,7 +21,7 @@
   "frames": 720,
   "transparent": false,
   "samples": 32,
-  "cost": 1.0
+  "cost": 0.16
  },
  {
   "id": "flow",
@@ -29,7 +29,7 @@
   "frames": 720,
   "transparent": false,
   "samples": 32,
-  "cost": 1.0
+  "cost": 0.7
  },
  {
   "id": "cryo",

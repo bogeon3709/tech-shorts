@@ -45,8 +45,7 @@ def build(s):
             bm.faces.new((rows[i][j], rows[i][(j + 1) % NV], rows[i + 1][(j + 1) % NV], rows[i + 1][j]))
     bm.normal_update(); bm.to_mesh(me); bm.free()
     for p in me.polygons: p.use_smooth = True
-    wall = L.principled("wall", (0.55, 0.45, 0.5), rough=0.35, coat=0.8, coat_rough=0.1, sss=0.7, sss_radius=(1, 0.3, 0.25), emit=(1.0, 0.25, 0.2), estr=0.0)
-    wall.node_tree.nodes["Principled BSDF"].inputs["Subsurface Scale"].default_value = 0.1
+    wall = L.principled("wall", (0.55, 0.45, 0.5), rough=0.35, coat=0.6, coat_rough=0.1, emit=(1.0, 0.25, 0.2), estr=0.0)
     L.add_bump(wall, "noise", 6, 0.4, 0.01)
     me.materials.append(wall)
     vo = bpy.data.objects.new("vessel", me); bpy.context.collection.objects.link(vo)
@@ -58,8 +57,7 @@ def build(s):
         v.co.z *= 0.35 * (0.35 + 1.4 * r * r)
     bm.to_mesh(rme); bm.free()
     for p in rme.polygons: p.use_smooth = True
-    rm = L.principled("rbcm", (0.7, 0.04, 0.04), rough=0.3, coat=0.6, sss=0.8, sss_radius=(1, 0.15, 0.1))
-    rm.node_tree.nodes["Principled BSDF"].inputs["Subsurface Scale"].default_value = 0.05
+    rm = L.principled("rbcm", (0.75, 0.05, 0.05), rough=0.3, coat=0.6)
     rme.materials.append(rm)
     C = []
     for k in range(700):

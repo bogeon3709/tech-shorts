@@ -73,7 +73,7 @@ def build(s):
     for n_ in list(vn.nodes): vn.nodes.remove(n_)
     out = vn.nodes.new("ShaderNodeOutputMaterial"); pv = vn.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.9, 0.95, 1.0, 1)
     tc = vn.nodes.new("ShaderNodeTexCoord"); mp = vn.nodes.new("ShaderNodeMapping"); mp.name = "mp"
-    nz = vn.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6; nz.inputs["Detail"].default_value = 5
+    nz = vn.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6; nz.inputs["Detail"].default_value = 2
     vn.links.new(tc.outputs["Object"], mp.inputs[0]); vn.links.new(mp.outputs[0], nz.inputs["Vector"])
     sep = vn.nodes.new("ShaderNodeSeparateXYZ"); vn.links.new(tc.outputs["Object"], sep.inputs[0])
     hz = vn.nodes.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = -1.0; hz.inputs["From Max"].default_value = 0.2; hz.inputs["To Min"].default_value = 1.0; hz.inputs["To Max"].default_value = 0.0
@@ -84,7 +84,6 @@ def build(s):
     m2 = vn.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = 3.0; vn.links.new(m1.outputs[0], m2.inputs[0])
     vn.links.new(m2.outputs[0], pv.inputs["Density"]); vn.links.new(pv.outputs[0], out.inputs["Volume"])
     L.box(9, 12, 1.2, loc=(0, 3, 0.6), mat=vm, name="fog")
-    PT.haze(0.003, size=(9, 12, 5.2), loc=(0, 3, 2.8), color=(0.85, 0.92, 1.0))
     key = L.area("key", (0, -2, 4.5), (0, 3, 1), 300, 4, (0.75, 0.88, 1.0)); key.visible_camera = False
     inner = bpy.data.lights.new("inner", "POINT"); inner.energy = 60; inner.color = (0.6, 0.8, 1.0); inner.shadow_soft_size = 0.3
     io = bpy.data.objects.new("inner", inner); bpy.context.collection.objects.link(io); io.location = (cx, cy - 0.6, 1.6)

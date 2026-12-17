@@ -21,7 +21,9 @@ def reset():
 
 def look(exposure=0.0, bloom=0.5, bounces=8):
     c = bpy.context.scene.cycles
-    c.max_bounces = bounces; c.glossy_bounces = 4; c.diffuse_bounces = 3; c.transmission_bounces = 6; c.volume_bounces = 1
+    c.max_bounces = bounces; c.glossy_bounces = 3; c.diffuse_bounces = 2; c.transmission_bounces = 4; c.volume_bounces = 0
+    c.volume_step_rate = 4.0; c.volume_preview_step_rate = 4.0
+    c.light_sampling_threshold = 0.03
     try:
         bpy.context.scene.view_settings.look = "AgX - Punchy"
     except Exception:
