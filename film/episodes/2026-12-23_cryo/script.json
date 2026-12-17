@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-23_cryo",
+ "title": "영하 196도에서 부활을 기다리는 사람들",
+ "topic": "예일대 세스탄 연구팀 BrainEx(2019 Nature: 도축장 돼지 머리 약 300개, 사후 4시간 뒤 뇌 32개 관류, 6시간 세포 기능, 의식 관련 뇌파 없음·신경 차단제 포함)와 OrganEx(2022 Nature: 사후 1시간 돼지 전신, 에크모 대비, 심장 전기 활동·수축, 간·신장 세포 기능, 머리·목 자발적 근육 움직임, 의식 활동 없음), 알코어 냉동보존(영하 196도 액체질소, 200명 이상, 머리만 100명 이상, 할 피니, 되살린 사례 없음), 호주 시설 250년 10%. 죽음의 정의.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "sources": [
+  "https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death",
+  "https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics",
+  "https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life",
+  "https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death",
+  "https://www.nature.com/articles/d41586-022-02112-0",
+  "https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study",
+  "https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation",
+  "https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546",
+  "https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin",
+  "https://biz.heraldcorp.com/article/10872612"
+ ],
+ "hashtags": [
+  "#죽음",
+  "#냉동인간",
+  "#브레인엑스",
+  "#오건엑스",
+  "#예일대",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "이 탱크 안에는, *사람이 들어 있습니다.",
+   "tts": "이 탱크 안에는, 사람이 들어 있습니다."
+  },
+  {
+   "cap": "미국 애리조나의 냉동보존 회사, *알코어.",
+   "tts": "미국 애리조나의 냉동보존 회사, 알코어."
+  },
+  {
+   "cap": "회원이 사망하면, 대기하던 팀이 *곧바로 출동합니다.",
+   "tts": "회원이 사망하면, 대기하던 팀이 곧바로 출동합니다."
+  },
+  {
+   "cap": "피를 보존 용액으로 바꾸고, 일주일 가까이 *천천히 식히죠.",
+   "tts": "피를 보존 용액으로 바꾸고, 일주일 가까이 천천히 식히죠."
+  },
+  {
+   "cap": "그리고 *영하 196도, 액체질소 속에 보관합니다.",
+   "tts": "그리고 영하 백구십육 도, 액체질소 속에 보관합니다."
+  },
+  {
+   "cap": "얼음이 세포를 찢지 않게, 몸을 *유리처럼 굳히는 방식이에요.",
+   "tts": "얼음이 세포를 찢지 않게, 몸을 유리처럼 굳히는 방식이에요."
+  },
+  {
+   "cap": "이렇게 잠든 사람이, *200명이 넘습니다.",
+   "tts": "이렇게 잠든 사람이, 이백 명이 넘습니다."
+  },
+  {
+   "cap": "그중 100명 넘게는, *머리만 보관돼 있죠.",
+   "tts": "그중 백 명 넘게는, 머리만 보관돼 있죠."
+  },
+  {
+   "cap": "비트코인 초기 개발자 *할 피니도, 여기서 기다리고 있습니다.",
+   "tts": "비트코인 초기 개발자 할 피니도, 여기서 기다리고 있습니다."
+  },
+  {
+   "cap": "이들이 기다리는 건, 미래 의학이 *자신을 깨워 줄 날.",
+   "tts": "이들이 기다리는 건, 미래 의학이 자신을 깨워 줄 날."
+  },
+  {
+   "cap": "하지만 지금까지 되살린 사례는, *단 한 번도 없습니다.",
+   "tts": "하지만 지금까지 되살린 사례는, 단 한 번도 없습니다."
+  },
+  {
+   "cap": "그런데도, 사람들은 줄을 섭니다.",
+   "tts": "그런데도, 사람들은 줄을 섭니다."
+  },
+  {
+   "cap": "여러분이라면, *냉동인간이 되시겠어요?",
+   "tts": "여러분이라면, 냉동인간이 되시겠어요?"
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=9S30bBiFWbU",
+ "en": {
+  "title": "The people waiting at -196°C to be revived",
+  "description": "Full story: https://youtube.com/watch?v=9S30bBiFWbU\n\nSources:\n- https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death\n- https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics\n- https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life\n- https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death\n- https://www.nature.com/articles/d41586-022-02112-0\n- https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study\n- https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation\n- https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546\n- https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin\n- https://biz.heraldcorp.com/article/10872612\n\n#science #tech #shorts",
+  "lines": [
+   "Inside these tanks are people.",
+   "Alcor, a cryonics company in Arizona.",
+   "When a member dies, a standby team moves in at once.",
+   "They replace the blood with a preservation solution and cool the body for nearly a week.",
+   "Then store it in liquid nitrogen at minus 196 degrees.",
+   "The body is turned glass-like so ice doesn't tear the cells.",
+   "More than 200 people are stored this way.",
+   "More than 100 of them are just heads.",
+   "Early Bitcoin developer Hal Finney is waiting here too.",
+   "They're waiting for future medicine to wake them up.",
+   "But no one has ever been revived.",
+   "And yet people keep signing up.",
+   "Would you choose to be frozen?",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=9S30bBiFWbU"
+}

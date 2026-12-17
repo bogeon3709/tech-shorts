@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-21_deadpig",
+ "title": "죽은 돼지가 움직였다",
+ "topic": "예일대 세스탄 연구팀 BrainEx(2019 Nature: 도축장 돼지 머리 약 300개, 사후 4시간 뒤 뇌 32개 관류, 6시간 세포 기능, 의식 관련 뇌파 없음·신경 차단제 포함)와 OrganEx(2022 Nature: 사후 1시간 돼지 전신, 에크모 대비, 심장 전기 활동·수축, 간·신장 세포 기능, 머리·목 자발적 근육 움직임, 의식 활동 없음), 알코어 냉동보존(영하 196도 액체질소, 200명 이상, 머리만 100명 이상, 할 피니, 되살린 사례 없음), 호주 시설 250년 10%. 죽음의 정의.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death",
+  "https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics",
+  "https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life",
+  "https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death",
+  "https://www.nature.com/articles/d41586-022-02112-0",
+  "https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study",
+  "https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation",
+  "https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546",
+  "https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin",
+  "https://biz.heraldcorp.com/article/10872612"
+ ],
+ "hashtags": [
+  "#죽음",
+  "#냉동인간",
+  "#브레인엑스",
+  "#오건엑스",
+  "#예일대",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "죽은 지 한 시간 된 돼지가, *움직였습니다.",
+   "tts": "죽은 지 한 시간 된 돼지가, 움직였습니다."
+  },
+  {
+   "cap": "심장이 멈추고, 피도 돌지 않던 몸이었죠.",
+   "tts": "심장이 멈추고, 피도 돌지 않던 몸이었죠."
+  },
+  {
+   "cap": "2022년, 미국 *예일대 연구팀의 실험입니다.",
+   "tts": "이천이십이 년, 미국 예일대 연구팀의 실험입니다."
+  },
+  {
+   "cap": "연구진은 돼지의 심장을 멈추게 하고, *한 시간을 기다렸습니다.",
+   "tts": "연구진은 돼지의 심장을 멈추게 하고, 한 시간을 기다렸습니다."
+  },
+  {
+   "cap": "그리고 *오건엑스라는 기계를 연결했죠.",
+   "tts": "그리고 오건엑스라는 기계를 연결했죠."
+  },
+  {
+   "cap": "돼지 자신의 피에 특수 용액을 섞어, *온몸에 다시 흘려보내는 기계입니다.",
+   "tts": "돼지 자신의 피에 특수 용액을 섞어, 온몸에 다시 흘려보내는 기계입니다."
+  },
+  {
+   "cap": "그러자 멈췄던 혈관에, *다시 피가 돌기 시작했습니다.",
+   "tts": "그러자 멈췄던 혈관에, 다시 피가 돌기 시작했습니다."
+  },
+  {
+   "cap": "심장에선 *전기 신호가 잡혔고,",
+   "tts": "심장에선 전기 신호가 잡혔고,"
+  },
+  {
+   "cap": "간과 신장 세포도 *다시 일을 시작했습니다.",
+   "tts": "간과 신장 세포도 다시 일을 시작했습니다."
+  },
+  {
+   "cap": "그리고, 마취된 돼지의 *머리와 목이 저절로 움직였습니다.",
+   "tts": "그리고, 마취된 돼지의 머리와 목이 저절로 움직였습니다."
+  },
+  {
+   "cap": "연구진도 예상하지 못한 일이었죠.",
+   "tts": "연구진도 예상하지 못한 일이었죠."
+  },
+  {
+   "cap": "다만 의식을 뜻하는 뇌 활동은 *없었습니다.",
+   "tts": "다만 의식을 뜻하는 뇌 활동은 없었습니다."
+  },
+  {
+   "cap": "죽음은 정말, *한순간일까요?",
+   "tts": "죽음은 정말, 한순간일까요?"
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=9S30bBiFWbU",
+ "en": {
+  "title": "A dead pig moved",
+  "description": "Full story: https://youtube.com/watch?v=9S30bBiFWbU\n\nSources:\n- https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death\n- https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics\n- https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life\n- https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death\n- https://www.nature.com/articles/d41586-022-02112-0\n- https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study\n- https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation\n- https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546\n- https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin\n- https://biz.heraldcorp.com/article/10872612\n\n#science #tech #shorts",
+  "lines": [
+   "A pig dead for an hour moved.",
+   "Its heart had stopped, its blood still.",
+   "A 2022 experiment by a Yale team.",
+   "They stopped the pig's heart and waited an hour.",
+   "Then they connected a machine called OrganEx.",
+   "It mixes the pig's own blood with a special solution and pumps it through the body.",
+   "Blood began flowing through the stopped vessels again.",
+   "The heart showed electrical activity,",
+   "and liver and kidney cells started working again.",
+   "Then the anesthetized pig's head and neck moved on their own.",
+   "Even the researchers didn't expect it.",
+   "But there was no brain activity linked to consciousness.",
+   "Is death really a single moment?",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=9S30bBiFWbU"
+}

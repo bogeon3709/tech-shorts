@@ -31,7 +31,7 @@ def branch(rnd, start, d, length, depth, out):
 
 
 def build(s):
-    PT.reset()
+    PT.reset(s)
     PT.look(exposure=0.0, bloom=0.9)
     L.world("studio_small_09", strength=0.0, rot=0.0, bg=(0.0, 0.0, 0.0))
     rnd = random.Random(11)
@@ -57,6 +57,7 @@ def build(s):
     L.empty("a_neuron", loc=tuple(items[1][0].location)); L.empty("a_astro", loc=tuple(items[0][0].location))
     cam = L.camera((-1.2, -3.0, 0.3), (0, 0, 0), lens=35, fstop=1.4, focus=3.0)
     N = 420
+    if s.get("portrait"): cam.data.lens *= s.get("lens_mul", 0.8)
 
     def update(f):
         heal = sm((f - 150) / 180)

@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-22_brainex",
+ "title": "도축장 돼지 뇌를 4시간 뒤 되살렸다",
+ "topic": "예일대 세스탄 연구팀 BrainEx(2019 Nature: 도축장 돼지 머리 약 300개, 사후 4시간 뒤 뇌 32개 관류, 6시간 세포 기능, 의식 관련 뇌파 없음·신경 차단제 포함)와 OrganEx(2022 Nature: 사후 1시간 돼지 전신, 에크모 대비, 심장 전기 활동·수축, 간·신장 세포 기능, 머리·목 자발적 근육 움직임, 의식 활동 없음), 알코어 냉동보존(영하 196도 액체질소, 200명 이상, 머리만 100명 이상, 할 피니, 되살린 사례 없음), 호주 시설 250년 10%. 죽음의 정의.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "sources": [
+  "https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death",
+  "https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics",
+  "https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life",
+  "https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death",
+  "https://www.nature.com/articles/d41586-022-02112-0",
+  "https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study",
+  "https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation",
+  "https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546",
+  "https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin",
+  "https://biz.heraldcorp.com/article/10872612"
+ ],
+ "hashtags": [
+  "#죽음",
+  "#냉동인간",
+  "#브레인엑스",
+  "#오건엑스",
+  "#예일대",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "죽은 지 4시간 된 뇌가, *다시 산소를 먹기 시작했습니다.",
+   "tts": "죽은 지 네 시간 된 뇌가, 다시 산소를 먹기 시작했습니다."
+  },
+  {
+   "cap": "도축장에서 가져온, *돼지의 뇌였습니다.",
+   "tts": "도축장에서 가져온, 돼지의 뇌였습니다."
+  },
+  {
+   "cap": "2019년, 미국 *예일대 연구팀.",
+   "tts": "이천십구 년, 미국 예일대 연구팀."
+  },
+  {
+   "cap": "뇌는 피가 끊기면, *몇 분 만에 망가진다고 알려져 있었죠.",
+   "tts": "뇌는 피가 끊기면, 몇 분 만에 망가진다고 알려져 있었죠."
+  },
+  {
+   "cap": "그런데 연구진은 일부러 *4시간을 기다렸습니다.",
+   "tts": "그런데 연구진은 일부러 네 시간을 기다렸습니다."
+  },
+  {
+   "cap": "그리고 뇌 *32개를, 브레인엑스라는 장치에 연결했습니다.",
+   "tts": "그리고 뇌 서른두 개를, 브레인엑스라는 장치에 연결했습니다."
+  },
+  {
+   "cap": "피 대신, 산소를 나르는 *특수 액체를 흘려보내는 기계죠.",
+   "tts": "피 대신, 산소를 나르는 특수 액체를 흘려보내는 기계죠."
+  },
+  {
+   "cap": "그러자 뇌세포들이 다시 *산소와 포도당을 먹기 시작했습니다.",
+   "tts": "그러자 뇌세포들이 다시 산소와 포도당을 먹기 시작했습니다."
+  },
+  {
+   "cap": "그것도 *6시간 동안이요.",
+   "tts": "그것도 여섯 시간 동안이요."
+  },
+  {
+   "cap": "그냥 둔 뇌는 세포가 무너졌지만, 이 뇌들은 *멀쩡했습니다.",
+   "tts": "그냥 둔 뇌는 세포가 무너졌지만, 이 뇌들은 멀쩡했습니다."
+  },
+  {
+   "cap": "그럼 돼지가, 다시 생각을 했을까요?",
+   "tts": "그럼 돼지가, 다시 생각을 했을까요?"
+  },
+  {
+   "cap": "아닙니다. 의식에 필요한 *뇌파는 나타나지 않았습니다.",
+   "tts": "아닙니다. 의식에 필요한 뇌파는 나타나지 않았습니다."
+  },
+  {
+   "cap": "살아 있지도, 죽지도 않은 뇌. *회색 지대가 생긴 겁니다.",
+   "tts": "살아 있지도, 죽지도 않은 뇌. 회색 지대가 생긴 겁니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=9S30bBiFWbU",
+ "en": {
+  "title": "They revived pig brains 4 hours after death",
+  "description": "Full story: https://youtube.com/watch?v=9S30bBiFWbU\n\nSources:\n- https://news.yale.edu/2019/04/17/scientists-restore-some-functions-pigs-brain-hours-after-death\n- https://www.nationalgeographic.com/science/article/pig-brains-partially-revived-what-it-means-for-medicine-death-ethics\n- https://www.sciencenews.org/article/dead-pig-brains-bathed-artificial-fluid-showed-signs-cellular-life\n- https://news.yale.edu/2022/08/03/yale-developed-technology-restores-cell-organ-function-pigs-after-death\n- https://www.nature.com/articles/d41586-022-02112-0\n- https://www.fox32chicago.com/news/pig-organs-partially-revived-cell-function-hour-after-death-2022-study\n- https://en.wikipedia.org/wiki/Alcor_Life_Extension_Foundation\n- https://www.iflscience.com/almost-200-people-are-cryopreserved-in-arizona-waiting-to-be-resurrected-59546\n- https://decrypt.co/243997/cryonics-alcor-hal-finney-bitcoin\n- https://biz.heraldcorp.com/article/10872612\n\n#science #tech #shorts",
+  "lines": [
+   "A brain dead for four hours started taking in oxygen again.",
+   "It was a pig brain from a slaughterhouse.",
+   "2019, a team at Yale.",
+   "Brains were thought to break down within minutes without blood.",
+   "But the team deliberately waited four hours.",
+   "Then they connected 32 brains to a device called BrainEx.",
+   "Instead of blood, it pumps a special oxygen-carrying fluid.",
+   "Brain cells began taking in oxygen and glucose again.",
+   "For six hours.",
+   "Untreated brains fell apart, but these stayed intact.",
+   "So did the pig think again?",
+   "No. The brain waves needed for consciousness never appeared.",
+   "Not alive, not dead — a gray zone appeared.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=9S30bBiFWbU"
+}

@@ -18,7 +18,7 @@ def sm(x):
 
 
 def build(s):
-    PT.reset()
+    PT.reset(s)
     PT.look(exposure=0.0, bloom=0.6)
     L.world("studio_small_09", strength=0.02, rot=0.0, bg=(0.002, 0.003, 0.006))
     rnd = random.Random(9)
@@ -89,6 +89,7 @@ def build(s):
     io = bpy.data.objects.new("inner", inner); bpy.context.collection.objects.link(io); io.location = (cx, cy - 0.6, 1.6)
     cam = L.camera((0.4, -5.5, 1.6), (0, 4, 1.4), lens=28, fstop=2.8, focus=5)
     N = 420
+    if s.get("portrait"): cam.data.lens *= s.get("lens_mul", 0.8)
 
     def update(f):
         vm.node_tree.nodes["mp"].inputs["Location"].default_value = (f * 0.004, f * 0.006, 0.0)

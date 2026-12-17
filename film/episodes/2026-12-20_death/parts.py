@@ -15,8 +15,12 @@ from film import lib3d as L
 RES = (1920, 1080)
 
 
-def reset():
-    L.reset(*RES)
+def reset(s=None):
+    """롱폼은 가로 1920x1080, 쇼츠용(s["portrait"])은 세로 1080x1920 — 같은 장면 코드를 씀."""
+    if s and s.get("portrait"):
+        L.reset(1080, 1920)
+    else:
+        L.reset(*RES)
 
 
 def look(exposure=0.0, bloom=0.5, bounces=8):

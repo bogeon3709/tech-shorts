@@ -1,0 +1,20 @@
+[
+ {
+  "id": "brain",
+  "script": "shot_brain.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.85,
+  "portrait": true
+ },
+ {
+  "id": "cells",
+  "script": "shot_cells.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.8,
+  "portrait": true
+ }
+]

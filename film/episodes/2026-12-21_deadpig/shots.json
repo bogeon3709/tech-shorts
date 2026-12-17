@@ -1,0 +1,22 @@
+[
+ {
+  "id": "pig",
+  "script": "shot_pig.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.85,
+  "portrait": true,
+  "dist_mul": 1.4,
+  "lens_mul": 0.75
+ },
+ {
+  "id": "flow",
+  "script": "shot_flow.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.8,
+  "portrait": true
+ }
+]

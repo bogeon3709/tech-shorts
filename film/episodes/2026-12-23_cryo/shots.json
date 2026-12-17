@@ -1,0 +1,11 @@
+[
+ {
+  "id": "cryo",
+  "script": "shot_cryo.py",
+  "frames": 420,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0,
+  "portrait": true
+ }
+]

@@ -19,7 +19,7 @@ def sm(x):
 
 
 def build(s):
-    PT.reset()
+    PT.reset(s)
     PT.look(exposure=0.0, bloom=0.45)
     L.world("studio_small_09", strength=0.02, rot=0.0, bg=(0.003, 0.005, 0.007))
     rnd = random.Random(2)
@@ -86,6 +86,7 @@ def build(s):
     PT.haze(0.005, size=(8, 8, 3.2), loc=(0, 0.5, 1.6))
     cam = L.camera((-2.0, -2.4, 1.35), (0.3, 0.2, 1.15), lens=32, fstop=2.4, focus=3.0)
     N = 420
+    if s.get("portrait"): cam.data.lens *= s.get("lens_mul", 0.8)
     beats = [0.0]
 
     def update(f):
@@ -110,7 +111,7 @@ def build(s):
         D.update((0.0, 0.02 * tw / 0.05, tw * 0.6))
         t = f / (N - 1); e = sm(t)
         ang = math.radians(-125 + 75 * e)
-        d = 3.2 - 1.4 * e
+        d = (3.2 - 1.4 * e) * s.get("dist_mul", 1.0)
         tgt = Vector((0.35 + 0.3 * e, 0.15, TZ + 0.25))
         p = tgt + Vector((d * math.cos(ang), d * math.sin(ang), 0.55 + 0.25 * e))
         L.aim(cam, p, tgt); cam.data.dof.focus_distance = (p - tgt).length

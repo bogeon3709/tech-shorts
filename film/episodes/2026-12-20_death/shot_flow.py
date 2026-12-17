@@ -22,7 +22,7 @@ def cpath(u):
 
 
 def build(s):
-    PT.reset()
+    PT.reset(s)
     PT.look(exposure=0.0, bloom=0.4)
     L.world("studio_small_09", strength=0.0, rot=0.0, bg=(0.0, 0.0, 0.0))
     rnd = random.Random(7)
@@ -71,6 +71,7 @@ def build(s):
     lo = bpy.data.objects.new("headlamp", lamp); bpy.context.collection.objects.link(lo)
     cam = L.camera((0, 0, 0), (0, 1, 0), lens=22, fstop=2.0, focus=1.5)
     N = s["frames"]
+    if s.get("portrait"): cam.data.lens *= s.get("lens_mul", 0.8)
     # 흐름 누적 위치
     S = []; pos = 0.0
     for f in range(N + 1):
@@ -99,5 +100,7 @@ def build(s):
         p = cpath(cu) + Vector((0.08, 0, 0.12))
         tgt = cpath(cu + 0.05)
         L.aim(cam, p, tgt); lo.location = p; L.aim(lo, p, tgt)
+        for c in C:
+            c["o"].hide_render = (c["o"].location - p).length < 0.45
         cam.data.dof.focus_distance = 1.2
     return update
