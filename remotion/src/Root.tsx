@@ -17,6 +17,7 @@ import { E20261215pig, ThumbPig } from "./film/E20261215pig";
 import { E20261216jelly, ThumbJelly } from "./film/E20261216jelly";
 import { E20261217y2k, ThumbY2k } from "./film/E20261217y2k";
 import { E20261220death, ThumbDeath } from "./film/E20261220death";
+import { E20261221deadpig, E20261222brainex, E20261223cryo, ThumbDeadpig, ThumbBrainex, ThumbCryo } from "./film/E20261221deathshorts";
 import { E20261211qr, ThumbQr } from "./film/E20261211qr";
 import { FilmStyles } from "./film/StyleSheet";
 import { QATest } from "./film/QATest";
@@ -73,6 +74,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2026-12-17-y2k" component={E20261217y2k} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2026-12-17-y2k" component={ThumbY2k} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2026-12-21-deadpig" component={E20261221deadpig} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-21-deadpig" component={ThumbDeadpig} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2026-12-22-brainex" component={E20261222brainex} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-22-brainex" component={ThumbBrainex} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2026-12-23-cryo" component={E20261223cryo} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2026-12-23-cryo" component={ThumbCryo} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2026-12-20-death" component={E20261220death} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2026-12-20-death" component={ThumbDeath} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
