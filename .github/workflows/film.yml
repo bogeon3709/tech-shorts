@@ -140,13 +140,16 @@ jobs:
         with:
           name: voice-${{ github.run_id }}
           path: film/episodes/${{ inputs.ep }}/voice/
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: frames-${{ inputs.frames_run || github.run_id }}-*
-          merge-multiple: true
-          path: frames/
-          run-id: ${{ inputs.frames_run || github.run_id }}
-          github-token: ${{ github.token }}
+      - name: 3D 그림 받기 (100개 넘어도 전부 — download-artifact 는 목록을 100개까지만 봄)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=${{ inputs.frames_run || github.run_id }}
+          gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
+          mkdir -p frames
+          for d in frames_dl/*/; do cp -r "$d". frames/; done
+          rm -rf frames_dl
+          for d in frames/*/; do echo "$d $(ls "$d" | wc -l)"; done
       - name: 합치기·올리기
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
