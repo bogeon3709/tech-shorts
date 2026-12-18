@@ -263,7 +263,8 @@ def moon_mat(name="moon", scale=1.0):
         rim = nt.mr(d, 0.28, 0.42, 1.0, 0.0, "SMOOTHSTEP")
         rim2 = nt.mr(d, 0.22, 0.32, 0.0, 1.0, "SMOOTHSTEP")
         h = nt.math("ADD", bowl, nt.math("MULTIPLY", nt.math("MULTIPLY", rim, rim2), 0.6))
-        h = nt.math("MULTIPLY", h, w)
+        sepc = nt.n("ShaderNodeSeparateColor"); nt.l(vo.outputs["Color"], sepc.inputs[0])
+        h = nt.math("MULTIPLY", nt.math("MULTIPLY", h, w), nt.math("GREATER_THAN", sepc.outputs[0], 0.62))
         hsum = h if hsum is None else nt.math("ADD", hsum, h)
     bp = nt.n("ShaderNodeBump", Strength=0.9, Distance=0.02 * scale); nt.l(hsum, bp.inputs["Height"])
     nt.l(bp.outputs[0], b.inputs["Normal"])
@@ -337,20 +338,25 @@ def fireball_mat(name="fire", strength=40.0):
     return nt
 
 
-def smoke_volume(name="smoke", color=(0.42, 0.36, 0.3), density=4.0, scale=2.5, glow=None):
+def smoke_volume(name="smoke", color=(0.42, 0.36, 0.3), density=4.0, scale=2.5, glow=None, aniso=0.3):
     """물체 내부 꿈틀 연기(구름 경계는 노이즈로). 'mp' Mapping 위치로 흐름, 'dens' 곱 노드로 전체 농도.
     glow=(r,g,b) 면 아래쪽이 불빛으로 빛남 ('gl' 세기)."""
     nt = NT(name)
     tc = nt.n("ShaderNodeTexCoord")
     mp = nt.n("ShaderNodeMapping", "mp"); nt.l(tc.outputs["Object"], mp.inputs[0])
-    nz = nt.n("ShaderNodeTexNoise", "nz", Scale=scale, Detail=6.0, Roughness=0.62); nt.l(mp.outputs[0], nz.inputs["Vector"])
+    nz = nt.n("ShaderNodeTexNoise", "nz", Scale=scale, Detail=4.0, Roughness=0.62); nt.l(mp.outputs[0], nz.inputs["Vector"])
     # 구 모양 경계: 객체 좌표 길이
     ln = nt.n("ShaderNodeVectorMath", _operation="LENGTH"); nt.l(tc.outputs["Object"], ln.inputs[0])
-    edge = nt.math("SUBTRACT", nt.math("ADD", nt.math("MULTIPLY", nz.outputs["Fac"], 0.9), 0.55), ln.outputs["Value"])
+    edge = nt.math("SUBTRACT", nt.math("ADD", nt.math("MULTIPLY", nz.outputs["Fac"], 1.1), 0.12), ln.outputs["Value"])
     d = nt.mr(edge, 0.0, 0.18, 0.0, 1.0, "SMOOTHSTEP")
     dens = nt.n("ShaderNodeMath", "dens", _operation="MULTIPLY"); dens.inputs[1].default_value = density
     nt.l(d, dens.inputs[0])
-    pv = nt.n("ShaderNodeVolumePrincipled", Color=(*color, 1)); pv.inputs["Anisotropy"].default_value = 0.3
+    pv = nt.n("ShaderNodeVolumePrincipled", Color=(*color, 1)); pv.inputs["Anisotropy"].default_value = aniso
+    pv.inputs["Absorption Color"].default_value = (*[c * 0.85 for c in color], 1)
+    try:
+        nt.m.cycles.volume_step_rate = 6.0
+    except Exception:
+        pass
     nt.l(dens.outputs[0], pv.inputs["Density"])
     if glow:
         sep = nt.n("ShaderNodeSeparateXYZ"); nt.l(tc.outputs["Object"], sep.inputs[0])
@@ -618,3 +624,23 @@ def person(loc, h=1.75, rot=0.0, mat=None, seed=0, arm_up=False):
     o = L.metaball_mesh(f"person{seed}", els, resolution=0.025 * k, threshold=1.0, mat=mat)
     o.location = loc; o.rotation_euler = (0, 0, rot)
     return o
+
+
+def day_sky(elev=25.0, rot=200.0, strength=0.35, haze=1.0):
+    """물리 하늘(다중 산란) + 태양 램프는 따로. 'bg' 세기."""
+    sc = bpy.context.scene
+    w = bpy.data.worlds.new("day"); sc.world = w; w.use_nodes = True; t = w.node_tree
+    for n_ in list(t.nodes): t.nodes.remove(n_)
+    out = t.nodes.new("ShaderNodeOutputWorld")
+    sky = t.nodes.new("ShaderNodeTexSky")
+    sky.sun_elevation = math.radians(elev); sky.sun_rotation = math.radians(rot); sky.sun_disc = False
+    try:
+        sky.aerosol_density = haze; sky.air_density = 1.0
+    except Exception:
+        pass
+    bg = t.nodes.new("ShaderNodeBackground"); bg.name = "bg"; bg.inputs[1].default_value = strength
+    t.links.new(sky.outputs[0], bg.inputs[0]); t.links.new(bg.outputs[0], out.inputs[0])
+    # 태양 방향 (빛이 가는 방향)
+    e, r = math.radians(elev), math.radians(rot)
+    d = -Vector((math.sin(r) * math.cos(e), -math.cos(r) * math.cos(e), math.sin(e)))
+    return w, d

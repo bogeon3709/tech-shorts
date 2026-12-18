@@ -22,5 +22,53 @@
   "transparent": false,
   "samples": 32,
   "cost": 1.0
+ },
+ {
+  "id": "moon",
+  "script": "shot_moon.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "lunar",
+  "script": "shot_lunar.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "sats",
+  "script": "shot_sats.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "sedan",
+  "script": "shot_sedan.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "canal",
+  "script": "shot_canal.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "lake",
+  "script": "shot_lake.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
  }
 ]

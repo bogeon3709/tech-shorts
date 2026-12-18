@@ -76,7 +76,7 @@ def build(s):
     plume.visible_shadow = False
     fire = PT.point("fire", (0, 0, -2), 0, (1.0, 0.55, 0.2), r=1.5)
     # 연기 구름 (부피) — 발사대 둘레로 퍼짐
-    smk = PT.smoke_volume("smoke", color=(0.8, 0.78, 0.74), density=1.2, scale=1.2, glow=(1.0, 0.45, 0.15))
+    smk = PT.smoke_volume("smoke", color=(0.8, 0.78, 0.74), density=1.5, scale=3.2, glow=(1.0, 0.45, 0.15))
     puffs = []
     for k in range(9):
         a = k * 2 * math.pi / 9 + rnd.uniform(-0.3, 0.3)
@@ -86,6 +86,10 @@ def build(s):
         o = L.sphere(1.0, mat=smk.m, name="puff", seg=16)
         o.visible_shadow = True
         puffs.append((o, dirv, rnd.uniform(0.7, 1.3), rnd.uniform(0, 10)))
+    trail = []
+    for k in range(18):
+        o = L.sphere(1.0, mat=smk.m, name="trail", seg=12); o.hide_render = True
+        trail.append((o, 10 + k * 9.0, rnd.uniform(-1, 1)))
     cam = L.camera((-14, -34, 2.5), (0, 0, 12), lens=30, fstop=5.6, focus=36)
     cam.data.clip_end = 20000
     PT.portrait_lens(cam, s, 0.65)
@@ -114,10 +118,18 @@ def build(s):
             g = 1 - math.exp(-d / (70 * sp))
             dist = 3 + 20 * g * sp
             o.location = dv * dist + Vector((0, 0, 1.5 + 3 * g + 0.012 * d))
-            r = 2.5 + 6.5 * g * sp
+            r = 4 + 9 * g * sp
             o.scale = (r, r, r * 0.65)
+        for o, zz, jx in trail:
+            if h < zz:
+                o.hide_render = True; continue
+            # 미사일이 이 높이를 지난 뒤 경과 시간
+            tl = lift - math.sqrt(max(0.0, zz * 30 / (0.5 * 0.055)))
+            o.hide_render = False
+            r = 2.0 + 0.05 * tl
+            o.location = (jx * 0.02 * tl, 0.01 * tl, zz); o.scale = (r, r, 15.0)
         # 카메라: 미사일을 따라 위로
-        tz = 12 + max(0.0, h * 0.85)
+        tz = 12 + max(0.0, h * 0.7)
         p = Vector((-22 + 6 * t, -58 - 6 * t, 2.2 + 1.0 * t))
         L.aim(cam, p, Vector((0, 0, tz)))
         cam.data.dof.focus_distance = (p - Vector((0, 0, tz))).length
