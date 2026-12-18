@@ -1,0 +1,26 @@
+[
+ {
+  "id": "orbit",
+  "script": "shot_orbit.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "hawaii",
+  "script": "shot_hawaii.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ },
+ {
+  "id": "launch",
+  "script": "shot_launch.py",
+  "frames": 720,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0
+ }
+]
