@@ -178,8 +178,8 @@
    "tts": "그리고 놀랍게도, 소련도 비슷한 계획을 세웠었습니다. 이름은 이 포."
   },
   {
-   "cap": "1962년 7월 9일, 태평양의 존스턴 섬.",
-   "tts": "천구백육십이 년 칠 월 구 일, 태평양의 존스턴 섬."
+   "cap": "1962년 7월, 태평양 한가운데의 *존스턴 섬.",
+   "tts": "천구백육십이 년 칠 월, 태평양 한가운데의 존스턴 섬."
   },
   {
    "cap": "미국은 미사일 끝에 *수소폭탄을 달아 하늘로 쏘아 올립니다.",
@@ -222,8 +222,8 @@
    "tts": "폭발에서 튀어나온 입자들이 대기와 부딪히며, 인공 오로라를 만들었습니다."
   },
   {
-   "cap": "붉은빛과 초록빛 커튼이, *15분 동안이나 하늘을 덮었죠.",
-   "tts": "붉은빛과 초록빛 커튼이, 십오 분 동안이나 하늘을 덮었죠."
+   "cap": "붉은빛 커튼이, *10분 넘게 하늘을 덮었죠.",
+   "tts": "붉은빛 커튼이, 십 분 넘게 하늘을 덮었죠."
   },
   {
    "cap": "그 빛은, 멀리 *뉴질랜드에서도 보였습니다.",
@@ -234,12 +234,12 @@
    "tts": "그리고 눈에 보이지 않는 충격이 하와이를 덮쳤습니다. 전자기 펄스."
   },
   {
-   "cap": "가로등 *수백 개가 꺼지고, 전화가 끊겼습니다.",
-   "tts": "가로등 수백 개가 꺼지고, 전화가 끊겼습니다."
+   "cap": "가로등 *300개 정도가 꺼지고, 섬 사이 전화가 끊겼습니다.",
+   "tts": "가로등 삼백 개 정도가 꺼지고, 섬 사이 전화가 끊겼습니다."
   },
   {
-   "cap": "경보 사이렌이 울리고, *라디오도 먹통이 됐죠.",
-   "tts": "경보 사이렌이 울리고, 라디오도 먹통이 됐죠."
+   "cap": "도난 경보기가, *여기저기서 울려 댔죠.",
+   "tts": "도난 경보기가, 여기저기서 울려 댔죠."
   },
   {
    "cap": "진짜 문제는, *우주에 남았습니다.",
@@ -254,8 +254,8 @@
    "tts": "그 띠를 지나던 인공위성들이, 하나둘 고장 나기 시작했습니다."
   },
   {
-   "cap": "최소 *6개의 위성이 망가졌고, 그중엔 소련 위성도 있었죠.",
-   "tts": "최소 여섯 개의 위성이 망가졌고, 그중엔 소련 위성도 있었죠."
+   "cap": "최소 *6개의 위성이 망가졌고, 그중엔 영국의 첫 위성도 있었죠.",
+   "tts": "최소 여섯 개의 위성이 망가졌고, 그중엔 영국의 첫 위성도 있었죠."
   },
   {
    "cap": "세계 최초의 민간 통신 위성, *텔스타도 피해를 입었습니다.",
@@ -435,7 +435,7 @@
    "The world found out because Carl Sagan had listed this research on a graduate fellowship application.",
    "Then in 2000, Reiffel himself spoke out.",
    "And surprisingly, the Soviet Union had a similar plan too. Its name was E-4.",
-   "July 9, 1962. Johnston Island in the Pacific.",
+   "July 1962. Johnston Island, in the middle of the Pacific.",
    "The US launched a missile with a hydrogen bomb on its tip.",
    "13 minutes and 41 seconds after launch, the missile reached its set altitude.",
    "Operation name: Starfish Prime.",
@@ -446,15 +446,15 @@
    "And at 11 pm, the bomb went off.",
    "One witness said the whole sky lit up like midday.",
    "Particles from the blast hit the atmosphere and created an artificial aurora.",
-   "Curtains of red and green light covered the sky for up to 15 minutes.",
+   "Curtains of red light covered the sky for more than 10 minutes.",
    "The light was seen as far away as New Zealand.",
    "And an invisible shock hit Hawaii: an electromagnetic pulse.",
-   "Hundreds of streetlights went out, and phone lines went dead.",
-   "Alarm sirens went off, and radios went silent.",
+   "About 300 streetlights went out, and phone calls between the islands were cut.",
+   "Burglar alarms went off all over the place.",
    "The real problem stayed in space.",
    "The blast created an artificial radiation belt around the Earth.",
    "Satellites passing through it began to fail, one by one.",
-   "At least 6 satellites were damaged, including a Soviet one.",
+   "At least 6 satellites were damaged, including Britain's first satellite.",
    "Even Telstar, the world's first commercial communications satellite, was hit.",
    "The next year, the US, the Soviet Union and Britain signed the Partial Test Ban Treaty.",
    "Since then, no nuclear bomb has ever exploded in space again.",
