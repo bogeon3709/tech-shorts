@@ -18,7 +18,7 @@ IG, LO = 110, 150
 def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.8)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(3)
     sky = PT.night_sky((0, 1, 0.3))
     sky.t.nodes["stars"].inputs[1].default_value = 2.0
@@ -133,4 +133,4 @@ def build(s):
         p = Vector((-22 + 6 * t, -58 - 6 * t, 2.2 + 1.0 * t))
         L.aim(cam, p, Vector((0, 0, tz)))
         cam.data.dof.focus_distance = (p - Vector((0, 0, tz))).length
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

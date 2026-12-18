@@ -20,7 +20,7 @@ def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.7)
     PT.space_world(star_strength=0.25)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(11)
     # 지형 (1 = 1m), 3km, 구덩이 여러 개 + 잔 요철
     n, size = 700, 3000.0
@@ -98,4 +98,4 @@ def build(s):
             q = site + vel * tt + Vector((0, 0, -0.5 * 1.62 * tt * tt))
             o.hide_render = q.z < site.z - 5
             o.location = q
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

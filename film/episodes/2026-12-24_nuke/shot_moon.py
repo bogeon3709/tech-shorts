@@ -19,7 +19,7 @@ def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.7)
     PT.space_world(star_strength=0.5)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     n = Vector((0.12, -0.97, 0.2)).normalized()
     u = n.cross(Vector((0, 0, 1))).normalized(); v = n.cross(u).normalized()
     sun_dir = -(u * 0.3 - v * 0.95).normalized()
@@ -84,4 +84,4 @@ def build(s):
         ring.scale = (rr,) * 3; ring.hide_render = True
         rg.t.nodes["em"].inputs["Strength"].default_value = 6.0 * math.exp(-dd / 25) + 0.8 * math.exp(-dd / 300)
         glowp.data.energy = 8e3 * math.exp(-dd / 60)
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

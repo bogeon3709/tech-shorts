@@ -62,6 +62,8 @@ export const E20261224nuke: React.FC<FilmProps> = (P) => {
   if (cur === 0 && f < 96) {
     if (f < 24) { id = "hawaii"; k = 100 + f * 0.8; } else if (f < 48) { id = "orbit"; k = 64 + (f - 24) * 2.0; } else { id = "hawaii"; k = 330 + (f - 48) * 2.5; }
   }
+  // 표의 프레임 번호는 720프레임 기준 → 실제 렌더한 장 수로 맞춤
+  k = (k * ((P.shots[id]?.n || 720) - 1)) / 719;
   const hook = cur === 0 ? 1 - clamp01((t - 3.0) / 0.3) : 0;
   const box = BOX[cur];
   const line = L(tm, cur);
@@ -114,7 +116,7 @@ export const ThumbNuke: React.FC<FilmProps> = (P) => {
   const stroke = (w: number) => ({ WebkitTextStroke: `${w}px #000`, paintOrder: "stroke fill" as any });
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Blend id="lunar" shots={P.shots} k={Math.min(Math.max(0, (P.shots.lunar?.n || 1) - 1), 330)} />
+      <Blend id="lunar" shots={P.shots} k={(330 * ((P.shots.lunar?.n || 720) - 1)) / 719} />
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 45%, transparent 75%)" }} />
       <div style={{ position: "absolute", left: 90, top: 190, lineHeight: 1.05 }}>
         <div style={{ fontWeight: 900, fontSize: en ? 150 : 170, color: "#fff", ...stroke(14) }}>{en ? "THEY TRIED" : "달에"}</div>

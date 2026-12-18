@@ -18,7 +18,7 @@ T0, DT, NB = 120, 26, 7
 def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.6)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(31)
     w, _ = PT.day_sky(elev=40, rot=120, strength=0.06, haze=1.2)
     sdir = Vector((0.55, 0.65, -0.42)).normalized()
@@ -106,4 +106,4 @@ def build(s):
             dust.t.nodes["dens"].inputs[1].default_value = 0.35 * (1 - sm((d - 150) / 180))
             dust.t.nodes["gl"].inputs[1].default_value = 8.0 * math.exp(-d / 25)
             dust.t.nodes["mp"].inputs["Location"].default_value = (0, 0, -d * 0.005)
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

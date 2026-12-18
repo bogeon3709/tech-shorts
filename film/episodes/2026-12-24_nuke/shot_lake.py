@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.4)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(41)
     w, _ = PT.day_sky(elev=14, rot=250, strength=0.05, haze=2.0)
     sdir = Vector((-0.75, 0.45, -0.25)).normalized()
@@ -105,4 +105,4 @@ def build(s):
         L.aim(cam, p, tgt)
         cam.data.dof.focus_distance = (p - tgt).length
         cam.data.dof.aperture_fstop = 2.8 + 20 * sm((t - 0.1) / 0.3)
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

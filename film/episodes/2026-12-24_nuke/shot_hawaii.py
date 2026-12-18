@@ -19,7 +19,7 @@ T0 = 100
 def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.7)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(7)
     fdir = Vector((0.35, 1.0, 0.27)).normalized()
     sky = PT.night_sky(fdir)
@@ -145,4 +145,4 @@ def build(s):
                 v = 0.0
             bm.node_tree.nodes["Emission"].inputs["Strength"].default_value = 30.0 * v if "Emission" in bm.node_tree.nodes else 0
             lt.data.energy = 900 * v
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

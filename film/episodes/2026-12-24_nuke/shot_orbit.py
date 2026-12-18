@@ -18,7 +18,7 @@ def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.8)
     PT.space_world(star_strength=0.6)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     J = PT.latlon(16.7, -169.5)
     north = Vector((0, 0, 1)); east = north.cross(J).normalized(); nloc = J.cross(east).normalized()
     sun_dir = (J * 0.82 - nloc * 0.55 + east * 0.15).normalized()   # 빛이 가는 방향: 지구 뒤에서 → 지평선 위쪽이 새벽
@@ -107,4 +107,4 @@ def build(s):
             a = sm((fd - 40) / 120) * (0.6 + 0.4 * math.exp(-max(0, fd - 200) / 300)) if fd > 0 else 0
             am.t.nodes["em"].inputs[1].default_value = 8.0 * a
             am.t.nodes["nz"].inputs["W"].default_value = f * 0.004
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

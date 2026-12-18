@@ -18,7 +18,7 @@ T1, T2 = 110, 190
 def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.4)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(13)
     w, sdir = PT.day_sky(elev=32, rot=210, strength=0.06, haze=1.5)
     sdir = Vector((0.55, 0.75, -0.5)).normalized()
@@ -111,4 +111,4 @@ def build(s):
             q = vel * tt + Vector((0, 0, 40 - 0.5 * 9.8 * tt * tt))
             o.location = q
             o.hide_render = d < 0 or q.z < 0
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

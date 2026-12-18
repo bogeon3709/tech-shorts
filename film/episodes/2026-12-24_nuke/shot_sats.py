@@ -17,7 +17,7 @@ def build(s):
     PT.reset(s)
     PT.look(exposure=0.0, bloom=0.7)
     PT.space_world(star_strength=0.5)
-    F = s["frames"]
+    F = 720   # 장면 시간표는 720프레임 기준 — 실제 프레임 수(s["frames"])로 늘이고 줄임
     rnd = random.Random(21)
     sun_dir = Vector((-0.5, 0.35, 0.22)).normalized()
     PT.sun(direction=sun_dir, energy=4.0, angle=0.5)
@@ -129,4 +129,4 @@ def build(s):
                 rr = random.Random(f * 7 + times[0])
                 v = Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-1, 1))).normalized() * 0.47
                 o.location = v
-    return update
+    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))
