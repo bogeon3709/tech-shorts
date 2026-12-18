@@ -31,7 +31,9 @@ const make = (C: Cfg): React.FC<FilmProps> => (P) => {
   const wf = (li: number, needle: string) => fr(wordT(li, needle));
   const lineLen = (i: number) => fr((i + 1 < n ? s(i + 1) : tm.duration) - s(i));
   const lspan = (i: number, a: number, b: number) => a + (b - a) * clamp01((f - at(i)) / Math.max(1, lineLen(i)));
-  const cuts = Array.from({ length: n }, (_, i) => at(i)).filter((x) => x > 0);
+  // 빛 지나가는 효과는 '장면이 실제로 바뀔 때만' (같은 장면에서 문장만 바뀔 땐 없음)
+  const rowShot = (i: number) => (i === n - 1 ? C.open[0] : C.rows[Math.min(i, C.rows.length - 1)][0]);
+  const cuts = [24, 48, ...Array.from({ length: n }, (_, i) => i).filter((i) => i > 0 && rowShot(i) !== rowShot(i - 1)).map(at)];
   const look = (P.style as Look) || (C.look as Look);
   const shade = <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,5,8,0.8) 0%, transparent 25%, transparent 70%, rgba(4,5,8,0.82) 100%)" }} />;
     const cur = (() => { let i = 0; for (let k = 0; k < n; k++) if (t >= s(k) - 0.05) i = k; return i; })();
