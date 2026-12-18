@@ -1,0 +1,118 @@
+{
+ "id": "2026-12-26_starfish",
+ "title": "미국이 우주에서 수소폭탄을 터뜨렸다",
+ "topic": "A119(1958 미 공군 달 핵폭발 연구, 라이펠, 칼 세이건, 1959 취소, 2000 공개, 소련 E-4), 스타피시 프라임(1962.7.9, 400km, 1.4Mt, 하와이, 인공 오로라, 전자기 펄스, 인공 방사선 띠·위성 손상, 1963 조약), 플라우셰어(세단 104kt, 채리엇, 파나마 운하), 소련 차간 원자 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "terminal",
+ "hashtags": [
+  "#핵폭탄",
+  "#스타피시프라임",
+  "#하와이",
+  "#오로라",
+  "#냉전",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "",
+ "desc": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_A119",
+  "https://www.history.com/news/nuclear-bomb-moon-cold-war-plan",
+  "https://theweek.com/articles/470109/why-wanted-nuke-moon-during-cold-war",
+  "https://en.wikipedia.org/wiki/Starfish_Prime",
+  "https://www.nationalgeographic.com/science/article/why-the-us-once-set-off-a-nuclear-bomb-in-space-called-starfish-prime",
+  "https://www.discovermagazine.com/the-50th-anniversary-of-starfish-prime-the-nuke-that-shook-the-world-238",
+  "https://en.wikipedia.org/wiki/Project_Plowshare",
+  "https://st.llnl.gov/news/look-back/sedan-event-project-plowshare",
+  "https://en.wikipedia.org/wiki/Project_Chariot",
+  "https://en.wikipedia.org/wiki/Chagan_(nuclear_test)",
+  "https://www.guinnessworldrecords.com/world-records/largest-crater-from-an-underground-nuclear-explosion",
+  "https://en.wikipedia.org/wiki/Sedan_(nuclear_test)"
+ ],
+ "lines": [
+  {
+   "cap": "미국이 *우주에서 수소폭탄을 터뜨렸습니다.",
+   "tts": "미국이 우주에서 수소폭탄을 터뜨렸습니다."
+  },
+  {
+   "cap": "1962년 7월, 작전명 *스타피시 프라임.",
+   "tts": "천구백육십이 년 칠 월, 작전명 스타피시 프라임."
+  },
+  {
+   "cap": "미사일은 고도 *400km까지 올라가 터졌죠.",
+   "tts": "미사일은 고도 사백 킬로미터까지 올라가 터졌죠."
+  },
+  {
+   "cap": "위력은 1.4메가톤. *TNT 140만 톤입니다.",
+   "tts": "위력은 일 점 사 메가톤. 티엔티 백사십만 톤입니다."
+  },
+  {
+   "cap": "1,400km 떨어진 하와이에선, *구경 파티까지 열렸습니다.",
+   "tts": "천사백 킬로미터 떨어진 하와이에선, 구경 파티까지 열렸습니다."
+  },
+  {
+   "cap": "밤 11시, 하늘이 *대낮처럼 밝아졌고,",
+   "tts": "밤 열한 시, 하늘이 대낮처럼 밝아졌고,"
+  },
+  {
+   "cap": "곧 *핏빛으로 물들었습니다.",
+   "tts": "곧 핏빛으로 물들었습니다."
+  },
+  {
+   "cap": "그리고 가로등 *300개 정도가 꺼졌죠.",
+   "tts": "그리고 가로등 삼백 개 정도가 꺼졌죠."
+  },
+  {
+   "cap": "눈에 안 보이는 *전자기 펄스 때문이었습니다.",
+   "tts": "눈에 안 보이는 전자기 펄스 때문이었습니다."
+  },
+  {
+   "cap": "진짜 문제는, *우주에 남았습니다.",
+   "tts": "진짜 문제는, 우주에 남았습니다."
+  },
+  {
+   "cap": "폭발이 지구 둘레에 *인공 방사선 띠를 만들었고,",
+   "tts": "폭발이 지구 둘레에 인공 방사선 띠를 만들었고,"
+  },
+  {
+   "cap": "인공위성이 최소 *6개 망가졌습니다.",
+   "tts": "인공위성이 최소 여섯 개 망가졌습니다."
+  },
+  {
+   "cap": "이듬해, 우주 핵실험은 *조약으로 금지됩니다.",
+   "tts": "이듬해, 우주 핵실험은 조약으로 금지됩니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "America set off a hydrogen bomb in space",
+  "description": "",
+  "lines": [
+   "America detonated a hydrogen bomb in space.",
+   "July 1962: Operation Starfish Prime.",
+   "The missile climbed to 400 km before it went off.",
+   "Yield: 1.4 megatons. 1.4 million tons of TNT.",
+   "In Hawaii, 1,400 km away, people even threw watch parties.",
+   "At 11 pm, the sky turned as bright as day,",
+   "then blood red.",
+   "And about 300 streetlights went out.",
+   "It was an invisible electromagnetic pulse.",
+   "The real problem stayed in space.",
+   "The blast created an artificial radiation belt around Earth,",
+   "and at least 6 satellites were damaged.",
+   "The next year, nuclear tests in space were banned by treaty.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

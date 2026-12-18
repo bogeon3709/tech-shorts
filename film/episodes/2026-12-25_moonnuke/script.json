@@ -1,0 +1,118 @@
+{
+ "id": "2026-12-25_moonnuke",
+ "title": "미국이 달에 핵폭탄을 쏘려 했다",
+ "topic": "A119(1958 미 공군 달 핵폭발 연구, 라이펠, 칼 세이건, 1959 취소, 2000 공개, 소련 E-4), 스타피시 프라임(1962.7.9, 400km, 1.4Mt, 하와이, 인공 오로라, 전자기 펄스, 인공 방사선 띠·위성 손상, 1963 조약), 플라우셰어(세단 104kt, 채리엇, 파나마 운하), 소련 차간 원자 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "hashtags": [
+  "#핵폭탄",
+  "#달",
+  "#칼세이건",
+  "#냉전",
+  "#A119",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "",
+ "desc": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_A119",
+  "https://www.history.com/news/nuclear-bomb-moon-cold-war-plan",
+  "https://theweek.com/articles/470109/why-wanted-nuke-moon-during-cold-war",
+  "https://en.wikipedia.org/wiki/Starfish_Prime",
+  "https://www.nationalgeographic.com/science/article/why-the-us-once-set-off-a-nuclear-bomb-in-space-called-starfish-prime",
+  "https://www.discovermagazine.com/the-50th-anniversary-of-starfish-prime-the-nuke-that-shook-the-world-238",
+  "https://en.wikipedia.org/wiki/Project_Plowshare",
+  "https://st.llnl.gov/news/look-back/sedan-event-project-plowshare",
+  "https://en.wikipedia.org/wiki/Project_Chariot",
+  "https://en.wikipedia.org/wiki/Chagan_(nuclear_test)",
+  "https://www.guinnessworldrecords.com/world-records/largest-crater-from-an-underground-nuclear-explosion",
+  "https://en.wikipedia.org/wiki/Sedan_(nuclear_test)"
+ ],
+ "lines": [
+  {
+   "cap": "미국이 *달에 핵폭탄을 터뜨리려 했습니다.",
+   "tts": "미국이 달에 핵폭탄을 터뜨리려 했습니다."
+  },
+  {
+   "cap": "1958년, 미국 공군의 극비 연구, *A119.",
+   "tts": "천구백오십팔 년, 미국 공군의 극비 연구, 에이 백십구."
+  },
+  {
+   "cap": "목표는 하나, 지구에서 *맨눈으로 보이게 하는 것.",
+   "tts": "목표는 하나, 지구에서 맨눈으로 보이게 하는 것."
+  },
+  {
+   "cap": "소련이 먼저 인공위성을 쏘아 올리자, *힘을 보여 주려던 거죠.",
+   "tts": "소련이 먼저 인공위성을 쏘아 올리자, 힘을 보여 주려던 거죠."
+  },
+  {
+   "cap": "폭탄은 *미사일에 실어 달까지 보낼 계획이었습니다.",
+   "tts": "폭탄은 미사일에 실어 달까지 보낼 계획이었습니다."
+  },
+  {
+   "cap": "달의 밝은 쪽과 어두운 쪽 경계에서 터뜨리면,",
+   "tts": "달의 밝은 쪽과 어두운 쪽 경계에서 터뜨리면,"
+  },
+  {
+   "cap": "섬광이 지구에서 *똑똑히 보인다는 계산이었죠.",
+   "tts": "섬광이 지구에서 똑똑히 보인다는 계산이었죠."
+  },
+  {
+   "cap": "이 연구팀엔 스물네 살의 *칼 세이건이 있었습니다.",
+   "tts": "이 연구팀엔 스물네 살의 칼 세이건이 있었습니다."
+  },
+  {
+   "cap": "그가 맡은 일은, 폭발로 생길 *먼지구름 계산.",
+   "tts": "그가 맡은 일은, 폭발로 생길 먼지구름 계산."
+  },
+  {
+   "cap": "공기가 없는 달에선, 버섯구름 대신 *먼지가 사방으로 흩어지니까요.",
+   "tts": "공기가 없는 달에선, 버섯구름 대신 먼지가 사방으로 흩어지니까요."
+  },
+  {
+   "cap": "하지만 1959년, 계획은 *조용히 취소됩니다.",
+   "tts": "하지만 천구백오십구 년, 계획은 조용히 취소됩니다."
+  },
+  {
+   "cap": "그리고 40년 넘게 *비밀로 묻혀 있었죠.",
+   "tts": "그리고 사십 년 넘게 비밀로 묻혀 있었죠."
+  },
+  {
+   "cap": "소련에도 비슷한 계획이 있었습니다. 이름은 *E-4.",
+   "tts": "소련에도 비슷한 계획이 있었습니다. 이름은 이 포."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "America planned to nuke the Moon",
+  "description": "",
+  "lines": [
+   "America planned to detonate a nuclear bomb on the Moon.",
+   "1958: a top-secret US Air Force study, A119.",
+   "The goal: make it visible from Earth with the naked eye.",
+   "After the Soviets launched the first satellite, it was meant as a show of power.",
+   "The bomb was to be carried all the way to the Moon on a missile.",
+   "Set it off on the line between the Moon's bright and dark sides,",
+   "and the flash would be clearly visible from Earth.",
+   "On the team was a 24-year-old Carl Sagan.",
+   "His job: calculating the dust cloud from the blast.",
+   "On the airless Moon, there's no mushroom cloud. Dust just scatters everywhere.",
+   "But in 1959, the plan was quietly cancelled.",
+   "And it stayed buried in secrecy for over 40 years.",
+   "The Soviets had a similar plan too. Its name was E-4.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

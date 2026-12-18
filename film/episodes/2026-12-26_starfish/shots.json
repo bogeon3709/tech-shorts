@@ -1,0 +1,38 @@
+[
+ {
+  "id": "orbit",
+  "script": "shot_orbit.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true
+ },
+ {
+  "id": "launch",
+  "script": "shot_launch.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 20,
+  "cost": 2.1,
+  "portrait": true
+ },
+ {
+  "id": "hawaii",
+  "script": "shot_hawaii.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.55,
+  "portrait": true
+ },
+ {
+  "id": "sats",
+  "script": "shot_sats.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.1,
+  "portrait": true
+ }
+]

@@ -1,0 +1,118 @@
+{
+ "id": "2026-12-27_nukedig",
+ "title": "핵폭탄으로 땅을 팠더니",
+ "topic": "A119(1958 미 공군 달 핵폭발 연구, 라이펠, 칼 세이건, 1959 취소, 2000 공개, 소련 E-4), 스타피시 프라임(1962.7.9, 400km, 1.4Mt, 하와이, 인공 오로라, 전자기 펄스, 인공 방사선 띠·위성 손상, 1963 조약), 플라우셰어(세단 104kt, 채리엇, 파나마 운하), 소련 차간 원자 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "hashtags": [
+  "#핵폭탄",
+  "#세단",
+  "#원자호수",
+  "#파나마운하",
+  "#냉전",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "",
+ "desc": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_A119",
+  "https://www.history.com/news/nuclear-bomb-moon-cold-war-plan",
+  "https://theweek.com/articles/470109/why-wanted-nuke-moon-during-cold-war",
+  "https://en.wikipedia.org/wiki/Starfish_Prime",
+  "https://www.nationalgeographic.com/science/article/why-the-us-once-set-off-a-nuclear-bomb-in-space-called-starfish-prime",
+  "https://www.discovermagazine.com/the-50th-anniversary-of-starfish-prime-the-nuke-that-shook-the-world-238",
+  "https://en.wikipedia.org/wiki/Project_Plowshare",
+  "https://st.llnl.gov/news/look-back/sedan-event-project-plowshare",
+  "https://en.wikipedia.org/wiki/Project_Chariot",
+  "https://en.wikipedia.org/wiki/Chagan_(nuclear_test)",
+  "https://www.guinnessworldrecords.com/world-records/largest-crater-from-an-underground-nuclear-explosion",
+  "https://en.wikipedia.org/wiki/Sedan_(nuclear_test)"
+ ],
+ "lines": [
+  {
+   "cap": "미국은 *핵폭탄으로 땅을 파려 했습니다.",
+   "tts": "미국은 핵폭탄으로 땅을 파려 했습니다."
+  },
+  {
+   "cap": "이름은 *플라우셰어. 핵폭탄을 공사 장비로 쓰자는 계획이었죠.",
+   "tts": "이름은 플라우셰어. 핵폭탄을 공사 장비로 쓰자는 계획이었죠."
+  },
+  {
+   "cap": "1962년, 네바다 사막 땅속에 *104킬로톤 폭탄을 묻었습니다.",
+   "tts": "천구백육십이 년, 네바다 사막 땅속에 백사 킬로톤 폭탄을 묻었습니다."
+  },
+  {
+   "cap": "터지자 땅이 *거대한 돔처럼 부풀더니,",
+   "tts": "터지자 땅이 거대한 돔처럼 부풀더니,"
+  },
+  {
+   "cap": "흙 *1,200만 톤이 하늘로 솟구쳤습니다.",
+   "tts": "흙 천이백만 톤이 하늘로 솟구쳤습니다."
+  },
+  {
+   "cap": "남은 건 지름 *390m의 거대한 구덩이.",
+   "tts": "남은 건 지름 삼백구십 미터의 거대한 구덩이."
+  },
+  {
+   "cap": "다음 꿈은 *제2의 파나마 운하.",
+   "tts": "다음 꿈은 제이의 파나마 운하."
+  },
+  {
+   "cap": "핵폭탄을 줄지어 터뜨려, *두 바다를 잇겠다는 겁니다.",
+   "tts": "핵폭탄을 줄지어 터뜨려, 두 바다를 잇겠다는 겁니다."
+  },
+  {
+   "cap": "하지만 걱정이 커지면서, 계획은 *무산됩니다.",
+   "tts": "하지만 걱정이 커지면서, 계획은 무산됩니다."
+  },
+  {
+   "cap": "그런데 소련은, *정말로 해 버렸습니다.",
+   "tts": "그런데 소련은, 정말로 해 버렸습니다."
+  },
+  {
+   "cap": "1965년 카자흐스탄, 핵폭탄으로 *호수를 만든 겁니다.",
+   "tts": "천구백육십오 년 카자흐스탄, 핵폭탄으로 호수를 만든 겁니다."
+  },
+  {
+   "cap": "사람들은 이곳을 *원자 호수라고 부릅니다.",
+   "tts": "사람들은 이곳을 원자 호수라고 부릅니다."
+  },
+  {
+   "cap": "그리고 지금도, *방사능이 남아 있죠.",
+   "tts": "그리고 지금도, 방사능이 남아 있죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "They dug with nuclear bombs",
+  "description": "",
+  "lines": [
+   "America tried to dig the earth with nuclear bombs.",
+   "It was called Plowshare: nuclear bombs as construction tools.",
+   "In 1962, a 104-kiloton bomb was buried under the Nevada desert.",
+   "When it went off, the ground swelled up like a giant dome,",
+   "and 12 million tons of earth shot into the sky.",
+   "What was left: a giant crater 390 m wide.",
+   "The next dream: a second Panama Canal.",
+   "Detonate bombs in a row and connect two oceans.",
+   "But as concerns grew, the plan fell apart.",
+   "The Soviet Union, though, actually did it.",
+   "Kazakhstan, 1965: they made a lake with a nuclear bomb.",
+   "People call it the Atomic Lake.",
+   "And it's still radioactive today.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

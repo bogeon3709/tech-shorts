@@ -1,0 +1,30 @@
+[
+ {
+  "id": "sedan",
+  "script": "shot_sedan.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2,
+  "portrait": true
+ },
+ {
+  "id": "canal",
+  "script": "shot_canal.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true,
+  "lens_mul": 0.85
+ },
+ {
+  "id": "lake",
+  "script": "shot_lake.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.42,
+  "portrait": true
+ }
+]

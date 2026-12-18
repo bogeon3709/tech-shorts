@@ -32,6 +32,9 @@ def build(s):
     land = np.clip(band / 500, -1, 1)
     hills = (np.clip(PT.fbm(n, 8, seed=6, base=8) + 0.3, 0, None) * 900) * np.clip(band / 700, 0, 1)
     base = np.where(land > 0, 6 + hills * land, -60 * np.clip(-band / 600, 0, 1) - 4).astype(np.float32)
+    edge = np.maximum(np.abs(X), np.abs(Y))
+    base = np.where(edge > 8000, np.minimum(base, base - 300 * np.clip((edge - 8000) / 1500, 0, 1) - 0), base).astype(np.float32)
+    base = np.where(edge > 9500, np.minimum(base, -30.0), base).astype(np.float32)
     ys = np.linspace(-1750, 1750, NB)
     craters = []
     for k, yc in enumerate(ys):
@@ -54,7 +57,7 @@ def build(s):
     bp = nt.n("ShaderNodeBump", Strength=0.6, Distance=1.0); nt.l(nb.outputs["Fac"], bp.inputs["Height"]); nt.l(bp.outputs[0], pb.inputs["Normal"])
     nt.l(pb.outputs[0], nt.out.inputs[0])
     ter, idx = PT.heightfield(base, size, mat=nt.m, name="isthmus")
-    sea, wvc = PT.ocean(size=60000, loc=(0, 0, 0), sub=300)
+    sea, wvc = PT.ocean(size=400000, loc=(0, 0, 0), sub=600)
     sm_ = sea.data.materials[0]; sb = sm_.node_tree.nodes["Principled BSDF"]
     sb.inputs["Base Color"].default_value = (0.01, 0.05, 0.08, 1); sea.modifiers["wv"].strength = 1.5
     # 폭발: 불덩이 + 흙먼지 (차례로)
