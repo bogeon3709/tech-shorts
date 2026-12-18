@@ -93,6 +93,7 @@ def build(s):
     cam = L.camera((-14, -34, 2.5), (0, 0, 12), lens=30, fstop=5.6, focus=36)
     cam.data.clip_end = 20000
     PT.portrait_lens(cam, s, 0.65)
+    base_lens = cam.data.lens
 
     def update(f):
         t = f / max(1, F - 1)
@@ -129,8 +130,9 @@ def build(s):
             r = 2.0 + 0.05 * tl
             o.location = (jx * 0.02 * tl, 0.01 * tl, zz); o.scale = (r, r, 15.0)
         # 카메라: 미사일을 따라 위로
-        tz = 12 + max(0.0, h * 0.7)
+        tz = 12 + max(0.0, h * (0.7 + 0.3 * sm((f - 280) / 200)))
         p = Vector((-22 + 6 * t, -58 - 6 * t, 2.2 + 1.0 * t))
         L.aim(cam, p, Vector((0, 0, tz)))
         cam.data.dof.focus_distance = (p - Vector((0, 0, tz))).length
+        cam.data.lens = base_lens * (1 + 2.6 * sm((f - 280) / 380))
     return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))

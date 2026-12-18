@@ -72,8 +72,8 @@ def build(s):
 
     def update(f):
         t = f / max(1, F - 1)
-        p = Vector((-1050 + 600 * t, -1300 + 0 * t, 35 + 30 * t))
-        up = 150 + 150 * sm((f - T2) / 200)
+        p = Vector((-1050 + 600 * t, -1300 + 250 * sm((t - 0.6) / 0.4), 35 + 30 * t + 330 * sm((t - 0.6) / 0.4)))
+        up = 150 + 150 * sm((f - T2) / 200) - 320 * sm((f - 480) / 200)
         L.aim(cam, p, Vector((0, 0, up)))
         if f < T2:
             k = sm((f - T1) / (T2 - T1))
@@ -95,8 +95,9 @@ def build(s):
             else:        # 꼭대기 머리
                 rr = (120 + 330 * g) * (1 + 0.3 * sm(d / 400))
                 o.location = (jx * 40 * g, jy * 40 * g, top * 0.85); o.scale = (rr, rr, rr * 0.8)
-        fade = 1 - sm((d - 280) / 260)
-        dust.t.nodes["dens"].inputs[1].default_value = 0.5 * max(0.05, fade)
+        fade = 1 - sm((d - 240) / 200)
+        dust.t.nodes["dens"].inputs[1].default_value = 0.5 * fade
+        gone = fade < 0.02
         for o, a, sp in surge:
             if d < 25:
                 o.hide_render = True; continue
@@ -106,6 +107,9 @@ def build(s):
             rr = 120 + 220 * g
             o.location = (0, 0, 0)
             o.scale = (dist, dist, rr)
+        if gone:
+            for o, *_r in col: o.hide_render = True
+            for o, *_r in surge: o.hide_render = True
         tt = max(0.0, d) / 30.0
         for o, vel in clods:
             q = vel * tt + Vector((0, 0, 40 - 0.5 * 9.8 * tt * tt))

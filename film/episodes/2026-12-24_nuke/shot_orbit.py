@@ -75,7 +75,7 @@ def build(s):
     def update(f):
         t = f / max(1, F - 1)
         # 카메라: 섬 위 높은 궤도에서 천천히 남쪽으로 미끄러지며 고개 듦
-        p = J * (R + 1.6 + 0.3 * t) - nloc * (3.3 - 0.7 * t) + east * (1.1 - 1.6 * t)
+        p = J * (R + 1.6 + 0.3 * t) - nloc * (3.3 - 1.2 * t) + east * (1.4 - 3.2 * t)
         tgt = J * (R + 0.45) + nloc * (0.7 + 0.3 * t)
         L.aim(cam, p, tgt)
         fd = f - 60

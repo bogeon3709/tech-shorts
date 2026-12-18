@@ -112,7 +112,7 @@ def build(s):
     def update(f):
         t = f / max(1, F - 1)
         p = Vector((-0.8 + 1.4 * t, -12 + 3.0 * sm(t), 1.75 + 0.25 * t))
-        tgt = Vector((-4 + 6 * t, 40, 3 + 20 * sm((f - T0 - 30) / 400)))
+        tgt = Vector((-4 + 10 * t, 40, 3 + 11 * sm((f - T0 - 30) / 400)))
         L.aim(cam, p, tgt)
         wvc.location = (f * 0.03, f * 0.02, f * 0.01)
         d = f - T0
@@ -134,7 +134,7 @@ def build(s):
         N["stars"].inputs[1].default_value = 3.0 * max(0.0, 1 - fv * 2)
         fl_sun.data.energy = sun_e; fl_sun.data.color = col
         for o, am in aur:
-            am.t.nodes["em"].inputs[1].default_value = 3.0 * ab
+            am.t.nodes["em"].inputs[1].default_value = 1.7 * ab
             am.t.nodes["nz"].inputs["W"].default_value = f * 0.003
         for bm, lt, toff, ph in lamps:
             if f < toff:
