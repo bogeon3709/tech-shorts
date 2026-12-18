@@ -101,13 +101,13 @@ const make = (C: Cfg): React.FC<FilmProps> => (P) => {
 
 const ICE = "#9fe0ff", GREEN = "#7dffa8";
 export const E20261225moonnuke = make({
-  look: "select", hook: ["달에", "핵폭탄을", "쏘려 했다"], cut: ["lunar", 205], open: ["moon", 226],
-  rows: [["moon", 226, 330], ["moon", 0, 90, "A119 · 1958", GOLD], ["moon", 90, 180, "맨눈으로 보이게", ICE], ["launch", 60, 250, "소련 스푸트니크", RED], ["launch", 250, 520, "미사일로 달까지", GOLD],
-    ["moon", 150, 225], ["moon", 225, 380, "지구에서 보이는 섬광", RED], ["lunar", 0, 180, "칼 세이건 · 24세", ICE], ["lunar", 190, 330, "먼지구름 계산", GOLD],
+  look: "select", hook: ["달에", "핵폭탄을", "쏘려 했다"], cut: ["lunar", 205], open: ["moon", 480],
+  rows: [["moon", 226, 330], ["lunar", 0, 110, "A119 · 1958", GOLD], ["moon", 100, 225, "맨눈으로 보이게", ICE], ["launch", 60, 250, "소련 스푸트니크", RED], ["launch", 250, 520, "미사일로 달까지", GOLD],
+    ["moon", 180, 226], ["moon", 226, 380, "지구에서 보이는 섬광", RED], ["lunar", 110, 196, "칼 세이건 · 24세", ICE], ["lunar", 196, 330, "먼지구름 계산", GOLD],
     ["lunar", 330, 560, "공기 없음 → 버섯구름 ✕", ICE], ["lunar", 560, 719, "1959 취소", RED], ["moon", 400, 560, "40년 비밀", GOLD], ["launch", 520, 719, "소련 E-4", RED], ["moon", 560, 719], ["moon", 0, 60]],
 });
 export const E20261226starfish = make({
-  look: "terminal", hook: ["우주에서", "수소폭탄을", "터뜨렸다"], cut: ["hawaii", 100], open: ["orbit", 62],
+  look: "terminal", hook: ["우주에서", "수소폭탄을", "터뜨렸다"], cut: ["hawaii", 100], open: ["orbit", 200],
   rows: [["orbit", 58, 140], ["launch", 100, 330, "스타피시 프라임", GOLD], ["orbit", 0, 60, "고도 400km", ICE], ["orbit", 60, 200, "1.4메가톤", RED], ["hawaii", 0, 95, "하와이 · 1,400km", ICE],
     ["hawaii", 95, 130, "밤 11시", GOLD], ["hawaii", 130, 200], ["hawaii", 150, 260, "가로등 약 300개 ✕", RED], ["hawaii", 260, 420, "전자기 펄스", RED],
     ["sats", 0, 180], ["sats", 180, 400, "인공 방사선 띠", PINK], ["sats", 400, 719, "위성 6개+ 고장", RED], ["orbit", 500, 719, "1963 조약", GREEN], ["hawaii", 420, 719], ["orbit", 0, 60]],
