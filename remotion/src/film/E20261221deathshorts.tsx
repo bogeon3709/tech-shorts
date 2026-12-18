@@ -116,7 +116,8 @@ export const E20261223cryo = make({
     ["cryo", 340, 380], ["cryo", 380, 419, "되살린 사례 0", RED], ["cryo", 150, 200], ["cryo", 360, 419, "냉동인간 되시겠어요?", ICE], ["cryo", 0, 60], ["cryo", 260, 300]],
 });
 
-const thumb = (shot: string, k: number, a: string, b: string, band: string): React.FC<FilmProps> => (P) => {
+const thumb = (shot: string, k: number, ko: [string, string, string], enT: [string, string, string]): React.FC<FilmProps> => (P) => {
+  const [a, b, band] = P.lang === "en" ? enT : ko;
   const stroke = (c: string, w: number) => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: "stroke fill" as any });
   return (
     <AbsoluteFill style={{ background: T.bg, fontFamily: SANS }}>
@@ -132,6 +133,6 @@ const thumb = (shot: string, k: number, a: string, b: string, band: string): Rea
     </AbsoluteFill>
   );
 };
-export const ThumbDeadpig = thumb("pig", 240, "죽은 돼지가", "움직였다", "죽은 지 1시간 뒤");
-export const ThumbBrainex = thumb("brain", 300, "죽은 뇌가", "다시 숨쉬었다", "도축장 돼지 뇌 · 4시간 뒤");
-export const ThumbCryo = thumb("cryo", 330, "이 탱크 안에", "사람이 있다", "영하 196°C");
+export const ThumbDeadpig = thumb("pig", 240, ["죽은 돼지가", "움직였다", "죽은 지 1시간 뒤"], ["A DEAD PIG", "MOVED", "1 hour after death"]);
+export const ThumbBrainex = thumb("brain", 300, ["죽은 뇌가", "다시 숨쉬었다", "도축장 돼지 뇌 · 4시간 뒤"], ["DEAD BRAINS", "REVIVED", "4 hours after death"]);
+export const ThumbCryo = thumb("cryo", 330, ["이 탱크 안에", "사람이 있다", "영하 196°C"], ["PEOPLE INSIDE", "THESE TANKS", "-196°C"]);
