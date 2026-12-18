@@ -113,10 +113,10 @@ export const E20261226starfish = make({
     ["sats", 0, 180], ["sats", 180, 400, "인공 방사선 띠", PINK], ["sats", 400, 719, "위성 6개+ 고장", RED], ["orbit", 500, 719, "1963 조약", GREEN], ["hawaii", 420, 719], ["orbit", 0, 60]],
 });
 export const E20261227nukedig = make({
-  look: "marker", hook: ["핵폭탄으로", "땅을", "팠다"], cut: ["canal", 130], open: ["sedan", 200],
-  rows: [["sedan", 190, 280], ["sedan", 0, 60, "플라우셰어", GOLD], ["sedan", 60, 110, "104킬로톤", RED], ["sedan", 110, 190], ["sedan", 190, 330, "흙 1,200만 톤", GOLD],
+  look: "marker", hook: ["핵폭탄으로", "땅을", "팠다"], cut: ["canal", 130], open: ["sedan", 270],
+  rows: [["sedan", 190, 280], ["canal", 130, 330, "플라우셰어", GOLD], ["sedan", 40, 110, "104킬로톤", RED], ["sedan", 110, 195], ["sedan", 195, 330, "흙 1,200만 톤", GOLD],
     ["sedan", 520, 719, "지름 390m", GOLD], ["canal", 0, 115, "제2 파나마 운하", ICE], ["canal", 115, 330], ["canal", 400, 719, "무산", RED],
-    ["lake", 0, 120], ["lake", 120, 330, "1965 · 카자흐스탄", ICE], ["lake", 330, 560, "원자 호수", RED], ["lake", 560, 719, "지금도 방사능", RED], ["sedan", 330, 520], ["sedan", 0, 60]],
+    ["lake", 0, 120], ["lake", 300, 460, "1965 · 카자흐스탄", ICE], ["lake", 460, 600, "원자 호수", RED], ["lake", 600, 719, "지금도 방사능", RED], ["sedan", 230, 400], ["sedan", 0, 60]],
 });
 
 const thumb = (shot: string, k: number, ko: [string, string, string], enT: [string, string, string]): React.FC<FilmProps> => (P) => {
