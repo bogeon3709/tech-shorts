@@ -1,0 +1,47 @@
+[
+ {
+  "id": "holo",
+  "script": "shot_holo.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "or",
+  "script": "shot_or.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.5,
+  "portrait": true
+ },
+ {
+  "id": "crt",
+  "script": "shot_crt.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.4,
+  "portrait": true
+ },
+ {
+  "id": "spine",
+  "script": "shot_spine.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.4,
+  "portrait": true
+ },
+ {
+  "id": "human",
+  "script": "shot_human.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.4,
+  "portrait": true
+ }
+]
