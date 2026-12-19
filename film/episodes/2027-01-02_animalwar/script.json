@@ -1,0 +1,470 @@
+{
+ "id": "2027-01-02_animalwar",
+ "format": "long",
+ "title": "동물을 무기로 만든 미친 계획들",
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 8,
+   "name": "비둘기 미사일"
+  },
+  {
+   "at": 26,
+   "name": "박쥐 폭탄"
+  },
+  {
+   "at": 48,
+   "name": "스파이 고양이"
+  },
+  {
+   "at": 65,
+   "name": "지금도 일하는 돌고래"
+  },
+  {
+   "at": 74,
+   "name": "마무리"
+  }
+ ],
+ "topic": "스키너 비둘기 유도 미사일(Project Pigeon, 제너럴 밀스 연구비, 3마리, 1948 해군 Orcon, 1953 취소), 박쥐 폭탄(치과의사 라이틀 애덤스, 칼즈배드 동굴, 네이팜 소형 소이탄, 1943.5 칼즈배드 기지 화재, 일본 마을 모형, 1944 취소 원자폭탄), CIA 어쿠스틱 키티(귀 마이크·두개골 아래 송신기·꼬리 안테나, 약 2천만 달러, 택시 설 vs 월리스 반박, 1967 취소, 2001 공개), 미 해군 해양 포유류 프로그램(1959~, 돌고래·바다사자, 기뢰 탐지, 2003 이라크, 2023 의회 은퇴 금지).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "pop",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Pigeon",
+  "https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/",
+  "https://en.wikipedia.org/wiki/Bat_bomb",
+  "https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats",
+  "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it",
+  "https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program",
+  "https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/"
+ ],
+ "hashtags": [
+  "#동물",
+  "#비둘기미사일",
+  "#박쥐폭탄",
+  "#스파이고양이",
+  "#군대돌고래",
+  "#테크",
+  "#테키랩"
+ ],
+ "lines": [
+  {
+   "cap": "1960년대, 미국 워싱턴의 한 공원.",
+   "tts": "천구백육십 년대, 미국 워싱턴의 한 공원."
+  },
+  {
+   "cap": "고양이 한 마리가, 벤치에 앉은 두 남자에게 *천천히 다가갑니다.",
+   "tts": "고양이 한 마리가, 벤치에 앉은 두 남자에게 천천히 다가갑니다."
+  },
+  {
+   "cap": "그런데 이 고양이의 귓속엔 *마이크가,",
+   "tts": "그런데 이 고양이의 귓속엔 마이크가,"
+  },
+  {
+   "cap": "꼬리 속엔 *안테나가 숨겨져 있었습니다.",
+   "tts": "꼬리 속엔 안테나가 숨겨져 있었습니다."
+  },
+  {
+   "cap": "이건 영화가 아닙니다. 미국 정보기관 *CIA의 진짜 작전이었죠.",
+   "tts": "이건 영화가 아닙니다. 미국 정보기관 씨아이에이의 진짜 작전이었죠."
+  },
+  {
+   "cap": "비둘기가 조종하는 미사일, 박쥐로 만든 폭탄,",
+   "tts": "비둘기가 조종하는 미사일, 박쥐로 만든 폭탄,"
+  },
+  {
+   "cap": "그리고 지금도 바다에서 일하는 *군대 돌고래까지.",
+   "tts": "그리고 지금도 바다에서 일하는 군대 돌고래까지."
+  },
+  {
+   "cap": "오늘은, 인간이 동물을 *무기로 만들려던 미친 계획들입니다.",
+   "tts": "오늘은, 인간이 동물을 무기로 만들려던 미친 계획들입니다."
+  },
+  {
+   "cap": "제2차 세계대전이 한창이던 때, 미국엔 큰 고민이 있었습니다.",
+   "tts": "제이 차 세계대전이 한창이던 때, 미국엔 큰 고민이 있었습니다."
+  },
+  {
+   "cap": "폭탄을 목표물까지 *정확히 날려 보낼 방법이 없었던 거죠.",
+   "tts": "폭탄을 목표물까지 정확히 날려 보낼 방법이 없었던 거죠."
+  },
+  {
+   "cap": "그때 한 심리학자가, 엉뚱한 해답을 내놓습니다.",
+   "tts": "그때 한 심리학자가, 엉뚱한 해답을 내놓습니다."
+  },
+  {
+   "cap": "행동 심리학으로 유명한 *B. F. 스키너.",
+   "tts": "행동 심리학으로 유명한 비 에프 스키너."
+  },
+  {
+   "cap": "그의 아이디어는 이랬습니다. 미사일을, *비둘기가 조종하게 하자.",
+   "tts": "그의 아이디어는 이랬습니다. 미사일을, 비둘기가 조종하게 하자."
+  },
+  {
+   "cap": "연구비를 댄 곳은, 뜻밖에도 *시리얼 회사였죠.",
+   "tts": "연구비를 댄 곳은, 뜻밖에도 시리얼 회사였죠."
+  },
+  {
+   "cap": "미사일 머리 부분에, 비둘기가 들어갈 *작은 조종석을 만듭니다.",
+   "tts": "미사일 머리 부분에, 비둘기가 들어갈 작은 조종석을 만듭니다."
+  },
+  {
+   "cap": "비둘기 앞엔 작은 화면이 있고, 거기에 *바깥 풍경이 비칩니다.",
+   "tts": "비둘기 앞엔 작은 화면이 있고, 거기에 바깥 풍경이 비칩니다."
+  },
+  {
+   "cap": "비둘기는 화면 속 *목표물을 부리로 콕콕 쪼도록 훈련받았죠.",
+   "tts": "비둘기는 화면 속 목표물을 부리로 콕콕 쪼도록 훈련받았죠."
+  },
+  {
+   "cap": "목표물이 화면 가운데서 벗어나면, 비둘기가 쪼는 위치도 바뀌고,",
+   "tts": "목표물이 화면 가운데서 벗어나면, 비둘기가 쪼는 위치도 바뀌고,"
+  },
+  {
+   "cap": "그 움직임이 미사일의 *방향을 바꿨습니다.",
+   "tts": "그 움직임이 미사일의 방향을 바꿨습니다."
+  },
+  {
+   "cap": "스키너는 한 마리로는 불안하다며, *세 마리를 태웠습니다.",
+   "tts": "스키너는 한 마리로는 불안하다며, 세 마리를 태웠습니다."
+  },
+  {
+   "cap": "셋이 다수결로 *방향을 정하는 거죠.",
+   "tts": "셋이 다수결로 방향을 정하는 거죠."
+  },
+  {
+   "cap": "실험 결과는 놀라웠습니다. 비둘기들은 *흔들리는 화면 속에서도 목표를 쪼았습니다.",
+   "tts": "실험 결과는 놀라웠습니다. 비둘기들은 흔들리는 화면 속에서도 목표를 쪼았습니다."
+  },
+  {
+   "cap": "하지만 군 지휘부는 이 계획을, *진지하게 받아들이지 않았습니다.",
+   "tts": "하지만 군 지휘부는 이 계획을, 진지하게 받아들이지 않았습니다."
+  },
+  {
+   "cap": "결국 계획은 취소됐고, 1948년 해군이 다시 꺼냈다가,",
+   "tts": "결국 계획은 취소됐고, 천구백사십팔 년 해군이 다시 꺼냈다가,"
+  },
+  {
+   "cap": "1953년, 전자 유도 장치가 발전하면서 *완전히 접혔습니다.",
+   "tts": "천구백오십삼 년, 전자 유도 장치가 발전하면서 완전히 접혔습니다."
+  },
+  {
+   "cap": "스키너는 이 계획을 두고 이렇게 적었습니다. 엉뚱한 생각이라 해도, *믿음을 잃은 적은 없다고.",
+   "tts": "스키너는 이 계획을 두고 이렇게 적었습니다. 엉뚱한 생각이라 해도, 믿음을 잃은 적은 없다고."
+  },
+  {
+   "cap": "1941년 12월, 일본이 하와이 진주만을 공격하던 날.",
+   "tts": "천구백사십일 년 십이 월, 일본이 하와이 진주만을 공격하던 날."
+  },
+  {
+   "cap": "미국의 한 치과의사가, 거대한 박쥐 동굴을 구경하고 *돌아오던 길이었습니다.",
+   "tts": "미국의 한 치과의사가, 거대한 박쥐 동굴을 구경하고 돌아오던 길이었습니다."
+  },
+  {
+   "cap": "이름은 *라이틀 애덤스.",
+   "tts": "이름은 라이틀 애덤스."
+  },
+  {
+   "cap": "동굴에서 쏟아져 나오는 *수백만 마리의 박쥐를 보며, 그는 생각합니다.",
+   "tts": "동굴에서 쏟아져 나오는 수백만 마리의 박쥐를 보며, 그는 생각합니다."
+  },
+  {
+   "cap": "이 박쥐들에게, *폭탄을 달면 어떨까?",
+   "tts": "이 박쥐들에게, 폭탄을 달면 어떨까?"
+  },
+  {
+   "cap": "당시 일본의 집들은, *나무와 종이로 지은 곳이 많았습니다.",
+   "tts": "당시 일본의 집들은, 나무와 종이로 지은 곳이 많았습니다."
+  },
+  {
+   "cap": "박쥐는 어두운 곳을 찾아, *지붕 밑이나 처마 속에 숨는 습성이 있죠.",
+   "tts": "박쥐는 어두운 곳을 찾아, 지붕 밑이나 처마 속에 숨는 습성이 있죠."
+  },
+  {
+   "cap": "그러니 박쥐에게 작은 불폭탄을 달아 도시 위에 풀면,",
+   "tts": "그러니 박쥐에게 작은 불폭탄을 달아 도시 위에 풀면,"
+  },
+  {
+   "cap": "수천 곳에서 *동시에 불이 난다는 계산이었습니다.",
+   "tts": "수천 곳에서 동시에 불이 난다는 계산이었습니다."
+  },
+  {
+   "cap": "애덤스는 대통령에게 편지를 보냈고, 놀랍게도 *계획이 승인됩니다.",
+   "tts": "애덤스는 대통령에게 편지를 보냈고, 놀랍게도 계획이 승인됩니다."
+  },
+  {
+   "cap": "박쥐 한 마리가 들 수 있는, *손가락 마디만 한 불폭탄이 만들어졌습니다.",
+   "tts": "박쥐 한 마리가 들 수 있는, 손가락 마디만 한 불폭탄이 만들어졌습니다."
+  },
+  {
+   "cap": "안에 든 건, 하버드대 화학자가 막 개발한 *네이팜.",
+   "tts": "안에 든 건, 하버드대 화학자가 막 개발한 네이팜."
+  },
+  {
+   "cap": "박쥐 천여 마리를 *층층이 쌓은 폭탄 통에 넣고,",
+   "tts": "박쥐 천여 마리를 층층이 쌓은 폭탄 통에 넣고,"
+  },
+  {
+   "cap": "하늘에서 떨어뜨리면 통이 열리며 박쥐들이 *사방으로 흩어지는 방식이었죠.",
+   "tts": "하늘에서 떨어뜨리면 통이 열리며 박쥐들이 사방으로 흩어지는 방식이었죠."
+  },
+  {
+   "cap": "그런데 1943년 5월, 시험 중에 사고가 납니다.",
+   "tts": "그런데 천구백사십삼 년 오 월, 시험 중에 사고가 납니다."
+  },
+  {
+   "cap": "폭탄을 단 박쥐 몇 마리가 *탈출한 겁니다.",
+   "tts": "폭탄을 단 박쥐 몇 마리가 탈출한 겁니다."
+  },
+  {
+   "cap": "박쥐들은 습성대로 *건물 밑에 숨었고,",
+   "tts": "박쥐들은 습성대로 건물 밑에 숨었고,"
+  },
+  {
+   "cap": "곧 미군 기지의 격납고와 건물이 *불타기 시작했습니다.",
+   "tts": "곧 미군 기지의 격납고와 건물이 불타기 시작했습니다."
+  },
+  {
+   "cap": "그래도 이후 실험에선, 일본식 마을 모형을 *불바다로 만들었습니다.",
+   "tts": "그래도 이후 실험에선, 일본식 마을 모형을 불바다로 만들었습니다."
+  },
+  {
+   "cap": "보고서엔, 보통 폭탄보다 *열 배 넘게 많은 불을 낸다고 적혔죠.",
+   "tts": "보고서엔, 보통 폭탄보다 열 배 넘게 많은 불을 낸다고 적혔죠."
+  },
+  {
+   "cap": "하지만 1944년, 계획은 갑자기 취소됩니다.",
+   "tts": "하지만 천구백사십사 년, 계획은 갑자기 취소됩니다."
+  },
+  {
+   "cap": "더 강력한 무기, *원자폭탄 개발이 우선이었기 때문입니다.",
+   "tts": "더 강력한 무기, 원자폭탄 개발이 우선이었기 때문입니다."
+  },
+  {
+   "cap": "그리고 1960년대, 냉전이 한창이던 때.",
+   "tts": "그리고 천구백육십 년대, 냉전이 한창이던 때."
+  },
+  {
+   "cap": "CIA는 소련 사람들의 대화를 엿들을 *새로운 방법을 찾고 있었습니다.",
+   "tts": "씨아이에이는 소련 사람들의 대화를 엿들을 새로운 방법을 찾고 있었습니다."
+  },
+  {
+   "cap": "사람이 다가가면 의심받지만, *고양이라면?",
+   "tts": "사람이 다가가면 의심받지만, 고양이라면?"
+  },
+  {
+   "cap": "그렇게 시작된 작전 이름이, *어쿠스틱 키티.",
+   "tts": "그렇게 시작된 작전 이름이, 어쿠스틱 키티."
+  },
+  {
+   "cap": "수술로 고양이 귓속에 *마이크를,",
+   "tts": "수술로 고양이 귓속에 마이크를,"
+  },
+  {
+   "cap": "머리 아래쪽엔 *작은 송신기를 넣었습니다.",
+   "tts": "머리 아래쪽엔 작은 송신기를 넣었습니다."
+  },
+  {
+   "cap": "그리고 안테나는, *꼬리털 속에 숨겼죠.",
+   "tts": "그리고 안테나는, 꼬리털 속에 숨겼죠."
+  },
+  {
+   "cap": "문제는 고양이가, *말을 안 듣는다는 것이었습니다.",
+   "tts": "문제는 고양이가, 말을 안 듣는다는 것이었습니다."
+  },
+  {
+   "cap": "배가 고프면 임무를 잊고, *먹이를 찾아 떠나 버렸죠.",
+   "tts": "배가 고프면 임무를 잊고, 먹이를 찾아 떠나 버렸죠."
+  },
+  {
+   "cap": "그렇게 5년 가까이 훈련이 이어졌고,",
+   "tts": "그렇게 오 년 가까이 훈련이 이어졌고,"
+  },
+  {
+   "cap": "들어간 돈은 약 *2천만 달러였다고 전해집니다.",
+   "tts": "들어간 돈은 약 이천만 달러였다고 전해집니다."
+  },
+  {
+   "cap": "드디어 첫 임무. 소련 대사관 근처 공원의 벤치에 앉은 *두 남자.",
+   "tts": "드디어 첫 임무. 소련 대사관 근처 공원의 벤치에 앉은 두 남자."
+  },
+  {
+   "cap": "고양이는 공원에 풀려났습니다.",
+   "tts": "고양이는 공원에 풀려났습니다."
+  },
+  {
+   "cap": "전 CIA 직원의 말에 따르면, 고양이는 길을 건너다 *택시에 치였다고 합니다.",
+   "tts": "전 씨아이에이 직원의 말에 따르면, 고양이는 길을 건너다 택시에 치였다고 합니다."
+  },
+  {
+   "cap": "다만 다른 전 CIA 간부는, 고양이가 살아남아 장치를 떼고 *오래 살았다고 반박했죠.",
+   "tts": "다만 다른 전 씨아이에이 간부는, 고양이가 살아남아 장치를 떼고 오래 살았다고 반박했죠."
+  },
+  {
+   "cap": "분명한 건 하나. 1967년, 이 작전은 *실패로 끝났다는 겁니다.",
+   "tts": "분명한 건 하나. 천구백육십칠 년, 이 작전은 실패로 끝났다는 겁니다."
+  },
+  {
+   "cap": "이 이야기는 2001년, 비밀 문서가 공개되며 *세상에 알려졌습니다.",
+   "tts": "이 이야기는 이천일 년, 비밀 문서가 공개되며 세상에 알려졌습니다."
+  },
+  {
+   "cap": "그런데, 이게 전부 옛날 이야기일까요?",
+   "tts": "그런데, 이게 전부 옛날 이야기일까요?"
+  },
+  {
+   "cap": "미국 해군은 1959년부터, 지금까지도 *돌고래와 바다사자를 훈련시키고 있습니다.",
+   "tts": "미국 해군은 천구백오십구 년부터, 지금까지도 돌고래와 바다사자를 훈련시키고 있습니다."
+  },
+  {
+   "cap": "돌고래는 소리로 물속을 보는, *초음파 능력이 있죠.",
+   "tts": "돌고래는 소리로 물속을 보는, 초음파 능력이 있죠."
+  },
+  {
+   "cap": "진흙 속에 묻힌 *기뢰도 찾아낼 수 있습니다.",
+   "tts": "진흙 속에 묻힌 기뢰도 찾아낼 수 있습니다."
+  },
+  {
+   "cap": "기뢰를 찾으면, 돌고래가 그 위치에 *표시를 남기고 돌아옵니다.",
+   "tts": "기뢰를 찾으면, 돌고래가 그 위치에 표시를 남기고 돌아옵니다."
+  },
+  {
+   "cap": "바다사자는 어두운 물속에서도 눈이 좋아서, *항구에 숨어드는 잠수부를 찾아내죠.",
+   "tts": "바다사자는 어두운 물속에서도 눈이 좋아서, 항구에 숨어드는 잠수부를 찾아내죠."
+  },
+  {
+   "cap": "실제로 2003년 이라크 전쟁 때, 돌고래들이 *페르시아만에서 기뢰를 찾았습니다.",
+   "tts": "실제로 이천삼 년 이라크 전쟁 때, 돌고래들이 페르시아만에서 기뢰를 찾았습니다."
+  },
+  {
+   "cap": "해군은 이 동물들을 *드론으로 바꾸려 했습니다.",
+   "tts": "해군은 이 동물들을 드론으로 바꾸려 했습니다."
+  },
+  {
+   "cap": "그런데 미국 의회가 막아섰습니다. 기계가 돌고래만큼 잘하게 될 때까지, *은퇴시키지 말라고요.",
+   "tts": "그런데 미국 의회가 막아섰습니다. 기계가 돌고래만큼 잘하게 될 때까지, 은퇴시키지 말라고요."
+  },
+  {
+   "cap": "비둘기 미사일은 한 번도 날지 못했고,",
+   "tts": "비둘기 미사일은 한 번도 날지 못했고,"
+  },
+  {
+   "cap": "박쥐 폭탄은 미군 기지만 태웠고,",
+   "tts": "박쥐 폭탄은 미군 기지만 태웠고,"
+  },
+  {
+   "cap": "스파이 고양이는 첫 임무에서 실패했습니다.",
+   "tts": "스파이 고양이는 첫 임무에서 실패했습니다."
+  },
+  {
+   "cap": "하지만 돌고래들은, *지금도 바다를 지키고 있습니다.",
+   "tts": "하지만 돌고래들은, 지금도 바다를 지키고 있습니다."
+  },
+  {
+   "cap": "동물은 무기였을까요, *동료였을까요?",
+   "tts": "동물은 무기였을까요, 동료였을까요?"
+  },
+  {
+   "cap": "여러분은 어떻게 생각하세요?",
+   "tts": "여러분은 어떻게 생각하세요?"
+  },
+  {
+   "cap": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sfx": [],
+ "desc": "귀에 마이크를 넣은 CIA 스파이 고양이, 비둘기가 조종하는 미사일, 네이팜을 단 박쥐 폭탄, 그리고 지금도 일하는 미 해군 돌고래까지 — 실제로 있었던 '동물 무기' 계획들.\n\n출처:\n- https://en.wikipedia.org/wiki/Project_Pigeon\n- https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/\n- https://en.wikipedia.org/wiki/Bat_bomb\n- https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats\n- https://en.wikipedia.org/wiki/Acoustic_Kitty\n- https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it\n- https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program\n- https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/",
+ "en": {
+  "title": "Crazy plans to turn animals into weapons",
+  "description": "A CIA spy cat with a microphone in its ear, a missile flown by pigeons, bat bombs carrying napalm, and US Navy dolphins still on duty — real plans to turn animals into weapons.\n\nSources:\n- https://en.wikipedia.org/wiki/Project_Pigeon\n- https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/\n- https://en.wikipedia.org/wiki/Bat_bomb\n- https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats\n- https://en.wikipedia.org/wiki/Acoustic_Kitty\n- https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it\n- https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program\n- https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/",
+  "lines": [
+   "The 1960s. A park in Washington, D.C.",
+   "A cat slowly approaches two men sitting on a bench.",
+   "But hidden inside this cat's ear was a microphone,",
+   "and inside its tail, an antenna.",
+   "This isn't a movie. It was a real operation by the CIA.",
+   "A missile flown by pigeons, a bomb made of bats,",
+   "and military dolphins still working at sea today.",
+   "Today: humanity's crazy plans to turn animals into weapons.",
+   "In the middle of World War II, America had a big problem.",
+   "There was no way to fly a bomb precisely onto its target.",
+   "Then a psychologist came up with an unexpected answer.",
+   "B. F. Skinner, famous for behavioral psychology.",
+   "His idea: let pigeons steer the missile.",
+   "And the funding came, surprisingly, from a cereal company.",
+   "In the missile's nose, a tiny cockpit for pigeons.",
+   "In front of each pigeon, a small screen showing the view outside.",
+   "The pigeons were trained to peck at the target on the screen.",
+   "If the target drifted off center, the pigeon's pecks moved too,",
+   "and that movement steered the missile.",
+   "Skinner thought one bird was too risky, so he used three.",
+   "The three of them voted on the direction.",
+   "The results were impressive. The pigeons kept pecking the target even on a shaking screen.",
+   "But military leaders never took the plan seriously.",
+   "It was cancelled. In 1948 the Navy revived it,",
+   "and in 1953, as electronic guidance improved, it was shut down for good.",
+   "Skinner later wrote that even if it was a crackpot idea, he never lost faith in it.",
+   "December 1941, the day Japan attacked Pearl Harbor.",
+   "An American dentist was on his way back from visiting a giant bat cave.",
+   "His name was Lytle Adams.",
+   "Watching millions of bats pour out of the cave, he thought:",
+   "what if we strapped bombs to these bats?",
+   "At the time, many Japanese houses were built of wood and paper.",
+   "And bats love to hide in dark places, under roofs and eaves.",
+   "So if you released bats carrying tiny firebombs over a city,",
+   "thousands of fires would start at once.",
+   "Adams wrote to the President, and amazingly, the plan was approved.",
+   "A firebomb small enough for a bat to carry, about the size of a finger joint, was built.",
+   "Inside was napalm, freshly invented by a Harvard chemist.",
+   "About a thousand bats were packed into a bomb casing in stacked trays,",
+   "and when dropped, the casing would open and scatter the bats everywhere.",
+   "But in May 1943, a test went wrong.",
+   "A few bats carrying bombs escaped.",
+   "True to their nature, they hid under buildings,",
+   "and soon hangars and buildings at the army base began to burn.",
+   "Still, in later tests, they turned a mock Japanese village into a sea of fire.",
+   "A report said they started more than ten times as many fires as regular bombs.",
+   "But in 1944, the plan was suddenly cancelled.",
+   "A more powerful weapon came first: the atomic bomb.",
+   "Then came the 1960s, at the height of the Cold War.",
+   "The CIA was looking for a new way to listen in on Soviet conversations.",
+   "A person approaching would raise suspicion. But a cat?",
+   "The operation was called Acoustic Kitty.",
+   "Through surgery, a microphone was placed in the cat's ear,",
+   "and a small transmitter at the base of its skull.",
+   "And the antenna was hidden in its tail fur.",
+   "The problem: cats don't follow orders.",
+   "When it got hungry, it forgot the mission and wandered off to find food.",
+   "Training went on for nearly five years,",
+   "and it reportedly cost about 20 million dollars.",
+   "Finally, the first mission. Two men on a bench in a park near the Soviet embassy.",
+   "The cat was released into the park.",
+   "According to a former CIA officer, it was hit by a taxi while crossing the street.",
+   "But another former CIA official disputed that, saying the cat survived, had the device removed, and lived a long life.",
+   "One thing is certain: in 1967, the operation ended in failure.",
+   "The story came to light in 2001, when secret documents were released.",
+   "But are these all just old stories?",
+   "Since 1959, the US Navy has been training dolphins and sea lions, and it still does today.",
+   "Dolphins can see underwater with sound, using echolocation.",
+   "They can even find sea mines buried in mud.",
+   "When a dolphin finds a mine, it leaves a marker at that spot and comes back.",
+   "Sea lions have sharp eyes even in dark water, and spot divers sneaking into harbors.",
+   "In the 2003 Iraq War, dolphins actually hunted mines in the Persian Gulf.",
+   "The Navy tried to replace these animals with drones.",
+   "But the US Congress stepped in: don't retire them until machines can do the job as well as the dolphins.",
+   "The pigeon missile never flew,",
+   "the bat bomb only burned a US base,",
+   "and the spy cat failed its very first mission.",
+   "But the dolphins are still guarding the sea today.",
+   "Were these animals weapons, or teammates?",
+   "What do you think?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
