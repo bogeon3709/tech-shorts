@@ -6,7 +6,8 @@
   "transparent": false,
   "samples": 24,
   "cost": 0.8,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.05
  },
  {
   "id": "batbomb",

@@ -6,7 +6,8 @@
   "transparent": false,
   "samples": 24,
   "cost": 0.4,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.45
  },
  {
   "id": "park",
@@ -15,7 +16,8 @@
   "transparent": false,
   "samples": 24,
   "cost": 1.2,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.0
  },
  {
   "id": "dolphin",

@@ -15,7 +15,8 @@
   "transparent": false,
   "samples": 24,
   "cost": 0.7,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.62
  },
  {
   "id": "dolphin",
