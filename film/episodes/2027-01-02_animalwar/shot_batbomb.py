@@ -22,7 +22,7 @@ def build(s):
     rnd = random.Random(12)
     sky = P.night_sky((0, 1, 0.3))
     sky.t.nodes["stars"].inputs[1].default_value = 2.0
-    P.sun(direction=(0.4, 0.6, -0.5), energy=0.5, color=(0.55, 0.65, 1.0), angle=1.0)
+    P.sun(direction=(0.4, 0.6, -0.5), energy=1.1, color=(0.55, 0.65, 1.0), angle=1.0)
     ground = L.add_bump(L.principled("dirt", (0.12, 0.1, 0.08), rough=0.95), "noise", 1.5, 0.4, 0.05)
     L.box(2000, 2000, 0.1, loc=(0, 0, -0.05), mat=ground, name="ground")
     wood = L.add_bump(L.principled("wood", (0.33, 0.24, 0.15), rough=0.8), "noise", 8, 0.5, 0.01)

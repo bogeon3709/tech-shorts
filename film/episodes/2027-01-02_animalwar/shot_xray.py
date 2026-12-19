@@ -66,7 +66,7 @@ def build(s):
             if f < 380:
                 o.scale = (0.001,) * 3; continue
             u = ph % 1.0
-            o.scale = (0.02 + 0.5 * u,) * 3
+            o.scale = (0.02 + 0.18 * u,) * 3
         ring_m.t.nodes["em"].inputs["Strength"].default_value = 6.0 * sm((f - 380) / 30)
         a = math.radians(30 + 100 * t)
         r = 1.3 - 0.4 * sm((t - 0.3) / 0.6)

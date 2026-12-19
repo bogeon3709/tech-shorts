@@ -129,7 +129,8 @@ def build(s):
         near_p = g0.matrix_world @ Vector((0.2, 0.0, 0.17)); near_t = g0.matrix_world @ Vector((0.0, 0.1, 0.17))
         far_p = Vector((1.35, -1.1, 0.6)); far_t = Vector((0, 0.2, -0.15))
         e = sm((t - 0.1) / 0.75)
-        p = near_p.lerp(far_p, e); tg = near_t.lerp(far_t, e)
+        ctrl = Vector((0.55, -0.35, 0.85))   # 잘린 틈 바깥으로 빠져나가는 길 (벽을 뚫지 않게)
+        p = (1 - e) ** 2 * near_p + 2 * (1 - e) * e * ctrl + e * e * far_p; tg = near_t.lerp(far_t, e)
         L.aim(cam, p, tg)
         cam.data.dof.focus_distance = max(0.12, (p - tg).length * 0.9)
         cam.data.dof.aperture_fstop = 2.2 + 3.0 * e
