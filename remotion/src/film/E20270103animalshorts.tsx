@@ -102,9 +102,9 @@ const make = (C: Cfg): React.FC<FilmProps> => (P) => {
 const ICE = "#9fe0ff", GREEN = "#7dffa8";
 export const E20270103pigeon = make({
   look: "pop", hook: ["비둘기가", "미사일을", "조종했다"], cut: ["glide", 300], open: ["cockpit", 90],
-  rows: [["cockpit", 0, 70], ["cockpit", 70, 160, "B. F. 스키너", GOLD], ["cockpit", 160, 330, "작은 조종석", ICE], ["glide", 0, 120, "바깥 풍경이 화면에", ICE], ["cockpit", 20, 90, "부리로 콕콕", RED],
-    ["glide", 120, 300, "쪼는 자리 = 방향", GOLD], ["cockpit", 450, 600, "비둘기 3마리", ICE], ["cockpit", 600, 719, "다수결", GOLD], ["glide", 300, 420, "시리얼 회사 연구비", GOLD],
-    ["glide", 420, 600], ["glide", 600, 719, "1953 취소", RED], ["dolphin", 0, 200], ["dolphin", 250, 500, "미 해군 돌고래", ICE], ["dolphin", 500, 719], ["cockpit", 0, 60]],
+  rows: [["cockpit", 0, 70], ["cockpit", 100, 220, "B. F. 스키너", GOLD], ["cockpit", 220, 360, "작은 조종석", ICE], ["glide", 0, 120, "바깥 풍경이 화면에", ICE], ["cockpit", 20, 90, "부리로 콕콕", RED],
+    ["glide", 120, 300, "쪼는 자리 = 방향", GOLD], ["cockpit", 450, 600, "비둘기 3마리", ICE], ["cockpit", 600, 719, "다수결", GOLD], ["glide", 300, 450, "시리얼 회사 연구비", GOLD],
+    ["cockpit", 380, 520], ["glide", 550, 719, "1953 취소", RED], ["dolphin", 0, 200], ["dolphin", 250, 500, "미 해군 돌고래", ICE], ["dolphin", 500, 719], ["cockpit", 0, 60]],
 });
 export const E20270104batbomb = make({
   look: "marker", hook: ["박쥐에", "폭탄을", "달았다"], cut: ["batcave", 300], open: ["batbomb", 650],

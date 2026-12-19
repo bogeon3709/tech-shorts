@@ -63,7 +63,7 @@ def build(s):
         wire.node_tree.nodes["Emission"].inputs["Strength"].default_value = 18 * on_w * (0.8 + 0.2 * math.sin(f * 0.3))
         for k, o in enumerate(rings):
             ph = ((f - 380) / 60.0 + k / 3.0)
-            if f < 380:
+            if f < 380 or s.get("portrait"):   # 세로(쇼츠)에선 카메라에 너무 가까워 빛줄기처럼 보여서 뺌
                 o.scale = (0.001,) * 3; continue
             u = ph % 1.0
             o.scale = (0.02 + 0.18 * u,) * 3
