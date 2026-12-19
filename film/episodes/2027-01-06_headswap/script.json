@@ -1,0 +1,115 @@
+{
+ "id": "2027-01-06_headswap",
+ "title": "원숭이 머리를 다른 몸에 붙였더니",
+ "topic": "1970년 3월 클리블랜드 로버트 화이트의 붉은털원숭이 머리 이식: 혈관 연결, 깨어나 보고·냄새·먹기·물려고 함, 목 아래 마비(척수 못 이음), 약 9일 뒤 면역 거부로 죽음, 동료 제리 실버 '야만적', 화이트는 사람 머리 이식을 꿈꿈, 2015 이탈리아 카나베로 발표, 2026 현재 성공 없음.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "hashtags": [
+  "#머리이식",
+  "#원숭이",
+  "#로버트화이트",
+  "#실화",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "1970년, 미국의 한 신경외과 의사가 원숭이의 머리를 다른 원숭이 몸에 붙였습니다. 실제로 있었던 머리 이식 실험 이야기.\n\n출처:\n- https://en.wikipedia.org/wiki/Robert_J._White\n- https://en.wikipedia.org/wiki/Head_transplant\n- https://www.popsci.com/science/human-head-transplant-real/\n- https://www.nationalgeographic.com/science/article/human-head-transplant-proposed-how-did-we-get-here\n- https://www.history.co.uk/articles/the-unbelievable-story-of-world-s-first-successful-head-transplant",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Robert_J._White",
+  "https://en.wikipedia.org/wiki/Head_transplant",
+  "https://www.popsci.com/science/human-head-transplant-real/",
+  "https://www.nationalgeographic.com/science/article/human-head-transplant-proposed-how-did-we-get-here",
+  "https://www.history.co.uk/articles/the-unbelievable-story-of-world-s-first-successful-head-transplant"
+ ],
+ "lines": [
+  {
+   "cap": "원숭이의 머리를, *다른 원숭이 몸에 붙였습니다.",
+   "tts": "원숭이의 머리를, 다른 원숭이 몸에 붙였습니다."
+  },
+  {
+   "cap": "1970년 3월, 미국 클리블랜드의 한 *수술실.",
+   "tts": "천구백칠십 년 삼 월, 미국 클리블랜드의 한 수술실."
+  },
+  {
+   "cap": "신경외과 의사 *로버트 화이트가, 수술을 시작합니다.",
+   "tts": "신경외과 의사 로버트 화이트가, 수술을 시작합니다."
+  },
+  {
+   "cap": "한 원숭이의 머리를, *머리를 떼어 낸 다른 원숭이 몸에 잇는 수술.",
+   "tts": "한 원숭이의 머리를, 머리를 떼어 낸 다른 원숭이 몸에 잇는 수술."
+  },
+  {
+   "cap": "핏줄을 하나하나 이어, *새 몸의 피가 머리로 흐르게 했죠.",
+   "tts": "핏줄을 하나하나 이어, 새 몸의 피가 머리로 흐르게 했죠."
+  },
+  {
+   "cap": "몇 시간 뒤, 머리가 *눈을 떴습니다.",
+   "tts": "몇 시간 뒤, 머리가 눈을 떴습니다."
+  },
+  {
+   "cap": "주위를 둘러보고, 냄새를 맡고, *음식도 먹었죠.",
+   "tts": "주위를 둘러보고, 냄새를 맡고, 음식도 먹었죠."
+  },
+  {
+   "cap": "의사가 얼굴에 손을 가까이 대자, *물려고까지 했습니다.",
+   "tts": "의사가 얼굴에 손을 가까이 대자, 물려고까지 했습니다."
+  },
+  {
+   "cap": "하지만 목 아래로는, *전혀 움직이지 못했습니다.",
+   "tts": "하지만 목 아래로는, 전혀 움직이지 못했습니다."
+  },
+  {
+   "cap": "끊어진 척수는, *다시 이을 수 없었으니까요.",
+   "tts": "끊어진 척수는, 다시 이을 수 없었으니까요."
+  },
+  {
+   "cap": "그리고 9일 뒤, 몸이 머리를 *거부하면서 숨을 거뒀습니다.",
+   "tts": "그리고 구 일 뒤, 몸이 머리를 거부하면서 숨을 거뒀습니다."
+  },
+  {
+   "cap": "한 동료 과학자는 이 실험을, *야만적이라고 불렀죠.",
+   "tts": "한 동료 과학자는 이 실험을, 야만적이라고 불렀죠."
+  },
+  {
+   "cap": "그런데 화이트가 꿈꾼 건, *사람의 머리 이식이었습니다.",
+   "tts": "그런데 화이트가 꿈꾼 건, 사람의 머리 이식이었습니다."
+  },
+  {
+   "cap": "2015년엔 이탈리아의 한 의사가, *사람 머리 이식을 하겠다고 발표했죠.",
+   "tts": "이천십오 년엔 이탈리아의 한 의사가, 사람 머리 이식을 하겠다고 발표했죠."
+  },
+  {
+   "cap": "아직까지, 성공한 사람은 *없습니다.",
+   "tts": "아직까지, 성공한 사람은 없습니다."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "They attached a monkey's head to another body",
+  "description": "In 1970, a neurosurgeon attached a monkey's head to another monkey's body. The true story of a real head transplant experiment.\n\nSources:\n- https://en.wikipedia.org/wiki/Robert_J._White\n- https://en.wikipedia.org/wiki/Head_transplant\n- https://www.popsci.com/science/human-head-transplant-real/\n- https://www.nationalgeographic.com/science/article/human-head-transplant-proposed-how-did-we-get-here\n- https://www.history.co.uk/articles/the-unbelievable-story-of-world-s-first-successful-head-transplant",
+  "lines": [
+   "A monkey's head was attached to another monkey's body.",
+   "March 1970. An operating room in Cleveland, USA.",
+   "Neurosurgeon Robert White begins the operation.",
+   "Attaching one monkey's head to another monkey's headless body.",
+   "Connecting the blood vessels one by one, so the new body's blood flowed into the head.",
+   "A few hours later, the head opened its eyes.",
+   "It looked around, smelled, and even ate.",
+   "When a doctor brought his hand close to its face, it even tried to bite.",
+   "But below the neck, it couldn't move at all.",
+   "Because the severed spinal cord couldn't be reconnected.",
+   "Nine days later, the body rejected the head, and it died.",
+   "A fellow scientist called the experiment barbaric.",
+   "But what White dreamed of was a human head transplant.",
+   "In 2015, a doctor in Italy announced he would do a human head transplant.",
+   "So far, no one has succeeded.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
