@@ -38,5 +38,29 @@
   "transparent": false,
   "samples": 24,
   "cost": 1.2
+ },
+ {
+  "id": "xray",
+  "script": "shot_xray.py",
+  "frames": 400,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.5
+ },
+ {
+  "id": "dolphin",
+  "script": "shot_dolphin.py",
+  "frames": 480,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2
+ },
+ {
+  "id": "harbor",
+  "script": "shot_harbor.py",
+  "frames": 400,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8
  }
 ]
