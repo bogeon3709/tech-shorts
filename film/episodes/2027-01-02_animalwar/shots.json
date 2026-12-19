@@ -1,0 +1,42 @@
+[
+ {
+  "id": "cockpit",
+  "script": "shot_cockpit.py",
+  "frames": 480,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0
+ },
+ {
+  "id": "glide",
+  "script": "shot_glide.py",
+  "frames": 420,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8
+ },
+ {
+  "id": "batcave",
+  "script": "shot_batcave.py",
+  "frames": 480,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.9
+ },
+ {
+  "id": "batbomb",
+  "script": "shot_batbomb.py",
+  "frames": 480,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0
+ },
+ {
+  "id": "park",
+  "script": "shot_park.py",
+  "frames": 480,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2
+ }
+]
