@@ -1,0 +1,29 @@
+[
+ {
+  "id": "xray",
+  "script": "shot_xray.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.4,
+  "portrait": true
+ },
+ {
+  "id": "park",
+  "script": "shot_park.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2,
+  "portrait": true
+ },
+ {
+  "id": "dolphin",
+  "script": "shot_dolphin.py",
+  "frames": 200,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true
+ }
+]

@@ -1,0 +1,114 @@
+{
+ "id": "2027-01-05_spycat",
+ "title": "CIA가 고양이에게 도청기를 심었다",
+ "topic": "스키너 비둘기 유도 미사일(Project Pigeon, 제너럴 밀스 연구비, 3마리, 1948 해군 Orcon, 1953 취소), 박쥐 폭탄(치과의사 라이틀 애덤스, 칼즈배드 동굴, 네이팜 소형 소이탄, 1943.5 칼즈배드 기지 화재, 일본 마을 모형, 1944 취소 원자폭탄), CIA 어쿠스틱 키티(귀 마이크·두개골 아래 송신기·꼬리 안테나, 약 2천만 달러, 택시 설 vs 월리스 반박, 1967 취소, 2001 공개), 미 해군 해양 포유류 프로그램(1959~, 돌고래·바다사자, 기뢰 탐지, 2003 이라크, 2023 의회 은퇴 금지).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "terminal",
+ "hashtags": [
+  "#고양이",
+  "#CIA",
+  "#스파이고양이",
+  "#냉전",
+  "#동물",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=iYncOKOZERo",
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=iYncOKOZERo",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Pigeon",
+  "https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/",
+  "https://en.wikipedia.org/wiki/Bat_bomb",
+  "https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats",
+  "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it",
+  "https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program",
+  "https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/"
+ ],
+ "lines": [
+  {
+   "cap": "CIA가 *고양이에게 도청기를 심었습니다.",
+   "tts": "씨아이에이가 고양이에게 도청기를 심었습니다."
+  },
+  {
+   "cap": "1960년대, 소련 사람들의 대화를 *엿듣기 위해서였죠.",
+   "tts": "천구백육십 년대, 소련 사람들의 대화를 엿듣기 위해서였죠."
+  },
+  {
+   "cap": "고양이 귓속엔 *마이크,",
+   "tts": "고양이 귓속엔 마이크,"
+  },
+  {
+   "cap": "머리 아래엔 *송신기,",
+   "tts": "머리 아래엔 송신기,"
+  },
+  {
+   "cap": "꼬리 속엔 *안테나를 숨겼습니다.",
+   "tts": "꼬리 속엔 안테나를 숨겼습니다."
+  },
+  {
+   "cap": "문제는 고양이가 *말을 안 듣는다는 것.",
+   "tts": "문제는 고양이가 말을 안 듣는다는 것."
+  },
+  {
+   "cap": "배가 고프면, *임무를 잊고 떠나 버렸죠.",
+   "tts": "배가 고프면, 임무를 잊고 떠나 버렸죠."
+  },
+  {
+   "cap": "들어간 돈은 약 *2천만 달러로 전해집니다.",
+   "tts": "들어간 돈은 약 이천만 달러로 전해집니다."
+  },
+  {
+   "cap": "첫 임무, 공원 벤치의 *두 남자를 향해 고양이가 풀려났습니다.",
+   "tts": "첫 임무, 공원 벤치의 두 남자를 향해 고양이가 풀려났습니다."
+  },
+  {
+   "cap": "전 CIA 직원은, 고양이가 *택시에 치였다고 했고,",
+   "tts": "전 씨아이에이 직원은, 고양이가 택시에 치였다고 했고,"
+  },
+  {
+   "cap": "다른 간부는, 고양이가 *살아남았다고 반박했습니다.",
+   "tts": "다른 간부는, 고양이가 살아남았다고 반박했습니다."
+  },
+  {
+   "cap": "분명한 건, 1967년 작전이 *실패로 끝났다는 것.",
+   "tts": "분명한 건, 천구백육십칠 년 작전이 실패로 끝났다는 것."
+  },
+  {
+   "cap": "그런데 미국 해군은 지금도, *돌고래를 훈련시키고 있습니다.",
+   "tts": "그런데 미국 해군은 지금도, 돌고래를 훈련시키고 있습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "The CIA bugged a cat",
+  "description": "▶ Full story (6-min video): https://youtube.com/watch?v=iYncOKOZERo",
+  "lines": [
+   "The CIA planted a bug in a cat.",
+   "In the 1960s, to listen in on Soviet conversations.",
+   "A microphone in the cat's ear,",
+   "a transmitter at the base of its skull,",
+   "and an antenna hidden in its tail.",
+   "The problem: cats don't follow orders.",
+   "When it got hungry, it forgot the mission and wandered off.",
+   "It reportedly cost about 20 million dollars.",
+   "First mission: the cat was released toward two men on a park bench.",
+   "A former CIA officer said it was hit by a taxi,",
+   "but another official said it survived.",
+   "One thing is certain: in 1967, the operation failed.",
+   "And the US Navy still trains dolphins today.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

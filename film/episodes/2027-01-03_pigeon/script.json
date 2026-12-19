@@ -1,0 +1,114 @@
+{
+ "id": "2027-01-03_pigeon",
+ "title": "비둘기가 미사일을 조종했다",
+ "topic": "스키너 비둘기 유도 미사일(Project Pigeon, 제너럴 밀스 연구비, 3마리, 1948 해군 Orcon, 1953 취소), 박쥐 폭탄(치과의사 라이틀 애덤스, 칼즈배드 동굴, 네이팜 소형 소이탄, 1943.5 칼즈배드 기지 화재, 일본 마을 모형, 1944 취소 원자폭탄), CIA 어쿠스틱 키티(귀 마이크·두개골 아래 송신기·꼬리 안테나, 약 2천만 달러, 택시 설 vs 월리스 반박, 1967 취소, 2001 공개), 미 해군 해양 포유류 프로그램(1959~, 돌고래·바다사자, 기뢰 탐지, 2003 이라크, 2023 의회 은퇴 금지).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "hashtags": [
+  "#비둘기",
+  "#비둘기미사일",
+  "#스키너",
+  "#2차대전",
+  "#동물",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=iYncOKOZERo",
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=iYncOKOZERo",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Pigeon",
+  "https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/",
+  "https://en.wikipedia.org/wiki/Bat_bomb",
+  "https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats",
+  "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it",
+  "https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program",
+  "https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/"
+ ],
+ "lines": [
+  {
+   "cap": "제2차 세계대전, 미국은 *비둘기에게 미사일 조종을 맡기려 했습니다.",
+   "tts": "제이 차 세계대전, 미국은 비둘기에게 미사일 조종을 맡기려 했습니다."
+  },
+  {
+   "cap": "아이디어를 낸 건, 심리학자 *B. F. 스키너.",
+   "tts": "아이디어를 낸 건, 심리학자 비 에프 스키너."
+  },
+  {
+   "cap": "미사일 머리에, 비둘기가 탈 *작은 조종석을 만들고,",
+   "tts": "미사일 머리에, 비둘기가 탈 작은 조종석을 만들고,"
+  },
+  {
+   "cap": "비둘기 앞 화면에 *바깥 풍경을 비췄죠.",
+   "tts": "비둘기 앞 화면에 바깥 풍경을 비췄죠."
+  },
+  {
+   "cap": "비둘기는 화면 속 *군함을 부리로 쪼도록 훈련받았습니다.",
+   "tts": "비둘기는 화면 속 군함을 부리로 쪼도록 훈련받았습니다."
+  },
+  {
+   "cap": "목표가 벗어나면 쪼는 자리가 바뀌고, *미사일 방향도 바뀌었죠.",
+   "tts": "목표가 벗어나면 쪼는 자리가 바뀌고, 미사일 방향도 바뀌었죠."
+  },
+  {
+   "cap": "한 마리는 불안하다며, *세 마리를 태웠습니다.",
+   "tts": "한 마리는 불안하다며, 세 마리를 태웠습니다."
+  },
+  {
+   "cap": "셋이 *다수결로 방향을 정한 겁니다.",
+   "tts": "셋이 다수결로 방향을 정한 겁니다."
+  },
+  {
+   "cap": "연구비를 댄 곳은, 뜻밖에도 *시리얼 회사.",
+   "tts": "연구비를 댄 곳은, 뜻밖에도 시리얼 회사."
+  },
+  {
+   "cap": "하지만 군은 이 계획을 *진지하게 받아들이지 않았고,",
+   "tts": "하지만 군은 이 계획을 진지하게 받아들이지 않았고,"
+  },
+  {
+   "cap": "1953년, 계획은 *완전히 접혔습니다.",
+   "tts": "천구백오십삼 년, 계획은 완전히 접혔습니다."
+  },
+  {
+   "cap": "그런데 동물 군인은, *여기서 끝나지 않았습니다.",
+   "tts": "그런데 동물 군인은, 여기서 끝나지 않았습니다."
+  },
+  {
+   "cap": "미국 해군은 지금도, *돌고래를 훈련시키고 있죠.",
+   "tts": "미국 해군은 지금도, 돌고래를 훈련시키고 있죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "Pigeons steered a missile",
+  "description": "▶ Full story (6-min video): https://youtube.com/watch?v=iYncOKOZERo",
+  "lines": [
+   "In World War II, America tried to let pigeons steer missiles.",
+   "The idea came from psychologist B. F. Skinner.",
+   "In the missile's nose, a tiny cockpit for pigeons,",
+   "and a screen in front of them showing the view outside.",
+   "The pigeons were trained to peck at the warship on the screen.",
+   "If the target drifted, the pecks moved, and so did the missile.",
+   "One bird seemed too risky, so he used three.",
+   "The three voted on the direction.",
+   "The funding came, surprisingly, from a cereal company.",
+   "But the military never took it seriously,",
+   "and in 1953 the plan was shut down for good.",
+   "But animal soldiers didn't end there.",
+   "The US Navy still trains dolphins today.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

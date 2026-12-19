@@ -1,0 +1,114 @@
+{
+ "id": "2027-01-04_batbomb",
+ "title": "박쥐에 폭탄을 달았다",
+ "topic": "스키너 비둘기 유도 미사일(Project Pigeon, 제너럴 밀스 연구비, 3마리, 1948 해군 Orcon, 1953 취소), 박쥐 폭탄(치과의사 라이틀 애덤스, 칼즈배드 동굴, 네이팜 소형 소이탄, 1943.5 칼즈배드 기지 화재, 일본 마을 모형, 1944 취소 원자폭탄), CIA 어쿠스틱 키티(귀 마이크·두개골 아래 송신기·꼬리 안테나, 약 2천만 달러, 택시 설 vs 월리스 반박, 1967 취소, 2001 공개), 미 해군 해양 포유류 프로그램(1959~, 돌고래·바다사자, 기뢰 탐지, 2003 이라크, 2023 의회 은퇴 금지).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "marker",
+ "hashtags": [
+  "#박쥐",
+  "#박쥐폭탄",
+  "#네이팜",
+  "#2차대전",
+  "#동물",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "long_link": "https://youtube.com/watch?v=iYncOKOZERo",
+ "desc": "▶ 전체 이야기 (6분 롱폼): https://youtube.com/watch?v=iYncOKOZERo",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Pigeon",
+  "https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/",
+  "https://en.wikipedia.org/wiki/Bat_bomb",
+  "https://www.atlasobscura.com/articles/the-almost-perfect-world-war-ii-plot-to-bomb-japan-with-bats",
+  "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "https://www.mentalfloss.com/article/27790/cia-plan-use-cats-spies-and-taxi-ruined-it",
+  "https://en.wikipedia.org/wiki/United_States_Navy_Marine_Mammal_Program",
+  "https://www.niwcpacific.navy.mil/about/departments/intelligence-surveillance-and-reconnaissance/marine-mammal-program/"
+ ],
+ "lines": [
+  {
+   "cap": "미국이 *박쥐에 폭탄을 달았습니다.",
+   "tts": "미국이 박쥐에 폭탄을 달았습니다."
+  },
+  {
+   "cap": "1941년, 한 치과의사가 *박쥐 동굴을 보고 떠올린 아이디어.",
+   "tts": "천구백사십일 년, 한 치과의사가 박쥐 동굴을 보고 떠올린 아이디어."
+  },
+  {
+   "cap": "수백만 마리 박쥐에게, *작은 불폭탄을 달자.",
+   "tts": "수백만 마리 박쥐에게, 작은 불폭탄을 달자."
+  },
+  {
+   "cap": "박쥐는 어두운 *지붕 밑에 숨는 습성이 있죠.",
+   "tts": "박쥐는 어두운 지붕 밑에 숨는 습성이 있죠."
+  },
+  {
+   "cap": "도시 위에 풀면, *수천 곳에서 동시에 불이 난다는 계산이었습니다.",
+   "tts": "도시 위에 풀면, 수천 곳에서 동시에 불이 난다는 계산이었습니다."
+  },
+  {
+   "cap": "놀랍게도, 이 계획은 *승인됩니다.",
+   "tts": "놀랍게도, 이 계획은 승인됩니다."
+  },
+  {
+   "cap": "폭탄 안에 든 건, 막 개발된 *네이팜.",
+   "tts": "폭탄 안에 든 건, 막 개발된 네이팜."
+  },
+  {
+   "cap": "박쥐 천여 마리를 *폭탄 통에 넣어 떨어뜨렸죠.",
+   "tts": "박쥐 천여 마리를 폭탄 통에 넣어 떨어뜨렸죠."
+  },
+  {
+   "cap": "그런데 시험 중, 폭탄을 단 박쥐가 *탈출했습니다.",
+   "tts": "그런데 시험 중, 폭탄을 단 박쥐가 탈출했습니다."
+  },
+  {
+   "cap": "그리고 *미군 기지가 불탔죠.",
+   "tts": "그리고 미군 기지가 불탔죠."
+  },
+  {
+   "cap": "결국 1944년, *원자폭탄에 밀려 취소됩니다.",
+   "tts": "결국 천구백사십사 년, 원자폭탄에 밀려 취소됩니다."
+  },
+  {
+   "cap": "비슷한 시기, 미국은 *비둘기가 조종하는 미사일도 만들었습니다.",
+   "tts": "비슷한 시기, 미국은 비둘기가 조종하는 미사일도 만들었습니다."
+  },
+  {
+   "cap": "화면 속 군함을, *부리로 쪼는 방식이었죠.",
+   "tts": "화면 속 군함을, 부리로 쪼는 방식이었죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "They strapped bombs to bats",
+  "description": "▶ Full story (6-min video): https://youtube.com/watch?v=iYncOKOZERo",
+  "lines": [
+   "America strapped bombs to bats.",
+   "1941: a dentist saw a bat cave and got an idea.",
+   "Strap tiny firebombs to millions of bats.",
+   "Bats love to hide under dark roofs.",
+   "Release them over a city, and thousands of fires start at once.",
+   "Amazingly, the plan was approved.",
+   "Inside the bomb: freshly invented napalm.",
+   "About a thousand bats were packed into a bomb casing and dropped.",
+   "But during a test, armed bats escaped.",
+   "And a US base burned.",
+   "In 1944, it was cancelled in favor of the atomic bomb.",
+   "Around the same time, America also built a missile steered by pigeons.",
+   "They pecked at a warship on a screen.",
+   "The full story is in the related video below.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}

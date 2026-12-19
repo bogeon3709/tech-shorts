@@ -1,0 +1,29 @@
+[
+ {
+  "id": "cockpit",
+  "script": "shot_cockpit.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "glide",
+  "script": "shot_glide.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.7,
+  "portrait": true
+ },
+ {
+  "id": "dolphin",
+  "script": "shot_dolphin.py",
+  "frames": 240,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true
+ }
+]

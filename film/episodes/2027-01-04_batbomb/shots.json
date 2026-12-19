@@ -1,0 +1,29 @@
+[
+ {
+  "id": "batcave",
+  "script": "shot_batcave.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "batbomb",
+  "script": "shot_batbomb.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.9,
+  "portrait": true
+ },
+ {
+  "id": "cockpit",
+  "script": "shot_cockpit.py",
+  "frames": 200,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8,
+  "portrait": true
+ }
+]
