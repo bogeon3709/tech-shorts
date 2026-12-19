@@ -95,6 +95,7 @@ def build(s):
     smk = P.smoke_volume("bsmoke", color=(0.12, 0.11, 0.1), density=0.006, scale=2.2, glow=(1.0, 0.4, 0.1), aniso=0.2)
     smk.m.cycles.volume_step_rate = 20.0
     pall = L.sphere(1.0, loc=(0, 0, 35), mat=smk.m, name="pall", seg=16); pall.scale = (110, 110, 30)
+    canrim = L.area("canrim", (0, 0, 0), (0, 0, 0), 900, 3.0, (0.6, 0.75, 1.0)); canrim.visible_camera = False
     cam = L.camera((0, 0, 0), (0, 0, 0), lens=28, fstop=8, focus=60)
     cam.data.clip_end = 20000
     P.portrait_lens(cam, s, 0.7)
@@ -105,6 +106,7 @@ def build(s):
         # 통 낙하: 220m → 통이 열리는 높이 90m 에서 정지(낙하산은 계속)
         zc = 220 - 130 * sm(f / OPEN) if f < OPEN else 90 - 0.08 * (f - OPEN)
         can.location = (0, 0, zc)
+        canrim.location = (-6, 8, zc + 6); canrim.rotation_euler = (Vector((0, 0, zc)) - Vector((-6, 8, zc + 6))).to_track_quat('-Z', 'Y').to_euler()
         can.rotation_euler = (0.05 * math.sin(f * 0.05), 0.05 * math.cos(f * 0.04), f * 0.003)
         op = sm((f - OPEN) / 25)
         for h, sx in halves:
@@ -144,7 +146,7 @@ def build(s):
         # 카메라: 통 옆에서 함께 내려오다(0~200) → 마을 위를 비스듬히 돎
         a = math.radians(-40 + 70 * t)
         e = sm((f - 150) / 300)
-        p_near = Vector((14, -20, zc + 4)); t_near = Vector((0, 0, zc - 4))
+        p_near = Vector((4.5, -7.5, zc + 1.2)); t_near = Vector((0, 0, zc - 1.0))
         p_far = Vector((math.cos(a) * 140, math.sin(a) * 140, 75)); t_far = Vector((0, 0, 0))
         L.aim(cam, p_near.lerp(p_far, e), t_near.lerp(t_far, e))
         cam.data.dof.focus_distance = (p_near.lerp(p_far, e) - t_near.lerp(t_far, e)).length
