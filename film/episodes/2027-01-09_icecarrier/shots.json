@@ -5,7 +5,7 @@
   "frames": 300,
   "transparent": false,
   "samples": 24,
-  "cost": 1.2,
+  "cost": 4.0,
   "portrait": true
  },
  {
@@ -14,7 +14,7 @@
   "frames": 300,
   "transparent": false,
   "samples": 24,
-  "cost": 0.8,
+  "cost": 1.2,
   "portrait": true
  },
  {
@@ -23,7 +23,7 @@
   "frames": 300,
   "transparent": false,
   "samples": 24,
-  "cost": 1.0,
+  "cost": 2.1,
   "portrait": true
  },
  {
@@ -32,7 +32,7 @@
   "frames": 300,
   "transparent": false,
   "samples": 24,
-  "cost": 1.2,
+  "cost": 2.6,
   "portrait": true
  }
 ]

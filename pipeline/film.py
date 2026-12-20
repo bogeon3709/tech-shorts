@@ -196,13 +196,16 @@ def _load_shot(ep, s):
     return mod
 
 
-def render(ep, out, chunk="0/1", res=100, samples=None, only=None):
+def render(ep, out, chunk="0/1", res=100, samples=None, only=None, sub="0/1"):
     import bpy
     sys.path.insert(0, str(ROOT))
     from film import lib3d
     k, n = (int(x) for x in chunk.split("/"))
     parts = plan(ep, n)
     todo = only if only is not None else (parts[k] if k < len(parts) else [])
+    sj, sm_ = (int(x) for x in sub.split("/"))
+    if sm_ > 1:
+        todo = todo[sj::sm_]   # 너무 무거운 조각을 sm_ 개로 다시 나눔 (교대로)
     info = {s["id"]: s for s in shots(ep)}
     cur, update = None, None
     t0 = time.time()
@@ -390,9 +393,14 @@ if __name__ == "__main__":
     if cmd == "voice":
         voice(ep)
     elif cmd == "plan":
-        print(json.dumps(list(range(len(plan(ep, int(sys.argv[3])))))))
+        redo = arg("--redo", "")
+        if redo:   # 예전 실행에서 실패한 조각만 SUB 개로 다시 나눠 그리기: "k.j" 목록
+            sub = int(arg("--sub", 1))
+            print(json.dumps([f"{int(k)}.{j}" for k in redo.split(",") if k.strip() for j in range(sub)]))
+        else:
+            print(json.dumps(list(range(len(plan(ep, int(sys.argv[3])))))))
     elif cmd == "render":
-        render(ep, sys.argv[3], arg("--chunk", "0/1"), int(arg("--res", 100)), int(arg("--samples", 0)) or None)
+        render(ep, sys.argv[3], arg("--chunk", "0/1"), int(arg("--res", 100)), int(arg("--samples", 0)) or None, sub=arg("--sub", "0/1"))
     elif cmd == "realign":
         realign(ep)
     elif cmd == "anchors":

@@ -24,8 +24,14 @@ on:
         description: "광선 계산 수 (비우면 장면 설정)"
         default: ""
       frames_run:
-        description: "예전 실행(run_id)의 3D 그림을 다시 씀 (비우면 새로 그림)"
+        description: "예전 실행(run_id)의 3D 그림을 다시 씀 (여러 개면 띄어쓰기, 비우면 새로 그림)"
         default: ""
+      redo:
+        description: "예전 실행에서 실패한 조각 번호만 다시 그림 (예: 0,1,2) — frames_run 과 같이 씀"
+        default: ""
+      sub:
+        description: "redo 조각 하나를 몇 개로 다시 나눌지"
+        default: "4"
       title_prefix:
         description: "제목 앞에 붙일 말 (예: [1차본] )"
         default: ""
@@ -82,7 +88,7 @@ jobs:
           ep="${{ inputs.ep }}"
           [ -f "film/episodes/$ep/voice/voice.flac" ] || python -m pipeline.film voice "$ep"
           python -m pipeline.film anchors "$ep"
-          echo "chunks=$(python -m pipeline.film plan "$ep" ${{ inputs.chunks }})" >> $GITHUB_OUTPUT
+          echo "chunks=$(python -m pipeline.film plan "$ep" ${{ inputs.chunks }} --redo '${{ inputs.redo }}' --sub ${{ inputs.sub }})" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         with:
           name: voice-${{ github.run_id }}
@@ -91,7 +97,7 @@ jobs:
 
   render3d:
     needs: prep
-    if: needs.prep.outputs.chunks != '[]' && inputs.frames_run == ''
+    if: needs.prep.outputs.chunks != '[]' && (inputs.frames_run == '' || inputs.redo != '')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -111,7 +117,9 @@ jobs:
       - name: 3D 그리기 (조각 ${{ matrix.k }})
         run: |
           s="${{ inputs.samples }}"
-          python -m pipeline.film render "${{ inputs.ep }}" frames --chunk ${{ matrix.k }}/${{ inputs.chunks }} --res ${{ inputs.res }} ${s:+--samples $s}
+          k="${{ matrix.k }}"; c="$k"; extra=""
+          case "$k" in *.*) c="${k%%.*}"; extra="--sub ${k#*.}/${{ inputs.sub }}";; esac
+          python -m pipeline.film render "${{ inputs.ep }}" frames --chunk $c/${{ inputs.chunks }} --res ${{ inputs.res }} ${s:+--samples $s} $extra
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ github.run_id }}-${{ matrix.k }}
@@ -144,11 +152,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=${{ inputs.frames_run || github.run_id }}
-          gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
+          RUNS="${{ inputs.frames_run }}"
+          [ -z "$RUNS" ] && RUNS="${{ github.run_id }}"
+          [ -n "${{ inputs.redo }}" ] && RUNS="$RUNS ${{ github.run_id }}"
           mkdir -p frames
-          for d in frames_dl/*/; do cp -r "$d". frames/; done
-          rm -rf frames_dl
+          for R in $RUNS; do
+            gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
+            for d in frames_dl/*/; do cp -r "$d". frames/; done
+            rm -rf frames_dl
+          done
           for d in frames/*/; do echo "$d $(ls "$d" | wc -l)"; done
       - name: 합치기·올리기
         env:
