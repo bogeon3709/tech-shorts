@@ -1,0 +1,29 @@
+[
+ {
+  "id": "drain",
+  "script": "shot_drain.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "gibraltar",
+  "script": "shot_gibraltar.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true
+ },
+ {
+  "id": "earth",
+  "script": "shot_earth.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.6,
+  "portrait": true
+ }
+]

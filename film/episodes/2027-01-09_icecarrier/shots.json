@@ -1,0 +1,38 @@
+[
+ {
+  "id": "carrier",
+  "script": "shot_carrier.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2,
+  "portrait": true
+ },
+ {
+  "id": "bullet",
+  "script": "shot_bullet.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "lake",
+  "script": "shot_lake.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.0,
+  "portrait": true
+ },
+ {
+  "id": "uboat",
+  "script": "shot_uboat.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 24,
+  "cost": 1.2,
+  "portrait": true
+ }
+]

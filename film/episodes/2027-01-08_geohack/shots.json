@@ -70,5 +70,13 @@
   "transparent": false,
   "samples": 24,
   "cost": 1.2
+ },
+ {
+  "id": "earth",
+  "script": "shot_earth.py",
+  "frames": 420,
+  "transparent": false,
+  "samples": 24,
+  "cost": 0.6
  }
 ]

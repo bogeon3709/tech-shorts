@@ -19,6 +19,8 @@ import { E20261217y2k, ThumbY2k } from "./film/E20261217y2k";
 import { E20261220death, ThumbDeath } from "./film/E20261220death";
 import { E20261224nuke, ThumbNuke } from "./film/E20261224nuke";
 import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
+import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
+import { E20270109icecarrier, E20270110drainsea, E20270111mudwar, ThumbIcecarrier, ThumbDrainsea, ThumbMudwar } from "./film/E20270109geoshorts";
 import { E20270106headswap, ThumbHeadswap } from "./film/E20270106headswap";
 import { E20270107twohead, ThumbTwohead } from "./film/E20270107twohead";
 import { E20270103pigeon, E20270104batbomb, E20270105spycat, ThumbPigeon, ThumbBatbomb, ThumbSpycat } from "./film/E20270103animalshorts";
@@ -107,6 +109,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-02-animalwar" component={E20270102animalwar} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-02-animalwar" component={ThumbAnimalwar} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-08-geohack" component={E20270108geohack} width={1920} height={1080} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-08-geohack" component={ThumbGeohack} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-03-pigeon" component={E20270103pigeon} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-03-pigeon" component={ThumbPigeon} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
@@ -122,6 +127,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-07-twohead" component={E20270107twohead} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-07-twohead" component={ThumbTwohead} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-09-icecarrier" component={E20270109icecarrier} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-09-icecarrier" component={ThumbIcecarrier} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-10-drainsea" component={E20270110drainsea} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-10-drainsea" component={ThumbDrainsea} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-11-mudwar" component={E20270111mudwar} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-11-mudwar" component={ThumbMudwar} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
