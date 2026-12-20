@@ -1,0 +1,120 @@
+{
+ "id": "2027-01-07_twohead",
+ "title": "개에게 머리를 하나 더 붙였더니",
+ "topic": "1954년 2월 모스크바 데미호프: 강아지 머리+앞다리를 큰 개 목에 이식(20여 회, 1954~59). 큰 개 심장이 두 머리에 피. 강아지 머리 깨어나 하품, 큰 개가 떨쳐 내려 함(Time). 두 머리 보고·듣고·냄새·삼킴. 우유 핥았지만 강아지 식도 끊겨 흘러나옴. 강아지가 큰 개 귀를 깨묾. 대부분 며칠, 최장 29일, 거부 반응. 바너드가 '심장·폐 이식의 아버지'라 부름. 화이트의 원숭이 머리 이식이 그의 영향.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "select",
+ "hashtags": [
+  "#머리두개",
+  "#개",
+  "#데미호프",
+  "#실화",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "1954년 소련, 한 외과 의사가 강아지의 머리를 큰 개의 목에 붙였습니다. 실제로 있었던 '머리 두 개 달린 개' 실험 이야기.\n\n출처:\n- https://en.wikipedia.org/wiki/Vladimir_Demikhov\n- https://time.com/archive/6826191/science-transplanted-head\n- https://allthatsinteresting.com/vladimir-demikhov-two-headed-dog\n- https://www.amusingplanet.com/2020/06/vladimir-petrovich-demikhovs-two-headed.html\n- https://www.sciencing.com/2327845/scientist-created-worlds-first-two-headed-dog-50s-results-horrifying/",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Vladimir_Demikhov",
+  "https://time.com/archive/6826191/science-transplanted-head",
+  "https://allthatsinteresting.com/vladimir-demikhov-two-headed-dog",
+  "https://www.amusingplanet.com/2020/06/vladimir-petrovich-demikhovs-two-headed.html",
+  "https://www.sciencing.com/2327845/scientist-created-worlds-first-two-headed-dog-50s-results-horrifying/"
+ ],
+ "lines": [
+  {
+   "cap": "개 한 마리에, *머리가 두 개 달렸습니다.",
+   "tts": "개 한 마리에, 머리가 두 개 달렸습니다."
+  },
+  {
+   "cap": "1954년 2월, 소련 *모스크바.",
+   "tts": "천구백오십사 년 이 월, 소련 모스크바."
+  },
+  {
+   "cap": "외과 의사 데미호프가, *강아지의 머리와 앞다리를,",
+   "tts": "외과 의사 데미호프가, 강아지의 머리와 앞다리를,"
+  },
+  {
+   "cap": "큰 개의 *목에 붙였습니다.",
+   "tts": "큰 개의 목에 붙였습니다."
+  },
+  {
+   "cap": "큰 개의 심장 하나가, *두 머리에 피를 보냈죠.",
+   "tts": "큰 개의 심장 하나가, 두 머리에 피를 보냈죠."
+  },
+  {
+   "cap": "마취가 풀리자, 강아지 머리가 *깨어나 하품을 했고,",
+   "tts": "마취가 풀리자, 강아지 머리가 깨어나 하품을 했고,"
+  },
+  {
+   "cap": "큰 개는 처음엔 그걸, *떨쳐 내려 했습니다.",
+   "tts": "큰 개는 처음엔 그걸, 떨쳐 내려 했습니다."
+  },
+  {
+   "cap": "두 머리는 따로 보고, 듣고, *냄새를 맡았습니다.",
+   "tts": "두 머리는 따로 보고, 듣고, 냄새를 맡았습니다."
+  },
+  {
+   "cap": "우유도 *같이 핥아 먹었는데,",
+   "tts": "우유도 같이 핥아 먹었는데,"
+  },
+  {
+   "cap": "강아지는 식도가 이어지지 않아서, *마신 우유가 그대로 흘러나왔죠.",
+   "tts": "강아지는 식도가 이어지지 않아서, 마신 우유가 그대로 흘러나왔죠."
+  },
+  {
+   "cap": "강아지 머리가, 큰 개의 *귀를 깨물기도 했습니다.",
+   "tts": "강아지 머리가, 큰 개의 귀를 깨물기도 했습니다."
+  },
+  {
+   "cap": "대부분은 며칠 만에, *거부 반응으로 죽었고,",
+   "tts": "대부분은 며칠 만에, 거부 반응으로 죽었고,"
+  },
+  {
+   "cap": "가장 오래 산 개도, *29일이었습니다.",
+   "tts": "가장 오래 산 개도, 이십구 일이었습니다."
+  },
+  {
+   "cap": "데미호프는 이 수술을, *20번 넘게 했죠.",
+   "tts": "데미호프는 이 수술을, 스무 번 넘게 했죠."
+  },
+  {
+   "cap": "세계 최초로 사람 심장을 이식한 의사는, 그를 *이식의 아버지라 불렀고,",
+   "tts": "세계 최초로 사람 심장을 이식한 의사는, 그를 이식의 아버지라 불렀고,"
+  },
+  {
+   "cap": "원숭이 머리를 붙인 화이트도, *그의 실험에서 출발했습니다.",
+   "tts": "원숭이 머리를 붙인 화이트도, 그의 실험에서 출발했습니다."
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "They gave a dog a second head",
+  "description": "In 1954, a Soviet surgeon attached a puppy's head to a big dog's neck. The true story of the real two-headed dog experiments.\n\nSources:\n- https://en.wikipedia.org/wiki/Vladimir_Demikhov\n- https://time.com/archive/6826191/science-transplanted-head\n- https://allthatsinteresting.com/vladimir-demikhov-two-headed-dog\n- https://www.amusingplanet.com/2020/06/vladimir-petrovich-demikhovs-two-headed.html\n- https://www.sciencing.com/2327845/scientist-created-worlds-first-two-headed-dog-50s-results-horrifying/",
+  "lines": [
+   "One dog. Two heads.",
+   "February 1954. Moscow, Soviet Union.",
+   "Surgeon Vladimir Demikhov took a puppy's head and front legs,",
+   "and attached them to a big dog's neck.",
+   "One heart, the big dog's, pumped blood to both heads.",
+   "When it woke up, the puppy's head yawned,",
+   "and the big dog first tried to shake it off.",
+   "Each head could see, hear and smell on its own.",
+   "They even lapped up milk together,",
+   "but the puppy's throat wasn't connected, so its milk just dribbled out.",
+   "The puppy's head even bit the big dog's ear.",
+   "Most died within days from tissue rejection.",
+   "The longest survivor lived 29 days.",
+   "Demikhov did this operation more than 20 times.",
+   "The surgeon who did the first human heart transplant called him the father of transplantation,",
+   "and Robert White's monkey head transplant was inspired by his work.",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ }
+}
