@@ -1,0 +1,88 @@
+{
+ "id": "2027-01-11_mudwar",
+ "title": "미군이 비를 무기로 썼다",
+ "topic": "하박국 계획(제프리 파이크, 파이크리트 나무펄프14%·물86%, 총알 튕김·킹 제독 스칠 뻔, 계획 600m·선체 40ft(12m)·220만t, -16도 냉각 필요, 패트리샤 호수 시험선 60x30ft·약1000t·1마력 모터·여름 세 번 걸려 녹음·쇠붙이 호수 바닥, 비용 70만→250만 파운드·강철 과다·장거리기·아조레스로 대서양 공백 해소, 1943.12 비실용 판정). 아틀란트로파(1928 헤르만 쇠르겔, 지브롤터 댐, 최대 200m 하강, 약 57.6만~60만 km² 새 땅(한반도 22만 km²의 두 배 넘음), 시칠리아-튀니지 댐·도로, 콩고강 댐으로 차드 분지·사하라 관개, 새 항구 그림, 1952 사망 후 관심 사라짐, 연구소 1960까지). 뽀빠이 작전(1967.3~1972 우기마다, 호찌민 루트, 요오드화은·요오드화납 구름씨, 장마 30~45일 연장, 길 무르게·산사태·강 건널목 쓸어감, 하루 2회 출격, 54기상정찰대 구호 'make mud, not war', 1971.3 잭 앤더슨 보도, 1972.7.3 뉴욕타임스 허시, 1977 ENMOD 서명). 스톰퓨리(1962~1983, 상무부+해군, 허리케인 눈벽에 요오드화은, 1969 데비 31%·18% 감소, 과냉각수 거의 없음·안 뿌린 폭풍도 같은 변화 → 1983 공식 종료).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Habakkuk",
+  "https://en.wikipedia.org/wiki/Atlantropa",
+  "https://journals.openedition.org/ardeth/1883",
+  "https://www.environmentandsociety.org/node/3864",
+  "https://en.wikipedia.org/wiki/Operation_Popeye",
+  "https://www.popsci.com/operation-popeye-government-weather-vietnam-war/",
+  "https://en.wikipedia.org/wiki/ENMOD_Convention",
+  "https://en.wikipedia.org/wiki/Project_Stormfury"
+ ],
+ "hashtags": [
+  "#뽀빠이작전",
+  "#베트남전쟁",
+  "#날씨무기",
+  "#인공강우",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "lines": [
+  {
+   "cap": "미군이, *비를 무기로 썼습니다.",
+   "tts": "미군이, 비를 무기로 썼습니다."
+  },
+  {
+   "cap": "베트남 전쟁 때, 구름에 *요오드화은을 뿌려서,",
+   "tts": "베트남 전쟁 때, 구름에 요오드화은을 뿌려서,"
+  },
+  {
+   "cap": "장마철을 *한 달 넘게 늘리려 했죠.",
+   "tts": "장마철을 한 달 넘게 늘리려 했죠."
+  },
+  {
+   "cap": "목표는, 적의 보급로를 *진흙탕으로 만드는 것.",
+   "tts": "목표는, 적의 보급로를 진흙탕으로 만드는 것."
+  },
+  {
+   "cap": "5년 동안, 비 오는 철마다 *하루 두 번씩 날았습니다.",
+   "tts": "오 년 동안, 비 오는 철마다 하루 두 번씩 날았습니다."
+  },
+  {
+   "cap": "부대 구호는, *\"전쟁 말고 진흙을.\"",
+   "tts": "부대 구호는, \"전쟁 말고 진흙을.\""
+  },
+  {
+   "cap": "하지만 기자들의 폭로로 *세상에 드러났고,",
+   "tts": "하지만 기자들의 폭로로 세상에 드러났고,"
+  },
+  {
+   "cap": "1977년, 세계는 *날씨 무기를 금지했습니다.",
+   "tts": "천구백칠십칠 년, 세계는 날씨 무기를 금지했습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "en": {
+  "title": "The US used rain as a weapon",
+  "description": "",
+  "lines": [
+   "The U.S. military used rain as a weapon.",
+   "In Vietnam, they seeded clouds with silver iodide",
+   "to stretch the rainy season by over a month.",
+   "The goal: turn enemy supply routes into mud.",
+   "For five years, they flew twice a day every rainy season.",
+   "The unit's motto: \"Make mud, not war.\"",
+   "But reporters exposed it,",
+   "and in 1977 the world banned weather weapons.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": ""
+}

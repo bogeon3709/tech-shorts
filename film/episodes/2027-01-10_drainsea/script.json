@@ -1,0 +1,88 @@
+{
+ "id": "2027-01-10_drainsea",
+ "title": "지중해를 말려 버리려 했다",
+ "topic": "하박국 계획(제프리 파이크, 파이크리트 나무펄프14%·물86%, 총알 튕김·킹 제독 스칠 뻔, 계획 600m·선체 40ft(12m)·220만t, -16도 냉각 필요, 패트리샤 호수 시험선 60x30ft·약1000t·1마력 모터·여름 세 번 걸려 녹음·쇠붙이 호수 바닥, 비용 70만→250만 파운드·강철 과다·장거리기·아조레스로 대서양 공백 해소, 1943.12 비실용 판정). 아틀란트로파(1928 헤르만 쇠르겔, 지브롤터 댐, 최대 200m 하강, 약 57.6만~60만 km² 새 땅(한반도 22만 km²의 두 배 넘음), 시칠리아-튀니지 댐·도로, 콩고강 댐으로 차드 분지·사하라 관개, 새 항구 그림, 1952 사망 후 관심 사라짐, 연구소 1960까지). 뽀빠이 작전(1967.3~1972 우기마다, 호찌민 루트, 요오드화은·요오드화납 구름씨, 장마 30~45일 연장, 길 무르게·산사태·강 건널목 쓸어감, 하루 2회 출격, 54기상정찰대 구호 'make mud, not war', 1971.3 잭 앤더슨 보도, 1972.7.3 뉴욕타임스 허시, 1977 ENMOD 서명). 스톰퓨리(1962~1983, 상무부+해군, 허리케인 눈벽에 요오드화은, 1969 데비 31%·18% 감소, 과냉각수 거의 없음·안 뿌린 폭풍도 같은 변화 → 1983 공식 종료).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Habakkuk",
+  "https://en.wikipedia.org/wiki/Atlantropa",
+  "https://journals.openedition.org/ardeth/1883",
+  "https://www.environmentandsociety.org/node/3864",
+  "https://en.wikipedia.org/wiki/Operation_Popeye",
+  "https://www.popsci.com/operation-popeye-government-weather-vietnam-war/",
+  "https://en.wikipedia.org/wiki/ENMOD_Convention",
+  "https://en.wikipedia.org/wiki/Project_Stormfury"
+ ],
+ "hashtags": [
+  "#지중해",
+  "#아틀란트로파",
+  "#댐",
+  "#지브롤터",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "lines": [
+  {
+   "cap": "지중해를, *말려 버리려 했습니다.",
+   "tts": "지중해를, 말려 버리려 했습니다."
+  },
+  {
+   "cap": "1928년, 독일 건축가의 *실제 계획.",
+   "tts": "천구백이십팔 년, 독일 건축가의 실제 계획."
+  },
+  {
+   "cap": "지브롤터 해협을 *댐으로 막으면,",
+   "tts": "지브롤터 해협을 댐으로 막으면,"
+  },
+  {
+   "cap": "바다가 증발해서 수면이 *200미터 내려가고,",
+   "tts": "바다가 증발해서 수면이 이백 미터 내려가고,"
+  },
+  {
+   "cap": "한반도 두 배가 넘는 *새 땅이 드러납니다.",
+   "tts": "한반도 두 배가 넘는 새 땅이 드러납니다."
+  },
+  {
+   "cap": "유럽과 아프리카는 *한 대륙이 되고,",
+   "tts": "유럽과 아프리카는 한 대륙이 되고,"
+  },
+  {
+   "cap": "그 이름은, *아틀란트로파.",
+   "tts": "그 이름은, 아틀란트로파."
+  },
+  {
+   "cap": "그는 죽을 때까지, *24년을 이 계획에 바쳤죠.",
+   "tts": "그는 죽을 때까지, 이십사 년을 이 계획에 바쳤죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "en": {
+  "title": "The plan to drain the Mediterranean",
+  "description": "",
+  "lines": [
+   "Someone planned to dry out the Mediterranean.",
+   "A real plan by a German architect in 1928.",
+   "Dam the Strait of Gibraltar,",
+   "the sea evaporates and drops 200 meters,",
+   "and new land twice the size of Korea appears.",
+   "Europe and Africa become one continent,",
+   "called Atlantropa.",
+   "He spent 24 years on it, until his death.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": ""
+}
