@@ -1,0 +1,74 @@
+[
+ {
+  "id": "dog",
+  "script": "shot_dog.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0,
+  "portrait": true
+ },
+ {
+  "id": "moscow",
+  "script": "shot_moscow.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.5,
+  "portrait": true
+ },
+ {
+  "id": "milk",
+  "script": "shot_milk.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0,
+  "portrait": true
+ },
+ {
+  "id": "heart",
+  "script": "shot_heart.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.6,
+  "portrait": true
+ },
+ {
+  "id": "monkey",
+  "script": "shot_monkey.py",
+  "frames": 120,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "kennel",
+  "script": "shot_kennel.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.2,
+  "portrait": true
+ },
+ {
+  "id": "legacy",
+  "script": "shot_legacy.py",
+  "frames": 300,
+  "transparent": false,
+  "samples": 32,
+  "cost": 0.8,
+  "portrait": true
+ },
+ {
+  "id": "dog2",
+  "script": "shot_dog2.py",
+  "frames": 360,
+  "transparent": false,
+  "samples": 32,
+  "cost": 1.0,
+  "portrait": true
+ }
+]

@@ -20,6 +20,7 @@ import { E20261220death, ThumbDeath } from "./film/E20261220death";
 import { E20261224nuke, ThumbNuke } from "./film/E20261224nuke";
 import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270106headswap, ThumbHeadswap } from "./film/E20270106headswap";
+import { E20270107twohead, ThumbTwohead } from "./film/E20270107twohead";
 import { E20270103pigeon, E20270104batbomb, E20270105spycat, ThumbPigeon, ThumbBatbomb, ThumbSpycat } from "./film/E20270103animalshorts";
 import { E20261225moonnuke, E20261226starfish, E20261227nukedig, ThumbMoonnuke, ThumbStarfish, ThumbNukedig } from "./film/E20261225nukeshorts";
 import { E20261221deadpig, E20261222brainex, E20261223cryo, ThumbDeadpig, ThumbBrainex, ThumbCryo } from "./film/E20261221deathshorts";
@@ -118,6 +119,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-06-headswap" component={E20270106headswap} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-06-headswap" component={ThumbHeadswap} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-07-twohead" component={E20270107twohead} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-07-twohead" component={ThumbTwohead} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />
