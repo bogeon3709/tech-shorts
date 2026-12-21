@@ -130,7 +130,7 @@ jobs:
     needs: [prep, render3d]
     if: always() && needs.prep.result == 'success' && (needs.render3d.result == 'success' || needs.render3d.result == 'skipped')
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -156,6 +156,12 @@ jobs:
           [ -z "$RUNS" ] && RUNS="${{ github.run_id }}"
           [ -n "${{ inputs.redo }}" ] && RUNS="$RUNS ${{ github.run_id }}"
           mkdir -p frames
+          # 아직 3D 를 그리는 중인 실행이 있으면 끝날 때까지 기다림 (사람이 들여다보지 않아도 이어지게)
+          for R in ${{ inputs.frames_run }}; do
+            while [ "$(gh run view "$R" -R "${{ github.repository }}" --json status -q .status)" != "completed" ]; do
+              echo "기다리는 중: 실행 $R"; sleep 120
+            done
+          done
           for R in $RUNS; do
             gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
             for d in frames_dl/*/; do cp -r "$d". frames/; done

@@ -403,6 +403,7 @@ def final(ep, frames, upload=False, only_props=False):
         print("[intl] 영어 썸네일 실패:", e)
     if upload:
         from . import youtube
+        sp = wait_long_link(ep, sp)
         long_ = sp.get("format") == "long"
         chap = []
         if long_ and sp.get("chapters"):
@@ -418,6 +419,17 @@ def final(ep, frames, upload=False, only_props=False):
                              privacy=os.environ.get("YT_PRIVACY", "private"), thumbnail=str(thumb), category="28")
         print(f"[film] 업로드 완료: https://youtube.com/{'watch?v=' if sp.get('format') == 'long' else 'shorts/'}{vid} (비공개)")
         (work / "video_id.txt").write_text(str(vid))
+        if long_:   # 쇼츠들이 기다리는 롱폼 영상 번호를 가지로 알림
+            try:
+                env = dict(os.environ, GIT_AUTHOR_NAME="tech-bot", GIT_AUTHOR_EMAIL="tech-bot@users.noreply.github.com",
+                           GIT_COMMITTER_NAME="tech-bot", GIT_COMMITTER_EMAIL="tech-bot@users.noreply.github.com")
+                b = subprocess.run(["git", "hash-object", "-w", str(work / "video_id.txt")], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
+                t = subprocess.run(["git", "mktree"], input=f"100644 blob {b}\tvideo_id.txt\n", capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
+                c = subprocess.run(["git", "commit-tree", t, "-m", f"long video id {ep}"], capture_output=True, text=True, cwd=ROOT, check=True, env=env).stdout.strip()
+                subprocess.run(["git", "push", "-qf", "origin", f"{c}:refs/heads/film-id-{ep}"], cwd=ROOT, check=True)
+                print(f"[film] 롱폼 번호 알림: film-id-{ep}")
+            except Exception as e:
+                print("[film] 롱폼 번호 알림 실패:", e)
         try:
             intl.apply(ep, vid)  # 영어 제목·설명 + 한국어·영어 자막
         except Exception as e:
