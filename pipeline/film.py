@@ -257,6 +257,52 @@ def anchors(ep):
 
 
 # ---------------------------------------------------------------- 합치기·올리기
+def audio_check(media, sp, tm):
+    """완성 영상의 소리를 다시 들어(Whisper) 줄마다 자막과 비교. 말이 잘리거나 빠진 줄을 돌려줌 (12/21 박쥐 쇼츠 잘린 말 사건).
+    반환: (문제 목록, 들은 단어 수). 인식 자체가 실패하면 문제 1건."""
+    import difflib, re
+    import numpy as np
+    try:
+        from faster_whisper import WhisperModel
+        model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(media), "-vn", "-ar", "16000", "-ac", "1", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        audio = np.frombuffer(raw, dtype=np.float32)
+        words = []
+        for prompt in (None, " ".join(l.get("cap", "").replace("*", "") for l in sp["lines"])[:800]):
+            segs, _ = model.transcribe(audio, language="ko", word_timestamps=True, initial_prompt=prompt, vad_filter=False, beam_size=5)
+            words = [(w.word.strip(), float(w.start), float(w.end)) for sg in segs for w in (sg.words or []) if w.word.strip()]
+            if len(words) >= 3 * len(sp["lines"]):
+                break
+    except Exception as e:
+        return [f"소리 검사 실패: {str(e)[:150]}"], 0
+    clean = lambda x: re.sub(r"[^가-힣0-9a-zA-Z]", "", x)
+    probs = []
+    if len(words) < 3 * len(sp["lines"]):
+        probs.append(f"소리 인식 단어가 너무 적음 ({len(words)}개) — 소리가 비었거나 깨졌을 수 있음")
+    for i, (ln, tl) in enumerate(zip(sp["lines"], tm["lines"])):
+        ref = ln.get("cap", "").replace("*", "")
+        for u, k in (("km", "킬로미터"), ("%", "퍼센트"), ("m", "미터")):
+            ref = re.sub(r"(?<=[0-9])\s*" + re.escape(u), k, ref)
+        ref = clean(ref)
+        if not ref:
+            continue
+        heard = "".join(w for w, a, b in words if tl["start"] - 0.15 <= (a + b) / 2 < tl["end"] + 0.35)
+        for u, k in (("km", "킬로미터"), ("%", "퍼센트"), ("m", "미터")):
+            heard = re.sub(r"(?<=[0-9])\s*" + re.escape(u), k, heard)
+        heard = clean(heard)
+        r_ = re.sub(r"[0-9]", "", ref); h_ = re.sub(r"[0-9]", "", heard)   # 숫자는 들리는 모양이 달라 뺌
+        ratio = difflib.SequenceMatcher(None, r_, h_).ratio()
+        sm_ = difflib.SequenceMatcher(None, r_[-4:], h_[-12:])
+        tail_ok = bool(h_) and sm_.find_longest_match(0, len(r_[-4:]), 0, len(h_[-12:])).size >= min(2, len(r_[-4:]))
+        if ratio < 0.6 or not tail_ok:
+            probs.append(f"{i}번 줄 소리 의심 (일치 {ratio:.2f}, 끝말 {'있음' if tail_ok else '없음'}): 자막 '{ln.get('cap', '')[:30]}' / 들림 '{heard[:30]}'")
+    end_words = [w for w in words if w[2] > tm["lines"][-1]["start"]]
+    if end_words and end_words[-1][2] > tm["duration"] + 1.1:
+        probs.append("마지막 말이 영상 끝에 걸려 잘렸을 수 있음")
+    return probs, len(words)
+
+
 def qa_problems(log):
     """Remotion 로그의 QA_OVERFLOW 줄 (FilmQA) → 문제 목록 (프레임 번호 포함, 같은 글자·같은 문제는 한 번)."""
     import re as _re
