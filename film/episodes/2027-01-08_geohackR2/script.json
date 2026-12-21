@@ -1,0 +1,445 @@
+{
+ "id": "2027-01-08_geohack",
+ "format": "long",
+ "title": "지구를 뜯어고치려던 미친 계획들",
+ "topic": "하박국 계획(제프리 파이크, 파이크리트 나무펄프14%·물86%, 총알 튕김·킹 제독 스칠 뻔, 계획 600m·선체 40ft(12m)·220만t, -16도 냉각 필요, 패트리샤 호수 시험선 60x30ft·약1000t·1마력 모터·여름 세 번 걸려 녹음·쇠붙이 호수 바닥, 비용 70만→250만 파운드·강철 과다·장거리기·아조레스로 대서양 공백 해소, 1943.12 비실용 판정). 아틀란트로파(1928 헤르만 쇠르겔, 지브롤터 댐, 최대 200m 하강, 약 57.6만~60만 km² 새 땅(한반도 22만 km²의 두 배 넘음), 시칠리아-튀니지 댐·도로, 콩고강 댐으로 차드 분지·사하라 관개, 새 항구 그림, 1952 사망 후 관심 사라짐, 연구소 1960까지). 뽀빠이 작전(1967.3~1972 우기마다, 호찌민 루트, 요오드화은·요오드화납 구름씨, 장마 30~45일 연장, 길 무르게·산사태·강 건널목 쓸어감, 하루 2회 출격, 54기상정찰대 구호 'make mud, not war', 1971.3 잭 앤더슨 보도, 1972.7.3 뉴욕타임스 허시, 1977 ENMOD 서명). 스톰퓨리(1962~1983, 상무부+해군, 허리케인 눈벽에 요오드화은, 1969 데비 31%·18% 감소, 과냉각수 거의 없음·안 뿌린 폭풍도 같은 변화 → 1983 공식 종료).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "pop",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Project_Habakkuk",
+  "https://en.wikipedia.org/wiki/Atlantropa",
+  "https://journals.openedition.org/ardeth/1883",
+  "https://www.environmentandsociety.org/node/3864",
+  "https://en.wikipedia.org/wiki/Operation_Popeye",
+  "https://www.popsci.com/operation-popeye-government-weather-vietnam-war/",
+  "https://en.wikipedia.org/wiki/ENMOD_Convention",
+  "https://en.wikipedia.org/wiki/Project_Stormfury"
+ ],
+ "hashtags": [
+  "#지구개조",
+  "#얼음항공모함",
+  "#아틀란트로파",
+  "#뽀빠이작전",
+  "#허리케인",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "얼음으로 만든 600미터 항공모함, 지중해를 말리는 댐, 비를 무기로 쓴 뽀빠이 작전, 허리케인을 죽이려던 스톰퓨리까지 — 실제로 있었던 '지구 개조' 계획들.\n\n출처:\n- https://en.wikipedia.org/wiki/Project_Habakkuk\n- https://en.wikipedia.org/wiki/Atlantropa\n- https://journals.openedition.org/ardeth/1883\n- https://www.environmentandsociety.org/node/3864\n- https://en.wikipedia.org/wiki/Operation_Popeye\n- https://www.popsci.com/operation-popeye-government-weather-vietnam-war/\n- https://en.wikipedia.org/wiki/ENMOD_Convention\n- https://en.wikipedia.org/wiki/Project_Stormfury",
+ "lines": [
+  {
+   "cap": "1943년, 대서양 한가운데에, *길이 600미터짜리 배를 띄우려 했습니다.",
+   "tts": "천구백사십삼 년, 대서양 한가운데에, 길이 육백 미터짜리 배를 띄우려 했습니다."
+  },
+  {
+   "cap": "그런데 이 배는, 강철이 아니라 *얼음으로 만들 계획이었죠.",
+   "tts": "그런데 이 배는, 강철이 아니라 얼음으로 만들 계획이었죠."
+  },
+  {
+   "cap": "바다를 막아서, 지중해를 *말려 버리자는 계획.",
+   "tts": "바다를 막아서, 지중해를 말려 버리자는 계획."
+  },
+  {
+   "cap": "비를 무기로 써서, 적의 길을 *진흙탕으로 만든 작전.",
+   "tts": "비를 무기로 써서, 적의 길을 진흙탕으로 만든 작전."
+  },
+  {
+   "cap": "그리고 비행기로 *허리케인을 죽이려던 실험까지.",
+   "tts": "그리고 비행기로 허리케인을 죽이려던 실험까지."
+  },
+  {
+   "cap": "모두 실제로 있었던, *지구를 뜯어고치려던 계획들입니다.",
+   "tts": "모두 실제로 있었던, 지구를 뜯어고치려던 계획들입니다."
+  },
+  {
+   "cap": "제2차 세계대전, 영국은 대서양에서 *큰 위기에 빠져 있었습니다.",
+   "tts": "제2차 세계대전, 영국은 대서양에서 큰 위기에 빠져 있었습니다."
+  },
+  {
+   "cap": "독일 잠수함이, 물자를 싣고 오는 배들을 *줄줄이 가라앉혔거든요.",
+   "tts": "독일 잠수함이, 물자를 싣고 오는 배들을 줄줄이 가라앉혔거든요."
+  },
+  {
+   "cap": "게다가 대서양 한가운데엔, 비행기가 *닿지 못하는 구간이 있었죠.",
+   "tts": "게다가 대서양 한가운데엔, 비행기가 닿지 못하는 구간이 있었죠."
+  },
+  {
+   "cap": "그때 발명가 *제프리 파이크가, 엉뚱한 생각을 합니다.",
+   "tts": "그때 발명가 제프리 파이크가, 엉뚱한 생각을 합니다."
+  },
+  {
+   "cap": "항공모함을, *얼음으로 만들면 어떨까?",
+   "tts": "항공모함을, 얼음으로 만들면 어떨까?"
+  },
+  {
+   "cap": "얼음은 바다에 널려 있고, 구멍이 나도 *다시 얼려서 고치면 되니까요.",
+   "tts": "얼음은 바다에 널려 있고, 구멍이 나도 다시 얼려서 고치면 되니까요."
+  },
+  {
+   "cap": "하지만 그냥 얼음은, *쉽게 깨집니다.",
+   "tts": "하지만 그냥 얼음은, 쉽게 깨집니다."
+  },
+  {
+   "cap": "그래서 얼음에, *나무 펄프를 섞었습니다.",
+   "tts": "그래서 얼음에, 나무 펄프를 섞었습니다."
+  },
+  {
+   "cap": "펄프 14%, 물 86%.",
+   "tts": "펄프 십사 퍼센트, 물 팔십육 퍼센트."
+  },
+  {
+   "cap": "발명가 이름을 딴 이 재료가, *파이크리트입니다.",
+   "tts": "발명가 이름을 딴 이 재료가, 파이크리트입니다."
+  },
+  {
+   "cap": "얼음보다 훨씬 단단하고, *훨씬 천천히 녹았죠.",
+   "tts": "얼음보다 훨씬 단단하고, 훨씬 천천히 녹았죠."
+  },
+  {
+   "cap": "시연에서 총을 쏘자, 그냥 얼음은 *산산조각 났는데,",
+   "tts": "시연에서 총을 쏘자, 그냥 얼음은 산산조각 났는데,"
+  },
+  {
+   "cap": "파이크리트에 맞은 총알은, *튕겨 나왔습니다.",
+   "tts": "파이크리트에 맞은 총알은, 튕겨 나왔습니다."
+  },
+  {
+   "cap": "튕긴 총알이, 미국 해군 제독을 *스칠 뻔했다는 이야기도 있죠.",
+   "tts": "튕긴 총알이, 미국 해군 제독을 스칠 뻔했다는 이야기도 있죠."
+  },
+  {
+   "cap": "계획된 배는 길이 600미터, 선체 두께만 *12미터.",
+   "tts": "계획된 배는 길이 육백 미터, 선체 두께만 십이 미터."
+  },
+  {
+   "cap": "무게는, 무려 *220만 톤이었습니다.",
+   "tts": "무게는, 무려 이백이십만 톤이었습니다."
+  },
+  {
+   "cap": "캐나다의 한 호수에선, 실제로 *시험용 배까지 만들었습니다.",
+   "tts": "캐나다의 한 호수에선, 실제로 시험용 배까지 만들었습니다."
+  },
+  {
+   "cap": "길이 18미터, 무게는 약 *1000톤.",
+   "tts": "길이 십팔 미터, 무게는 약 천 톤."
+  },
+  {
+   "cap": "이걸 1마력짜리 *작은 모터 하나로 얼려 뒀죠.",
+   "tts": "이걸 일 마력짜리 작은 모터 하나로 얼려 뒀죠."
+  },
+  {
+   "cap": "그런데 문제가 있었습니다. 파이크리트는 *영하 16도 아래로 계속 식혀야 했거든요.",
+   "tts": "그런데 문제가 있었습니다. 파이크리트는 영하 십육 도 아래로 계속 식혀야 했거든요."
+  },
+  {
+   "cap": "냉동 장치에 들어갈 *강철이 너무 많았고,",
+   "tts": "냉동 장치에 들어갈 강철이 너무 많았고,"
+  },
+  {
+   "cap": "비용은 *세 배 넘게 불어났습니다.",
+   "tts": "비용은 세 배 넘게 불어났습니다."
+  },
+  {
+   "cap": "그 사이 비행기가 더 멀리 날게 되면서, 대서양의 빈 구간도 *메워졌죠.",
+   "tts": "그 사이 비행기가 더 멀리 날게 되면서, 대서양의 빈 구간도 메워졌죠."
+  },
+  {
+   "cap": "결국 1943년 12월, 얼음 항공모함은 *없던 일이 됩니다.",
+   "tts": "결국 천구백사십삼 년 십이 월, 얼음 항공모함은 없던 일이 됩니다."
+  },
+  {
+   "cap": "호수의 시험용 배는, 완전히 녹는 데 *여름 세 번이 걸렸고,",
+   "tts": "호수의 시험용 배는, 완전히 녹는 데 여름 세 번이 걸렸고,"
+  },
+  {
+   "cap": "지금도 그 호수 바닥엔, 배의 *쇠붙이가 가라앉아 있습니다.",
+   "tts": "지금도 그 호수 바닥엔, 배의 쇠붙이가 가라앉아 있습니다."
+  },
+  {
+   "cap": "이번엔, *바다 하나를 통째로 바꾸려던 사람입니다.",
+   "tts": "이번엔, 바다 하나를 통째로 바꾸려던 사람입니다."
+  },
+  {
+   "cap": "1928년, 독일 건축가 *헤르만 쇠르겔.",
+   "tts": "천구백이십팔 년, 독일 건축가 헤르만 쇠르겔."
+  },
+  {
+   "cap": "그의 계획은, *지브롤터 해협을 댐으로 막는 것이었습니다.",
+   "tts": "그의 계획은, 지브롤터 해협을 댐으로 막는 것이었습니다."
+  },
+  {
+   "cap": "대서양에서 지중해로 들어오는 물을 막으면,",
+   "tts": "대서양에서 지중해로 들어오는 물을 막으면,"
+  },
+  {
+   "cap": "지중해는 계속 증발해서, 수면이 *최대 200미터까지 내려갑니다.",
+   "tts": "지중해는 계속 증발해서, 수면이 최대 이백 미터까지 내려갑니다."
+  },
+  {
+   "cap": "그러면 바다 밑이 드러나, *한반도의 두 배가 넘는 새 땅이 생기죠.",
+   "tts": "그러면 바다 밑이 드러나, 한반도의 두 배가 넘는 새 땅이 생기죠."
+  },
+  {
+   "cap": "댐에서는, *엄청난 양의 전기도 나오고요.",
+   "tts": "댐에서는, 엄청난 양의 전기도 나오고요."
+  },
+  {
+   "cap": "시칠리아와 튀니지 사이에도 댐을 쌓아, *유럽과 아프리카를 땅으로 잇겠다고 했습니다.",
+   "tts": "시칠리아와 튀니지 사이에도 댐을 쌓아, 유럽과 아프리카를 땅으로 잇겠다고 했습니다."
+  },
+  {
+   "cap": "두 대륙을 합친 새 대륙의 이름이, *아틀란트로파.",
+   "tts": "두 대륙을 합친 새 대륙의 이름이, 아틀란트로파."
+  },
+  {
+   "cap": "아프리카 콩고강까지 막아서, *사하라 사막에 물을 대겠다는 계획까지 있었죠.",
+   "tts": "아프리카 콩고강까지 막아서, 사하라 사막에 물을 대겠다는 계획까지 있었죠."
+  },
+  {
+   "cap": "물러난 바닷가엔, *새 항구들까지 그려 놨습니다.",
+   "tts": "물러난 바닷가엔, 새 항구들까지 그려 놨습니다."
+  },
+  {
+   "cap": "쇠르겔은 죽을 때까지, *24년 동안 이 계획을 알리고 다녔습니다.",
+   "tts": "쇠르겔은 죽을 때까지, 이십사 년 동안 이 계획을 알리고 다녔습니다."
+  },
+  {
+   "cap": "하지만 1952년 그가 세상을 떠나자, *관심도 함께 사라졌고,",
+   "tts": "하지만 천구백오십이 년 그가 세상을 떠나자, 관심도 함께 사라졌고,"
+  },
+  {
+   "cap": "계획을 연구하던 곳도, 1960년에 *문을 닫았죠.",
+   "tts": "계획을 연구하던 곳도, 천구백육십 년에 문을 닫았죠."
+  },
+  {
+   "cap": "이번엔, *날씨를 무기로 쓴 이야기입니다.",
+   "tts": "이번엔, 날씨를 무기로 쓴 이야기입니다."
+  },
+  {
+   "cap": "베트남 전쟁 때, 미군은 *호찌민 루트라는 길 때문에 골치를 앓았습니다.",
+   "tts": "베트남 전쟁 때, 미군은 호찌민 루트라는 길 때문에 골치를 앓았습니다."
+  },
+  {
+   "cap": "정글 속 이 길로, 북베트남의 물자가 *끊임없이 내려왔거든요.",
+   "tts": "정글 속 이 길로, 북베트남의 물자가 끊임없이 내려왔거든요."
+  },
+  {
+   "cap": "그래서 미군은, 구름에 *요오드화은을 뿌리기 시작합니다.",
+   "tts": "그래서 미군은, 구름에 요오드화은을 뿌리기 시작합니다."
+  },
+  {
+   "cap": "구름 속에서 빗방울이 생기게 해서, *비를 더 내리게 하는 방법이죠.",
+   "tts": "구름 속에서 빗방울이 생기게 해서, 비를 더 내리게 하는 방법이죠."
+  },
+  {
+   "cap": "목표는, 장마철을 *30일에서 45일 더 늘리는 것.",
+   "tts": "목표는, 장마철을 삼십 일에서 사십오 일 더 늘리는 것."
+  },
+  {
+   "cap": "길은 진흙탕으로, 산은 *산사태로,",
+   "tts": "길은 진흙탕으로, 산은 산사태로,"
+  },
+  {
+   "cap": "강을 건너는 길은 *물에 쓸려 가게 하려 했습니다.",
+   "tts": "강을 건너는 길은 물에 쓸려 가게 하려 했습니다."
+  },
+  {
+   "cap": "1967년부터 1972년까지, 비 오는 철마다 *하루 두 번씩 비행기가 떴습니다.",
+   "tts": "천구백육십칠 년부터 천구백칠십이 년까지, 비 오는 철마다 하루 두 번씩 비행기가 떴습니다."
+  },
+  {
+   "cap": "작전을 맡은 부대의 구호는, *\"전쟁 말고 진흙을.\"",
+   "tts": "작전을 맡은 부대의 구호는, \"전쟁 말고 진흙을.\""
+  },
+  {
+   "cap": "이 비밀 작전의 이름은, *뽀빠이 작전.",
+   "tts": "이 비밀 작전의 이름은, 뽀빠이 작전."
+  },
+  {
+   "cap": "하지만 1971년 한 기자가 처음 보도하고, 이듬해 *뉴욕타임스가 폭로하면서,",
+   "tts": "하지만 천구백칠십일 년 한 기자가 처음 보도하고, 이듬해 뉴욕타임스가 폭로하면서,"
+  },
+  {
+   "cap": "작전은 *세상에 드러났습니다.",
+   "tts": "작전은 세상에 드러났습니다."
+  },
+  {
+   "cap": "그리고 1977년, 세계 여러 나라는 *날씨를 무기로 쓰지 않겠다는 조약에 서명하죠.",
+   "tts": "그리고 천구백칠십칠 년, 세계 여러 나라는 날씨를 무기로 쓰지 않겠다는 조약에 서명하죠."
+  },
+  {
+   "cap": "날씨를 바꾸려는 시도는, *전쟁터에서만 있었던 게 아닙니다.",
+   "tts": "날씨를 바꾸려는 시도는, 전쟁터에서만 있었던 게 아닙니다."
+  },
+  {
+   "cap": "미국은 1962년부터, *허리케인을 약하게 만드는 실험을 했습니다.",
+   "tts": "미국은 천구백육십이 년부터, 허리케인을 약하게 만드는 실험을 했습니다."
+  },
+  {
+   "cap": "이름은, *폭풍의 분노라는 뜻의 스톰퓨리.",
+   "tts": "이름은, 폭풍의 분노라는 뜻의 스톰퓨리."
+  },
+  {
+   "cap": "비행기가 *허리케인 속으로 날아 들어가,",
+   "tts": "비행기가 허리케인 속으로 날아 들어가,"
+  },
+  {
+   "cap": "눈 주변의 구름벽에, *요오드화은을 뿌리는 거죠.",
+   "tts": "눈 주변의 구름벽에, 요오드화은을 뿌리는 거죠."
+  },
+  {
+   "cap": "1969년, 허리케인 *데비.",
+   "tts": "천구백육십구 년, 허리케인 데비."
+  },
+  {
+   "cap": "뿌린 첫날 바람이 *31퍼센트, 다음 날엔 *18퍼센트 약해졌습니다.",
+   "tts": "뿌린 첫날 바람이 삼십일 퍼센트, 다음 날엔 십팔 퍼센트 약해졌습니다."
+  },
+  {
+   "cap": "정말 성공한 것처럼 보였죠.",
+   "tts": "정말 성공한 것처럼 보였죠."
+  },
+  {
+   "cap": "그런데 나중에 알고 보니, 허리케인 속엔 *얼릴 물방울이 거의 없었습니다.",
+   "tts": "그런데 나중에 알고 보니, 허리케인 속엔 얼릴 물방울이 거의 없었습니다."
+  },
+  {
+   "cap": "그리고 아무것도 안 뿌린 허리케인도, *똑같이 약해졌다 강해지곤 했죠.",
+   "tts": "그리고 아무것도 안 뿌린 허리케인도, 똑같이 약해졌다 강해지곤 했죠."
+  },
+  {
+   "cap": "결국 스톰퓨리는, 1983년 *공식적으로 끝이 납니다.",
+   "tts": "결국 스톰퓨리는, 천구백팔십삼 년 공식적으로 끝이 납니다."
+  },
+  {
+   "cap": "얼음으로 만든 배, 말라 버린 바다, *비를 부르는 비행기.",
+   "tts": "얼음으로 만든 배, 말라 버린 바다, 비를 부르는 비행기."
+  },
+  {
+   "cap": "모두 실패했지만, 사람들은 아직도 *지구를 고치는 꿈을 꿉니다.",
+   "tts": "모두 실패했지만, 사람들은 아직도 지구를 고치는 꿈을 꿉니다."
+  },
+  {
+   "cap": "지금도, *뜨거워진 지구를 식히려는 기술들이 연구되고 있거든요.",
+   "tts": "지금도, 뜨거워진 지구를 식히려는 기술들이 연구되고 있거든요."
+  },
+  {
+   "cap": "여러분이라면, 이 중 어떤 계획에 *찬성하시겠어요?",
+   "tts": "여러분이라면, 이 중 어떤 계획에 찬성하시겠어요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "en": {
+  "title": "Insane plans to remake the planet",
+  "description": "An aircraft carrier made of ice, a dam to drain the Mediterranean, rain used as a weapon, and planes sent to kill hurricanes — real plans to remake the Earth.\n\nSources:\n- https://en.wikipedia.org/wiki/Project_Habakkuk\n- https://en.wikipedia.org/wiki/Atlantropa\n- https://journals.openedition.org/ardeth/1883\n- https://www.environmentandsociety.org/node/3864\n- https://en.wikipedia.org/wiki/Operation_Popeye\n- https://www.popsci.com/operation-popeye-government-weather-vietnam-war/\n- https://en.wikipedia.org/wiki/ENMOD_Convention\n- https://en.wikipedia.org/wiki/Project_Stormfury",
+  "lines": [
+   "In 1943, someone planned to float a 600-meter ship in the middle of the Atlantic.",
+   "But this ship wasn't going to be made of steel. It was going to be made of ice.",
+   "A plan to dam the sea and dry out the Mediterranean.",
+   "An operation that used rain as a weapon to turn enemy roads into mud.",
+   "And an experiment to kill hurricanes with airplanes.",
+   "All real plans to remake the planet.",
+   "In World War Two, Britain was in deep trouble in the Atlantic.",
+   "German submarines were sinking supply ships one after another.",
+   "And in the middle of the Atlantic, there was a gap that planes couldn't reach.",
+   "Then the inventor Geoffrey Pyke had a wild idea.",
+   "What if we built an aircraft carrier out of ice?",
+   "Ice is everywhere at sea, and if it gets a hole, you just freeze it again.",
+   "But plain ice breaks easily.",
+   "So they mixed wood pulp into the ice.",
+   "Fourteen percent pulp, eighty-six percent water.",
+   "This material, named after its inventor, is pykrete.",
+   "It was far stronger than ice and melted much more slowly.",
+   "In a demonstration, a bullet shattered plain ice,",
+   "but the bullet bounced off the pykrete.",
+   "There's even a story that the ricochet nearly hit an American admiral.",
+   "The planned ship was 600 meters long, with a hull 12 meters thick.",
+   "It would have weighed 2.2 million tons.",
+   "On a lake in Canada, they actually built a test ship.",
+   "Eighteen meters long, about 1,000 tons.",
+   "It was kept frozen by a single one-horsepower motor.",
+   "But there was a problem. Pykrete had to be kept below minus 16 degrees.",
+   "The refrigeration needed far too much steel,",
+   "and the cost more than tripled.",
+   "Meanwhile, planes could fly farther, and the Atlantic gap closed.",
+   "In December 1943, the ice carrier was dropped.",
+   "The test ship on the lake took three summers to fully melt,",
+   "and its metal parts still lie at the bottom of that lake.",
+   "Next, a man who wanted to change an entire sea.",
+   "1928. German architect Herman Sörgel.",
+   "His plan was to dam the Strait of Gibraltar.",
+   "If you stop the water flowing from the Atlantic into the Mediterranean,",
+   "the sea keeps evaporating, and its level drops by up to 200 meters.",
+   "Its floor would be exposed, creating new land more than twice the size of the Korean Peninsula.",
+   "And the dam would produce enormous amounts of electricity.",
+   "Another dam between Sicily and Tunisia would join Europe and Africa by land.",
+   "The new continent would be called Atlantropa.",
+   "He even planned to dam the Congo River to water the Sahara.",
+   "He drew new ports along the retreating shores.",
+   "Sörgel promoted the plan for 24 years, until his death.",
+   "But when he died in 1952, interest died with him,",
+   "and the institute studying it closed in 1960.",
+   "Now, the story of weather used as a weapon.",
+   "In the Vietnam War, the U.S. struggled with a route called the Ho Chi Minh Trail.",
+   "Through the jungle, North Vietnamese supplies kept flowing down it.",
+   "So the U.S. began spraying silver iodide into clouds.",
+   "It helps raindrops form inside clouds, making more rain fall.",
+   "The goal was to stretch the rainy season by 30 to 45 days.",
+   "Roads into mud, hills into landslides,",
+   "and river crossings washed away.",
+   "From 1967 to 1972, planes flew twice a day every rainy season.",
+   "The unit's motto was \"Make mud, not war.\"",
+   "This secret mission was called Operation Popeye.",
+   "But a reporter first wrote about it in 1971, and the New York Times exposed it the next year,",
+   "and the operation came to light.",
+   "In 1977, countries signed a treaty banning weather as a weapon.",
+   "Trying to change the weather didn't only happen in war.",
+   "From 1962, the U.S. experimented with weakening hurricanes.",
+   "It was called Stormfury.",
+   "Planes flew right into hurricanes,",
+   "and seeded the cloud wall around the eye with silver iodide.",
+   "1969. Hurricane Debbie.",
+   "After seeding, the winds dropped 31 percent on the first day and 18 percent on the next.",
+   "It looked like a real success.",
+   "But it turned out hurricanes have almost no supercooled water to freeze.",
+   "And hurricanes that weren't seeded weakened and strengthened the same way.",
+   "Stormfury officially ended in 1983.",
+   "A ship of ice, a sea dried out, planes that call down rain.",
+   "They all failed, but people still dream of fixing the planet.",
+   "Even now, technologies to cool our warming planet are being studied.",
+   "Which of these plans would you have backed?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "얼음 항공모함"
+  },
+  {
+   "at": 32,
+   "name": "지중해를 말리는 댐"
+  },
+  {
+   "at": 46,
+   "name": "비를 무기로"
+  },
+  {
+   "at": 62,
+   "name": "허리케인을 죽여라"
+  },
+  {
+   "at": 72,
+   "name": "마무리"
+  }
+ ]
+}
