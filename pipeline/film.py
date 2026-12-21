@@ -332,6 +332,15 @@ def final(ep, frames, upload=False, only_props=False):
             print("   ", p_)
         raise SystemExit(f"[film] 화면 검사 {len(problems)}건 (글자 잘림·겹침). 고친 뒤 다시 실행")
     print("[film] 화면 검사 통과 (글자 잘림·겹침 없음)")
+    if os.environ.get("AUDIO_CHECK", "on") != "off":
+        ap, nw = audio_check(mp4, sp, tm)
+        (work / "audio_qa.txt").write_text("\n".join(ap) or "OK", encoding="utf-8")
+        if ap:
+            print("[film] 소리 검사 실패 — 업로드 안 함:")
+            for p_ in ap[:40]:
+                print("   ", p_)
+            raise SystemExit(f"[film] 소리 검사 {len(ap)}건 (말 잘림·빠짐 의심). 확인 뒤 다시 실행 (오탐이면 film.yml 합치기 단계에 AUDIO_CHECK=off)")
+        print(f"[film] 소리 검사 통과 (단어 {nw}개, 모든 줄 끝말까지 들림)")
     thumb = work / "thumb.jpg"
     br = ["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []
     # 편 전용 썸네일(Thumb-EP)이 있으면 그걸, 없으면 영상 1.5초 장면
