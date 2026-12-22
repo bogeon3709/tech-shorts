@@ -401,14 +401,25 @@ def audio_check(media, sp, tm):
         ref = clean(ref)
         if not ref:
             continue
-        heard = "".join(w for w, a, b in words if tl["start"] - 0.15 <= (a + b) / 2 < tl["end"] + 0.35)
-        for u, k in (("km", "킬로미터"), ("%", "퍼센트"), ("m", "미터")):
-            heard = re.sub(r"(?<=[0-9])\s*" + re.escape(u), k, heard)
-        heard = clean(heard)
-        r_ = re.sub(r"[0-9]", "", ref); h_ = re.sub(r"[0-9]", "", heard)   # 숫자는 들리는 모양이 달라 뺌
-        ratio = difflib.SequenceMatcher(None, r_, h_).ratio()
-        sm_ = difflib.SequenceMatcher(None, r_[-4:], h_[-12:])
-        tail_ok = bool(h_) and sm_.find_longest_match(0, len(r_[-4:]), 0, len(h_[-12:])).size >= min(2, len(r_[-4:]))
+        def score(heard):
+            for u, k in (("km", "킬로미터"), ("%", "퍼센트"), ("m", "미터")):
+                heard = re.sub(r"(?<=[0-9])\s*" + re.escape(u), k, heard)
+            heard = clean(heard)
+            r_ = re.sub(r"[0-9]", "", ref); h_ = re.sub(r"[0-9]", "", heard)   # 숫자는 들리는 모양이 달라 뺌
+            ratio = difflib.SequenceMatcher(None, r_, h_).ratio()
+            sm_ = difflib.SequenceMatcher(None, r_[-4:], h_[-12:])
+            return heard, ratio, bool(h_) and sm_.find_longest_match(0, len(r_[-4:]), 0, len(h_[-12:])).size >= min(2, len(r_[-4:]))
+        heard, ratio, tail_ok = score("".join(w for w, a, b in words if tl["start"] - 0.15 <= (a + b) / 2 < tl["end"] + 0.35))
+        if ratio < 0.6 or not tail_ok:
+            # 긴 영상 인식에서 줄이 통째로 빠지는 일이 있음 → 그 줄만 잘라 다시 들어 봄 (정말 잘린 말이면 여기서도 걸림)
+            nx = tm["lines"][i + 1]["start"] if i + 1 < len(tm["lines"]) else tm["duration"] + 0.8
+            clip = audio[max(0, int((tl["start"] - 0.2) * 16000)): int((nx - 0.03) * 16000)]
+            clip = np.concatenate([np.zeros(4800, np.float32), clip, np.zeros(8000, np.float32)])
+            segs, _ = model.transcribe(clip, language="ko", vad_filter=False, beam_size=5)
+            heard2, r2, t2 = score("".join(g.text for g in segs))
+            print(f"[film] {i}번 줄 따로 다시 들음: 일치 {ratio:.2f} → {r2:.2f} '{heard2[:40]}'")
+            if r2 > ratio or t2:
+                heard, ratio, tail_ok = heard2, r2, t2
         if ratio < 0.6 or not tail_ok:
             probs.append(f"{i}번 줄 소리 의심 (일치 {ratio:.2f}, 끝말 {'있음' if tail_ok else '없음'}): 자막 '{ln.get('cap', '')[:30]}' / 들림 '{heard[:30]}'")
     end_words = [w for w in words if w[2] > tm["lines"][-1]["start"]]
