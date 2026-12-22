@@ -175,7 +175,7 @@ jobs:
         run: |
           ls frames | head; for d in frames/*; do echo "$d $(ls $d | wc -l)"; done
           python -m pipeline.film final "${{ inputs.ep }}" frames ${{ inputs.upload == true && '--upload' || '' }}
-      - name: 확인용 그림 (film-qa 가지)
+      - name: 확인용 그림 (film-qa-<편> 가지에 편마다 따로, film-qa 는 마지막 편)
         if: success()
         run: |
           w="out/film_${{ inputs.ep }}"
@@ -184,7 +184,11 @@ jobs:
           extra=""; [ -f "$w/thumb_en.jpg" ] && extra=$(printf "100644 blob %s\tthumb_en.jpg" "$(git hash-object -w "$w/thumb_en.jpg")")
           tree=$( (printf "100644 blob %s\treview.jpg\n100644 blob %s\tthumb.jpg\n" "$b1" "$b2"; [ -n "$extra" ] && echo "$extra") | git mktree)
           c=$(git commit-tree "$tree" -m "film review ${{ inputs.ep }} ${{ github.run_id }}")
-          git push -qf origin "$c:refs/heads/film-qa"
+          # 편마다 따로 남김 → 여러 편이 같이 끝나도 썸네일(thumb_en.jpg)이 안 덮어써짐
+          for i in 1 2 3; do git push -qf origin "$c:refs/heads/film-qa-${{ inputs.ep }}" && ok=1 && break; sleep 5; done
+          [ "${ok:-}" = 1 ]
+          # film-qa(마지막 편)는 동시에 밀면 거절될 수 있음 → 실패로 치지 않음
+          git push -qf origin "$c:refs/heads/film-qa" || echo "film-qa 는 다른 편이 먼저 올림 (film-qa-${{ inputs.ep }} 에는 있음)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

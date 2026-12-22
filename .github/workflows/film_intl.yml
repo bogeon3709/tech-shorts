@@ -1,5 +1,5 @@
 name: film-intl
-# 이미 올린 film 편에 영어 제목·설명 + 한국어·영어 자막을 붙이고, 영어 썸네일을 film-qa 가지에 올림
+# 이미 올린 film 편에 영어 제목·설명 + 한국어·영어 자막을 붙이고, 영어 썸네일을 film-qa-<편> 가지에 올림
 on:
   workflow_dispatch:
     inputs:
@@ -43,14 +43,14 @@ jobs:
         run: |
           python -m pipeline.intl thumb "${{ inputs.ep }}" frames
           python -m pipeline.intl apply "${{ inputs.ep }}" "${{ inputs.video_id }}"
-      - name: 영어 썸네일 (film-qa 가지)
+      - name: 영어 썸네일 (film-qa-<편> 가지)
         run: |
           w="out/film_${{ inputs.ep }}"
           git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
-          git fetch -q origin film-qa || true
+          git fetch -q origin "+refs/heads/film-qa-${{ inputs.ep }}:refs/remotes/origin/film-qa-${{ inputs.ep }}" || true
           b=$(git hash-object -w "$w/thumb_en.jpg")
           k=$(git hash-object -w "$w/thumb.jpg")
-          base=$(git ls-tree origin/film-qa 2>/dev/null | grep -v -e thumb_en.jpg -e 'thumb.jpg' || true)
+          base=$(git ls-tree "origin/film-qa-${{ inputs.ep }}" 2>/dev/null | grep -v -e thumb_en.jpg -e 'thumb.jpg' || true)
           tree=$( (echo "$base"; printf "100644 blob %s\tthumb_en.jpg\n" "$b"; printf "100644 blob %s\tthumb.jpg\n" "$k") | grep -v '^$' | git mktree)
           c=$(git commit-tree "$tree" -m "film intl ${{ inputs.ep }}")
-          git push -qf origin "$c:refs/heads/film-qa"
+          git push -qf origin "$c:refs/heads/film-qa-${{ inputs.ep }}"
