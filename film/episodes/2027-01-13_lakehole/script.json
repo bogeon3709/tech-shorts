@@ -1,0 +1,84 @@
+{
+ "id": "2027-01-13_lakehole",
+ "title": "구멍 하나에 호수가 사라졌다",
+ "topic": "페뇌르 호수(1980.11.20, 비트 14인치=36cm, 1,228ft=374m에서 낌, 광부 50~55명 전원 생존, 소용돌이 1/4마일, 바지선 11척 중 9척 다시 뜸, 65에이커=26ha=축구장 약 37개, 역류 폭포 50m, 공기·물기둥 120m, 최대 수심 60m, MSHA 원인 미확정). 다르바자(지름 60~70m, 깊이 30m, 유래 기록 없음, 2013 조지 쿠루니스 하강·세균, 2025 정부 '3배 줄었다'). 콜라 SG-3(1970.5.24 시작, 지름 23cm, 1979 세계 기록 9,583m 넘음, 1984.9.27 12,066m에서 파이프 약 5km 끊김→7,000m부터 다시, 1989 12,262m, 180도, 1992 중단; 12.262/6371=0.19%).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "구멍 하나에, 호수가 *통째로 사라졌습니다.",
+   "tts": "구멍 하나에, 호수가 통째로 사라졌습니다."
+  },
+  {
+   "cap": "1980년 미국, 얕은 호수에서 *석유를 찾던 중이었죠.",
+   "tts": "천구백팔십 년 미국, 얕은 호수에서 석유를 찾던 중이었죠."
+  },
+  {
+   "cap": "그런데 드릴이, 호수 밑 *소금 광산을 뚫은 겁니다.",
+   "tts": "그런데 드릴이, 호수 밑 소금 광산을 뚫은 겁니다."
+  },
+  {
+   "cap": "45미터 높이의 시추탑이, *물속으로 사라지고,",
+   "tts": "사십오 미터 높이의 시추탑이, 물속으로 사라지고,"
+  },
+  {
+   "cap": "지름 400미터짜리 *소용돌이가 생겼죠.",
+   "tts": "지름 사백 미터짜리 소용돌이가 생겼죠."
+  },
+  {
+   "cap": "바지선 11척이, *장난감처럼 빨려 들어갔습니다.",
+   "tts": "바지선 열한 척이, 장난감처럼 빨려 들어갔습니다."
+  },
+  {
+   "cap": "바닷물까지 거꾸로 쏟아져, *50미터 폭포가 생겼고요.",
+   "tts": "바닷물까지 거꾸로 쏟아져, 오십 미터 폭포가 생겼고요."
+  },
+  {
+   "cap": "그런데 광산에 있던 50여 명은, *모두 살아서 나왔습니다.",
+   "tts": "그런데 광산에 있던 오십여 명은, 모두 살아서 나왔습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lake_Peigneur",
+  "https://64parishes.org/entry/lake-peigneur-drilling-accident",
+  "https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/"
+ ],
+ "hashtags": [
+  "#페뇌르호수",
+  "#소용돌이",
+  "#실제사고",
+  "#소금광산",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "One hole swallowed an entire lake",
+  "description": "",
+  "lines": [
+   "One hole made an entire lake disappear.",
+   "In 1980, a crew was looking for oil in a shallow American lake.",
+   "But the drill broke into a salt mine under the lake.",
+   "The 45-meter derrick vanished underwater,",
+   "and a whirlpool 400 meters wide opened up.",
+   "Eleven barges were sucked in like toys.",
+   "Even seawater poured in backward, forming a 50-meter waterfall.",
+   "Yet all 50-plus people in the mine got out alive.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-12_deephole"
+}

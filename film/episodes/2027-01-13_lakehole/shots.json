@@ -1,0 +1,52 @@
+[
+ {
+  "id": "vortex",
+  "script": "shot_long.py",
+  "src": "vortex",
+  "frames": 300,
+  "samples": 16,
+  "cost": 0.95,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "rig",
+  "script": "shot_long.py",
+  "src": "rig",
+  "frames": 220,
+  "samples": 16,
+  "cost": 0.7,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "section",
+  "script": "shot_long.py",
+  "src": "section",
+  "frames": 200,
+  "samples": 16,
+  "cost": 0.6,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "falls",
+  "script": "shot_long.py",
+  "src": "falls",
+  "frames": 200,
+  "samples": 16,
+  "cost": 0.8,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "lift",
+  "script": "shot_long.py",
+  "src": "lift",
+  "frames": 140,
+  "samples": 16,
+  "cost": 1.2,
+  "transparent": false,
+  "portrait": true
+ }
+]

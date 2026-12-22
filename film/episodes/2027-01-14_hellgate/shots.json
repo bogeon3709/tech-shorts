@@ -1,0 +1,43 @@
+[
+ {
+  "id": "crater",
+  "script": "shot_long.py",
+  "src": "crater",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.05,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "collapse",
+  "script": "shot_long.py",
+  "src": "collapse",
+  "frames": 280,
+  "samples": 16,
+  "cost": 1.35,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "descent",
+  "script": "shot_long.py",
+  "src": "descent",
+  "frames": 220,
+  "samples": 16,
+  "cost": 1.45,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "dying",
+  "script": "shot_long.py",
+  "src": "crater",
+  "frames": 130,
+  "samples": 16,
+  "cost": 0.95,
+  "transparent": false,
+  "portrait": true,
+  "dim": true
+ }
+]

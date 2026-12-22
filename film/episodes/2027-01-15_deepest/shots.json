@@ -1,0 +1,63 @@
+[
+ {
+  "id": "shaft",
+  "script": "shot_long.py",
+  "src": "shaft",
+  "frames": 260,
+  "samples": 16,
+  "cost": 1.25,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "tower",
+  "script": "shot_long.py",
+  "src": "tower",
+  "frames": 120,
+  "samples": 16,
+  "cost": 0.55,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "depth",
+  "script": "shot_long.py",
+  "src": "depth",
+  "frames": 160,
+  "samples": 16,
+  "cost": 0.5,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "snap",
+  "script": "shot_long.py",
+  "src": "snap",
+  "frames": 180,
+  "samples": 16,
+  "cost": 0.9,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "plastic",
+  "script": "shot_long.py",
+  "src": "shaft",
+  "frames": 130,
+  "samples": 16,
+  "cost": 1.6,
+  "transparent": false,
+  "portrait": true,
+  "plastic": true
+ },
+ {
+  "id": "cap",
+  "script": "shot_long.py",
+  "src": "cap",
+  "frames": 110,
+  "samples": 16,
+  "cost": 0.8,
+  "transparent": false,
+  "portrait": true
+ }
+]

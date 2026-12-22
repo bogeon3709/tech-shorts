@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-15_deepest",
+ "title": "땅을 12km 팠더니 벌어진 일",
+ "topic": "페뇌르 호수(1980.11.20, 비트 14인치=36cm, 1,228ft=374m에서 낌, 광부 50~55명 전원 생존, 소용돌이 1/4마일, 바지선 11척 중 9척 다시 뜸, 65에이커=26ha=축구장 약 37개, 역류 폭포 50m, 공기·물기둥 120m, 최대 수심 60m, MSHA 원인 미확정). 다르바자(지름 60~70m, 깊이 30m, 유래 기록 없음, 2013 조지 쿠루니스 하강·세균, 2025 정부 '3배 줄었다'). 콜라 SG-3(1970.5.24 시작, 지름 23cm, 1979 세계 기록 9,583m 넘음, 1984.9.27 12,066m에서 파이프 약 5km 끊김→7,000m부터 다시, 1989 12,262m, 180도, 1992 중단; 12.262/6371=0.19%).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "땅을 12킬로미터 팠더니, *돌이 물러지기 시작했습니다.",
+   "tts": "땅을 십이 킬로미터 팠더니, 돌이 물러지기 시작했습니다."
+  },
+  {
+   "cap": "1970년, 소련이 *땅속을 알아내려고 파기 시작했죠.",
+   "tts": "천구백칠십 년, 소련이 땅속을 알아내려고 파기 시작했죠."
+  },
+  {
+   "cap": "구멍은 피자 한 판보다 작은데, *에베레스트산보다 깊었습니다.",
+   "tts": "구멍은 피자 한 판보다 작은데, 에베레스트산보다 깊었습니다."
+  },
+  {
+   "cap": "중간엔 파이프 5킬로미터가 끊어져, *구멍에 박히기도 했죠.",
+   "tts": "중간엔 파이프 오 킬로미터가 끊어져, 구멍에 박히기도 했죠."
+  },
+  {
+   "cap": "마침내 *12,262미터까지 내려갔는데,",
+   "tts": "마침내 만 이천이백육십이 미터까지 내려갔는데,"
+  },
+  {
+   "cap": "땅속은 180도, *예상보다 훨씬 뜨거웠습니다.",
+   "tts": "땅속은 백팔십 도, 예상보다 훨씬 뜨거웠습니다."
+  },
+  {
+   "cap": "드릴을 빼면, 구멍이 *저절로 메워질 정도였죠.",
+   "tts": "드릴을 빼면, 구멍이 저절로 메워질 정도였죠."
+  },
+  {
+   "cap": "지금은 녹슨 *쇠뚜껑 하나만 남아 있습니다.",
+   "tts": "지금은 녹슨 쇠뚜껑 하나만 남아 있습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+  "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"
+ ],
+ "hashtags": [
+  "#콜라시추공",
+  "#지구속",
+  "#가장깊은구멍",
+  "#드릴",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "What happens 12 km underground",
+  "description": "",
+  "lines": [
+   "They dug 12 kilometers down, and the rock began to go soft.",
+   "In 1970, the Soviets began drilling to learn what's below.",
+   "The hole was smaller than a pizza, yet deeper than Everest is tall.",
+   "At one point, five kilometers of pipe snapped off in the hole.",
+   "They finally reached 12,262 meters,",
+   "where it was 180 degrees, far hotter than expected.",
+   "When they pulled the drill out, the hole closed by itself.",
+   "Today, only a rusty metal cap remains.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-12_deephole"
+}
