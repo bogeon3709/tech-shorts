@@ -1,0 +1,191 @@
+{
+ "id": "2027-01-12_deephole",
+ "format": "long",
+ "title": "땅을 잘못 팠더니 벌어진 일",
+ "topic": "페뇌르 호수(1980.11.20, 비트 14인치=36cm, 1,228ft=374m에서 낌, 광부 50~55명 전원 생존, 소용돌이 1/4마일, 짐배 11척 중 9척 다시 뜸, 65에이커=26ha=축구장 약 37개, 역류 폭포 50m, 공기·물기둥 120m, 최대 수심 60m, MSHA 원인 미확정). 다르바자(지름 60~70m, 깊이 30m, 유래 기록 없음, 2013 조지 쿠루니스 하강·세균, 2025 정부 '3배 줄었다'). 콜라 SG-3(1970.5.24 시작, 지름 23cm, 1979 세계 기록 9,583m 넘음, 1984.9.27 12,066m에서 파이프 약 5km 끊김→7,000m부터 다시, 1989 12,262m, 180도, 1992 중단; 12.262/6371=0.19%).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "pop",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lake_Peigneur",
+  "https://64parishes.org/entry/lake-peigneur-drilling-accident",
+  "https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/",
+  "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+  "https://www.nationalgeographic.com/adventure/article/140716-door-to-hell-darvaza-crater-george-kourounis-expedition",
+  "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+  "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"
+ ],
+ "hashtags": [
+  "#페뇌르호수",
+  "#지옥의문",
+  "#콜라시추공",
+  "#소용돌이",
+  "#땅속",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   1,
+   0.0,
+   "boom"
+  ],
+  [
+   3,
+   0.0,
+   "whoosh"
+  ],
+  [
+   4,
+   0.0,
+   "whoosh"
+  ],
+  [
+   12,
+   1.2,
+   "boom"
+  ],
+  [
+   23,
+   0.0,
+   "boom"
+  ],
+  [
+   29,
+   0.0,
+   "whoosh"
+  ],
+  [
+   34,
+   0.0,
+   "whoosh"
+  ],
+  [
+   41,
+   0.4,
+   "boom"
+  ],
+  [
+   52,
+   0.0,
+   "whoosh"
+  ],
+  [
+   61,
+   1.0,
+   "boom"
+  ],
+  [
+   72,
+   0.0,
+   "whoosh"
+  ]
+ ],
+ "desc": "36cm 구멍 하나에 통째로 사라진 호수, 수십 년째 타는 '지옥의 문', 12km까지 내려간 세계에서 가장 깊은 구멍까지 — 땅을 팠더니 실제로 벌어진 일들.",
+ "en": {
+  "title": "What happens when you drill in the wrong place",
+  "description": "A 36-centimeter hole that swallowed an entire lake, the burning Gates of Hell, and the 12-kilometer-deep Kola borehole — what really happened when people drilled into the Earth.\n\nSources:\n- https://en.wikipedia.org/wiki/Lake_Peigneur\n- https://64parishes.org/entry/lake-peigneur-drilling-accident\n- https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/\n- https://en.wikipedia.org/wiki/Darvaza_gas_crater\n- https://www.nationalgeographic.com/adventure/article/140716-door-to-hell-darvaza-crater-george-kourounis-expedition\n- https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole\n- https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/",
+  "lines": [
+   "In 1980, a hole just 36 centimeters wide was drilled into the bottom of an American lake.",
+   "A few hours later, the entire lake was gone.",
+   "Boats, trees, even a parking lot were sucked in.",
+   "In the middle of a desert, a pit of fire opened that has burned for decades.",
+   "And a drill that went 12 kilometers down reached a place where rock turns soft.",
+   "What happens when you drill where you shouldn't?",
+   "It was early morning, November 20, 1980, at Lake Peigneur, Louisiana.",
+   "It was a quiet, shallow lake, only about three meters deep.",
+   "A drilling crew for the oil company Texaco was looking for oil here.",
+   "But at around 370 meters, the drill got stuck.",
+   "As they tried to free it, they heard loud pops, and the rig began to tilt.",
+   "The crew hurried to shore.",
+   "Soon after, the 45-meter derrick vanished under the water.",
+   "In a lake three meters deep.",
+   "It turns out there was a huge salt mine under the lake.",
+   "Each tunnel was 24 meters high, as tall as an eight-story building.",
+   "The drill had apparently broken into the mine.",
+   "The rushing water dissolved the salt, and the hole grew out of control.",
+   "At that moment, more than 50 people were working in the mine.",
+   "An electrician saw muddy water rushing in and raised the alarm.",
+   "The miners escaped in turns, in an elevator that held eight people.",
+   "And amazingly, every one of them got out alive.",
+   "But above ground, it was only beginning.",
+   "In the middle of the lake, a whirlpool 400 meters wide appeared.",
+   "Eleven barges and a tugboat were pulled in like toys,",
+   "and an area of land bigger than 30 soccer fields collapsed with them.",
+   "Air forced out of the mine shot up with water, 120 meters high.",
+   "Something even stranger happened at the canal.",
+   "Water that used to flow out toward the sea began to run backward.",
+   "As seawater poured into the empty lake, it formed a waterfall 50 meters high.",
+   "When the water rose again, nine of the sunken barges popped back up.",
+   "The three-meter-deep lake became a saltwater lake, 60 meters at its deepest.",
+   "Whether the drill or the mine maps were off was never determined.",
+   "And yet, not a single person died.",
+   "This time, it's not water but fire.",
+   "This is the Karakum Desert in Turkmenistan, Central Asia.",
+   "At night, the middle of the desert glows red.",
+   "Seventy meters wide, thirty meters deep. People call it the Gates of Hell.",
+   "The most famous story goes like this.",
+   "In 1971, Soviet engineers drilled into a cavern full of natural gas,",
+   "the ground collapsed, and their equipment fell in.",
+   "To burn off the leaking gas, they set it on fire.",
+   "They thought it would burn out in a few weeks.",
+   "But that fire has been burning for more than 50 years.",
+   "In fact, no official record can be found to prove this story.",
+   "Some say the ground collapsed in the 1960s and was lit in the 1980s.",
+   "In 2013, an explorer went all the way down to the bottom of this pit.",
+   "He wore a silver heat suit and hung from a rope.",
+   "Amazingly, the soil he brought back contained living bacteria.",
+   "But lately, the fire has been getting weaker.",
+   "Turkmenistan says that after drawing off gas nearby, the flames shrank to a third.",
+   "The Gates of Hell are slowly closing.",
+   "Finally, the story of the deepest dig of all.",
+   "In 1970, the Soviet Union began drilling on the Kola Peninsula in the Arctic.",
+   "They weren't looking for oil. The goal was to learn what's inside the Earth.",
+   "The hole was only 23 centimeters wide, smaller than a pizza.",
+   "Yet by 1979, it had become the deepest hole in the world.",
+   "Deep enough to swallow Mount Everest whole.",
+   "Six kilometers down, they found microscopic plankton fossils,",
+   "and even water, deep inside the rock.",
+   "The mud coming up bubbled with hydrogen gas as if it were boiling.",
+   "Then in 1984, at 12 kilometers, disaster struck.",
+   "Five kilometers of drill pipe snapped off and got stuck in the hole.",
+   "They had to start again from seven kilometers.",
+   "And in 1989, they finally reached 12,262 meters.",
+   "But the drill could go no further.",
+   "They expected about 100 degrees down there. It was 180.",
+   "The rock went soft like hot plastic,",
+   "and when they pulled the drill out, the hole closed up by itself.",
+   "The Soviet Union collapsed, the money ran out, and the site was abandoned.",
+   "Today, a rusty metal cap seals the hole.",
+   "There's a rumor that screams from hell were heard here, but it was made up.",
+   "After nearly 20 years, they hadn't gone even 0.2 percent of the way to the center of the Earth.",
+   "A hole that swallowed a lake, a fire that won't die, a drill that never reached the end.",
+   "We've been to the Moon, but we still know little about what's under our feet.",
+   "Which of these places would you want to visit?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "사라진 호수"
+  },
+  {
+   "at": 34,
+   "name": "지옥의 문"
+  },
+  {
+   "at": 52,
+   "name": "12km 구멍"
+  },
+  {
+   "at": 73,
+   "name": "마무리"
+  }
+ ]
+}
