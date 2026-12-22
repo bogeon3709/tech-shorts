@@ -1,0 +1,4 @@
+[{"id":"vortex","script":"shot_vortex.py","frames":420,"samples":24,"cost":1.0},
+{"id":"rig","script":"shot_rig.py","frames":420,"samples":24,"cost":1.0},
+{"id":"mine","script":"shot_mine.py","frames":360,"samples":24,"cost":1.0},
+{"id":"lift","script":"shot_lift.py","frames":240,"samples":24,"cost":1.0}]
