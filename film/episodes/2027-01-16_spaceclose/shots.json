@@ -1,0 +1,188 @@
+[
+ {
+  "id": "eva65",
+  "script": "shot_eva65.py",
+  "frames": 330,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "stuck",
+  "script": "shot_eva65.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "puffed": true
+ },
+ {
+  "id": "puff",
+  "script": "shot_puff.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "lock",
+  "script": "shot_lock.py",
+  "frames": 220,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "reentry",
+  "script": "shot_reentry.py",
+  "frames": 170,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "taiga",
+  "script": "shot_taiga.py",
+  "frames": 270,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "dock",
+  "script": "shot_dock.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "pair",
+  "script": "shot_dock.py",
+  "frames": 170,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "both": true
+ },
+ {
+  "id": "spin",
+  "script": "shot_dock.py",
+  "frames": 440,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "spin": true
+ },
+ {
+  "id": "cockpit",
+  "script": "shot_cockpit.py",
+  "frames": 320,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "slow",
+  "script": "shot_cockpit.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "slow": true
+ },
+ {
+  "id": "splash",
+  "script": "shot_splash.py",
+  "frames": 180,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "moon",
+  "script": "shot_moon.py",
+  "frames": 160,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "mir",
+  "script": "shot_mir.py",
+  "frames": 360,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "dark",
+  "script": "shot_mir.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "dark": true
+ },
+ {
+  "id": "hatch",
+  "script": "shot_hatch.py",
+  "frames": 300,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "thumb",
+  "script": "shot_thumb.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "iss",
+  "script": "shot_iss.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ },
+ {
+  "id": "night",
+  "script": "shot_iss.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "night": true
+ },
+ {
+  "id": "pov",
+  "script": "shot_pov.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "fill": 0.02,
+  "rise": 0.5
+ },
+ {
+  "id": "drown",
+  "script": "shot_pov.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "fill": 0.45,
+  "rise": 0.55
+ },
+ {
+  "id": "pump",
+  "script": "shot_pump.py",
+  "frames": 160,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false
+ }
+]
