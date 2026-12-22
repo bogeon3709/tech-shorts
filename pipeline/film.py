@@ -257,6 +257,34 @@ def anchors(ep):
 
 
 # ---------------------------------------------------------------- 합치기·올리기
+def wait_long_link(ep, sp):
+    """쇼츠가 롱폼 링크를 기다림: script.json "wait_long": "<롱폼 ep>" 이면, 롱폼 final 이 올린 가지 film-id-<롱폼 ep> 에서
+    영상 번호를 받아(최대 5시간, 2분 간격) desc·en.description 맨 앞에 '▶ 전체 이야기' 링크를 넣고 script.json 에 씀."""
+    le = sp.get("wait_long")
+    if not le or sp.get("long_link"):
+        return sp
+    import time
+    for k in range(150):
+        r = subprocess.run(["git", "ls-remote", "origin", f"refs/heads/film-id-{le}"], capture_output=True, text=True, cwd=ROOT)
+        if r.stdout.strip():
+            subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/film-id-{le}:refs/remotes/origin/film-id-{le}"], cwd=ROOT, check=True)
+            vid = subprocess.run(["git", "show", f"origin/film-id-{le}:video_id.txt"], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
+            link = f"https://youtube.com/watch?v={vid}"
+            f = ep_dir(ep) / "script.json"
+            d = json.loads(f.read_text())
+            d["long_link"] = link
+            d["desc"] = f"▶ 전체 이야기 (6분 롱폼): {link}" + (("\n\n" + d["desc"]) if d.get("desc") else "")
+            if d.get("en"):
+                d["en"]["description"] = f"▶ Full story (6-min video): {link}" + (("\n\n" + d["en"]["description"]) if d["en"].get("description") else "")
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+            print(f"[film] 롱폼 링크 받음: {link}")
+            return load(ep)
+        if k % 10 == 0:
+            print(f"[film] 롱폼({le}) 업로드 기다리는 중… {k * 2}분")
+        time.sleep(120)
+    raise SystemExit(f"[film] 롱폼 {le} 링크를 5시간 동안 못 받음 — 업로드 안 함")
+
+
 def audio_check(media, sp, tm):
     """완성 영상의 소리를 다시 들어(Whisper) 줄마다 자막과 비교. 말이 잘리거나 빠진 줄을 돌려줌 (12/21 박쥐 쇼츠 잘린 말 사건).
     반환: (문제 목록, 들은 단어 수). 인식 자체가 실패하면 문제 1건."""
