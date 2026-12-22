@@ -17,6 +17,10 @@ on:
       chunks:
         description: "3D 렌더를 나눌 서버 수"
         default: "40"
+      parallel:
+        description: "3D 조각을 동시에 몇 개까지 (다른 편과 같이 돌면 15)"
+        type: string
+        default: "20"
       res:
         description: "3D 해상도 % (100 = 1080x1920)"
         default: "100"
@@ -102,7 +106,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJSON(inputs.parallel) }}   # 다른 편이 같이 돌 때는 줄여서 마무리 자리를 남김
       matrix:
         k: ${{ fromJSON(needs.prep.outputs.chunks) }}
     steps:
