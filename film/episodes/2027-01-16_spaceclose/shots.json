@@ -4,7 +4,7 @@
   "script": "shot_eva65.py",
   "frames": 330,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.53,
   "transparent": false
  },
  {
@@ -12,7 +12,7 @@
   "script": "shot_eva65.py",
   "frames": 200,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.62,
   "transparent": false,
   "puffed": true
  },
@@ -21,7 +21,7 @@
   "script": "shot_puff.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.68,
   "transparent": false
  },
  {
@@ -37,7 +37,7 @@
   "script": "shot_reentry.py",
   "frames": 170,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.9,
   "transparent": false
  },
  {
@@ -45,7 +45,7 @@
   "script": "shot_taiga.py",
   "frames": 270,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.82,
   "transparent": false
  },
  {
@@ -53,7 +53,7 @@
   "script": "shot_dock.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.5,
   "transparent": false
  },
  {
@@ -61,7 +61,7 @@
   "script": "shot_dock.py",
   "frames": 170,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.4,
   "transparent": false,
   "both": true
  },
@@ -70,7 +70,7 @@
   "script": "shot_dock.py",
   "frames": 440,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.47,
   "transparent": false,
   "spin": true
  },
@@ -79,7 +79,7 @@
   "script": "shot_cockpit.py",
   "frames": 320,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.65,
   "transparent": false
  },
  {
@@ -87,7 +87,7 @@
   "script": "shot_cockpit.py",
   "frames": 200,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.72,
   "transparent": false,
   "slow": true
  },
@@ -96,7 +96,7 @@
   "script": "shot_splash.py",
   "frames": 180,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 1.23,
   "transparent": false
  },
  {
@@ -104,7 +104,7 @@
   "script": "shot_moon.py",
   "frames": 160,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.38,
   "transparent": false
  },
  {
@@ -112,7 +112,7 @@
   "script": "shot_mir.py",
   "frames": 360,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.65,
   "transparent": false
  },
  {
@@ -120,7 +120,7 @@
   "script": "shot_mir.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.65,
   "transparent": false,
   "dark": true
  },
@@ -129,7 +129,7 @@
   "script": "shot_hatch.py",
   "frames": 300,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.82,
   "transparent": false
  },
  {
@@ -137,7 +137,7 @@
   "script": "shot_thumb.py",
   "frames": 200,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.35,
   "transparent": false
  },
  {
@@ -145,7 +145,7 @@
   "script": "shot_iss.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.62,
   "transparent": false
  },
  {
@@ -153,7 +153,7 @@
   "script": "shot_iss.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.72,
   "transparent": false,
   "night": true
  },
@@ -162,7 +162,7 @@
   "script": "shot_pov.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.55,
   "transparent": false,
   "fill": 0.02,
   "rise": 0.5
@@ -172,7 +172,7 @@
   "script": "shot_pov.py",
   "frames": 240,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.65,
   "transparent": false,
   "fill": 0.45,
   "rise": 0.55
@@ -182,7 +182,7 @@
   "script": "shot_pump.py",
   "frames": 160,
   "samples": 16,
-  "cost": 1.0,
+  "cost": 0.5,
   "transparent": false
  }
 ]
