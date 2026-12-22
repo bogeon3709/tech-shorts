@@ -295,7 +295,7 @@ def snowflakes(n, box, rnd):
 def move_flakes(fl, box, f, cp, wind=(0.05, 0.02), fall=0.05):
     for o, p, v in fl:
         q = [((p[i] + d * f * v - cp[i] + box) % (2 * box)) - box + cp[i] for i, d in enumerate((wind[0], wind[1], -fall))]
-        o.location = q
+        o.location = q; o.hide_render = (Vector(q) - Vector(cp)).length < box * 0.2   # 카메라 바로 앞 큰 눈송이 숨김
 
 
 def forest(H, size, n, protos, rnd, ok, hmin=9, hmax=17):

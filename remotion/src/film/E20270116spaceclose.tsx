@@ -13,7 +13,7 @@ const SEG: Record<number, Cut[]> = {
   5: [["eva65", 0, 210]], 6: [["eva65", 210, 360]], 7: [["eva65", 360, 500]], 8: [["eva65", 500, 690]], 9: [["puff", 0, 220]], 10: [["puff", 220, 330]], 11: [["stuck", 0, 330]], 12: [["stuck", 330, 640]], 13: [["puff", 330, 520]], 14: [["puff", 520, 690]],
   15: [["lock", 60, 480]], 16: [["lock", 480, 690], ["reentry", 0, 180]], 17: [["reentry", 180, 640]], 18: [["taiga", 0, 330]], 19: [["taiga", 420, 719]],
   20: [["dock", 20, 120]], 21: [["dock", 120, 260]], 22: [["dock", 260, 460]], 23: [["pair", 0, 260]], 24: [["pair", 260, 520]], 25: [["spin", 120, 250]], 26: [["cockpit", 0, 110]], 27: [["spin", 280, 470]], 28: [["cockpit", 150, 330]], 29: [["cockpit", 330, 560]], 30: [["slow", 60, 660]], 31: [["splash", 230, 640]], 32: [["moon", 0, 560]],
-  33: [["mir", 60, 150]], 34: [["mir", 150, 260]], 35: [["mir", 260, 345]], 36: [["mir", 345, 385]], 37: [["mir", 385, 480]], 38: [["mir", 480, 680]], 39: [["hatch", 0, 110]], 40: [["hatch", 110, 290]], 41: [["hatch", 290, 480]], 42: [["hatch", 520, 690]], 43: [["dark", 0, 250]], 44: [["thumb", 0, 330]], 45: [["thumb", 330, 719]], 46: [["dark", 400, 700]],
+  33: [["mir", 60, 150]], 34: [["mir", 150, 250]], 35: [["mir", 260, 340]], 36: [["mir", 348, 385]], 37: [["mir", 385, 480]], 38: [["mir", 480, 680]], 39: [["hatch", 0, 110]], 40: [["hatch", 110, 290]], 41: [["hatch", 290, 480]], 42: [["hatch", 520, 690]], 43: [["dark", 0, 250]], 44: [["thumb", 0, 330]], 45: [["thumb", 330, 719]], 46: [["dark", 400, 700]],
   47: [["iss", 0, 200]], 48: [["iss", 200, 470]], 49: [["iss", 470, 719]], 50: [["pov", 60, 330]], 51: [["pov", 330, 640]], 52: [["drown", 0, 260]], 53: [["drown", 260, 480]], 54: [["night", 0, 240]], 55: [["night", 240, 600]], 56: [["drown", 480, 719]], 57: [["pump", 0, 400]], 58: [["pump", 400, 700]],
   59: [["puff", 240, 330], ["spin", 480, 600], ["mir", 400, 470], ["drown", 520, 640]], 60: [["night", 540, 710]], 61: [["eva65", 120, 220], ["cockpit", 560, 660], ["hatch", 80, 170]], 62: [["iss", 40, 230]],
 };
@@ -129,7 +129,7 @@ export const ThumbSpaceclose: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="drown" shots={P.shots} k720={330} style={{ filter: "contrast(1.18) saturate(1.3)" }} />
+      <Pic id="drown" shots={P.shots} k720={90} style={{ filter: "contrast(1.18) saturate(1.3)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 40%, transparent 72%, rgba(0,0,0,0.5) 100%)" }} />
       <div style={{ position: "absolute", left: 80, top: 60, lineHeight: 1.04 }}>
         <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: "#fff", ...stroke(18) }}>{en ? "DROWNING" : "우주에서"}</div>

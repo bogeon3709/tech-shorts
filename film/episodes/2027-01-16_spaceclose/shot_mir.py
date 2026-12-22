@@ -24,5 +24,8 @@ def build(s):
         for o, a, b, c, e in db: tt = (f - 385 - 45 * a) / 24.0; o.hide_render = tt < 0; v = d0 * (0.6 + 2.2 * b) + Vector((c - 0.5, e - 0.5, a - 0.5)) * 3.6; o.location = hit + Vector((0.8 * (b - 0.5), 1.0, 1.6 * (e - 0.5))) + v * tt * 0.62; o.rotation_euler = (tt * 5 * a, tt * 4 * b, tt * 3); w = 0.05 + 0.26 * c; o.scale = (w, 0.02, w * 0.7)
         on = sm(d / 14) if d > 0 else 0; jet.hide_render = on < 0.02; nt.t.nodes["st"].inputs[1].default_value = 0.16 * on * (0.85 + 0.15 * math.sin(f * 0.8))
         for o, a, b, c, e in ws: u = (d * 0.012 * (0.5 + c) + b) % 1; o.hide_render = d < 0 or b * 40 > d; r = 11 * u; o.location = hit + d0 * r + Vector((a - 0.5, c - 0.5, e - 0.5)) * r * 0.5
-        fl.data.energy = 26000 * math.exp(-d / 5) if d >= 0 else 0; j = Vector((math.sin(f * 2.1), math.cos(f * 2.7), math.sin(f * 1.7))) * 0.22 * math.exp(-max(0, d) / 26) * (1 if d >= 0 else 0); e = sm((f - 60) / 340); L.aim(cam, Vector((36, 25, 11)).lerp(Vector((21.5, -10.5, 6.5)), e) + j, Vector((9, 8, 0.5)).lerp(hit + d0 * 1.6, e))
+        fl.data.energy = 26000 * math.exp(-d / 5) if d >= 0 else 0; j = Vector((math.sin(f * 2.1), math.cos(f * 2.7), math.sin(f * 1.7))) * 0.22 * math.exp(-max(0, d) / 26) * (1 if d >= 0 else 0); e = sm((f - 60) / 340); e = 0.0 if f < 256 else 1.0
+        if 256 <= f < 344:   # 화물선 뒤에서 따라가며 정거장으로 다가감
+            L.aim(cam, cg.location + d0 * 9.5 + Vector((-3.4, 3.0, 3.6 - 0.012 * (f - 256))), hit + Vector((-4.0, 0.5, 0.2))); return
+        L.aim(cam, Vector((36 - 0.03 * f, 25 - 0.05 * f, 11)).lerp(Vector((21.5, -10.5, 6.5)), e) + j, Vector((7, 5, 0.0)).lerp(hit + d0 * 1.6, e))
     return P.at720(update, s)

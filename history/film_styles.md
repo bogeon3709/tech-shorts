@@ -18,3 +18,4 @@
 | 2026-12-13_skin (로봇 피부) | select |
 | 2026-12-13_roach (사이보그 바퀴벌레) | terminal |
 | 2027-01-12_deephole (땅을 잘못 팠더니, 롱폼) | pop |
+| 2027-01-16_spaceclose (우주에서 죽을 뻔한 사람들, 롱폼) | select |
