@@ -21,6 +21,7 @@ import { E20261224nuke, ThumbNuke } from "./film/E20261224nuke";
 import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
+import { E20270113lakehole, E20270114hellgate, E20270115deepest, ThumbLakehole, ThumbHellgate, ThumbDeepest } from "./film/E20270113deepshorts";
 import { E20270109icecarrier, E20270110drainsea, E20270111mudwar, ThumbIcecarrier, ThumbDrainsea, ThumbMudwar } from "./film/E20270109geoshorts";
 import { E20270106headswap, ThumbHeadswap } from "./film/E20270106headswap";
 import { E20270107twohead, ThumbTwohead } from "./film/E20270107twohead";
@@ -140,6 +141,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-11-mudwar" component={E20270111mudwar} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-11-mudwar" component={ThumbMudwar} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-13-lakehole" component={E20270113lakehole} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-13-lakehole" component={ThumbLakehole} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-14-hellgate" component={E20270114hellgate} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-14-hellgate" component={ThumbHellgate} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-15-deepest" component={E20270115deepest} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-15-deepest" component={ThumbDeepest} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />

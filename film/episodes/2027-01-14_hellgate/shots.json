@@ -7,7 +7,8 @@
   "samples": 16,
   "cost": 1.05,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  },
  {
   "id": "collapse",
@@ -17,7 +18,8 @@
   "samples": 16,
   "cost": 1.35,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  },
  {
   "id": "descent",
@@ -27,7 +29,8 @@
   "samples": 16,
   "cost": 1.45,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.9
  },
  {
   "id": "dying",
@@ -38,6 +41,7 @@
   "cost": 0.95,
   "transparent": false,
   "portrait": true,
-  "dim": true
+  "dim": true,
+  "lens_mul": 0.92
  }
 ]

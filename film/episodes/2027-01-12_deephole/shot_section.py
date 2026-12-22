@@ -28,6 +28,7 @@ def build(s):
     blk = L.box(76, 26, 40, loc=(0, 13, -20), mat=nt.m, name="earth"); blk.data.transform(__import__("mathutils").Matrix.Identity(4))
     # 재질 좌표가 물체 중심 기준이라 z 를 맞춤
     sp.location = (0, 0); off = nt.n("ShaderNodeVectorMath", _operation="ADD"); off.inputs[1].default_value = (0, 13, -20); nt.l(tc, off.inputs[0]); nt.l(off.outputs[0], sp.inputs[0])
+    if s.get("portrait"): L.box(76, 26, 90, loc=(0, 13.0, -84.9), mat=P.ground_mat("deep", (0.17, 0.115, 0.09), (0.1, 0.07, 0.06), 0.3, 0.8, 0.3).m)   # 세로 화면 아래쪽 빈 곳
     cuts = []
     def cut(sx, sy, sz, loc, rot=(0, 0, 0)):
         o = L.box(sx, sy, sz, loc=loc, rot=rot); o.hide_render = True; o.display_type = "WIRE"; cuts.append(o)

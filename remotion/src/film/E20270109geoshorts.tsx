@@ -15,7 +15,7 @@ const pick = (tr: number[][] | undefined, k: number) => (tr && tr.length ? tr[Ma
 
 type Row = [string, number, number, string?, string?];
 type Cfg = { hook: [string, string, string]; cut: [string, number]; rows: Row[]; look: string; open: [string, number]; link?: boolean };
-const make = (C: Cfg): React.FC<FilmProps> => (P) => {
+export const make = (C: Cfg): React.FC<FilmProps> => (P) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const tm = P.timing;
@@ -118,7 +118,7 @@ export const E20270111mudwar = make({
     ["seeding", 500, 719], ["jungle", 295, 335]],
 });
 
-const thumb = (shot: string, k: number, ko: [string, string, string], enT: [string, string, string]): React.FC<FilmProps> => (P) => {
+export const thumb = (shot: string, k: number, ko: [string, string, string], enT: [string, string, string]): React.FC<FilmProps> => (P) => {
   const [a, b, band] = P.lang === "en" ? enT : ko;
   const stroke = (c: string, w: number) => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: "stroke fill" as any });
   return (

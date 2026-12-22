@@ -17,7 +17,8 @@
   "samples": 16,
   "cost": 0.55,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  },
  {
   "id": "depth",
@@ -27,7 +28,8 @@
   "samples": 16,
   "cost": 0.5,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.68
  },
  {
   "id": "snap",
@@ -58,6 +60,7 @@
   "samples": 16,
   "cost": 0.8,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  }
 ]

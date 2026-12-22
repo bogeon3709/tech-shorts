@@ -7,7 +7,8 @@
   "samples": 16,
   "cost": 0.95,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.78
  },
  {
   "id": "rig",
@@ -17,7 +18,8 @@
   "samples": 16,
   "cost": 0.7,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.95
  },
  {
   "id": "section",
@@ -27,7 +29,8 @@
   "samples": 16,
   "cost": 0.6,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.78
  },
  {
   "id": "falls",
@@ -37,7 +40,8 @@
   "samples": 16,
   "cost": 0.8,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.15
  },
  {
   "id": "lift",
@@ -47,6 +51,7 @@
   "samples": 16,
   "cost": 1.2,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.75
  }
 ]

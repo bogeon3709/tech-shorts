@@ -1,0 +1,420 @@
+{
+ "id": "2027-01-16_spaceclose",
+ "format": "long",
+ "title": "우주에서 죽을 뻔한 사람들",
+ "topic": "보스호트2(1965.3.18, EVA 12분 9초, 우주복 팽창·감압, 386km 벗어남, 이틀 밤, 스키). 제미니8(1966.3.16, 도킹 약 30분 뒤 회전, 8번 분사기, 초당 296도, 재진입용 연료 약 75%). 미르(1997.6.25, 프로그레스 7톤, 스펙트르 구멍, 케이블, 6분에 1회전, 엄지로 별 측정, 소유스 엔진). EVA23(2013.7.16, 44분, 약 1.5리터, 팬펌프분리기 막힘, 일주일 전 누수는 물주머니로 오판).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "2013년, 우주 한복판에서, 한 우주비행사가 *물에 빠져 죽을 뻔했습니다.",
+   "tts": "이천십삼 년, 우주 한복판에서, 한 우주비행사가 물에 빠져 죽을 뻔했습니다."
+  },
+  {
+   "cap": "우주복이 부풀어서, *우주선에 못 들어갈 뻔한 사람.",
+   "tts": "우주복이 부풀어서, 우주선에 못 들어갈 뻔한 사람."
+  },
+  {
+   "cap": "1초에 거의 한 바퀴씩, *미친 듯이 돌아 버린 우주선.",
+   "tts": "일 초에 거의 한 바퀴씩, 미친 듯이 돌아 버린 우주선."
+  },
+  {
+   "cap": "그리고 7톤짜리 화물선이, *들이받은 우주정거장까지.",
+   "tts": "그리고 칠 톤짜리 화물선이, 들이받은 우주정거장까지."
+  },
+  {
+   "cap": "모두 실제로 있었고, *모두 살아 돌아온 이야기입니다.",
+   "tts": "모두 실제로 있었고, 모두 살아 돌아온 이야기입니다."
+  },
+  {
+   "cap": "1965년 3월, 소련의 알렉세이 레오노프는, *인류 최초로 우주선 밖에 나갑니다.",
+   "tts": "천구백육십오 년 삼 월, 소련의 알렉세이 레오노프는, 인류 최초로 우주선 밖에 나갑니다."
+  },
+  {
+   "cap": "발밑엔 지구, 몸을 잡아 주는 건 *줄 하나뿐이었죠.",
+   "tts": "발밑엔 지구, 몸을 잡아 주는 건 줄 하나뿐이었죠."
+  },
+  {
+   "cap": "밖에 머문 시간은, 겨우 *12분이었습니다.",
+   "tts": "밖에 머문 시간은, 겨우 십이 분이었습니다."
+  },
+  {
+   "cap": "그런데 돌아가려는 순간, *우주복이 이상했습니다.",
+   "tts": "그런데 돌아가려는 순간, 우주복이 이상했습니다."
+  },
+  {
+   "cap": "바깥엔 공기가 없어서, 옷이 *풍선처럼 부풀어 버린 겁니다.",
+   "tts": "바깥엔 공기가 없어서, 옷이 풍선처럼 부풀어 버린 겁니다."
+  },
+  {
+   "cap": "손은 장갑에서, 발은 장화에서 *빠져 버렸죠.",
+   "tts": "손은 장갑에서, 발은 장화에서 빠져 버렸죠."
+  },
+  {
+   "cap": "부푼 몸으로는, 좁은 출입구에 *들어갈 수가 없었습니다.",
+   "tts": "부푼 몸으로는, 좁은 출입구에 들어갈 수가 없었습니다."
+  },
+  {
+   "cap": "곧 지구 그림자에 들어가면, *사방이 캄캄해질 상황이었죠.",
+   "tts": "곧 지구 그림자에 들어가면, 사방이 캄캄해질 상황이었죠."
+  },
+  {
+   "cap": "그는 지상에 알리지도 않고, 우주복의 *공기를 조금씩 빼기 시작합니다.",
+   "tts": "그는 지상에 알리지도 않고, 우주복의 공기를 조금씩 빼기 시작합니다."
+  },
+  {
+   "cap": "너무 많이 빼면, *정신을 잃을 수도 있었죠.",
+   "tts": "너무 많이 빼면, 정신을 잃을 수도 있었죠."
+  },
+  {
+   "cap": "결국 그는 *머리부터 밀어 넣어, 겨우 안으로 들어왔습니다.",
+   "tts": "결국 그는 머리부터 밀어 넣어, 겨우 안으로 들어왔습니다."
+  },
+  {
+   "cap": "하지만 이게 끝이 아니었습니다. 이번엔 *자동 착륙 장치가 고장 났죠.",
+   "tts": "하지만 이게 끝이 아니었습니다. 이번엔 자동 착륙 장치가 고장 났죠."
+  },
+  {
+   "cap": "직접 조종해서 내려온 곳은, 목표에서 *386킬로미터나 벗어난 숲이었습니다.",
+   "tts": "직접 조종해서 내려온 곳은, 목표에서 삼백팔십육 킬로미터나 벗어난 숲이었습니다."
+  },
+  {
+   "cap": "눈 덮인 숲에서, 두 사람은 *이틀 밤을 버텼고,",
+   "tts": "눈 덮인 숲에서, 두 사람은 이틀 밤을 버텼고,"
+  },
+  {
+   "cap": "스키를 타고 온 구조대와 함께, *스키로 빠져나왔습니다.",
+   "tts": "스키를 타고 온 구조대와 함께, 스키로 빠져나왔습니다."
+  },
+  {
+   "cap": "1년 뒤인 1966년, 이번엔 *미국 우주선입니다.",
+   "tts": "일 년 뒤인 천구백육십육 년, 이번엔 미국 우주선입니다."
+  },
+  {
+   "cap": "제미니 8호에는, 훗날 달에 첫발을 디딘 *닐 암스트롱이 타고 있었죠.",
+   "tts": "제미니 팔 호에는, 훗날 달에 첫발을 디딘 닐 암스트롱이 타고 있었죠."
+  },
+  {
+   "cap": "우주에서 두 우주선을 잇는, *도킹에 처음 성공한 날이었습니다.",
+   "tts": "우주에서 두 우주선을 잇는, 도킹에 처음 성공한 날이었습니다."
+  },
+  {
+   "cap": "그런데 30분쯤 뒤, 우주선이 *저절로 돌기 시작합니다.",
+   "tts": "그런데 삼십 분쯤 뒤, 우주선이 저절로 돌기 시작합니다."
+  },
+  {
+   "cap": "암스트롱은 상대 우주선이 문제라고 보고, *떼어 냈습니다.",
+   "tts": "암스트롱은 상대 우주선이 문제라고 보고, 떼어 냈습니다."
+  },
+  {
+   "cap": "그러자, *더 빨리 돌기 시작했죠.",
+   "tts": "그러자, 더 빨리 돌기 시작했죠."
+  },
+  {
+   "cap": "고장 난 건, *자기 우주선이었거든요.",
+   "tts": "고장 난 건, 자기 우주선이었거든요."
+  },
+  {
+   "cap": "자세를 잡는 분사기 하나가, *꺼지지 않고 계속 뿜고 있었던 겁니다.",
+   "tts": "자세를 잡는 분사기 하나가, 꺼지지 않고 계속 뿜고 있었던 겁니다."
+  },
+  {
+   "cap": "1초에 거의 한 바퀴. *기절하기 직전이었죠.",
+   "tts": "일 초에 거의 한 바퀴. 기절하기 직전이었죠."
+  },
+  {
+   "cap": "암스트롱은, 지구로 돌아갈 때 쓰려고 *아껴 둔 연료를 꺼내 씁니다.",
+   "tts": "암스트롱은, 지구로 돌아갈 때 쓰려고 아껴 둔 연료를 꺼내 씁니다."
+  },
+  {
+   "cap": "그 연료의 75퍼센트 가까이를 쓰고서야, *회전이 멈췄습니다.",
+   "tts": "그 연료의 칠십오 퍼센트 가까이를 쓰고서야, 회전이 멈췄습니다."
+  },
+  {
+   "cap": "임무는 *그대로 끝났고, 두 사람은 바다로 내려왔죠.",
+   "tts": "임무는 그대로 끝났고, 두 사람은 바다로 내려왔죠."
+  },
+  {
+   "cap": "그리고 3년 뒤, 암스트롱은 *달에 섭니다.",
+   "tts": "그리고 삼 년 뒤, 암스트롱은 달에 섭니다."
+  },
+  {
+   "cap": "세 번째는, *우주에서 벌어진 충돌 사고입니다.",
+   "tts": "세 번째는, 우주에서 벌어진 충돌 사고입니다."
+  },
+  {
+   "cap": "1997년 6월, 러시아 우주정거장 *미르에는, 세 사람이 있었습니다.",
+   "tts": "천구백구십칠 년 유월, 러시아 우주정거장 미르에는, 세 사람이 있었습니다."
+  },
+  {
+   "cap": "7톤짜리 무인 화물선을, 화면만 보고 *손으로 조종해 붙이는 시험이었죠.",
+   "tts": "칠 톤짜리 무인 화물선을, 화면만 보고 손으로 조종해 붙이는 시험이었죠."
+  },
+  {
+   "cap": "그런데 화물선이, *너무 빨리 다가옵니다.",
+   "tts": "그런데 화물선이, 너무 빨리 다가옵니다."
+  },
+  {
+   "cap": "결국 태양 전지판을 뚫고, 정거장 *옆구리를 들이받았습니다.",
+   "tts": "결국 태양 전지판을 뚫고, 정거장 옆구리를 들이받았습니다."
+  },
+  {
+   "cap": "벽에 구멍이 나고, *공기가 새기 시작합니다.",
+   "tts": "벽에 구멍이 나고, 공기가 새기 시작합니다."
+  },
+  {
+   "cap": "남은 공기는, *20여 분어치였습니다.",
+   "tts": "남은 공기는, 이십여 분어치였습니다."
+  },
+  {
+   "cap": "구멍 난 방의 문을 닫아야 하는데, *굵은 케이블들이 문을 막고 있었죠.",
+   "tts": "구멍 난 방의 문을 닫아야 하는데, 굵은 케이블들이 문을 막고 있었죠."
+  },
+  {
+   "cap": "두 사람은 케이블을 뽑고, *칼로 잘라 냈습니다.",
+   "tts": "두 사람은 케이블을 뽑고, 칼로 잘라 냈습니다."
+  },
+  {
+   "cap": "문을 닫자, 공기는 *더 이상 새지 않았죠.",
+   "tts": "문을 닫자, 공기는 더 이상 새지 않았죠."
+  },
+  {
+   "cap": "하지만 이번엔 전기가 끊겼습니다. 정거장은 *캄캄한 채로 돌고 있었죠.",
+   "tts": "하지만 이번엔 전기가 끊겼습니다. 정거장은 캄캄한 채로 돌고 있었죠."
+  },
+  {
+   "cap": "그때 마이클 포일은, 창밖의 별에 *엄지손가락을 갖다 댑니다.",
+   "tts": "그때 마이클 포일은, 창밖의 별에 엄지손가락을 갖다 댑니다."
+  },
+  {
+   "cap": "별이 움직이는 빠르기로, 정거장이 *얼마나 도는지 알아낸 거죠.",
+   "tts": "별이 움직이는 빠르기로, 정거장이 얼마나 도는지 알아낸 거죠."
+  },
+  {
+   "cap": "그리고 붙어 있던 *탈출용 우주선의 엔진으로, 회전을 멈췄습니다.",
+   "tts": "그리고 붙어 있던 탈출용 우주선의 엔진으로, 회전을 멈췄습니다."
+  },
+  {
+   "cap": "마지막은, *2013년 국제우주정거장입니다.",
+   "tts": "마지막은, 이천십삼 년 국제우주정거장입니다."
+  },
+  {
+   "cap": "이탈리아의 루카 파르미타노가, *우주정거장 밖에서 일하고 있었죠.",
+   "tts": "이탈리아의 루카 파르미타노가, 우주정거장 밖에서 일하고 있었죠."
+  },
+  {
+   "cap": "나온 지 44분쯤, 뒤통수에 *축축한 게 닿습니다.",
+   "tts": "나온 지 사십사 분쯤, 뒤통수에 축축한 게 닿습니다."
+  },
+  {
+   "cap": "헬멧 안에, *물이 차오르고 있었던 겁니다.",
+   "tts": "헬멧 안에, 물이 차오르고 있었던 겁니다."
+  },
+  {
+   "cap": "우주에선 물이 흘러내리지 않습니다. *얼굴에 달라붙죠.",
+   "tts": "우주에선 물이 흘러내리지 않습니다. 얼굴에 달라붙죠."
+  },
+  {
+   "cap": "물은 눈과 귀를 덮고, *콧속까지 들어왔습니다.",
+   "tts": "물은 눈과 귀를 덮고, 콧속까지 들어왔습니다."
+  },
+  {
+   "cap": "앞은 안 보이고, 무전도 *잘 들리지 않았죠.",
+   "tts": "앞은 안 보이고, 무전도 잘 들리지 않았죠."
+  },
+  {
+   "cap": "하필 정거장은, *밤으로 들어가던 참이었습니다.",
+   "tts": "하필 정거장은, 밤으로 들어가던 참이었습니다."
+  },
+  {
+   "cap": "그는 몸에 연결된 *줄을 따라, 문을 찾아 돌아갑니다.",
+   "tts": "그는 몸에 연결된 줄을 따라, 문을 찾아 돌아갑니다."
+  },
+  {
+   "cap": "헬멧 안에 찬 물은, *1.5리터나 됐습니다.",
+   "tts": "헬멧 안에 찬 물은, 일 점 오 리터나 됐습니다."
+  },
+  {
+   "cap": "원인은, 우주복 속 장치의 *작은 구멍들이 막힌 것이었죠.",
+   "tts": "원인은, 우주복 속 장치의 작은 구멍들이 막힌 것이었죠."
+  },
+  {
+   "cap": "사실 일주일 전에도 물이 샜는데, *물주머니 탓으로 넘어갔던 겁니다.",
+   "tts": "사실 일주일 전에도 물이 샜는데, 물주머니 탓으로 넘어갔던 겁니다."
+  },
+  {
+   "cap": "부풀어 오른 옷, 멈추지 않는 회전, *들이받은 화물선, 그리고 물까지.",
+   "tts": "부풀어 오른 옷, 멈추지 않는 회전, 들이받은 화물선, 그리고 물까지."
+  },
+  {
+   "cap": "우주에서 이 사람들을 살린 건, *끝까지 잃지 않은 침착함이었습니다.",
+   "tts": "우주에서 이 사람들을 살린 건, 끝까지 잃지 않은 침착함이었습니다."
+  },
+  {
+   "cap": "여러분이라면, 이 중 *어떤 상황이 가장 무서우세요?",
+   "tts": "여러분이라면, 이 중 어떤 상황이 가장 무서우세요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Voskhod_2",
+  "https://www.smithsonianmag.com/space/the-nightmare-of-voskhod-2-8655378/",
+  "https://en.wikipedia.org/wiki/Gemini_8",
+  "https://www.nasa.gov/history/SP-4225/multimedia/progress-collision.htm",
+  "https://plus.maths.org/issue39/features/foale/index.html",
+  "https://www.nasa.gov/history/10-years-ago-eva-23-how-a-high-visibility-close-call-cut-short-a-spacewalk/",
+  "https://ntrs.nasa.gov/citations/20150003027"
+ ],
+ "hashtags": [
+  "#우주",
+  "#우주비행사",
+  "#우주정거장",
+  "#닐암스트롱",
+  "#레오노프",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   1,
+   0.0,
+   "whoosh"
+  ],
+  [
+   2,
+   0.0,
+   "whoosh"
+  ],
+  [
+   3,
+   1.2,
+   "boom"
+  ],
+  [
+   20,
+   0.0,
+   "whoosh"
+  ],
+  [
+   25,
+   0.4,
+   "whoosh"
+  ],
+  [
+   33,
+   0.0,
+   "whoosh"
+  ],
+  [
+   37,
+   1.8,
+   "boom"
+  ],
+  [
+   47,
+   0.0,
+   "whoosh"
+  ]
+ ],
+ "desc": "우주복이 부풀어 우주선에 못 들어갈 뻔한 사람, 1초에 한 바퀴씩 돈 우주선, 화물선이 들이받은 우주정거장, 그리고 헬멧 속에 차오른 물까지 — 우주에서 죽을 뻔하고 살아 돌아온 실제 이야기.",
+ "en": {
+  "title": "They almost died in space",
+  "description": "A swollen spacesuit, a spacecraft spinning once a second, a space station rammed by a cargo ship, and a helmet filling with water — real close calls in space.\n\nSources:\n- https://en.wikipedia.org/wiki/Voskhod_2\n- https://www.smithsonianmag.com/space/the-nightmare-of-voskhod-2-8655378/\n- https://en.wikipedia.org/wiki/Gemini_8\n- https://www.nasa.gov/history/SP-4225/multimedia/progress-collision.htm\n- https://plus.maths.org/issue39/features/foale/index.html\n- https://www.nasa.gov/history/10-years-ago-eva-23-how-a-high-visibility-close-call-cut-short-a-spacewalk/\n- https://ntrs.nasa.gov/citations/20150003027",
+  "lines": [
+   "In 2013, in the middle of space, an astronaut nearly drowned.",
+   "A man whose suit swelled so much he almost couldn't get back into his ship.",
+   "A spacecraft spinning wildly, almost once every second.",
+   "And a space station rammed by a seven-ton cargo ship.",
+   "All of it really happened, and all of them made it home alive.",
+   "In March 1965, Alexei Leonov of the Soviet Union became the first human to step outside a spacecraft.",
+   "Earth below his feet, and just one tether holding him.",
+   "He was outside for only 12 minutes.",
+   "But when he tried to go back, something was wrong with his suit.",
+   "With no air outside, the suit had swollen up like a balloon.",
+   "His hands slipped out of the gloves, his feet out of the boots.",
+   "He was too big to fit back through the narrow airlock.",
+   "And soon they'd enter Earth's shadow, and everything would go dark.",
+   "Without telling the ground, he began bleeding air out of his suit.",
+   "Too much, and he could pass out.",
+   "In the end he squeezed in head first, and barely made it.",
+   "But it wasn't over. Next, the automatic landing system failed.",
+   "Landing by hand, they came down in a forest 386 kilometers off target.",
+   "The two men lasted two nights in the snowy forest,",
+   "and skied out with the rescuers who had skied in.",
+   "A year later, in 1966, it was an American spacecraft.",
+   "Aboard Gemini 8 was Neil Armstrong, who would later take the first step on the Moon.",
+   "That day, they pulled off the first docking of two spacecraft in space.",
+   "But about 30 minutes later, the ship began to spin by itself.",
+   "Armstrong thought the other craft was to blame, and undocked.",
+   "Then it began spinning even faster.",
+   "The broken one was his own ship.",
+   "One of its thrusters was stuck on and kept firing.",
+   "Almost one turn per second. They were about to black out.",
+   "Armstrong turned to the fuel they had saved for returning to Earth.",
+   "It took almost 75 percent of it to stop the spin.",
+   "The mission was cut short, and the two came down in the ocean.",
+   "Three years later, Armstrong stood on the Moon.",
+   "The third is a crash in space.",
+   "In June 1997, three people were aboard the Russian space station Mir.",
+   "They were testing docking a seven-ton cargo ship by hand, watching only a screen.",
+   "But the cargo ship came in too fast.",
+   "It punched through a solar panel and slammed into the side of the station.",
+   "The hull was breached, and air began to leak.",
+   "They had some 20 minutes of air left.",
+   "They had to shut the hatch, but thick cables ran through it.",
+   "Two of them pulled the cables out and cut them with a knife.",
+   "Once the hatch was shut, the air stopped leaking.",
+   "But then the power went out. The station was spinning in the dark.",
+   "Then Michael Foale held up his thumb to the stars outside the window.",
+   "From how fast the stars moved, he worked out how the station was spinning.",
+   "And they stopped the spin with the engines of the attached escape craft.",
+   "The last one is the International Space Station, 2013.",
+   "Luca Parmitano of Italy was working outside the station.",
+   "About 44 minutes in, he felt something wet on the back of his head.",
+   "His helmet was filling with water.",
+   "In space, water doesn't run down. It clings to your face.",
+   "It covered his eyes and ears, and got into his nose.",
+   "He couldn't see, and could barely hear the radio.",
+   "And the station was just passing into night.",
+   "He followed his safety tether back to the airlock.",
+   "There were 1.5 liters of water in his helmet.",
+   "The cause: tiny clogged holes in a device inside the suit.",
+   "In fact, it had leaked a week earlier, but they blamed it on the drink bag.",
+   "A swollen suit, an endless spin, a runaway cargo ship, and water.",
+   "What saved them in space was staying calm to the very end.",
+   "Which of these would scare you the most?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 5,
+   "name": "부풀어 오른 우주복"
+  },
+  {
+   "at": 20,
+   "name": "멈추지 않는 회전"
+  },
+  {
+   "at": 33,
+   "name": "우주정거장 충돌"
+  },
+  {
+   "at": 47,
+   "name": "헬멧 속의 물"
+  },
+  {
+   "at": 59,
+   "name": "마무리"
+  }
+ ]
+}
