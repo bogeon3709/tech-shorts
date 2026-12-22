@@ -2,7 +2,7 @@
 import { make, thumb } from "./E20270109geoshorts";
 const GOLD = "#ffc46b", RED = "#ff5a5a", ICE = "#9fe0ff", GREEN = "#7dffa8";
 export const E20270113lakehole = make({
-  look: "select", hook: ["구멍 하나에", "호수가", "사라졌다"], cut: ["vortex", 60], open: ["vortex", 540],
+  look: "select", hook: ["구멍 하나에", "호수가", "사라졌다"], cut: ["rig", 470], open: ["vortex", 540],
   rows: [["vortex", 540, 640], ["rig", 0, 170, "1980년 · 깊이 3m 호수", GOLD], ["section", 180, 470, "호수 밑 소금 광산", RED], ["rig", 280, 560, "시추탑 45m", GOLD],
     ["vortex", 100, 270, "지름 400m", RED], ["vortex", 270, 470, "바지선 11척", RED], ["falls", 400, 680, "폭포 50m", ICE], ["lift", 60, 640, "전원 생존", GREEN],
     ["section", 480, 719], ["vortex", 500, 540]],
