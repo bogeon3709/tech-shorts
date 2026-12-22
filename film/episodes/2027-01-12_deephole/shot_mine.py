@@ -40,7 +40,7 @@ def build(s):
     e = L.empty("je"); d = jet.modifiers.new("d", "DISPLACE"); d.texture = jt; d.strength = 1.8; d.texture_coords = "OBJECT"; d.texture_coords_object = e
     wm = P.calm_water("mud", (0.13, 0.085, 0.045), 0.5, 0.7, 0.07, 0.35); wat, R, T = P.polar(110, 200, 3, 260, wm.m, "flood", 1.6); wat.location = (0, 84, 0)
     foam = L.principled("fo", (0.85, 0.8, 0.7), rough=0.5); sp = P.spray(2600, foam, rnd, 0.04, 0.2)
-    mist = P.cloud_volume("mist", density=0.05, scale=1.7, aniso=0.3); mv = L.sphere(1, loc=(0, 84, 3), mat=mist.m, seg=16); mv.scale = (20, 20, 8)
+    mist = P.cloud_volume("mist", density=0.05, scale=1.7, aniso=0.3); mv = L.sphere(1, loc=(0, 84, 3), mat=mist.m, seg=16); mv.scale = (20, 20, 8); mv.hide_render = True
     # 작업등 + 트럭 + 광부
     for k in range(6):
         for sx in (-1, 1):
@@ -50,13 +50,10 @@ def build(s):
     for g in tr:
         for x in (-0.9, 0.9):
             q = L.sphere(0.22, loc=(x, 4.7, 1.6), mat=L.glow("hl", (1, 0.95, 0.8), 60), parent=g, seg=12)
-    hm = L.principled("hm", (0.95, 0.55, 0.04), rough=0.35)
-    for k, (x, y, r) in enumerate(((-4.2, 28, 0.3), (-6.0, 31, 0.0), (1.5, 41, -0.2), (-2.4, 44, 0.2))):
-        P.suit_person((x, y, 0), 1.8, r, seed=k); L.sphere(0.17, loc=(x, y, 1.74), scale=(1, 1.15, 0.75), mat=hm, seg=20)
     cam = L.camera((0, 0, 0), (0, 0, 0), lens=24); P.portrait_lens(cam, s, 0.7)
 
     def update(f):
-        t = f / 719.0; g_ = 0.55 + 0.75 * sm(t); lv = 0.12 + 2.1 * sm((f - 200) / 520)
+        t = f / 719.0; g_ = 0.55 + 0.75 * sm(t); lv = 0.12 + 1.7 * sm((f - 200) / 520)
         fw.t.nodes["mp"].inputs["Location"].default_value = (0, 0, f * 0.055); e.location = (0, 0, -f * 0.9); jet.scale = (g_, g_, 1)
         wm.t.nodes["mp"].inputs["Location"].default_value = (0, f * 0.03, 0); mist.t.nodes["mp"].inputs["Location"].default_value = (0, 0, f * 0.012); mist.t.nodes["dens"].inputs[1].default_value = 0.05 * g_
         P.set_polar(wat, R, T, lv + 0.55 * np.exp(-R / 32) * np.sin(R * 0.55 - f * 0.35 + 0.8 * np.sin(5 * T)) + 0.16 * np.sin(R * 0.3 + 4 * T - f * 0.12))

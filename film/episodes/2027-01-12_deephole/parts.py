@@ -19,7 +19,15 @@ earth = NP.earth; cloud_volume = GP.cloud_volume; crater_profile = NP.crater_pro
 
 def at720(update, s):
     """장면 시간표는 720프레임 기준 → 실제 장 수로 환산."""
-    return lambda f: update(f * 719.0 / max(1, s["frames"] - 1))
+    for m in bpy.data.materials:   # 빛나는 재질을 조명으로 계산하지 않음 (램프가 따로 있음, 훨씬 빠름)
+        m.cycles.emission_sampling = 'NONE'
+
+    def run(f):
+        c = bpy.context.scene.cycles   # render_setup 이 build 뒤에 무거운 값으로 되돌리므로 장마다 다시 가볍게
+        c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.volume_bounces = 0; c.transparent_max_bounces = 14
+        c.adaptive_threshold = 0.04; c.adaptive_min_samples = 8; c.light_sampling_threshold = 0.05
+        update(f * 719.0 / max(1, s["frames"] - 1))
+    return run
 
 
 def mixc(nt, fac, a, b):
@@ -153,7 +161,7 @@ def tree_protos(seed=1, cols=((0.05, 0.13, 0.03), (0.08, 0.17, 0.04), (0.035, 0.
             off = Vector((math.cos(a) * rr, math.sin(a) * rr, z))
             for v in r["verts"]: v.co = v.co * rnd.uniform(0.72, 1.28) + off
         me = bpy.data.meshes.new(f"tree{k}"); bm.to_mesh(me); bm.free(); me.materials.append(bark); me.materials.append(lm)
-        for i, p in enumerate(me.polygons): p.material_index = 0 if i < nb else 1
+        for i, p in enumerate(me.polygons): p.material_index = 0 if i < nb else 1; p.use_smooth = True
         out.append(me)
     return out
 
@@ -246,7 +254,7 @@ def flame_mat(name="flame", strength=9.0):
     body = nt.mr(nt.math("SUBTRACT", wid, nt.math("ABSOLUTE", x)), 0.0, 0.2, 0.0, 1.0)
     k = nt.math("MULTIPLY", body, nt.mr(n1, 0.28, 0.55, 0.15, 1.0)); k = nt.math("MULTIPLY", k, nt.mr(y, 0.0, 0.06))
     ramp = nt.n("ShaderNodeValToRGB"); nt.l(k, ramp.inputs[0]); el = ramp.color_ramp.elements
-    el[0].position = 0.0; el[0].color = (1.0, 0.09, 0.005, 1); el[1].position = 0.95; el[1].color = (1.0, 0.72, 0.28, 1); e = el.new(0.45); e.color = (1.0, 0.3, 0.03, 1)
+    el[0].position = 0.0; el[0].color = (1.0, 0.09, 0.005, 1); el[1].position = 0.95; el[1].color = (1.0, 0.5, 0.13, 1); e = el.new(0.45); e.color = (1.0, 0.24, 0.02, 1)
     em = nt.n("ShaderNodeEmission", "em"); nt.l(ramp.outputs[0], em.inputs[0]); st = nt.n("ShaderNodeMath", "st", _operation="MULTIPLY"); st.inputs[1].default_value = strength; nt.l(nt.math("POWER", k, 1.4), st.inputs[0]); nt.l(st.outputs[0], em.inputs[1])
     tr = nt.n("ShaderNodeBsdfTransparent"); ad = nt.n("ShaderNodeAddShader"); nt.l(tr.outputs[0], ad.inputs[0]); nt.l(em.outputs[0], ad.inputs[1]); nt.l(ad.outputs[0], nt.out.inputs[0])
     return nt

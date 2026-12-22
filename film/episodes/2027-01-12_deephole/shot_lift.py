@@ -29,13 +29,13 @@ def build(s):
     for z in (0, HH): c = [(W, W, z), (-W, W, z), (-W, -W, z), (W, -W, z)]; e += [(c[i], c[(i + 1) % 4]) for i in range(4)]
     e += [((x, y, 0), (x, y, HH)) for x in (-W, W) for y in (-W, W)] + [((x, y, 1.05), (x2, y2, 1.05)) for x, y, x2, y2 in ((W, W, -W, W), (-W, W, -W, -W), (-W, -W, W, -W), (W, -W, W, W))]
     P.struts(e, 0.06, M["yel"], "cage", cg); P.struts([((x * 0.25, -W, 0), (x * 0.25, -W, 1.05)) for x in range(-6, 7)], 0.018, M["yel"], "bars", cg, 1)
-    L.box(3.6, 3.6, 0.14, loc=(0, 0, 0), mat=M["steel"], parent=cg); L.box(3.6, 3.6, 0.1, loc=(0, 0, HH), mat=M["steel"], parent=cg); L.cyl(0.07, 90, loc=(0, 0, HH + 45), mat=M["dark"], parent=cg, verts=10)
+    L.box(3.6, 3.6, 0.14, loc=(0, 0, 0), mat=M["steel"], parent=cg); L.cyl(0.07, 90, loc=(0, 0, HH + 45), mat=M["dark"], parent=cg, verts=10)
     hm = L.principled("hm", (0.95, 0.55, 0.04), rough=0.3); cols = [(0.06, 0.1, 0.2), (0.35, 0.16, 0.05), (0.09, 0.09, 0.08), (0.12, 0.16, 0.1)]
     for k in range(8):
         x, y = -1.15 + (k % 4) * 0.76, (-0.85 if k < 4 else 0.35) + rnd.uniform(-0.1, 0.1); h = rnd.uniform(1.68, 1.85)
         o = P.suit_person((x, y, 0.08), h, rnd.uniform(-0.6, 0.6), cols[k % 4], seed=k); o.parent = cg
         L.sphere(0.165, loc=(x, y, 0.08 + h * 0.955), scale=(1, 1.15, 0.8), mat=hm, parent=cg, seg=20)
-        L.sphere(0.035, loc=(x, y - 0.19, 0.1 + h * 0.965), mat=L.glow("cl", (1, 0.97, 0.88), 60), parent=cg, seg=10)
+        L.sphere(0.035, loc=(x, y - 0.19, 0.1 + h * 0.965), mat=L.glow("cl", (1, 0.97, 0.88), 25), parent=cg, seg=10)
     cl = P.point("cl", (0, 0, 2.7), 160, (1, 0.86, 0.66), 0.3); cl.parent = cg
     rl = P.point("alarm", (2.9, -2.9, 0), 900, (1, 0.04, 0.02), 0.2)
     wm = P.calm_water("mud", (0.12, 0.08, 0.045), 1.2, 0.9, 0.08, 0.3); wat, R, T = P.polar(50, 90, 0.05, 7, wm.m, "wat", 1.0)
@@ -52,5 +52,5 @@ def build(s):
             if c < 0.55: u = (f * 0.03 * (0.7 + d) + b) % 1; o.location = (-3.6 + 7.2 * a, -3.6 + 7.2 * ((b * 7.3) % 1), z + 9 - 18 * u); o.scale = (0.012, 0.012, 0.09)
             else: u = (f * 0.045 * (0.7 + d) + b) % 1; r = 0.6 + 2.8 * a; th = b * 40; o.location = (math.cos(th) * r, math.sin(th) * r, lv + (0.5 + 2.2 * d) * 4 * u * (1 - u))
         k = sm((t - 0.45) / 0.35); a = -1.35 + 0.35 * t
-        c1 = Vector((3.2 * math.cos(a), 3.4 * math.sin(a), z + 1.9)); c2 = Vector((2.6, -2.9, z + 5.6)); L.aim(cam, c1.lerp(c2, k), Vector((0, 0.2, z + 1.35)).lerp(Vector((-0.2, 0.4, z - 1.8)), k))
+        c1 = Vector((3.0 * math.cos(a), 3.1 * math.sin(a), z + 4.7)); c2 = Vector((2.3, -2.6, z + 6.6)); L.aim(cam, c1.lerp(c2, k), Vector((0, 0.2, z + 1.35)).lerp(Vector((-0.2, 0.4, z - 1.8)), k))
     return P.at720(update, s)

@@ -1,4 +1,172 @@
-[{"id":"vortex","script":"shot_vortex.py","frames":420,"samples":24,"cost":1.0},
-{"id":"rig","script":"shot_rig.py","frames":420,"samples":24,"cost":1.0},
-{"id":"mine","script":"shot_mine.py","frames":360,"samples":24,"cost":1.0},
-{"id":"lift","script":"shot_lift.py","frames":240,"samples":24,"cost":1.0}]
+[
+ {
+  "id": "vortex",
+  "script": "shot_vortex.py",
+  "frames": 420,
+  "samples": 16,
+  "cost": 0.95,
+  "transparent": false
+ },
+ {
+  "id": "rig",
+  "script": "shot_rig.py",
+  "frames": 330,
+  "samples": 16,
+  "cost": 0.7,
+  "transparent": false
+ },
+ {
+  "id": "mine",
+  "script": "shot_mine.py",
+  "frames": 270,
+  "samples": 16,
+  "cost": 1.35,
+  "transparent": false
+ },
+ {
+  "id": "lift",
+  "script": "shot_lift.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 1.2,
+  "transparent": false
+ },
+ {
+  "id": "section",
+  "script": "shot_section.py",
+  "frames": 300,
+  "samples": 16,
+  "cost": 0.62,
+  "transparent": false
+ },
+ {
+  "id": "falls",
+  "script": "shot_falls.py",
+  "frames": 330,
+  "samples": 16,
+  "cost": 0.8,
+  "transparent": false
+ },
+ {
+  "id": "geyser",
+  "script": "shot_geyser.py",
+  "frames": 180,
+  "samples": 16,
+  "cost": 0.68,
+  "transparent": false
+ },
+ {
+  "id": "popup",
+  "script": "shot_popup.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 0.5,
+  "transparent": false
+ },
+ {
+  "id": "crater",
+  "script": "shot_crater.py",
+  "frames": 360,
+  "samples": 16,
+  "cost": 1.05,
+  "transparent": false
+ },
+ {
+  "id": "dying",
+  "script": "shot_crater.py",
+  "frames": 180,
+  "samples": 16,
+  "cost": 0.93,
+  "dim": true,
+  "transparent": false
+ },
+ {
+  "id": "descent",
+  "script": "shot_descent.py",
+  "frames": 300,
+  "samples": 16,
+  "cost": 1.45,
+  "transparent": false
+ },
+ {
+  "id": "collapse",
+  "script": "shot_collapse.py",
+  "frames": 330,
+  "samples": 16,
+  "cost": 1.38,
+  "transparent": false
+ },
+ {
+  "id": "tower",
+  "script": "shot_tower.py",
+  "frames": 270,
+  "samples": 16,
+  "cost": 0.55,
+  "transparent": false
+ },
+ {
+  "id": "cap",
+  "script": "shot_cap.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 0.8,
+  "transparent": false
+ },
+ {
+  "id": "shaft",
+  "script": "shot_shaft.py",
+  "frames": 360,
+  "samples": 16,
+  "cost": 1.25,
+  "transparent": false
+ },
+ {
+  "id": "plastic",
+  "script": "shot_shaft.py",
+  "frames": 180,
+  "samples": 16,
+  "cost": 1.6,
+  "plastic": true,
+  "transparent": false
+ },
+ {
+  "id": "snap",
+  "script": "shot_snap.py",
+  "frames": 240,
+  "samples": 16,
+  "cost": 0.9,
+  "transparent": false
+ },
+ {
+  "id": "fossil",
+  "script": "shot_fossil.py",
+  "frames": 160,
+  "samples": 16,
+  "cost": 0.55,
+  "transparent": false
+ },
+ {
+  "id": "mud",
+  "script": "shot_mud.py",
+  "frames": 200,
+  "samples": 16,
+  "cost": 1.35,
+  "transparent": false
+ },
+ {
+  "id": "depth",
+  "script": "shot_depth.py",
+  "frames": 220,
+  "samples": 16,
+  "cost": 0.5,
+  "transparent": false
+ },
+ {
+  "id": "core",
+  "script": "shot_core.py",
+  "frames": 270,
+  "samples": 16,
+  "cost": 0.65,
+  "transparent": false
+ }
+]

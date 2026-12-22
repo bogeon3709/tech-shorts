@@ -19,7 +19,7 @@ shutil.copy(mixed, pub / "audio.wav")
 counts = {p.name: len(list(p.glob("*.*"))) for p in Path(frames).glob("*") if p.is_dir()}
 anc = json.loads((d / "voice" / "anchors.json").read_text())
 props = {"timing": tm, "shots": {s["id"]: {"n": counts.get(s["id"], 0), "png": bool(s.get("transparent"))} for s in film.shots(ep)},
-         "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * 30)}
+         "anchors": anc, "audio": "film/audio.wav", "style": sp.get("style", "select"), "durationInFrames": int((tm["duration"] + 1.2) * 30), "caps": [l.get("cap", "") for l in sp.get("lines", [])]}
 (work / "props.json").write_text(json.dumps(props, ensure_ascii=False))
 comp = "Film-" + ep.replace("_", "-")
 br = ["--browser-executable", "/usr/bin/google-chrome"]

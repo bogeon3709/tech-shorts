@@ -25,13 +25,13 @@ def build(s):
     lamps = [P.point(f"l{k}", (0, 0, 0), 2500, (1, 0.75, 0.4), 0.4) for k in range(3)]
     for l, z, y in zip(lamps, (15, 34, 54), (7, 7, 7)): l.parent = g; l.location = (-3, y, z)
     bt = P.tug(M, "boat"); bt.scale = (0.5,) * 3
-    wake = L.principled("fm", (0.92, 0.92, 0.88), rough=0.6); sp = P.spray(1500, wake, rnd, 0.07, 0.3)
+    wake = L.principled("fm", (0.92, 0.92, 0.88), rough=0.6); sp = P.spray(2600, wake, rnd, 0.03, 0.15)
     fog = P.cloud_volume("fog", density=0.004, scale=1.4, aniso=0.55); fv = L.box(2, 2, 2, loc=(0, 200, 5), mat=fog.m); fv.scale = (420, 230, 9)
     cam = L.camera((0, 0, 0), (0, 0, 0), lens=30); cam.data.clip_end = 20000; P.portrait_lens(cam, s, 0.7)
 
     def update(f):
         wm.t.nodes["mp"].inputs["Location"].default_value = (f * 0.006, f * 0.012, 0); fog.t.nodes["mp"].inputs["Location"].default_value = (f * 0.0012, 0, 0)
-        k = sm((f - 200) / 260); d = sm((f - 380) / 320)
+        k = sm((f - 200) / 260); d = sm((f - 400) / 440)
         jit = 0.006 * math.sin(f * 1.7) * (1 if 190 < f < 420 else 0)
         g.rotation_euler = (0.62 * k ** 1.6 + jit, 0.16 * k, 0); g.location = (0, 6 * k, -1.5 * k - 66 * d ** 1.3)
         dip = 9.0 * sm((f - 330) / 200)
