@@ -63,6 +63,9 @@ def voice(ep):
         realign_caps(out, [ln["cap"] for ln in lines])
     env = mouth_curve(wav, total)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", "-ac", "1", str(d / "voice.flac")], check=True)
+    fixed, _ = sync_caps({"lines": out}, [ln["cap"] for ln in lines], d / "voice.flac")
+    if fixed:
+        print(f"[film] 자막 시각 고침 (소리와 어긋난 줄): {fixed}")
     (d / "timing.json").write_text(json.dumps({"duration": round(total, 3), "lines": out, "env": env}, ensure_ascii=False, indent=1))
     for f in d.glob("raw*"):
         f.unlink()
@@ -161,6 +164,89 @@ def align_words(wav, starts, ends, script):
         out.append([w for w in words if a - 0.08 <= (w[1] + w[2]) / 2 < b - 0.02])
     print(f"[film] 단어 시각 맞춤: 인식 단어 {len(words)}개")
     return out
+
+
+# ---------------------------------------------------------------- 자막 시각 검사·고침
+def _speech_env(media):
+    """소리 → 0.01초마다 말소리가 있는지 (True/False)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(media), "-vn", "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    n = len(x) // 160
+    return np.sqrt((x[: n * 160].reshape(n, 160) ** 2).mean(axis=1)) > 0.012
+
+
+def _estimate_words(cap, a, b, v):
+    """줄의 실제 소리 구간 [a,b] 안에서 단어 시각 추정: 쉼표는 실제 쉬는 곳에 맞추고, 그 안은 글자 수(숫자는 읽는 길이) 비율."""
+    import re
+    ws = cap.replace("*", "").split()
+    wt = [max(1.0, sum((0.3 if c == '0' else 1.9) if c.isdigit() else 1.0 for c in w if c.isalnum())) for w in ws]
+    groups, cur = [], []
+    for i, w in enumerate(ws):
+        cur.append(i)
+        if re.search(r"[,.?!]$", w) and i < len(ws) - 1:
+            groups.append(cur); cur = []
+    groups.append(cur)
+    # 줄 안의 쉬는 구간 (0.1초 이상 조용)
+    i0, i1 = int(a * 100), min(len(v), int(b * 100))
+    pauses, q = [], None
+    for i in range(i0, i1):
+        if not v[i]:
+            q = i if q is None else q
+        else:
+            if q is not None and i - q >= 10:
+                pauses.append((q / 100, i / 100))
+            q = None
+    tot = sum(wt)
+    bounds, acc, used = [], 0.0, 0.0
+    for g in groups[:-1]:
+        acc += sum(wt[i] for i in g)
+        want = a + (b - a) * acc / tot
+        cand = [p for p in pauses if p[0] > used and abs((p[0] + p[1]) / 2 - want) < 0.9]
+        p = max(cand, key=lambda p: (p[1] - p[0]) - 0.25 * abs((p[0] + p[1]) / 2 - want)) if cand else (want, want)
+        bounds.append(p); used = p[1]
+    out = [0.0] * len(ws)
+    st = a
+    for k, g in enumerate(groups):
+        en = bounds[k][0] if k < len(bounds) else b
+        gt = sum(wt[i] for i in g); c = 0.0
+        for i in g:
+            out[i] = st + max(0.05, en - st) * c / gt; c += wt[i]
+        if k < len(bounds):
+            st = bounds[k][1]
+    return out
+
+
+def sync_caps(tm, caps, media, fix=True):
+    """자막 단어 시각을 실제 소리와 비교 (12/23 얼음 항공모함 쇼츠: 음성 인식 실패로 단어가 줄 끝에 몰려 자막이 2~3초 밀린 일).
+    어긋난 줄은 소리에서 다시 추정한 시각으로 바꿈. 반환: (고친 줄 번호, 아직 어긋난 줄 설명)."""
+    v = _speech_env(media)
+    fixed, bad = [], []
+    lines = tm["lines"]
+    for i, ln in enumerate(lines):
+        nx = lines[i + 1]["start"] if i + 1 < len(lines) else len(v) / 100
+        i0, i1 = max(0, int((ln["start"] - 0.1) * 100)), min(len(v), int((nx - 0.12) * 100))
+        on = [k for k in range(i0, i1) if v[k]]
+        if not on:
+            bad.append(f"{i}번 줄: 소리가 없음"); continue
+        a, b = on[0] / 100, on[-1] / 100 + 0.01
+        ws = ln["words"]
+        est = _estimate_words(caps[i], a, b, v)
+        if len(est) != len(ws):
+            bad.append(f"{i}번 줄: 단어 수가 다름"); continue
+        t0 = [w["t0"] for w in ws]
+        clump = sum(1 for x, y in zip(t0, t0[1:]) if y - x < 0.07)
+        off = max(abs(x - y) for x, y in zip(t0, est))
+        wrong = abs(t0[0] - a) > 0.25 or off > 0.7 or (off > 0.4 and clump >= max(2, len(ws) // 3))
+        if wrong and fix:
+            for k, w in enumerate(ws):
+                w["t0"] = round(est[k], 3)
+                w["t1"] = round(est[k + 1] if k + 1 < len(ws) else b, 3)
+            ln["end"] = round(b, 3)
+            fixed.append(i)
+        elif wrong:
+            bad.append(f"{i}번 줄 자막 밀림: 첫 단어 {t0[0] - a:+.2f}초, 가장 큰 차이 {off:.2f}초")
+    return fixed, bad
 
 
 # ---------------------------------------------------------------- 3D
@@ -355,6 +441,10 @@ def final(ep, frames, upload=False, only_props=False):
     sp = load(ep)
     d = ep_dir(ep)
     tm = json.loads((d / "voice" / "timing.json").read_text())
+    caps_ = [l.get("cap", "") for l in sp["lines"]]
+    fixed, _ = sync_caps(tm, caps_, d / "voice" / "voice.flac")
+    if fixed:
+        print(f"[film] 자막 시각 고침 (소리와 어긋난 줄): {fixed}")
     pub = RDIR / "public" / "film"
     if pub.exists():
         shutil.rmtree(pub)
@@ -415,6 +505,14 @@ def final(ep, frames, upload=False, only_props=False):
                 print("   ", p_)
             raise SystemExit(f"[film] 소리 검사 {len(ap)}건 (말 잘림·빠짐 의심). 확인 뒤 다시 실행 (오탐이면 film.yml 합치기 단계에 AUDIO_CHECK=off)")
         print(f"[film] 소리 검사 통과 (단어 {nw}개, 모든 줄 끝말까지 들림)")
+    # 완성 영상에 실제로 들어간 자막 시각(props)이 목소리와 맞는지 — 어긋나면 업로드 안 함
+    _, late = sync_caps(json.loads(pj.read_text())["timing"], caps_, d / "voice" / "voice.flac", fix=False)
+    if late:
+        print("[film] 자막 시각 검사 실패 — 업로드 안 함:")
+        for p_ in late:
+            print("   ", p_)
+        raise SystemExit(f"[film] 자막 밀림 {len(late)}줄")
+    print("[film] 자막 시각 검사 통과 (모든 줄이 목소리와 맞음)")
     thumb = work / "thumb.jpg"
     br = ["--browser-executable", os.environ["REMOTION_BROWSER"]] if os.environ.get("REMOTION_BROWSER") else []
     # 편 전용 썸네일(Thumb-EP)이 있으면 그걸, 없으면 영상 1.5초 장면

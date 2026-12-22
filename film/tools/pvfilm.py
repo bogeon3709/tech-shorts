@@ -7,6 +7,7 @@ ep, frames = sys.argv[1], sys.argv[2]
 scale = sys.argv[3] if len(sys.argv) > 3 else "0.33"
 sp = film.load(ep); d = film.ep_dir(ep)
 tm = json.loads((d / "voice" / "timing.json").read_text())
+print("[자막 시각 고침]", film.sync_caps(tm, [l["cap"] for l in sp["lines"]], d / "voice" / "voice.flac")[0])
 pub = film.RDIR / "public" / "film"
 shutil.rmtree(pub, ignore_errors=True); pub.mkdir(parents=True)
 work = Path("/tmp/pvwork"); work.mkdir(exist_ok=True)
