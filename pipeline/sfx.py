@@ -112,8 +112,8 @@ def _note(freq, dur, vol):
 def bgm(dur, bpm=96, seed=0):
     """Am - F - C - G 진행의 잔잔한 패드 + 낮은 킥 + 부드러운 하이햇."""
     n = int(dur * SR)
-    out = np.zeros(n + SR * 3)
     beat = 60 / bpm
+    out = np.zeros(n + int(SR * (60 / bpm * 4 + 3)))   # 마지막 마디 꼬리가 넘쳐도 되게
     bar = beat * 4
     chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 261.63, 329.63], [196.0, 246.94, 293.66]]
     bass = [110.0, 87.31, 130.81, 98.0]

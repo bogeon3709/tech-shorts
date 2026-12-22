@@ -142,7 +142,7 @@ jobs:
       - name: 설치
         run: |
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /dev/null && break; sleep 15; done
-          pip install -q -r requirements.txt pillow
+          pip install -q -r requirements.txt pillow faster-whisper
           (cd remotion && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure)
       - uses: actions/download-artifact@v4
         with:

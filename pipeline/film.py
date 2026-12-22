@@ -463,7 +463,16 @@ if __name__ == "__main__":
         redo = arg("--redo", "")
         if redo:   # 예전 실행에서 실패한 조각만 SUB 개로 다시 나눠 그리기: "k.j" 목록
             sub = int(arg("--sub", 1))
-            print(json.dumps([f"{int(k)}.{j}" for k in redo.split(",") if k.strip() for j in range(sub)]))
+            out = []
+            for k in redo.split(","):
+                k = k.strip()
+                if not k:
+                    continue
+                if "." in k:          # "6.3" = 조각 6 의 4등분 중 3번만 (그 조각 하나만 빠졌을 때)
+                    out.append(k)
+                else:
+                    out += [f"{int(k)}.{j}" for j in range(sub)]
+            print(json.dumps(out))
         else:
             print(json.dumps(list(range(len(plan(ep, int(sys.argv[3])))))))
     elif cmd == "render":
