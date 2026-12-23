@@ -22,6 +22,7 @@ import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
+import { E20270121rocketsled, E20270122hearttube, E20270123drinkbug, ThumbRocketsled, ThumbHearttube, ThumbDrinkbug } from "./film/E20270121selfshorts";
 import { E20270116spaceclose, ThumbSpaceclose } from "./film/E20270116spaceclose";
 import { E20270117leonov, E20270118gemini8, E20270119helmetwater, ThumbLeonov, ThumbGemini8, ThumbHelmetwater } from "./film/E20270117spaceshorts";
 import { E20270113lakehole, E20270114hellgate, E20270115deepest, ThumbLakehole, ThumbHellgate, ThumbDeepest } from "./film/E20270113deepshorts";
@@ -159,6 +160,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-15-deepest" component={E20270115deepest} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-15-deepest" component={ThumbDeepest} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-21-rocketsled" component={E20270121rocketsled} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-21-rocketsled" component={ThumbRocketsled} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-22-hearttube" component={E20270122hearttube} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-22-hearttube" component={ThumbHearttube} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-23-drinkbug" component={E20270123drinkbug} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-23-drinkbug" component={ThumbDrinkbug} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-17-leonov" component={E20270117leonov} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-17-leonov" component={ThumbLeonov} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
