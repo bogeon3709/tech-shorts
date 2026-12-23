@@ -1,0 +1,412 @@
+{
+ "id": "2027-01-24_deadliest",
+ "format": "long",
+ "title": "인간이 만든 가장 위험한 물질 5가지",
+ "topic": "티오아세톤(프라이부르크 1889, 영국 에소 연구소 1967), 삼불화염소(1950년대 1톤 유출, 콘크리트 30cm+자갈 90cm, 팔켄하겐 벙커, 반도체 세정), 디메틸수은(캐런 웨터한 1996.8.14 → 1997.6.8, 장갑 15초), 체르노빌 코끼리 발(1986.12 발견, 약 1만 뢴트겐/시, 300초, 철갑탄), 반물질(BASE-STEP 2026.3.24 반양성자 92개 트럭 운송, 반 그램 = 도시 하나, 5억 년).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "marker",
+ "lines": [
+  {
+   "cap": "냄새만으로, *도시 사람들을 쓰러뜨린 액체.",
+   "tts": "냄새만으로, 도시 사람들을 쓰러뜨린 액체."
+  },
+  {
+   "cap": "유리와 콘크리트까지, *불태우는 물질.",
+   "tts": "유리와 콘크리트까지, 불태우는 물질."
+  },
+  {
+   "cap": "장갑 위에 떨어진, *단 두 방울.",
+   "tts": "장갑 위에 떨어진, 단 두 방울."
+  },
+  {
+   "cap": "옆에 *5분만 서 있어도, 목숨이 위험한 덩어리.",
+   "tts": "옆에 오 분만 서 있어도, 목숨이 위험한 덩어리."
+  },
+  {
+   "cap": "그리고 *반 그램으로, 도시 하나를 날릴 수 있는 물질까지.",
+   "tts": "그리고 반 그램으로, 도시 하나를 날릴 수 있는 물질까지."
+  },
+  {
+   "cap": "모두 상상이 아니라, *인간이 진짜로 만든 것들입니다.",
+   "tts": "모두 상상이 아니라, 인간이 진짜로 만든 것들입니다."
+  },
+  {
+   "cap": "다섯 번째는, *냄새입니다.",
+   "tts": "다섯 번째는, 냄새입니다."
+  },
+  {
+   "cap": "1889년, 독일의 *프라이부르크.",
+   "tts": "천팔백팔십구 년, 독일의 프라이부르크."
+  },
+  {
+   "cap": "화학자들이, *티오아세톤이라는 물질을 다루고 있었죠.",
+   "tts": "화학자들이, 티오아세톤이라는 물질을 다루고 있었죠."
+  },
+  {
+   "cap": "그런데 냄새가 새어 나와, *도시로 퍼져 나갑니다.",
+   "tts": "그런데 냄새가 새어 나와, 도시로 퍼져 나갑니다."
+  },
+  {
+   "cap": "사람들은 토하고, 기절하고, *집을 버리고 달아났죠.",
+   "tts": "사람들은 토하고, 기절하고, 집을 버리고 달아났죠."
+  },
+  {
+   "cap": "더 이상한 건, 냄새를 묽게 할수록 *더 지독해졌다는 겁니다.",
+   "tts": "더 이상한 건, 냄새를 묽게 할수록 더 지독해졌다는 겁니다."
+  },
+  {
+   "cap": "1967년 영국에서는, 병마개가 *잠깐 열렸을 뿐인데,",
+   "tts": "천구백육십칠 년 영국에서는, 병마개가 잠깐 열렸을 뿐인데,"
+  },
+  {
+   "cap": "다른 건물에 있던 사람들까지, *구역질을 했습니다.",
+   "tts": "다른 건물에 있던 사람들까지, 구역질을 했습니다."
+  },
+  {
+   "cap": "네 번째는, *불입니다.",
+   "tts": "네 번째는, 불입니다."
+  },
+  {
+   "cap": "이름은, *삼불화염소.",
+   "tts": "이름은, 삼불화염소."
+  },
+  {
+   "cap": "유리도, 모래도, *석면도 불태웁니다.",
+   "tts": "유리도, 모래도, 석면도 불태웁니다."
+  },
+  {
+   "cap": "이미 다 타 버린 *재에도, 다시 불을 붙이죠.",
+   "tts": "이미 다 타 버린 재에도, 다시 불을 붙이죠."
+  },
+  {
+   "cap": "물을 뿌리면, 꺼지기는커녕 *폭발합니다.",
+   "tts": "물을 뿌리면, 꺼지기는커녕 폭발합니다."
+  },
+  {
+   "cap": "1950년대 미국에서, 이 액체 *1톤이 바닥에 쏟아졌습니다.",
+   "tts": "천구백오십 년대 미국에서, 이 액체 일 톤이 바닥에 쏟아졌습니다."
+  },
+  {
+   "cap": "불은 30센티미터 콘크리트를 뚫고, 그 아래 *자갈까지 90센티미터를 파고들었죠.",
+   "tts": "불은 삼십 센티미터 콘크리트를 뚫고, 그 아래 자갈까지 구십 센티미터를 파고들었죠."
+  },
+  {
+   "cap": "나치 독일도, 비밀 지하 공장에서 이걸 *무기로 만들려 했지만,",
+   "tts": "나치 독일도, 비밀 지하 공장에서 이걸 무기로 만들려 했지만,"
+  },
+  {
+   "cap": "전쟁에는, *한 번도 쓰지 못했습니다.",
+   "tts": "전쟁에는, 한 번도 쓰지 못했습니다."
+  },
+  {
+   "cap": "그런데 지금은, *반도체 공장에서 청소할 때 씁니다.",
+   "tts": "그런데 지금은, 반도체 공장에서 청소할 때 씁니다."
+  },
+  {
+   "cap": "세 번째는, *물방울입니다.",
+   "tts": "세 번째는, 물방울입니다."
+  },
+  {
+   "cap": "1996년, 미국의 화학 교수 *캐런 웨터한.",
+   "tts": "천구백구십육 년, 미국의 화학 교수 캐런 웨터한."
+  },
+  {
+   "cap": "그녀는 규칙대로, 장갑과 보안경을 *모두 쓰고 있었습니다.",
+   "tts": "그녀는 규칙대로, 장갑과 보안경을 모두 쓰고 있었습니다."
+  },
+  {
+   "cap": "그런데 디메틸수은 두 방울이, *장갑 위에 떨어졌죠.",
+   "tts": "그런데 디메틸수은 두 방울이, 장갑 위에 떨어졌죠."
+  },
+  {
+   "cap": "장갑을 뚫는 데 걸린 시간은, 겨우 *15초.",
+   "tts": "장갑을 뚫는 데 걸린 시간은, 겨우 십오 초."
+  },
+  {
+   "cap": "아프지도 않아서, 그녀는 *아무것도 몰랐습니다.",
+   "tts": "아프지도 않아서, 그녀는 아무것도 몰랐습니다."
+  },
+  {
+   "cap": "다섯 달 뒤, 갑자기 *말이 어눌해지고 걷기가 힘들어졌죠.",
+   "tts": "다섯 달 뒤, 갑자기 말이 어눌해지고 걷기가 힘들어졌죠."
+  },
+  {
+   "cap": "수은은 이미, *뇌를 망가뜨린 뒤였습니다.",
+   "tts": "수은은 이미, 뇌를 망가뜨린 뒤였습니다."
+  },
+  {
+   "cap": "그녀는 사고 열 달 만에, *세상을 떠납니다.",
+   "tts": "그녀는 사고 열 달 만에, 세상을 떠납니다."
+  },
+  {
+   "cap": "이 일로, 전 세계 *실험실의 안전 규칙이 바뀌었죠.",
+   "tts": "이 일로, 전 세계 실험실의 안전 규칙이 바뀌었죠."
+  },
+  {
+   "cap": "두 번째는, *덩어리입니다.",
+   "tts": "두 번째는, 덩어리입니다."
+  },
+  {
+   "cap": "1986년, 체르노빌 원자력 발전소가 *폭발합니다.",
+   "tts": "천구백팔십육 년, 체르노빌 원자력 발전소가 폭발합니다."
+  },
+  {
+   "cap": "녹아내린 핵연료가, 콘크리트와 모래를 녹이며 *지하로 흘러내렸죠.",
+   "tts": "녹아내린 핵연료가, 콘크리트와 모래를 녹이며 지하로 흘러내렸죠."
+  },
+  {
+   "cap": "그리고 *코끼리 발처럼 굳어 버렸습니다.",
+   "tts": "그리고 코끼리 발처럼 굳어 버렸습니다."
+  },
+  {
+   "cap": "그해 12월, 사람들은 *바퀴 달린 카메라를 밀어 넣어 살펴봅니다.",
+   "tts": "그해 십이월, 사람들은 바퀴 달린 카메라를 밀어 넣어 살펴봅니다."
+  },
+  {
+   "cap": "옆에 *5분만 서 있어도, 죽을 수 있는 방사선이었죠.",
+   "tts": "옆에 오 분만 서 있어도, 죽을 수 있는 방사선이었죠."
+  },
+  {
+   "cap": "너무 단단해서, 드릴로도 *뚫리지 않았습니다.",
+   "tts": "너무 단단해서, 드릴로도 뚫리지 않았습니다."
+  },
+  {
+   "cap": "결국 총으로 *철갑탄을 쏴서, 조각을 떼어 냈죠.",
+   "tts": "결국 총으로 철갑탄을 쏴서, 조각을 떼어 냈죠."
+  },
+  {
+   "cap": "코끼리 발은, 지금도 *그 지하에 있습니다.",
+   "tts": "코끼리 발은, 지금도 그 지하에 있습니다."
+  },
+  {
+   "cap": "마지막 첫 번째는, *반물질입니다.",
+   "tts": "마지막 첫 번째는, 반물질입니다."
+  },
+  {
+   "cap": "반물질은, 보통 물질과 *닿기만 해도 사라집니다.",
+   "tts": "반물질은, 보통 물질과 닿기만 해도 사라집니다."
+  },
+  {
+   "cap": "그리고 그 무게가, 모두 *에너지로 터져 나오죠.",
+   "tts": "그리고 그 무게가, 모두 에너지로 터져 나오죠."
+  },
+  {
+   "cap": "반 그램이면, *도시 하나가 사라질 수 있습니다.",
+   "tts": "반 그램이면, 도시 하나가 사라질 수 있습니다."
+  },
+  {
+   "cap": "담을 그릇도 없어서, 자석의 힘으로 *공중에 띄워 둡니다.",
+   "tts": "담을 그릇도 없어서, 자석의 힘으로 공중에 띄워 둡니다."
+  },
+  {
+   "cap": "2026년 3월, 과학자들은 이걸 *트럭에 싣고 달렸습니다.",
+   "tts": "이천이십육 년 삼월, 과학자들은 이걸 트럭에 싣고 달렸습니다."
+  },
+  {
+   "cap": "세계 최초의, *반물질 배달이었죠.",
+   "tts": "세계 최초의, 반물질 배달이었죠."
+  },
+  {
+   "cap": "무섭다고요? 트럭에 실린 건, 고작 *92개였습니다.",
+   "tts": "무섭다고요? 트럭에 실린 건, 고작 구십이 개였습니다."
+  },
+  {
+   "cap": "지금 기술로 반 그램을 모으려면, *5억 년이 걸리거든요.",
+   "tts": "지금 기술로 반 그램을 모으려면, 오억 년이 걸리거든요."
+  },
+  {
+   "cap": "냄새, 불, 물방울, *그리고 반물질까지.",
+   "tts": "냄새, 불, 물방울, 그리고 반물질까지."
+  },
+  {
+   "cap": "가장 위험한 물질을 만든 것도, 그걸 *막는 규칙을 만든 것도 사람입니다.",
+   "tts": "가장 위험한 물질을 만든 것도, 그걸 막는 규칙을 만든 것도 사람입니다."
+  },
+  {
+   "cap": "여러분은, 이 중 *뭐가 제일 무서우세요?",
+   "tts": "여러분은, 이 중 뭐가 제일 무서우세요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Thioacetone",
+  "https://gizmodo.com/this-is-the-worlds-smelliest-chemical-1705413119",
+  "https://en.wikipedia.org/wiki/Chlorine_trifluoride",
+  "https://www.discovery.com/science/Dangerous-Chemical-Chlorine-Trifluoride",
+  "https://en.wikipedia.org/wiki/Karen_Wetterhahn",
+  "https://chemistryworld.com/opinion/the-dangers-of-dimethylmercury-/3010064.article",
+  "https://en.wikipedia.org/wiki/Elephant%27s_Foot_(Chernobyl)",
+  "https://nautil.us/chernobyls-hot-mess-the-elephants-foot-is-still-lethal-234678",
+  "https://cerncourier.com/a/antimatter-hits-the-road/",
+  "https://www.iflscience.com/for-the-first-time-ever-humans-have-transported-antimatter-in-the-back-of-a-truck-83001"
+ ],
+ "hashtags": [
+  "#화학",
+  "#반물질",
+  "#체르노빌",
+  "#위험한물질",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   1,
+   0.2,
+   "boom"
+  ],
+  [
+   2,
+   0.4,
+   "whoosh"
+  ],
+  [
+   4,
+   1.4,
+   "boom"
+  ],
+  [
+   6,
+   0.0,
+   "whoosh"
+  ],
+  [
+   14,
+   0.0,
+   "whoosh"
+  ],
+  [
+   18,
+   1.8,
+   "boom"
+  ],
+  [
+   24,
+   0.0,
+   "whoosh"
+  ],
+  [
+   34,
+   0.0,
+   "whoosh"
+  ],
+  [
+   35,
+   2.6,
+   "boom"
+  ],
+  [
+   41,
+   1.0,
+   "boom"
+  ],
+  [
+   43,
+   0.0,
+   "whoosh"
+  ],
+  [
+   46,
+   1.0,
+   "boom"
+  ]
+ ],
+ "desc": "냄새로 도시를 뒤집은 티오아세톤, 유리도 태우는 삼불화염소, 두 방울로 목숨을 앗아 간 디메틸수은, 체르노빌 코끼리 발, 트럭에 실린 반물질 — 실제 사건으로 보는 위험한 물질 5가지.",
+ "en": {
+  "title": "The 5 deadliest substances humans ever made",
+  "description": "Thioacetone, chlorine trifluoride, dimethylmercury, Chernobyl's Elephant's Foot, and antimatter: five real stories.\n\nSources:\n- https://en.wikipedia.org/wiki/Thioacetone\n- https://gizmodo.com/this-is-the-worlds-smelliest-chemical-1705413119\n- https://en.wikipedia.org/wiki/Chlorine_trifluoride\n- https://www.discovery.com/science/Dangerous-Chemical-Chlorine-Trifluoride\n- https://en.wikipedia.org/wiki/Karen_Wetterhahn\n- https://chemistryworld.com/opinion/the-dangers-of-dimethylmercury-/3010064.article\n- https://en.wikipedia.org/wiki/Elephant%27s_Foot_(Chernobyl)\n- https://nautil.us/chernobyls-hot-mess-the-elephants-foot-is-still-lethal-234678\n- https://cerncourier.com/a/antimatter-hits-the-road/\n- https://www.iflscience.com/for-the-first-time-ever-humans-have-transported-antimatter-in-the-back-of-a-truck-83001",
+  "lines": [
+   "A liquid whose smell alone made a city faint.",
+   "A chemical that sets fire to glass and concrete.",
+   "Just two drops on a glove.",
+   "A lump that could kill you in five minutes.",
+   "And a substance that could level a city with half a gram.",
+   "None of this is fiction. Humans really made all of it.",
+   "Number five is a smell.",
+   "Freiburg, Germany, 1889.",
+   "Chemists were working with a substance called thioacetone.",
+   "But the smell leaked out and spread across the city.",
+   "People vomited, fainted, and fled their homes.",
+   "Stranger still, diluting it seemed to make it worse.",
+   "In 1967 in Britain, a bottle's stopper popped off for just a moment,",
+   "and people in another building felt sick.",
+   "Number four is fire.",
+   "Its name is chlorine trifluoride.",
+   "It burns glass, sand, even asbestos.",
+   "It can even set fire to ashes.",
+   "Throw water on it, and it explodes.",
+   "In the 1950s, in the US, one ton of it spilled on a floor.",
+   "It burned through 30 cm of concrete, then 90 cm of gravel below.",
+   "Nazi Germany tried to turn it into a weapon in a secret bunker,",
+   "but never used it in combat.",
+   "Today, chip factories use it for cleaning.",
+   "Number three is a droplet.",
+   "1996: American chemistry professor Karen Wetterhahn.",
+   "She followed the rules, wearing gloves and goggles.",
+   "But two drops of dimethylmercury landed on her glove.",
+   "It took just 15 seconds to get through the glove.",
+   "It didn't hurt, so she had no idea.",
+   "Five months later, her speech slurred and walking became hard.",
+   "The mercury had already damaged her brain.",
+   "Ten months after the accident, she died.",
+   "Her case changed lab safety rules.",
+   "Number two is a lump.",
+   "In 1986, the Chernobyl nuclear plant exploded.",
+   "Molten fuel ate through concrete and sand, and flowed into the basement.",
+   "Then it hardened into something like an elephant's foot.",
+   "That December, workers pushed in a camera on wheels to look at it.",
+   "Five minutes beside it could be fatal.",
+   "It was so hard that a drill couldn't get through.",
+   "In the end, they shot off a piece with armor-piercing rounds.",
+   "The Elephant's Foot is still down there today.",
+   "And number one: antimatter.",
+   "When antimatter touches ordinary matter, both vanish.",
+   "And all of their mass bursts out as energy.",
+   "Half a gram could level a city.",
+   "No container can hold it, so magnets keep it floating.",
+   "In March 2026, scientists drove it around in a truck.",
+   "The world's first antimatter delivery.",
+   "Scared? The truck carried just 92 particles.",
+   "With today's technology, half a gram would take 500 million years.",
+   "A smell, a fire, a droplet, and antimatter.",
+   "Humans made the deadliest substances, and the rules that keep us safe from them.",
+   "Which one scares you the most?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "도시를 뒤집은 냄새"
+  },
+  {
+   "at": 14,
+   "name": "유리도 태우는 불"
+  },
+  {
+   "at": 24,
+   "name": "장갑 위 두 방울"
+  },
+  {
+   "at": 34,
+   "name": "체르노빌 코끼리 발"
+  },
+  {
+   "at": 43,
+   "name": "트럭에 실린 반물질"
+  },
+  {
+   "at": 52,
+   "name": "마무리"
+  }
+ ]
+}
