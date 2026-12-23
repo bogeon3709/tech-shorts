@@ -13,8 +13,8 @@ def build(s):
     for k in range(4 if m == "launch" else 0): o = L.sphere(1, mat=sk.m, seg=16); o.visible_shadow = m == "launch"; pf.append((o, rnd.uniform(0.8, 1.3), rnd.uniform(-1, 1)))
     sk.m.cycles.volume_step_rate = 10.0; W = []; ms = None
     if m == "brake":
-        wa = L.principled("wat", (0.85, 0.93, 0.97), rough=0.15, transm=0.35, ior=1.33); W = P.spray(3600, wa, rnd, 0.010, 0.048, 1); tr = P.S_.D.calm_water("tro", (0.12, 0.2, 0.2), 1.2, 0.5, 0.05, 0.1); L.box(600, 1.6, 0.02, loc=(302, 0, -0.33), mat=tr.m)
-        ms = P.cloud_volume("mist", density=0.16, scale=2.4, color=(0.97, 0.98, 1.0), aniso=0.3); pv = [q for q in ms.t.nodes if q.type == 'PRINCIPLED_VOLUME'][0]; pv.inputs['Emission Color'].default_value = (0.85, 0.93, 1, 1); ms.l(ms.math('MULTIPLY', ms.t.nodes['dens'].outputs[0], 0.55), pv.inputs['Emission Strength']); mv = [L.sphere(1, mat=ms.m, seg=16) for _ in range(2)]
+        wa = L.principled("wat", (0.85, 0.93, 0.97), rough=0.15, transm=0.35, ior=1.33); W = P.spray(4600, wa, rnd, 0.010, 0.048, 1); tr = P.S_.D.calm_water("tro", (0.12, 0.2, 0.2), 1.2, 0.5, 0.05, 0.1); L.box(600, 1.6, 0.02, loc=(302, 0, -0.33), mat=tr.m)
+        ms = P.cloud_volume("mist", density=0.085, scale=2.4, color=(0.97, 0.98, 1.0), aniso=0.3); pv = [q for q in ms.t.nodes if q.type == 'PRINCIPLED_VOLUME'][0]; pv.inputs['Emission Color'].default_value = (0.85, 0.93, 1, 1); ms.l(ms.math('MULTIPLY', ms.t.nodes['dens'].outputs[0], 0.4), pv.inputs['Emission Strength']); mv = [L.sphere(1, mat=ms.m, seg=16) for _ in range(2)]
     dust = P.spray(900 if m == "run" else 300, L.principled("dst", (0.7, 0.55, 0.38), rough=1), rnd, 0.01, 0.045, 1)
     cam = L.camera((0, 0, 0), (0, 0, 0), lens=30 if m != "run" else 26); cam.data.clip_end = 9000; P.portrait_lens(cam, s, 0.7)
 

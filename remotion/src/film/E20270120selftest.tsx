@@ -10,10 +10,10 @@ type Cut = [string, number, number];
 // 줄마다 보여 줄 장면들 [장면, 시작, 끝] — 프레임은 720 기준, 여러 개면 그 줄을 똑같이 나눔
 const SEG: Record<number, Cut[]> = {
   0: [["run", 60, 330], ["wind", 100, 420]], 1: [["brake", 40, 300]], 2: [["tube", 150, 480]], 3: [["bugs", 60, 250], ["drink", 480, 690]], 4: [["jump", 170, 480]], 5: [["spin", 60, 160], ["heart", 100, 260], ["sore", 200, 380]],
-  6: [["launch", 0, 150]], 7: [["jet", 0, 220]], 8: [["strap", 0, 330]], 9: [["strap", 330, 719]], 10: [["launch", 150, 450]], 11: [["run", 330, 719]], 12: [["brake", 0, 330]], 13: [["brake", 330, 620]], 14: [["wall", 70, 560]], 15: [["eye", 60, 719]], 16: [["wind", 420, 719]], 17: [["belt", 40, 620]],
+  6: [["launch", 0, 150]], 7: [["jet", 0, 220]], 8: [["strap", 0, 330]], 9: [["strap", 330, 719]], 10: [["launch", 150, 330], ["run", 0, 200]], 11: [["run", 330, 719]], 12: [["brake", 0, 330]], 13: [["brake", 330, 620]], 14: [["wall", 70, 560]], 15: [["eye", 60, 719]], 16: [["wind", 420, 719]], 17: [["belt", 40, 620]],
   18: [["ward", 0, 170]], 19: [["body", 0, 180]], 20: [["stop", 40, 660]], 21: [["ward", 170, 400]], 22: [["ward", 400, 719]], 23: [["body", 180, 520], ["vein", 100, 440]], 24: [["tear", 40, 719]], 25: [["hall", 120, 719]], 26: [["xray", 60, 660]], 27: [["stop", 300, 560], ["hall", 0, 160]], 28: [["medal", 0, 600]], 29: [["heart", 0, 560]],
-  30: [["dish", 0, 330]], 31: [["acid", 0, 360]], 32: [["bugs", 250, 600]], 33: [["acid", 360, 719]], 34: [["pig", 60, 660]], 35: [["drink", 60, 660]], 36: [["dish", 330, 719]], 37: [["churn", 0, 260]], 38: [["churn", 260, 719]], 39: [["sore", 0, 640]], 40: [["drill", 60, 700]], 41: [["die", 60, 640], ["medal", 300, 600]],
-  42: [["ledge", 0, 170]], 43: [["balloon", 0, 420]], 44: [["spin", 0, 420]], 45: [["spin", 420, 719]], 46: [["limp", 0, 660]], 47: [["balloon", 420, 719]], 48: [["glove", 0, 200]], 49: [["glove", 200, 660]], 50: [["ledge", 180, 719]], 51: [["jump", 80, 420]], 52: [["jump", 420, 560], ["fall", 0, 260]], 53: [["fall", 260, 580]], 54: [["chute", 0, 460]], 55: [["chute", 460, 719]], 56: [["jet", 220, 719]],
+  30: [["dish", 0, 330]], 31: [["acid", 0, 360]], 32: [["bugs", 250, 600]], 33: [["acid", 360, 719]], 34: [["pig", 60, 660]], 35: [["drink", 60, 660]], 36: [["dish", 330, 719]], 37: [["churn", 0, 260]], 38: [["churn", 260, 719]], 39: [["sore", 0, 640]], 40: [["drill", 60, 700]], 41: [["die", 60, 460], ["medal", 300, 600]],
+  42: [["ledge", 0, 170]], 43: [["balloon", 0, 420]], 44: [["spin", 0, 420]], 45: [["spin", 420, 719]], 46: [["limp", 0, 660]], 47: [["balloon", 420, 719]], 48: [["glove", 0, 200]], 49: [["glove", 200, 660]], 50: [["ledge", 180, 719]], 51: [["jump", 80, 420]], 52: [["jump", 420, 600], ["fall", 0, 260]], 53: [["fall", 260, 580]], 54: [["chute", 0, 460]], 55: [["chute", 460, 719]], 56: [["jet", 220, 719]],
   57: [["run", 400, 480], ["heart", 560, 660], ["bugs", 300, 380], ["fall", 580, 680]], 58: [["belt", 620, 719], ["tube", 480, 700]], 59: [["brake", 60, 220]], 60: [["wind", 40, 100], ["ward", 420, 500], ["drink", 560, 690], ["ledge", 420, 520]], 61: [["chute", 200, 460]],
 };
 const IRIS = new Set([6, 18, 30, 42, 57]);   // 이야기가 바뀌는 줄
@@ -123,13 +123,13 @@ export const ThumbSelftest: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="wind" shots={P.shots} k720={330} style={{ filter: "contrast(1.18) saturate(1.3)" }} />
+      <Pic id="tube" shots={P.shots} k720={640} style={{ filter: "contrast(1.1) saturate(1.25)", transform: "translateX(330px) scale(1.12)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 40%, transparent 72%, rgba(0,0,0,0.5) 100%)" }} />
       <div style={{ position: "absolute", left: 80, top: 60, lineHeight: 1.04 }}>
-        <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: "#fff", ...stroke(18) }}>{en ? "HE TESTED IT" : "자기 몸에"}</div>
-        <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: RED, ...stroke(18) }}>{en ? "ON HIMSELF" : "실험했다"}</div>
+        <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: "#fff", ...stroke(18) }}>{en ? "HE PUT A TUBE" : "자기 심장에"}</div>
+        <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: RED, ...stroke(18) }}>{en ? "IN HIS HEART" : "관을 넣었다"}</div>
       </div>
-      <div style={{ position: "absolute", left: 90, bottom: 70, padding: "16px 34px", borderRadius: 16, background: GOLD, fontWeight: 900, fontSize: 64, color: "#111", transform: "rotate(-2deg)" }}>{en ? "1,017 km/h to 0 in 1.4 s" : "시속 1,017km → 1.4초 만에 정지"}</div>
+      <div style={{ position: "absolute", left: 90, bottom: 70, padding: "16px 34px", borderRadius: 16, background: GOLD, fontWeight: 900, fontSize: 64, color: "#111", transform: "rotate(-2deg)" }}>{en ? "real experiment, 1929" : "1929년 실제 실험"}</div>
     </AbsoluteFill>
   );
 };
