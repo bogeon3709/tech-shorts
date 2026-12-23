@@ -1,0 +1,27 @@
+"""체르노빌의 밤 (2장): 어두운 발전소 건물과 줄무늬 굴뚝(표식 없음). 150 에 지붕이 폭발하며 파편과 불길이 솟고, 푸르스름한 빛기둥이 하늘로 뻗음. 0~719."""
+import math, random, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import parts as P
+from parts import sm, L, Vector, np, bpy
+ANCHORS = []
+
+
+def build(s):
+    P.reset(s); P.look(exposure=0.2, bloom=0.6); w = P.space_world(bg=(0.004, 0.007, 0.016), stars=True, star_strength=0.35); M = P.smats(); rnd = random.Random(12); wl = P.concrete("wl", (0.3, 0.31, 0.32), 0.12, 0.3).m; dk = P.concrete("dk", (0.12, 0.12, 0.13), 0.2, 0.3).m; wn = L.glow("wn", (1, 0.78, 0.45), 1.6); L.box(2000, 2000, 0.2, loc=(0, 0, -0.1), mat=P.ground_mat("gr", (0.035, 0.04, 0.03), (0.02, 0.022, 0.02), 0.05, 0.6, 0.5).m)
+    L.box(150, 26, 24, loc=(-62, 0, 12), mat=wl); L.box(34, 34, 46, loc=(6, 6, 23), mat=wl); L.box(24, 30, 32, loc=(34, 4, 16), mat=wl); L.box(200, 34, 16, loc=(-30, -32, 8), mat=dk); [L.box(1.2, 0.3, 14, loc=(-130 + k * 5, -49.2, 8), mat=wl) for k in range(40)]; [L.box(2.4, 0.2, 1.5, loc=(-128 + k * 5, -49.3, z), mat=wn) for k in range(40) for z in (5, 10) if rnd.random() < 0.45]; [L.box(1.6, 0.2, 1.6, loc=(-12 + 6 * k, -11.1 if False else -11.2, z), mat=wn) for k in range(6) for z in (20, 30, 38) if rnd.random() < 0.4]
+    st = [L.principled("s0", (0.5, 0.07, 0.04), rough=0.7), L.principled("s1", (0.6, 0.6, 0.58), rough=0.7)]; [L.cyl(4.2 - 0.12 * k, 9.2, loc=(-14, 12, 28 + k * 9), mat=st[k % 2], verts=40) for k in range(8)]; P.struts([((-14 + 6 * math.cos(a), 12 + 6 * math.sin(a), 24), (-14 + 5 * math.cos(a), 12 + 5 * math.sin(a), 84)) for a in np.arange(8) * 0.785], 0.3, M["steel"]); [L.sphere(0.6, loc=(-14, 7.6, z), mat=L.glow("ob", (1, 0.1, 0.05), 25), seg=16) for z in (60, 97)]
+    roof = [L.box(rnd.uniform(3, 9), rnd.uniform(3, 9), 0.9, mat=dk) for _ in range(14)]; RF = [(o, Vector((6 + rnd.uniform(-13, 13), 6 + rnd.uniform(-13, 13), 46.4)), Vector((rnd.uniform(-12, 12), rnd.uniform(-14, 6), rnd.uniform(16, 38))), Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1)))) for o in roof]; db = P.spray(700, L.principled("db", (0.05, 0.05, 0.05), rough=0.9, emit=(1, 0.3, 0.05), estr=0.7), rnd, 0.2, 0.9, 1); em = P.spray(500, L.glow("em", (1, 0.45, 0.12), 14), rnd, 0.1, 0.3, 1); FL, fm = P.flames(70, 3.0); lt = P.point("fire", (6, 2, 52), 0, (1, 0.45, 0.15), 6); vm = P.fume("smk", (0.35, 0.28, 0.25), 0.045, 1.5, 0.0); pv = [q for q in vm.t.nodes if q.type == "PRINCIPLED_VOLUME"][0]; pv.inputs["Emission Color"].default_value = (1, 0.3, 0.08, 1); vm.m.cycles.volume_step_rate = 14.0; V = [L.sphere(1, mat=vm.m, seg=18) for _ in range(3)]
+    nt = P.NT("beam"); lw = nt.n("ShaderNodeLayerWeight", Blend=0.5); stn = nt.n("ShaderNodeMath", "st", _operation="MULTIPLY"); stn.inputs[1].default_value = 0.0; nt.l(nt.math("POWER", nt.math("SUBTRACT", 1.0, lw.outputs["Facing"]), 2.5), stn.inputs[0]); emn = nt.n("ShaderNodeEmission", Color=(0.3, 0.6, 1.0, 1)); nt.l(stn.outputs[0], emn.inputs["Strength"]); trn = nt.n("ShaderNodeBsdfTransparent"); adn = nt.n("ShaderNodeAddShader"); nt.l(trn.outputs[0], adn.inputs[0]); nt.l(emn.outputs[0], adn.inputs[1]); nt.l(adn.outputs[0], nt.out.inputs[0]); bm = nt; bl = L.lathe([(6, 0), (9, 340)], mat=bm.m, loc=(6, 6, 46), steps=48); L.sun if 0 else P.sun(direction=(0.5, 0.5, -0.6), energy=0.9, color=(0.55, 0.7, 1)); P.point("yard", (-40, -75, 25), 130000, (1, 0.75, 0.45), 4); cam = L.camera((0, 0, 0), (0, 0, 0), lens=30); cam.data.clip_end = 5000; P.portrait_lens(cam, s, 0.75)
+
+    def update(f):
+        bpy.context.scene.cycles.transparent_max_bounces = 40; t = f / 719.0; e = sm(t); q = max(0.0, f - 150) / 24.0; on = q > 0; fl = math.exp(-q / 0.5) if on else 0
+        for o, p, v, r in RF: z = p.z + v.z * q - 4.9 * q * q; o.location = (p.x + v.x * q, p.y + v.y * q, max(0.6, z)); o.rotation_euler = tuple(a * min(q, 5) for a in r)
+        for o, a, b, c, d in db: th = 6.28 * b; sp = 8 + 34 * a; el = 0.7 + 0.8 * d; z = 46 + sp * math.sin(el) * q - 4.9 * q * q; o.hide_render = not on or z < 0; o.location = (6 + 8 * (c - 0.5) + sp * math.cos(el) * math.cos(th) * q, 6 + sp * math.cos(el) * math.sin(th) * q, z)
+        for o, a, b, c, d in em: u = (f * 0.005 * (0.6 + a) + b) % 1; o.hide_render = not on or u > min(1, q / 3); o.location = (6 + (c - 0.5) * (16 + 40 * u) + 14 * u, 6 + (d - 0.5) * (16 + 30 * u), 46 + 75 * u * (0.5 + a))
+        fm.t.nodes["tm"].outputs[0].default_value = f * 0.03; g = (1 - math.exp(-q / 0.7)) if on else 0
+        for o, a, b, c in FL: rr = 13 * math.sqrt(a); o.hide_render = not on; o.location = (6 + rr * math.cos(b * 6.28), 6 + rr * math.sin(b * 6.28), 44); k = 7 + 7 * c; o.scale = (k, k, (10 + 16 * c) * (g + 1.3 * fl) * (0.88 + 0.12 * math.sin(f * 0.4 + b * 40)) + 0.01)
+        lt.data.energy = 420000 * g * (0.85 + 0.15 * math.sin(f * 0.7)) + 6e6 * fl; bm.t.nodes["st"].inputs[1].default_value = 0.16 * sm((q - 1.2) / 3); w = 1 - math.exp(-q / 4)
+        for i, o in enumerate(V): o.hide_render = not on; o.location = (6 + 16 * i * w + 5 * i, 14 + 10 * i, 58 + 22 * w * (i + 0.6)); k = 6 + 20 * w * (0.7 + 0.35 * i); o.scale = (k, k, k * 0.85)
+        vm.t.nodes["mp"].inputs["Location"].default_value = (0, 0, -f * 0.004); sh = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 1.6 * math.exp(-q / 0.8) * on; L.aim(cam, Vector((78 - 46 * e, -190 + 30 * e, 26 + 22 * e)) + sh, Vector((0, 0, 42 + 12 * sm((f - 160) / 200))))
+    return P.at720(update, s)

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "town",
+  "script": "shot_town.py",
+  "frames": 160,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "flee",
+  "script": "shot_town.py",
+  "frames": 130,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "flee": true
+ },
+ {
+  "id": "flask",
+  "script": "shot_flask.py",
+  "frames": 150,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "cork",
+  "script": "shot_flask.py",
+  "frames": 130,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "cork": true
+ },
+ {
+  "id": "burn",
+  "script": "shot_burn.py",
+  "frames": 190,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "ash",
+  "script": "shot_burn.py",
+  "frames": 100,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "ash": true
+ },
+ {
+  "id": "water",
+  "script": "shot_burn.py",
+  "frames": 120,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "water": true
+ },
+ {
+  "id": "spill",
+  "script": "shot_spill.py",
+  "frames": 220,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "chip",
+  "script": "shot_chip.py",
+  "frames": 120,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "glove",
+  "script": "shot_glove.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "soak",
+  "script": "shot_glove.py",
+  "frames": 120,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "soak": true
+ },
+ {
+  "id": "brain",
+  "script": "shot_brain.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "hood",
+  "script": "shot_hood.py",
+  "frames": 150,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "empty",
+  "script": "shot_hood.py",
+  "frames": 100,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "empty": true
+ },
+ {
+  "id": "rule",
+  "script": "shot_hood.py",
+  "frames": 120,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "rule": true
+ },
+ {
+  "id": "reactor",
+  "script": "shot_reactor.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "lava",
+  "script": "shot_lava.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "cool",
+  "script": "shot_foot.py",
+  "frames": 130,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "mode": "cool"
+ },
+ {
+  "id": "cart",
+  "script": "shot_foot.py",
+  "frames": 190,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "mode": "cart"
+ },
+ {
+  "id": "stand",
+  "script": "shot_foot.py",
+  "frames": 150,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "mode": "stand"
+ },
+ {
+  "id": "shot",
+  "script": "shot_foot.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "mode": "shot"
+ },
+ {
+  "id": "anni",
+  "script": "shot_anni.py",
+  "frames": 190,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "city",
+  "script": "shot_city.py",
+  "frames": 170,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "trap",
+  "script": "shot_trap.py",
+  "frames": 160,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "count",
+  "script": "shot_trap.py",
+  "frames": 130,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false,
+  "count": true
+ },
+ {
+  "id": "truck",
+  "script": "shot_truck.py",
+  "frames": 190,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ },
+ {
+  "id": "years",
+  "script": "shot_glass.py",
+  "frames": 140,
+  "cost": 1.0,
+  "samples": 16,
+  "transparent": false
+ }
+]
