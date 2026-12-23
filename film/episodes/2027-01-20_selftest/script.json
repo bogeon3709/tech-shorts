@@ -1,0 +1,437 @@
+{
+ "id": "2027-01-20_selftest",
+ "format": "long",
+ "title": "자기 몸으로 실험한 미친 사람들",
+ "topic": "스탭(1954.12.10 소닉윈드1, 로켓 9개, 632mph=1,017km/h, 1.4초 정지, 46.2G, 50mph로 벽돌 벽, 일시 실명). 포르스만(1929 에버스발데, 간호사 디첸, 65cm, 엑스레이실, 1956 노벨상). 마셜(1984, 헬리코박터균, 며칠 뒤 구취·구토, 심한 위염, 항생제, 2005 노벨상). 키팅어(엑셀시어1 1959.11.16 23.3km 120rpm 기절 / 엑셀시어3 1960.8.16 31.3km, 4분 36초, 988km/h, 오른손 장갑).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "marker",
+ "lines": [
+  {
+   "cap": "1954년, 한 남자가 로켓에 몸을 묶고, *시속 1,000킬로미터를 넘깁니다.",
+   "tts": "천구백오십사 년, 한 남자가 로켓에 몸을 묶고, 시속 천 킬로미터를 넘깁니다."
+  },
+  {
+   "cap": "그리고, *1.4초 만에 멈춰 섰죠.",
+   "tts": "그리고, 일 점 사 초 만에 멈춰 섰죠."
+  },
+  {
+   "cap": "자기 심장까지, *관을 밀어 넣은 의사.",
+   "tts": "자기 심장까지, 관을 밀어 넣은 의사."
+  },
+  {
+   "cap": "위 속에 사는 세균을, *마셔 버린 의사.",
+   "tts": "위 속에 사는 세균을, 마셔 버린 의사."
+  },
+  {
+   "cap": "그리고 31킬로미터 상공에서, 그냥 *뛰어내린 남자까지.",
+   "tts": "그리고 삼십일 킬로미터 상공에서, 그냥 뛰어내린 남자까지."
+  },
+  {
+   "cap": "모두 남이 아니라, *자기 몸으로 한 실험입니다.",
+   "tts": "모두 남이 아니라, 자기 몸으로 한 실험입니다."
+  },
+  {
+   "cap": "첫 번째는, 미군 군의관 *존 스탭입니다.",
+   "tts": "첫 번째는, 미군 군의관 존 스탭입니다."
+  },
+  {
+   "cap": "비행기는 점점 빨라지는데, 탈출하는 조종사가 *버틸 수 있는지 아무도 몰랐죠.",
+   "tts": "비행기는 점점 빨라지는데, 탈출하는 조종사가 버틸 수 있는지 아무도 몰랐죠."
+  },
+  {
+   "cap": "그래서 그는, 로켓 9개를 단 *썰매에 직접 올라탑니다.",
+   "tts": "그래서 그는, 로켓 아홉 개를 단 썰매에 직접 올라탑니다."
+  },
+  {
+   "cap": "팔다리를 꽁꽁 묶고, *이를 꽉 물었죠.",
+   "tts": "팔다리를 꽁꽁 묶고, 이를 꽉 물었죠."
+  },
+  {
+   "cap": "출발하고 5초 만에, *시속 1,017킬로미터.",
+   "tts": "출발하고 오 초 만에, 시속 천십칠 킬로미터."
+  },
+  {
+   "cap": "45구경 권총 총알보다도, *빨랐습니다.",
+   "tts": "사십오 구경 권총 총알보다도, 빨랐습니다."
+  },
+  {
+   "cap": "그리고 물을 가르며, *1.4초 만에 멈춥니다.",
+   "tts": "그리고 물을 가르며, 일 점 사 초 만에 멈춥니다."
+  },
+  {
+   "cap": "그 순간 몸에 걸린 힘은, *몸무게의 46배였죠.",
+   "tts": "그 순간 몸에 걸린 힘은, 몸무게의 사십육 배였죠."
+  },
+  {
+   "cap": "시속 80킬로미터로, *벽돌 벽을 들이받은 것과 같았습니다.",
+   "tts": "시속 팔십 킬로미터로, 벽돌 벽을 들이받은 것과 같았습니다."
+  },
+  {
+   "cap": "눈 속 혈관이 터져서, 한동안 *앞이 보이지 않았죠.",
+   "tts": "눈 속 혈관이 터져서, 한동안 앞이 보이지 않았죠."
+  },
+  {
+   "cap": "그런데도 그는, 더 빠른 썰매를 *또 타려고 했습니다.",
+   "tts": "그런데도 그는, 더 빠른 썰매를 또 타려고 했습니다."
+  },
+  {
+   "cap": "그리고 이 결과를 들고, 자동차 *안전벨트를 퍼뜨리는 데 앞장섰죠.",
+   "tts": "그리고 이 결과를 들고, 자동차 안전벨트를 퍼뜨리는 데 앞장섰죠."
+  },
+  {
+   "cap": "두 번째는, *1929년 독일입니다.",
+   "tts": "두 번째는, 천구백이십구 년 독일입니다."
+  },
+  {
+   "cap": "갓 의사가 된 베르너 포르스만은, 팔의 혈관으로 *심장까지 갈 수 있다고 믿었죠.",
+   "tts": "갓 의사가 된 베르너 포르스만은, 팔의 혈관으로 심장까지 갈 수 있다고 믿었죠."
+  },
+  {
+   "cap": "하지만 상사는, *절대 안 된다고 막았습니다.",
+   "tts": "하지만 상사는, 절대 안 된다고 막았습니다."
+  },
+  {
+   "cap": "간호사는, 자기 몸에 해 보는 *조건으로 돕기로 했죠.",
+   "tts": "간호사는, 자기 몸에 해 보는 조건으로 돕기로 했죠."
+  },
+  {
+   "cap": "그런데 그는 간호사를 수술대에 묶어 놓고, *자기 팔에 관을 넣습니다.",
+   "tts": "그런데 그는 간호사를 수술대에 묶어 놓고, 자기 팔에 관을 넣습니다."
+  },
+  {
+   "cap": "가느다란 관이, 혈관을 따라 *65센티미터를 올라갑니다.",
+   "tts": "가느다란 관이, 혈관을 따라 육십오 센티미터를 올라갑니다."
+  },
+  {
+   "cap": "혈관이 찢어지면, *죽을 수도 있었죠.",
+   "tts": "혈관이 찢어지면, 죽을 수도 있었죠."
+  },
+  {
+   "cap": "그는 관을 꽂은 채로, 엑스레이실까지 *걸어갔습니다.",
+   "tts": "그는 관을 꽂은 채로, 엑스레이실까지 걸어갔습니다."
+  },
+  {
+   "cap": "사진 속의 관은, 정말로 *심장 안에 들어가 있었죠.",
+   "tts": "사진 속의 관은, 정말로 심장 안에 들어가 있었죠."
+  },
+  {
+   "cap": "하지만 그는 병원에서 쫓겨났고, 결국 *심장 연구를 떠납니다.",
+   "tts": "하지만 그는 병원에서 쫓겨났고, 결국 심장 연구를 떠납니다."
+  },
+  {
+   "cap": "그리고 27년 뒤, *노벨상을 받습니다.",
+   "tts": "그리고 이십칠 년 뒤, 노벨상을 받습니다."
+  },
+  {
+   "cap": "막힌 심장 혈관을 뚫는 시술도, *여기서 길이 열린 거죠.",
+   "tts": "막힌 심장 혈관을 뚫는 시술도, 여기서 길이 열린 거죠."
+  },
+  {
+   "cap": "세 번째는, *1984년 호주입니다.",
+   "tts": "세 번째는, 천구백팔십사 년 호주입니다."
+  },
+  {
+   "cap": "그때는 위궤양이, *스트레스와 위산 때문이라고 믿었습니다.",
+   "tts": "그때는 위궤양이, 스트레스와 위산 때문이라고 믿었습니다."
+  },
+  {
+   "cap": "그런데 의사 배리 마셜은, 범인이 *세균이라고 주장하죠.",
+   "tts": "그런데 의사 배리 마셜은, 범인이 세균이라고 주장하죠."
+  },
+  {
+   "cap": "강한 위산 속에서, 세균이 *살 리가 없다는 게 상식이었습니다.",
+   "tts": "강한 위산 속에서, 세균이 살 리가 없다는 게 상식이었습니다."
+  },
+  {
+   "cap": "새끼 돼지에게 옮겨 보려 했지만, *실패했고요.",
+   "tts": "새끼 돼지에게 옮겨 보려 했지만, 실패했고요."
+  },
+  {
+   "cap": "그래서 그는, 세균을 잔뜩 키운 액체를 *직접 마셔 버립니다.",
+   "tts": "그래서 그는, 세균을 잔뜩 키운 액체를 직접 마셔 버립니다."
+  },
+  {
+   "cap": "아내에게는, *말도 하지 않고요.",
+   "tts": "아내에게는, 말도 하지 않고요."
+  },
+  {
+   "cap": "며칠 뒤, 입에서 *썩은 냄새가 나고,",
+   "tts": "며칠 뒤, 입에서 썩은 냄새가 나고,"
+  },
+  {
+   "cap": "아침마다 *토하기 시작했습니다.",
+   "tts": "아침마다 토하기 시작했습니다."
+  },
+  {
+   "cap": "위 속을 들여다보니, *심한 염증이 생겨 있었죠.",
+   "tts": "위 속을 들여다보니, 심한 염증이 생겨 있었죠."
+  },
+  {
+   "cap": "나사처럼 생긴 세균이, *위 점막을 파고든 겁니다.",
+   "tts": "나사처럼 생긴 세균이, 위 점막을 파고든 겁니다."
+  },
+  {
+   "cap": "그는 항생제를 먹고 나았고, 2005년 *노벨상을 받습니다.",
+   "tts": "그는 항생제를 먹고 나았고, 이천오 년 노벨상을 받습니다."
+  },
+  {
+   "cap": "마지막은, 미군 조종사 *조 키팅어입니다.",
+   "tts": "마지막은, 미군 조종사 조 키팅어입니다."
+  },
+  {
+   "cap": "1959년, 그는 풍선을 타고 *23킬로미터까지 올라가 뛰어내렸죠.",
+   "tts": "천구백오십구 년, 그는 풍선을 타고 이십삼 킬로미터까지 올라가 뛰어내렸죠."
+  },
+  {
+   "cap": "그런데 장비가 고장 나면서, 몸이 *1분에 120바퀴씩 돌기 시작합니다.",
+   "tts": "그런데 장비가 고장 나면서, 몸이 일 분에 백이십 바퀴씩 돌기 시작합니다."
+  },
+  {
+   "cap": "그는 *정신을 잃었고,",
+   "tts": "그는 정신을 잃었고,"
+  },
+  {
+   "cap": "자동으로 펴진 낙하산이, 겨우 *목숨을 구했죠.",
+   "tts": "자동으로 펴진 낙하산이, 겨우 목숨을 구했죠."
+  },
+  {
+   "cap": "그런데 아홉 달 뒤, 이번엔 *31킬로미터까지 올라갑니다.",
+   "tts": "그런데 아홉 달 뒤, 이번엔 삼십일 킬로미터까지 올라갑니다."
+  },
+  {
+   "cap": "올라가던 중에, 오른손 장갑이 *고장 났습니다.",
+   "tts": "올라가던 중에, 오른손 장갑이 고장 났습니다."
+  },
+  {
+   "cap": "공기가 거의 없는 곳이라, 손이 *두 배로 부풀어 올랐죠.",
+   "tts": "공기가 거의 없는 곳이라, 손이 두 배로 부풀어 올랐죠."
+  },
+  {
+   "cap": "발밑엔 구름, 머리 위 하늘은 *새까맸습니다.",
+   "tts": "발밑엔 구름, 머리 위 하늘은 새까맸습니다."
+  },
+  {
+   "cap": "그리고 그는, *한 발을 내디뎠죠.",
+   "tts": "그리고 그는, 한 발을 내디뎠죠."
+  },
+  {
+   "cap": "영하 70도 속으로, *4분 36초를 떨어집니다.",
+   "tts": "영하 칠십 도 속으로, 사 분 삼십육 초를 떨어집니다."
+  },
+  {
+   "cap": "최고 속도는, *시속 988킬로미터였습니다.",
+   "tts": "최고 속도는, 시속 구백팔십팔 킬로미터였습니다."
+  },
+  {
+   "cap": "낙하산은 무사히 펴졌고, 그는 *살아서 땅을 밟았죠.",
+   "tts": "낙하산은 무사히 펴졌고, 그는 살아서 땅을 밟았죠."
+  },
+  {
+   "cap": "이 높이 기록은, *52년 동안 깨지지 않았습니다.",
+   "tts": "이 높이 기록은, 오십이 년 동안 깨지지 않았습니다."
+  },
+  {
+   "cap": "사실 키팅어는, 스탭의 로켓 썰매를 *비행기로 쫓아가던 조종사였죠.",
+   "tts": "사실 키팅어는, 스탭의 로켓 썰매를 비행기로 쫓아가던 조종사였죠."
+  },
+  {
+   "cap": "로켓과 심장, 세균, 그리고 *하늘까지.",
+   "tts": "로켓과 심장, 세균, 그리고 하늘까지."
+  },
+  {
+   "cap": "이 사람들이 몸으로 답을 찾은 덕분에, 우리는 *더 안전해졌습니다.",
+   "tts": "이 사람들이 몸으로 답을 찾은 덕분에, 우리는 더 안전해졌습니다."
+  },
+  {
+   "cap": "물론, *절대 따라 하시면 안 됩니다.",
+   "tts": "물론, 절대 따라 하시면 안 됩니다."
+  },
+  {
+   "cap": "여러분은, 이 중 *누가 가장 미친 것 같으세요?",
+   "tts": "여러분은, 이 중 누가 가장 미친 것 같으세요?"
+  },
+  {
+   "cap": "*구독, *좋아요 누르시고 궁금한 기술 *댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요.",
+   "tts": "구독, 좋아요 누르시고 궁금한 기술 댓글로 달아 주시면, 다음 영상으로 만들어 드릴게요."
+  }
+ ],
+ "sources": [
+  "https://airandspace.si.edu/stories/editorial/man-behind-high-speed-safety-standards",
+  "https://www.wpafb.af.mil/News/Article-Display/Article/1505044/fastest-man-on-earth-started-out-as-aeromedical-researcher/",
+  "https://www.popsci.com/blog-network/vintage-space/john-paul-stapp-real-life-rocket-sled-man",
+  "https://www.nobelprize.org/prizes/medicine/1956/forssmann/facts/",
+  "https://en.wikipedia.org/wiki/Werner_Forssmann",
+  "https://laskerfoundation.org/gut-feeling/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2661189",
+  "https://en.wikipedia.org/wiki/Project_Excelsior",
+  "https://airandspace.si.edu/stories/editorial/long-lonely-leap"
+ ],
+ "hashtags": [
+  "#실험",
+  "#노벨상",
+  "#로켓썰매",
+  "#자기실험",
+  "#과학자",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   0,
+   0.3,
+   "whoosh"
+  ],
+  [
+   1,
+   0.8,
+   "boom"
+  ],
+  [
+   2,
+   0.0,
+   "whoosh"
+  ],
+  [
+   3,
+   0.0,
+   "whoosh"
+  ],
+  [
+   4,
+   1.6,
+   "whoosh"
+  ],
+  [
+   10,
+   0.0,
+   "boom"
+  ],
+  [
+   12,
+   0.6,
+   "boom"
+  ],
+  [
+   14,
+   1.6,
+   "boom"
+  ],
+  [
+   18,
+   0.0,
+   "whoosh"
+  ],
+  [
+   30,
+   0.0,
+   "whoosh"
+  ],
+  [
+   42,
+   0.0,
+   "whoosh"
+  ],
+  [
+   51,
+   0.8,
+   "whoosh"
+  ]
+ ],
+ "desc": "로켓 썰매로 시속 1,017km를 달린 군의관, 자기 심장에 관을 넣은 의사, 세균을 마신 의사, 31km 상공에서 뛰어내린 조종사 — 자기 몸으로 답을 찾은 실제 이야기. (따라 하면 매우 위험합니다)",
+ "en": {
+  "title": "They experimented on themselves",
+  "description": "A doctor who rode a rocket sled at 1,017 km/h, a doctor who pushed a tube into his own heart, a doctor who drank bacteria, and a pilot who jumped from 31 km. All real. Never try this yourself.\n\nSources:\n- https://airandspace.si.edu/stories/editorial/man-behind-high-speed-safety-standards\n- https://www.wpafb.af.mil/News/Article-Display/Article/1505044/fastest-man-on-earth-started-out-as-aeromedical-researcher/\n- https://www.popsci.com/blog-network/vintage-space/john-paul-stapp-real-life-rocket-sled-man\n- https://www.nobelprize.org/prizes/medicine/1956/forssmann/facts/\n- https://en.wikipedia.org/wiki/Werner_Forssmann\n- https://laskerfoundation.org/gut-feeling/\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC2661189\n- https://en.wikipedia.org/wiki/Project_Excelsior\n- https://airandspace.si.edu/stories/editorial/long-lonely-leap",
+  "lines": [
+   "In 1954, a man strapped himself to rockets and passed 1,000 km/h.",
+   "Then he stopped in 1.4 seconds.",
+   "A doctor who pushed a tube into his own heart.",
+   "A doctor who drank stomach bacteria.",
+   "And a man who simply stepped off, 31 kilometers up.",
+   "All of them experimented not on others, but on themselves.",
+   "First, US Air Force doctor John Stapp.",
+   "Planes kept getting faster, and nobody knew if a pilot could survive ejecting.",
+   "So he climbed onto a sled with nine rockets himself.",
+   "Arms and legs strapped down, teeth clenched.",
+   "Five seconds after launch: 1,017 km/h.",
+   "Faster than a .45-caliber bullet.",
+   "Then it plowed into water and stopped in 1.4 seconds.",
+   "The force on his body hit 46 times his weight.",
+   "Like hitting a brick wall at 80 km/h.",
+   "Blood vessels burst in his eyes, and for a while he couldn't see.",
+   "Even so, he wanted to ride an even faster sled.",
+   "And he used the results to push for seat belts in cars.",
+   "Second: Germany, 1929.",
+   "Newly minted doctor Werner Forssmann believed he could reach the heart through a vein in the arm.",
+   "His boss forbade it.",
+   "A nurse agreed to help, on the condition that he do it on her.",
+   "But he strapped her to the table, and put the tube into his own arm.",
+   "The thin tube traveled 65 centimeters up the vein.",
+   "If the vein tore, he could die.",
+   "With the tube still in, he walked to the X-ray room.",
+   "On the film, the tube really was inside his heart.",
+   "But he was dismissed from his hospital, and eventually left heart research.",
+   "Twenty-seven years later, he won the Nobel Prize.",
+   "It opened the way to today's procedures for blocked heart arteries.",
+   "Third: Australia, 1984.",
+   "Back then, ulcers were blamed on stress and stomach acid.",
+   "But doctor Barry Marshall said the culprit was a bacterium.",
+   "Common sense said no bacteria could survive in that acid.",
+   "He tried to infect piglets, and failed.",
+   "So he drank a brew full of the bacteria himself.",
+   "Without telling his wife.",
+   "Days later, his breath turned putrid,",
+   "and he began vomiting every morning.",
+   "A look inside showed a badly inflamed stomach.",
+   "The corkscrew-shaped bacteria had drilled into the lining.",
+   "He took antibiotics and recovered, and in 2005 won the Nobel Prize.",
+   "Last, US Air Force pilot Joe Kittinger.",
+   "In 1959, he rode a balloon up 23 kilometers and jumped.",
+   "But his gear failed, and he went into a spin at 120 turns a minute.",
+   "He blacked out,",
+   "and only an automatic parachute saved his life.",
+   "Nine months later, he went up again, to 31 kilometers.",
+   "On the way up, his right glove failed.",
+   "With almost no air around, his hand swelled to twice its size.",
+   "Clouds below, and a pitch-black sky above.",
+   "And then he took one step.",
+   "He fell for 4 minutes and 36 seconds, through minus 70 degrees.",
+   "His top speed was 988 km/h.",
+   "His parachute opened, and he made it to the ground alive.",
+   "The altitude record stood for 52 years.",
+   "In fact, Kittinger was the pilot who chased Stapp's rocket sled in a jet.",
+   "Rockets, a heart, bacteria, and the sky.",
+   "Because they found the answers with their own bodies, we are safer today.",
+   "Of course, never try any of this yourself.",
+   "Which of them do you think was the craziest?",
+   "Subscribe, hit like, and comment a tech question — I might make it next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "로켓 썰매를 탄 군의관"
+  },
+  {
+   "at": 18,
+   "name": "심장에 관을 넣은 의사"
+  },
+  {
+   "at": 30,
+   "name": "세균을 마신 의사"
+  },
+  {
+   "at": 42,
+   "name": "31km에서 뛰어내린 남자"
+  },
+  {
+   "at": 57,
+   "name": "마무리"
+  }
+ ]
+}
