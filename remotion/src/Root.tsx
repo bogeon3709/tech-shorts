@@ -22,6 +22,7 @@ import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
 import { E20270116spaceclose, ThumbSpaceclose } from "./film/E20270116spaceclose";
+import { E20270117leonov, E20270118gemini8, E20270119helmetwater, ThumbLeonov, ThumbGemini8, ThumbHelmetwater } from "./film/E20270117spaceshorts";
 import { E20270113lakehole, E20270114hellgate, E20270115deepest, ThumbLakehole, ThumbHellgate, ThumbDeepest } from "./film/E20270113deepshorts";
 import { E20270109icecarrier, E20270110drainsea, E20270111mudwar, ThumbIcecarrier, ThumbDrainsea, ThumbMudwar } from "./film/E20270109geoshorts";
 import { E20270106headswap, ThumbHeadswap } from "./film/E20270106headswap";
@@ -154,6 +155,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-15-deepest" component={E20270115deepest} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-15-deepest" component={ThumbDeepest} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-17-leonov" component={E20270117leonov} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-17-leonov" component={ThumbLeonov} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-18-gemini8" component={E20270118gemini8} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-18-gemini8" component={ThumbGemini8} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-19-helmetwater" component={E20270119helmetwater} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-19-helmetwater" component={ThumbHelmetwater} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="FilmQATest" component={QATest} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="FilmStyles" component={FilmStyles} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="TekiProfile" component={TekiProfile} width={800} height={800} fps={30} durationInFrames={1} />

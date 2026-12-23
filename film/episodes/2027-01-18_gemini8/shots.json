@@ -8,7 +8,8 @@
   "cost": 0.47,
   "transparent": false,
   "portrait": true,
-  "spin": true
+  "spin": true,
+  "lens_mul": 0.84
  },
  {
   "id": "dock",
@@ -18,7 +19,8 @@
   "samples": 16,
   "cost": 0.5,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.62
  },
  {
   "id": "pair",
@@ -29,7 +31,8 @@
   "cost": 0.4,
   "transparent": false,
   "portrait": true,
-  "both": true
+  "both": true,
+  "lens_mul": 0.72
  },
  {
   "id": "cockpit",
@@ -49,6 +52,7 @@
   "samples": 16,
   "cost": 0.38,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.0
  }
 ]

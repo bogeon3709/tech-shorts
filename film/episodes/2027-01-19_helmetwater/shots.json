@@ -19,7 +19,8 @@
   "samples": 16,
   "cost": 0.62,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.72
  },
  {
   "id": "pov",

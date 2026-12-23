@@ -14,7 +14,7 @@ const CYAN = "#6ff0ff";
 const pick = (tr: number[][] | undefined, k: number) => (tr && tr.length ? tr[Math.max(0, Math.min(tr.length - 1, Math.round(k)))] : undefined);
 
 type Row = [string, number, number, string?, string?];
-type Cfg = { hook: [string, string, string]; cut: [string, number]; rows: Row[]; look: string; open: [string, number]; link?: boolean };
+type Cfg = { hook: [string, string, string]; cut: [string, number]; rows: Row[]; look: string; open: [string, number]; link?: boolean; full?: string; span?: number };
 export const make = (C: Cfg): React.FC<FilmProps> => (P) => {
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -54,7 +54,7 @@ export const make = (C: Cfg): React.FC<FilmProps> => (P) => {
   const isLink = C.link !== false && cur === n - 2, isCta = cur === n - 1;
   if (isCta) {
     const l = f - at(cur); const total = Math.max(1, fr(tm.duration + 1.0) - at(cur));
-    id = C.open[0]; k = (lerp(C.open[1] - 40, C.open[1], ease(l / total)) * ((P.shots[id]?.n || 720) - 1)) / 719;
+    id = C.open[0]; k = (lerp(C.open[1] - (C.span || 40), C.open[1], ease(l / total)) * ((P.shots[id]?.n || 720) - 1)) / 719;
   }
   const tailOut = 1 - clamp01((t - (L(tm, n - 1).end + 0.25)) / 0.4);
   const body = (
@@ -73,7 +73,7 @@ export const make = (C: Cfg): React.FC<FilmProps> => (P) => {
         return (
           <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 1250, display: "flex", justifyContent: "center", opacity: on, transform: `translateY(${(1 - on) * 40}px)` }}>
             <div style={{ background: "#fff", borderRadius: 26, padding: "26px 40px", textAlign: "center", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
-              <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 58, color: "#111", lineHeight: 1.2 }}>전체 이야기 6분</div>
+              <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 58, color: "#111", lineHeight: 1.2 }}>전체 이야기 {C.full || "6분"}</div>
               <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 52, color: "#e02424", lineHeight: 1.2 }}>▼ 아래 관련 영상</div>
             </div>
           </div>

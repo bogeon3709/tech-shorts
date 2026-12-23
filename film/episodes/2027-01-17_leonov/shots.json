@@ -17,7 +17,8 @@
   "samples": 16,
   "cost": 0.53,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.6
  },
  {
   "id": "stuck",
@@ -28,7 +29,8 @@
   "cost": 0.62,
   "transparent": false,
   "portrait": true,
-  "puffed": true
+  "puffed": true,
+  "lens_mul": 0.58
  },
  {
   "id": "lock",
@@ -38,6 +40,7 @@
   "samples": 16,
   "cost": 1.0,
   "transparent": false,
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.1
  }
 ]
