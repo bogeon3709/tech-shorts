@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-23_drinkbug",
+ "title": "세균을 마셔 버린 의사",
+ "topic": "스탭(1954.12.10 소닉윈드1, 로켓 9개, 632mph=1,017km/h, 1.4초 정지, 46.2G, 50mph로 벽돌 벽, 일시 실명). 포르스만(1929 에버스발데, 간호사 디첸, 65cm, 엑스레이실, 1956 노벨상). 마셜(1984, 헬리코박터균, 며칠 뒤 구취·구토, 심한 위염, 항생제, 2005 노벨상). 키팅어(엑셀시어1 1959.11.16 23.3km 120rpm 기절 / 엑셀시어3 1960.8.16 31.3km, 4분 36초, 988km/h, 오른손 장갑).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이 의사는, 위 속에 사는 세균을 *통째로 마셔 버렸습니다.",
+   "tts": "이 의사는, 위 속에 사는 세균을 통째로 마셔 버렸습니다."
+  },
+  {
+   "cap": "1984년 호주의, *배리 마셜 이야기죠.",
+   "tts": "천구백팔십사 년 호주의, 배리 마셜 이야기죠."
+  },
+  {
+   "cap": "그때는 위궤양이, *스트레스 때문이라고 믿었습니다.",
+   "tts": "그때는 위궤양이, 스트레스 때문이라고 믿었습니다."
+  },
+  {
+   "cap": "그는 세균이 범인이라고 했지만, 거의 *아무도 믿지 않았죠.",
+   "tts": "그는 세균이 범인이라고 했지만, 거의 아무도 믿지 않았죠."
+  },
+  {
+   "cap": "그래서 아내에게 말도 없이, *직접 마셔 버린 겁니다.",
+   "tts": "그래서 아내에게 말도 없이, 직접 마셔 버린 겁니다."
+  },
+  {
+   "cap": "며칠 뒤, 그는 *아침마다 토하기 시작했고,",
+   "tts": "며칠 뒤, 그는 아침마다 토하기 시작했고,"
+  },
+  {
+   "cap": "위 속엔, *심한 염증이 생겨 있었습니다.",
+   "tts": "위 속엔, 심한 염증이 생겨 있었습니다."
+  },
+  {
+   "cap": "그는 약을 먹고 나았고, 2005년 *노벨상을 받습니다.",
+   "tts": "그는 약을 먹고 나았고, 이천오 년 노벨상을 받습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://laskerfoundation.org/gut-feeling/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2661189"
+ ],
+ "hashtags": [
+  "#헬리코박터",
+  "#위궤양",
+  "#노벨상",
+  "#자기실험",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The doctor who drank bacteria",
+  "description": "",
+  "lines": [
+   "This doctor drank a whole brew of stomach bacteria.",
+   "This is Barry Marshall, Australia, 1984.",
+   "Back then, ulcers were blamed on stress.",
+   "He said a bacterium did it, but almost no one believed him.",
+   "So, without telling his wife, he drank it himself.",
+   "Days later he was vomiting every morning,",
+   "and his stomach was badly inflamed.",
+   "He took antibiotics, recovered, and in 2005 won the Nobel Prize.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-20_selftest"
+}

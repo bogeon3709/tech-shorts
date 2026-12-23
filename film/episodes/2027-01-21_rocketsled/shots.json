@@ -1,0 +1,55 @@
+[
+ {
+  "id": "run",
+  "script": "shot_long.py",
+  "frames": 200,
+  "cost": 0.8,
+  "samples": 16,
+  "transparent": false,
+  "mode": "run",
+  "src": "sled",
+  "portrait": true
+ },
+ {
+  "id": "launch",
+  "script": "shot_long.py",
+  "frames": 130,
+  "cost": 2.36,
+  "samples": 16,
+  "transparent": false,
+  "mode": "launch",
+  "src": "sled",
+  "portrait": true
+ },
+ {
+  "id": "brake",
+  "script": "shot_long.py",
+  "frames": 170,
+  "cost": 2.17,
+  "samples": 16,
+  "transparent": false,
+  "mode": "brake",
+  "src": "sled",
+  "portrait": true
+ },
+ {
+  "id": "eye",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 1.85,
+  "samples": 16,
+  "transparent": false,
+  "src": "eye",
+  "portrait": true
+ },
+ {
+  "id": "belt",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 1.43,
+  "samples": 16,
+  "transparent": false,
+  "src": "belt",
+  "portrait": true
+ }
+]

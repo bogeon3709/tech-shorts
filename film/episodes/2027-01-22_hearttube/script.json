@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-22_hearttube",
+ "title": "자기 심장에 관을 넣은 의사",
+ "topic": "스탭(1954.12.10 소닉윈드1, 로켓 9개, 632mph=1,017km/h, 1.4초 정지, 46.2G, 50mph로 벽돌 벽, 일시 실명). 포르스만(1929 에버스발데, 간호사 디첸, 65cm, 엑스레이실, 1956 노벨상). 마셜(1984, 헬리코박터균, 며칠 뒤 구취·구토, 심한 위염, 항생제, 2005 노벨상). 키팅어(엑셀시어1 1959.11.16 23.3km 120rpm 기절 / 엑셀시어3 1960.8.16 31.3km, 4분 36초, 988km/h, 오른손 장갑).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이 의사는, 자기 심장까지 *관을 밀어 넣었습니다.",
+   "tts": "이 의사는, 자기 심장까지 관을 밀어 넣었습니다."
+  },
+  {
+   "cap": "1929년 독일의, 베르너 *포르스만 이야기죠.",
+   "tts": "천구백이십구 년 독일의, 베르너 포르스만 이야기죠."
+  },
+  {
+   "cap": "상사는, *절대 안 된다고 막았습니다.",
+   "tts": "상사는, 절대 안 된다고 막았습니다."
+  },
+  {
+   "cap": "그러자 그는, 몰래 *자기 팔 혈관에 관을 넣었죠.",
+   "tts": "그러자 그는, 몰래 자기 팔 혈관에 관을 넣었죠."
+  },
+  {
+   "cap": "관은 혈관을 따라, *65센티미터를 올라갔습니다.",
+   "tts": "관은 혈관을 따라, 육십오 센티미터를 올라갔습니다."
+  },
+  {
+   "cap": "그는 관을 꽂은 채로, *엑스레이실까지 걸어갔고,",
+   "tts": "그는 관을 꽂은 채로, 엑스레이실까지 걸어갔고,"
+  },
+  {
+   "cap": "사진 속의 관은, 정말로 *심장 안에 있었습니다.",
+   "tts": "사진 속의 관은, 정말로 심장 안에 있었습니다."
+  },
+  {
+   "cap": "그는 병원에서 쫓겨났지만, 27년 뒤 *노벨상을 받습니다.",
+   "tts": "그는 병원에서 쫓겨났지만, 이십칠 년 뒤 노벨상을 받습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://www.nobelprize.org/prizes/medicine/1956/forssmann/facts/",
+  "https://en.wikipedia.org/wiki/Werner_Forssmann"
+ ],
+ "hashtags": [
+  "#심장",
+  "#포르스만",
+  "#노벨상",
+  "#자기실험",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The doctor who put a tube in his own heart",
+  "description": "",
+  "lines": [
+   "This doctor pushed a tube all the way into his own heart.",
+   "This is Werner Forssmann, Germany, 1929.",
+   "His boss forbade it.",
+   "So he secretly slid the tube into a vein in his own arm.",
+   "It traveled 65 centimeters up the vein.",
+   "With the tube still in, he walked to the X-ray room,",
+   "and on the film, it really was inside his heart.",
+   "He was dismissed, but 27 years later he won the Nobel Prize.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-20_selftest"
+}

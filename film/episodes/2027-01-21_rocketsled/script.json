@@ -1,0 +1,84 @@
+{
+ "id": "2027-01-21_rocketsled",
+ "title": "로켓을 타고 1.4초 만에 멈춘 남자",
+ "topic": "스탭(1954.12.10 소닉윈드1, 로켓 9개, 632mph=1,017km/h, 1.4초 정지, 46.2G, 50mph로 벽돌 벽, 일시 실명). 포르스만(1929 에버스발데, 간호사 디첸, 65cm, 엑스레이실, 1956 노벨상). 마셜(1984, 헬리코박터균, 며칠 뒤 구취·구토, 심한 위염, 항생제, 2005 노벨상). 키팅어(엑셀시어1 1959.11.16 23.3km 120rpm 기절 / 엑셀시어3 1960.8.16 31.3km, 4분 36초, 988km/h, 오른손 장갑).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이 남자는, 로켓에 묶인 채 *1.4초 만에 멈춰 섰습니다.",
+   "tts": "이 남자는, 로켓에 묶인 채 일 점 사 초 만에 멈춰 섰습니다."
+  },
+  {
+   "cap": "1954년, 미군 군의관 *존 스탭 이야기입니다.",
+   "tts": "천구백오십사 년, 미군 군의관 존 스탭 이야기입니다."
+  },
+  {
+   "cap": "탈출하는 조종사가 버틸 수 있는지, *자기 몸으로 확인하려 했죠.",
+   "tts": "탈출하는 조종사가 버틸 수 있는지, 자기 몸으로 확인하려 했죠."
+  },
+  {
+   "cap": "출발 5초 만에, *시속 1,017킬로미터까지 올라갔고,",
+   "tts": "출발 오 초 만에, 시속 천십칠 킬로미터까지 올라갔고,"
+  },
+  {
+   "cap": "물을 가르며, 몸무게의 *46배나 되는 힘을 받으며 멈췄습니다.",
+   "tts": "물을 가르며, 몸무게의 사십육 배나 되는 힘을 받으며 멈췄습니다."
+  },
+  {
+   "cap": "눈 속 혈관이 터져서, 한동안 *앞이 보이지 않았죠.",
+   "tts": "눈 속 혈관이 터져서, 한동안 앞이 보이지 않았죠."
+  },
+  {
+   "cap": "그런데도 그는, 더 빠른 썰매를 *또 타려고 했습니다.",
+   "tts": "그런데도 그는, 더 빠른 썰매를 또 타려고 했습니다."
+  },
+  {
+   "cap": "그리고 이 결과로, 자동차 *안전벨트를 퍼뜨리는 데 앞장섰죠.",
+   "tts": "그리고 이 결과로, 자동차 안전벨트를 퍼뜨리는 데 앞장섰죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://airandspace.si.edu/stories/editorial/man-behind-high-speed-safety-standards",
+  "https://www.wpafb.af.mil/News/Article-Display/Article/1505044/fastest-man-on-earth-started-out-as-aeromedical-researcher/",
+  "https://www.popsci.com/blog-network/vintage-space/john-paul-stapp-real-life-rocket-sled-man"
+ ],
+ "hashtags": [
+  "#로켓썰매",
+  "#존스탭",
+  "#안전벨트",
+  "#실험",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "He stopped from 1,017 km/h in 1.4 seconds",
+  "description": "",
+  "lines": [
+   "Strapped to rockets, this man came to a stop in 1.4 seconds.",
+   "This is US Air Force doctor John Stapp, in 1954.",
+   "He wanted to find out, with his own body, if ejecting pilots could survive.",
+   "Five seconds after launch, he hit 1,017 km/h,",
+   "then plowed into water and stopped with 46 times his weight on him.",
+   "Blood vessels burst in his eyes, and for a while he couldn't see.",
+   "Even so, he wanted to ride an even faster sled.",
+   "And he used the results to push for seat belts in cars.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-20_selftest"
+}

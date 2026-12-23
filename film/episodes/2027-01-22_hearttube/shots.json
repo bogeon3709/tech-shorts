@@ -1,0 +1,63 @@
+[
+ {
+  "id": "tube",
+  "script": "shot_long.py",
+  "frames": 160,
+  "cost": 0.42,
+  "samples": 16,
+  "transparent": false,
+  "tube": true,
+  "src": "heart",
+  "portrait": true
+ },
+ {
+  "id": "ward",
+  "script": "shot_long.py",
+  "frames": 130,
+  "cost": 1.17,
+  "samples": 16,
+  "transparent": false,
+  "src": "ward",
+  "portrait": true
+ },
+ {
+  "id": "body",
+  "script": "shot_long.py",
+  "frames": 150,
+  "cost": 0.31,
+  "samples": 16,
+  "transparent": false,
+  "src": "body",
+  "portrait": true
+ },
+ {
+  "id": "vein",
+  "script": "shot_long.py",
+  "frames": 100,
+  "cost": 2.46,
+  "samples": 16,
+  "transparent": false,
+  "src": "vein",
+  "portrait": true
+ },
+ {
+  "id": "xray",
+  "script": "shot_long.py",
+  "frames": 120,
+  "cost": 0.9,
+  "samples": 16,
+  "transparent": false,
+  "src": "xray",
+  "portrait": true
+ },
+ {
+  "id": "medal",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 0.66,
+  "samples": 16,
+  "transparent": false,
+  "src": "medal",
+  "portrait": true
+ }
+]

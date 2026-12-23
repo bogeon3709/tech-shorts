@@ -3,7 +3,7 @@
   "id": "launch",
   "script": "shot_sled.py",
   "frames": 170,
-  "cost": 0.8,
+  "cost": 2.36,
   "samples": 16,
   "transparent": false,
   "mode": "launch"
@@ -21,7 +21,7 @@
   "id": "brake",
   "script": "shot_sled.py",
   "frames": 200,
-  "cost": 0.8,
+  "cost": 2.17,
   "samples": 16,
   "transparent": false,
   "mode": "brake"
@@ -30,7 +30,7 @@
   "id": "strap",
   "script": "shot_rider.py",
   "frames": 130,
-  "cost": 0.6,
+  "cost": 0.95,
   "samples": 16,
   "transparent": false
  },
@@ -38,7 +38,7 @@
   "id": "wind",
   "script": "shot_rider.py",
   "frames": 110,
-  "cost": 0.7,
+  "cost": 1.07,
   "samples": 16,
   "transparent": false,
   "wind": true
@@ -47,7 +47,7 @@
   "id": "heart",
   "script": "shot_heart.py",
   "frames": 140,
-  "cost": 0.5,
+  "cost": 0.51,
   "samples": 16,
   "transparent": false
  },
@@ -55,7 +55,7 @@
   "id": "tube",
   "script": "shot_heart.py",
   "frames": 130,
-  "cost": 0.5,
+  "cost": 0.42,
   "samples": 16,
   "transparent": false,
   "tube": true
@@ -64,7 +64,7 @@
   "id": "body",
   "script": "shot_body.py",
   "frames": 170,
-  "cost": 0.5,
+  "cost": 0.31,
   "samples": 16,
   "transparent": false
  },
@@ -72,7 +72,7 @@
   "id": "vein",
   "script": "shot_vein.py",
   "frames": 110,
-  "cost": 0.7,
+  "cost": 2.46,
   "samples": 16,
   "transparent": false
  },
@@ -80,7 +80,7 @@
   "id": "tear",
   "script": "shot_vein.py",
   "frames": 90,
-  "cost": 0.7,
+  "cost": 2.26,
   "samples": 16,
   "transparent": false,
   "tear": true
@@ -89,7 +89,7 @@
   "id": "xray",
   "script": "shot_xray.py",
   "frames": 120,
-  "cost": 0.5,
+  "cost": 0.9,
   "samples": 16,
   "transparent": false
  },
@@ -97,7 +97,7 @@
   "id": "medal",
   "script": "shot_medal.py",
   "frames": 130,
-  "cost": 0.4,
+  "cost": 0.66,
   "samples": 16,
   "transparent": false
  },
@@ -105,7 +105,7 @@
   "id": "stop",
   "script": "shot_ward.py",
   "frames": 120,
-  "cost": 0.7,
+  "cost": 1.14,
   "samples": 16,
   "transparent": false,
   "stop": true
@@ -114,7 +114,7 @@
   "id": "ward",
   "script": "shot_ward.py",
   "frames": 180,
-  "cost": 0.7,
+  "cost": 1.17,
   "samples": 16,
   "transparent": false
  },
@@ -122,7 +122,7 @@
   "id": "hall",
   "script": "shot_hall.py",
   "frames": 150,
-  "cost": 0.7,
+  "cost": 1.14,
   "samples": 16,
   "transparent": false
  },
@@ -130,7 +130,7 @@
   "id": "acid",
   "script": "shot_stomach.py",
   "frames": 150,
-  "cost": 0.7,
+  "cost": 2.36,
   "samples": 16,
   "transparent": false
  },
@@ -138,7 +138,7 @@
   "id": "churn",
   "script": "shot_stomach.py",
   "frames": 130,
-  "cost": 0.7,
+  "cost": 2.35,
   "samples": 16,
   "transparent": false,
   "churn": true
@@ -147,7 +147,7 @@
   "id": "sore",
   "script": "shot_stomach.py",
   "frames": 110,
-  "cost": 0.8,
+  "cost": 2.47,
   "samples": 16,
   "transparent": false,
   "sore": true
@@ -156,7 +156,7 @@
   "id": "bugs",
   "script": "shot_bugs.py",
   "frames": 190,
-  "cost": 0.6,
+  "cost": 0.53,
   "samples": 16,
   "transparent": false
  },
@@ -164,7 +164,7 @@
   "id": "drill",
   "script": "shot_bugs.py",
   "frames": 110,
-  "cost": 0.7,
+  "cost": 1.22,
   "samples": 16,
   "transparent": false,
   "drill": true
@@ -173,7 +173,7 @@
   "id": "die",
   "script": "shot_bugs.py",
   "frames": 90,
-  "cost": 0.7,
+  "cost": 0.31,
   "samples": 16,
   "transparent": false,
   "die": true
@@ -182,7 +182,7 @@
   "id": "drink",
   "script": "shot_drink.py",
   "frames": 170,
-  "cost": 0.6,
+  "cost": 0.85,
   "samples": 16,
   "transparent": false
  },
@@ -190,7 +190,7 @@
   "id": "dish",
   "script": "shot_drink.py",
   "frames": 120,
-  "cost": 0.5,
+  "cost": 1.8,
   "samples": 16,
   "transparent": false,
   "fail": true
@@ -199,7 +199,7 @@
   "id": "pig",
   "script": "shot_pig.py",
   "frames": 100,
-  "cost": 0.5,
+  "cost": 1.12,
   "samples": 16,
   "transparent": false
  },
@@ -207,7 +207,7 @@
   "id": "balloon",
   "script": "shot_balloon.py",
   "frames": 170,
-  "cost": 0.7,
+  "cost": 0.46,
   "samples": 16,
   "transparent": false
  },
@@ -215,7 +215,7 @@
   "id": "ledge",
   "script": "shot_jump.py",
   "frames": 170,
-  "cost": 0.6,
+  "cost": 1.51,
   "samples": 16,
   "transparent": false,
   "wait": true
@@ -224,7 +224,7 @@
   "id": "jump",
   "script": "shot_jump.py",
   "frames": 180,
-  "cost": 0.6,
+  "cost": 1.58,
   "samples": 16,
   "transparent": false
  },
@@ -232,7 +232,7 @@
   "id": "fall",
   "script": "shot_fall.py",
   "frames": 200,
-  "cost": 0.6,
+  "cost": 1.11,
   "samples": 16,
   "transparent": false
  },
@@ -240,7 +240,7 @@
   "id": "spin",
   "script": "shot_fall.py",
   "frames": 170,
-  "cost": 0.6,
+  "cost": 1.68,
   "samples": 16,
   "transparent": false,
   "spin": true
@@ -249,7 +249,7 @@
   "id": "glove",
   "script": "shot_glove.py",
   "frames": 150,
-  "cost": 0.5,
+  "cost": 0.96,
   "samples": 16,
   "transparent": false
  },
@@ -257,7 +257,7 @@
   "id": "chute",
   "script": "shot_chute.py",
   "frames": 180,
-  "cost": 0.7,
+  "cost": 0.57,
   "samples": 16,
   "transparent": false
  },
@@ -265,7 +265,7 @@
   "id": "limp",
   "script": "shot_chute.py",
   "frames": 110,
-  "cost": 0.7,
+  "cost": 0.62,
   "samples": 16,
   "transparent": false,
   "limp": true
@@ -274,7 +274,7 @@
   "id": "eye",
   "script": "shot_eye.py",
   "frames": 110,
-  "cost": 0.6,
+  "cost": 1.85,
   "samples": 16,
   "transparent": false
  },
@@ -282,7 +282,7 @@
   "id": "wall",
   "script": "shot_wall.py",
   "frames": 130,
-  "cost": 0.7,
+  "cost": 1.62,
   "samples": 16,
   "transparent": false
  },
@@ -290,7 +290,7 @@
   "id": "belt",
   "script": "shot_belt.py",
   "frames": 130,
-  "cost": 0.5,
+  "cost": 1.43,
   "samples": 16,
   "transparent": false
  },
@@ -298,7 +298,7 @@
   "id": "jet",
   "script": "shot_jet.py",
   "frames": 190,
-  "cost": 0.8,
+  "cost": 0.98,
   "samples": 16,
   "transparent": false
  }

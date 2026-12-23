@@ -1,0 +1,65 @@
+[
+ {
+  "id": "drill",
+  "script": "shot_long.py",
+  "frames": 150,
+  "cost": 1.22,
+  "samples": 16,
+  "transparent": false,
+  "drill": true,
+  "src": "bugs",
+  "portrait": true
+ },
+ {
+  "id": "bugs",
+  "script": "shot_long.py",
+  "frames": 150,
+  "cost": 0.53,
+  "samples": 16,
+  "transparent": false,
+  "src": "bugs",
+  "portrait": true
+ },
+ {
+  "id": "acid",
+  "script": "shot_long.py",
+  "frames": 100,
+  "cost": 2.36,
+  "samples": 16,
+  "transparent": false,
+  "src": "stomach",
+  "portrait": true
+ },
+ {
+  "id": "drink",
+  "script": "shot_long.py",
+  "frames": 170,
+  "cost": 0.85,
+  "samples": 16,
+  "transparent": false,
+  "src": "drink",
+  "portrait": true
+ },
+ {
+  "id": "churn",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 2.35,
+  "samples": 16,
+  "transparent": false,
+  "churn": true,
+  "src": "stomach",
+  "portrait": true
+ },
+ {
+  "id": "die",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 0.31,
+  "samples": 16,
+  "transparent": false,
+  "die": true,
+  "src": "bugs",
+  "portrait": true
+ }
+]
