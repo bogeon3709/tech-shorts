@@ -8,7 +8,8 @@
   "transparent": false,
   "tube": true,
   "src": "heart",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.9
  },
  {
   "id": "ward",
@@ -18,7 +19,8 @@
   "samples": 16,
   "transparent": false,
   "src": "ward",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.88
  },
  {
   "id": "body",
@@ -28,7 +30,8 @@
   "samples": 16,
   "transparent": false,
   "src": "body",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.95
  },
  {
   "id": "vein",
@@ -48,7 +51,8 @@
   "samples": 16,
   "transparent": false,
   "src": "xray",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  },
  {
   "id": "medal",

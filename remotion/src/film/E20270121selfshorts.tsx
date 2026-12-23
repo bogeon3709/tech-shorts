@@ -4,8 +4,8 @@ const GOLD = "#ffc46b", RED = "#ff5a5a", ICE = "#9fe0ff", GREEN = "#7dffa8";
 const full = "4분";
 export const E20270121rocketsled = make({
   look: "select", full, hook: ["로켓에 묶인 채", "1.4초 만에", "급정지"], cut: ["brake", 60], open: ["run", 120], span: 100,
-  rows: [["run", 120, 330], ["launch", 0, 150, "1954년 · 미국", GOLD], ["run", 330, 560, "직접 탄 군의관", GOLD], ["launch", 150, 440, "시속 1,017km", RED],
-    ["brake", 0, 420, "몸무게의 46배", RED], ["eye", 60, 600, "한동안 실명", RED], ["run", 540, 719, "더 빠르게?", GOLD], ["belt", 40, 640, "안전벨트", GREEN],
+  rows: [["run", 120, 330], ["launch", 0, 150, "1954년 · 미국", GOLD], ["run", 330, 560, "직접 탄 군의관", GOLD], ["launch", 150, 320, "시속 1,017km", RED],
+    ["brake", 0, 420, "몸무게의 46배", RED], ["eye", 200, 719, "한동안 실명", RED], ["run", 540, 719, "더 빠르게?", GOLD], ["belt", 200, 660, "안전벨트", GREEN],
     ["brake", 420, 719], ["run", 20, 120]],
 });
 export const E20270122hearttube = make({

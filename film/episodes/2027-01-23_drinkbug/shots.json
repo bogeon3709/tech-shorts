@@ -38,7 +38,8 @@
   "samples": 16,
   "transparent": false,
   "src": "drink",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.92
  },
  {
   "id": "churn",

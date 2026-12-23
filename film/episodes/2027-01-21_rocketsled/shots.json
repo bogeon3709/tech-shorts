@@ -8,7 +8,8 @@
   "transparent": false,
   "mode": "run",
   "src": "sled",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.0
  },
  {
   "id": "launch",
@@ -19,7 +20,8 @@
   "transparent": false,
   "mode": "launch",
   "src": "sled",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.95
  },
  {
   "id": "brake",
@@ -30,7 +32,8 @@
   "transparent": false,
   "mode": "brake",
   "src": "sled",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 1.05
  },
  {
   "id": "eye",
@@ -40,7 +43,8 @@
   "samples": 16,
   "transparent": false,
   "src": "eye",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.78
  },
  {
   "id": "belt",
