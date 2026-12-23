@@ -165,7 +165,7 @@ def bug_mesh(mat, fmat, turns=2.6, ln=3.0, R=0.3, r=0.2):
 
 def high_sky(alt=120.0, R=6000.0, rot=(0.7, 0.35, 1.9), sun_dir=(0.45, 0.6, -0.5), cover=0.06, stars=0.25):
     """성층권(약 31km): 새까만 하늘, 거의 평평하지만 살짝 둥근 지평선, 얇은 푸른 공기층, 발밑 구름. 1 단위 = 1 m 크기의 사람이 원점."""
-    E = leo(sun_dir, R=R, alt=alt, rot=rot, stars=stars, lights=0.0, cover=cover); sun(direction=Vector(sun_dir).normalized(), energy=5.0, angle=0.5); point("bounce", (0, -5, -8), 1500, (0.6, 0.78, 1), 5); return E
+    E = leo(sun_dir, R=R, alt=alt, rot=rot, stars=stars, lights=0.0, cover=cover); sun(direction=Vector(sun_dir).normalized(), energy=5.0, angle=0.5); sun(direction=(0.1, 0.35, 0.93), energy=0.9, color=(0.55, 0.75, 1), angle=40); return E
 
 
 def jumper(M, name="jump"):

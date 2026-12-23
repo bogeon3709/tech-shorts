@@ -9,10 +9,10 @@ ANCHORS = []
 
 def build(s):
     P.reset(s); P.look(exposure=0.1, bloom=0.4); M = P.smats(); rnd = random.Random(6); P.day_sky(elev=28, rot=60, strength=0.1, haze=0.8); P.sun(direction=Vector((0.35, 0.6, -0.5)).normalized(), energy=5.2, angle=0.6, color=(1, 0.93, 0.82)); L.box(400, 400, 0.1, loc=(0, 0, -0.05), mat=P.ground_mat("asp", (0.09, 0.09, 0.095), (0.05, 0.05, 0.055), 1.5, 0.6, 0.02).m); [L.box(2.2, 0.14, 0.004, loc=(x, 2.6, 0.004), mat=M["white"]) for x in range(-40, 41, 5)]
-    bk = [L.box(0.235, 0.11, 0.07, mat=P.flesh(f"bk{k}", c, tuple(v * 0.6 for v in c), 9, 0.5, 0.01, 0.9, 0.0).m, bevel=0.006) for k, c in enumerate(((0.42, 0.13, 0.08), (0.5, 0.18, 0.1), (0.34, 0.1, 0.07)))]; [setattr(o, "hide_render", True) for o in bk]; BR = []
+    bk = [L.box(0.122, 0.248, 0.0812, mat=P.flesh(f"bk{k}", c, tuple(v * 0.6 for v in c), 9, 0.5, 0.01, 0.9, 0.0).m, bevel=0.006) for k, c in enumerate(((0.42, 0.13, 0.08), (0.5, 0.18, 0.1), (0.34, 0.1, 0.07)))]; [setattr(o, "hide_render", True) for o in bk]; BR = []
     for z in range(30):
         for y in range(28):
-            for l in range(2): o = P.inst(bk[rnd.randrange(3)].data, (0, 0, 0)); p = Vector((0.06 + l * 0.125, (y - 13.5) * 0.25 + (z % 2) * 0.125, 0.04 + z * 0.082)); d = math.hypot(p.y, (p.z - 0.75) * 1.1); BR.append((o, p, d, Vector((rnd.uniform(2.0, 6.5), rnd.uniform(-0.6, 0.6) + p.y * 1.3, rnd.uniform(-0.4, 2.6) + (p.z - 0.6) * 1.0)), Vector((rnd.uniform(-5, 5), rnd.uniform(-5, 5), rnd.uniform(-5, 5)))))
+            for l in range(2): o = P.inst(bk[rnd.randrange(3)].data, (0, 0, 0)); p = Vector((0.06 + l * 0.125, (y - 13.5) * 0.25 + (z % 2) * 0.125, 0.04 + z * 0.082)); d = math.hypot(p.y, (p.z - 0.75) * 1.1) + rnd.uniform(-0.2, 0.2) + 0.16 * math.sin(p.y * 5 + p.z * 4); BR.append((o, p, d, Vector((rnd.uniform(2.0, 6.5), rnd.uniform(-0.6, 0.6) + p.y * 1.3, rnd.uniform(-0.4, 2.6) + (p.z - 0.6) * 1.0)), Vector((rnd.uniform(-5, 5), rnd.uniform(-5, 5), rnd.uniform(-5, 5)))))
     car = L.empty("car"); pt = L.principled("paint", (0.03, 0.22, 0.3), rough=0.22, coat=1.0, coat_rough=0.03, metal=0.35); ch = M["steel"]; n = 60; NW = 26
     def hull(x): return (0.86 - 0.05 * abs(x) ** 2 * 0.12)
     top = lambda x: 0.86 - 0.05 * (abs(x) / 2.2) ** 3 - 0.03 * (x > 0.5) * (x - 0.5)

@@ -21,6 +21,7 @@ import { E20261224nuke, ThumbNuke } from "./film/E20261224nuke";
 import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
+import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
 import { E20270116spaceclose, ThumbSpaceclose } from "./film/E20270116spaceclose";
 import { E20270117leonov, E20270118gemini8, E20270119helmetwater, ThumbLeonov, ThumbGemini8, ThumbHelmetwater } from "./film/E20270117spaceshorts";
 import { E20270113lakehole, E20270114hellgate, E20270115deepest, ThumbLakehole, ThumbHellgate, ThumbDeepest } from "./film/E20270113deepshorts";
@@ -122,6 +123,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-16-spaceclose" component={E20270116spaceclose} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-16-spaceclose" component={ThumbSpaceclose} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-20-selftest" component={E20270120selftest} width={1920} height={1080} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-20-selftest" component={ThumbSelftest} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-03-pigeon" component={E20270103pigeon} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-03-pigeon" component={ThumbPigeon} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
