@@ -1,0 +1,54 @@
+[
+ {
+  "id": "spin",
+  "script": "shot_long.py",
+  "src": "dock",
+  "frames": 340,
+  "samples": 16,
+  "cost": 0.47,
+  "transparent": false,
+  "portrait": true,
+  "spin": true
+ },
+ {
+  "id": "dock",
+  "script": "shot_long.py",
+  "src": "dock",
+  "frames": 180,
+  "samples": 16,
+  "cost": 0.5,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "pair",
+  "script": "shot_long.py",
+  "src": "dock",
+  "frames": 110,
+  "samples": 16,
+  "cost": 0.4,
+  "transparent": false,
+  "portrait": true,
+  "both": true
+ },
+ {
+  "id": "cockpit",
+  "script": "shot_long.py",
+  "src": "cockpit",
+  "frames": 220,
+  "samples": 16,
+  "cost": 0.65,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "moon",
+  "script": "shot_long.py",
+  "src": "moon",
+  "frames": 110,
+  "samples": 16,
+  "cost": 0.38,
+  "transparent": false,
+  "portrait": true
+ }
+]

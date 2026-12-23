@@ -1,0 +1,82 @@
+{
+ "id": "2027-01-18_gemini8",
+ "title": "닐 암스트롱이 달에 가기 전 죽을 뻔한 날",
+ "topic": "보스호트2(1965.3.18, EVA 12분 9초, 우주복 팽창·감압, 386km 벗어남, 이틀 밤, 스키). 제미니8(1966.3.16, 도킹 약 30분 뒤 회전, 8번 분사기, 초당 296도, 재진입용 연료 약 75%). 미르(1997.6.25, 프로그레스 7톤, 스펙트르 구멍, 케이블, 6분에 1회전, 엄지로 별 측정, 소유스 엔진). EVA23(2013.7.16, 44분, 약 1.5리터, 팬펌프분리기 막힘, 일주일 전 누수는 물주머니로 오판).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "우주선이, 1초에 거의 한 바퀴씩 *돌기 시작했습니다.",
+   "tts": "우주선이, 일 초에 거의 한 바퀴씩 돌기 시작했습니다."
+  },
+  {
+   "cap": "1966년, *닐 암스트롱이 타고 있던, 제미니 8호죠.",
+   "tts": "천구백육십육 년, 닐 암스트롱이 타고 있던, 제미니 팔 호죠."
+  },
+  {
+   "cap": "두 우주선을 잇는 *첫 도킹에 성공하고, 30분쯤 뒤였습니다.",
+   "tts": "두 우주선을 잇는 첫 도킹에 성공하고, 삼십 분쯤 뒤였습니다."
+  },
+  {
+   "cap": "암스트롱은 상대 우주선 탓인 줄 알고, *떼어 냈는데,",
+   "tts": "암스트롱은 상대 우주선 탓인 줄 알고, 떼어 냈는데,"
+  },
+  {
+   "cap": "그러자, *더 빨리 돌기 시작합니다.",
+   "tts": "그러자, 더 빨리 돌기 시작합니다."
+  },
+  {
+   "cap": "고장 난 건, *자기 우주선의 분사기였거든요.",
+   "tts": "고장 난 건, 자기 우주선의 분사기였거든요."
+  },
+  {
+   "cap": "기절하기 직전, 지구로 돌아갈 때 쓸 *연료까지 꺼내 써서,",
+   "tts": "기절하기 직전, 지구로 돌아갈 때 쓸 연료까지 꺼내 써서,"
+  },
+  {
+   "cap": "겨우 회전을 멈췄고, 3년 뒤 그는 *달에 섭니다.",
+   "tts": "겨우 회전을 멈췄고, 삼 년 뒤 그는 달에 섭니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Gemini_8"
+ ],
+ "hashtags": [
+  "#닐암스트롱",
+  "#제미니8호",
+  "#우주선",
+  "#우주",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The day Neil Armstrong almost died",
+  "description": "",
+  "lines": [
+   "The spacecraft began spinning, almost once every second.",
+   "It was 1966, aboard Gemini 8, with Neil Armstrong.",
+   "About 30 minutes earlier, they had pulled off the first docking in space.",
+   "Armstrong blamed the other craft, and undocked.",
+   "Then it began spinning even faster.",
+   "The broken part was a thruster on his own ship.",
+   "About to black out, he used the fuel saved for the trip home,",
+   "and finally stopped the spin. Three years later, he stood on the Moon.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-16_spaceclose"
+}

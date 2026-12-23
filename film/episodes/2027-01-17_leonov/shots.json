@@ -1,0 +1,43 @@
+[
+ {
+  "id": "puff",
+  "script": "shot_long.py",
+  "src": "puff",
+  "frames": 260,
+  "samples": 16,
+  "cost": 0.68,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "eva65",
+  "script": "shot_long.py",
+  "src": "eva65",
+  "frames": 210,
+  "samples": 16,
+  "cost": 0.53,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "stuck",
+  "script": "shot_long.py",
+  "src": "eva65",
+  "frames": 120,
+  "samples": 16,
+  "cost": 0.62,
+  "transparent": false,
+  "portrait": true,
+  "puffed": true
+ },
+ {
+  "id": "lock",
+  "script": "shot_long.py",
+  "src": "lock",
+  "frames": 130,
+  "samples": 16,
+  "cost": 1.0,
+  "transparent": false,
+  "portrait": true
+ }
+]

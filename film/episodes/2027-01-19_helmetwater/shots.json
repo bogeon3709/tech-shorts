@@ -1,0 +1,57 @@
+[
+ {
+  "id": "drown",
+  "script": "shot_long.py",
+  "src": "pov",
+  "frames": 240,
+  "samples": 16,
+  "cost": 0.65,
+  "transparent": false,
+  "portrait": true,
+  "fill": 0.45,
+  "rise": 0.55
+ },
+ {
+  "id": "iss",
+  "script": "shot_long.py",
+  "src": "iss",
+  "frames": 200,
+  "samples": 16,
+  "cost": 0.62,
+  "transparent": false,
+  "portrait": true
+ },
+ {
+  "id": "pov",
+  "script": "shot_long.py",
+  "src": "pov",
+  "frames": 220,
+  "samples": 16,
+  "cost": 0.55,
+  "transparent": false,
+  "portrait": true,
+  "fill": 0.02,
+  "rise": 0.5
+ },
+ {
+  "id": "night",
+  "script": "shot_long.py",
+  "src": "iss",
+  "frames": 200,
+  "samples": 16,
+  "cost": 0.72,
+  "transparent": false,
+  "portrait": true,
+  "night": true
+ },
+ {
+  "id": "pump",
+  "script": "shot_long.py",
+  "src": "pump",
+  "frames": 110,
+  "samples": 16,
+  "cost": 0.5,
+  "transparent": false,
+  "portrait": true
+ }
+]
