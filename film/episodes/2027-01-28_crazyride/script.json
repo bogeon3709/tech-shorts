@@ -1,0 +1,632 @@
+{
+ "id": "2027-01-28_crazyride",
+ "format": "long",
+ "title": "인간이 만든 가장 미친 탈것 5가지",
+ "topic": "프로펠러 기차(1931, 230.2km/h, 23년 기록), 로켓 운반차(1965~, 약 3천 톤, 1.6km/h, 지금도 사용), 초음속 자동차(1997.10.15, 1,227.985km/h), 원자로를 실은 비행기 NB-36H(1955~57, 47회·89시간), 카스피해의 괴물 KM(1966~80, 92m·544톤).",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "바다 위를 스치듯 날아간, *백 미터짜리 괴물.",
+   "tts": "바다 위를 스치듯 날아간, 백 미터짜리 괴물."
+  },
+  {
+   "cap": "소리보다 *빠르게 달린 자동차.",
+   "tts": "소리보다 빠르게 달린 자동차."
+  },
+  {
+   "cap": "살아 있는 *원자로를 싣고, 하늘을 난 비행기.",
+   "tts": "살아 있는 원자로를 싣고, 하늘을 난 비행기."
+  },
+  {
+   "cap": "그리고 *프로펠러를 달고, 달린 기차까지.",
+   "tts": "그리고 프로펠러를 달고, 달린 기차까지."
+  },
+  {
+   "cap": "전부 영화가 아니라, *진짜로 움직였던 기계들입니다.",
+   "tts": "전부 영화가 아니라, 진짜로 움직였던 기계들입니다."
+  },
+  {
+   "cap": "그런데 이 중에, *지금도 일하는 건 단 하나뿐입니다.",
+   "tts": "그런데 이 중에, 지금도 일하는 건 단 하나뿐입니다."
+  },
+  {
+   "cap": "다섯 번째는, *프로펠러 기차입니다.",
+   "tts": "다섯 번째는, 프로펠러 기차입니다."
+  },
+  {
+   "cap": "*1931년, 독일.",
+   "tts": "천구백삼십일 년, 독일."
+  },
+  {
+   "cap": "아직 *증기 기관차가, 연기를 뿜던 시절이었죠.",
+   "tts": "아직 증기 기관차가, 연기를 뿜던 시절이었죠."
+  },
+  {
+   "cap": "그때 한 비행기 기술자가, *엉뚱한 생각을 합니다.",
+   "tts": "그때 한 비행기 기술자가, 엉뚱한 생각을 합니다."
+  },
+  {
+   "cap": "기차에, *비행기 엔진을 달면 어떨까?",
+   "tts": "기차에, 비행기 엔진을 달면 어떨까?"
+  },
+  {
+   "cap": "그는 *알루미늄으로, 가벼운 몸통을 만들고.",
+   "tts": "그는 알루미늄으로, 가벼운 몸통을 만들고."
+  },
+  {
+   "cap": "뒤쪽에, *600마력짜리 비행기 엔진을 넣습니다.",
+   "tts": "뒤쪽에, 육백 마력짜리 비행기 엔진을 넣습니다."
+  },
+  {
+   "cap": "그리고 꽁무니에, 거대한 *나무 프로펠러를 달았죠.",
+   "tts": "그리고 꽁무니에, 거대한 나무 프로펠러를 달았죠."
+  },
+  {
+   "cap": "사람들은 이걸, *철도 위의 비행선이라고 불렀습니다.",
+   "tts": "사람들은 이걸, 철도 위의 비행선이라고 불렀습니다."
+  },
+  {
+   "cap": "그해 6월, 이 기차는 *시속 230킬로미터를 찍습니다.",
+   "tts": "그해 유월, 이 기차는 시속 이백삼십 킬로미터를 찍습니다."
+  },
+  {
+   "cap": "함부르크 근처에서 베를린까지, *단 98분.",
+   "tts": "함부르크 근처에서 베를린까지, 단 구십팔 분."
+  },
+  {
+   "cap": "이 기록은, 무려 *23년 동안 깨지지 않았죠.",
+   "tts": "이 기록은, 무려 이십삼 년 동안 깨지지 않았죠."
+  },
+  {
+   "cap": "그런데 정작, *손님은 한 번도 제대로 태우지 못했습니다.",
+   "tts": "그런데 정작, 손님은 한 번도 제대로 태우지 못했습니다."
+  },
+  {
+   "cap": "생각해 보세요, *사람들로 붐비는 기차역에.",
+   "tts": "생각해 보세요, 사람들로 붐비는 기차역에."
+  },
+  {
+   "cap": "거대한 칼날이, *돌면서 들어오는 겁니다.",
+   "tts": "거대한 칼날이, 돌면서 들어오는 겁니다."
+  },
+  {
+   "cap": "게다가 뒤에 프로펠러가 있으니, *객차를 더 이을 수도 없었죠.",
+   "tts": "게다가 뒤에 프로펠러가 있으니, 객차를 더 이을 수도 없었죠."
+  },
+  {
+   "cap": "결국 *1939년, 해체되고 맙니다.",
+   "tts": "결국 천구백삼십구 년, 해체되고 맙니다."
+  },
+  {
+   "cap": "빛나던 알루미늄 몸통은, *군대의 재료가 됐습니다.",
+   "tts": "빛나던 알루미늄 몸통은, 군대의 재료가 됐습니다."
+  },
+  {
+   "cap": "네 번째는, *세상에서 가장 답답한 탈것입니다.",
+   "tts": "네 번째는, 세상에서 가장 답답한 탈것입니다."
+  },
+  {
+   "cap": "짐을 실으면 최고 속도가, *시속 1.6킬로미터.",
+   "tts": "짐을 실으면 최고 속도가, 시속 일 점 육 킬로미터."
+  },
+  {
+   "cap": "*사람이 걷는 것보다, 훨씬 느립니다.",
+   "tts": "사람이 걷는 것보다, 훨씬 느립니다."
+  },
+  {
+   "cap": "그런데 이 차의 짐은, *달로 가는 로켓입니다.",
+   "tts": "그런데 이 차의 짐은, 달로 가는 로켓입니다."
+  },
+  {
+   "cap": "*110미터짜리 로켓을, 똑바로 세운 채로 옮기죠.",
+   "tts": "백십 미터짜리 로켓을, 똑바로 세운 채로 옮기죠."
+  },
+  {
+   "cap": "차 무게만, *약 3천 톤.",
+   "tts": "차 무게만, 약 삼천 톤."
+  },
+  {
+   "cap": "등 위에는, *야구장 내야가 통째로 올라갑니다.",
+   "tts": "등 위에는, 야구장 내야가 통째로 올라갑니다."
+  },
+  {
+   "cap": "무한궤도의 쇳조각 하나가, *거의 1톤입니다.",
+   "tts": "무한궤도의 쇳조각 하나가, 거의 일 톤입니다."
+  },
+  {
+   "cap": "그런 쇳조각이, 무려 *456개.",
+   "tts": "그런 쇳조각이, 무려 사백오십육 개."
+  },
+  {
+   "cap": "이걸로 발사대까지, *약 7킬로미터를 기어갑니다.",
+   "tts": "이걸로 발사대까지, 약 칠 킬로미터를 기어갑니다."
+  },
+  {
+   "cap": "지나간 자리의 *자갈은, 가루가 돼 버리죠.",
+   "tts": "지나간 자리의 자갈은, 가루가 돼 버리죠."
+  },
+  {
+   "cap": "기름은 *10미터를 가는 데, 약 4리터를 먹습니다.",
+   "tts": "기름은 십 미터를 가는 데, 약 사 리터를 먹습니다."
+  },
+  {
+   "cap": "진짜 무서운 건, *발사대 앞 오르막입니다.",
+   "tts": "진짜 무서운 건, 발사대 앞 오르막입니다."
+  },
+  {
+   "cap": "조금만 기울어도, *로켓이 쓰러질 수 있거든요.",
+   "tts": "조금만 기울어도, 로켓이 쓰러질 수 있거든요."
+  },
+  {
+   "cap": "그래서 바퀴 위의 기둥들이, *쉬지 않고 높이를 맞춥니다.",
+   "tts": "그래서 바퀴 위의 기둥들이, 쉬지 않고 높이를 맞춥니다."
+  },
+  {
+   "cap": "덕분에 로켓 꼭대기는, *30센티미터 안쪽에서만 움직입니다.",
+   "tts": "덕분에 로켓 꼭대기는, 삼십 센티미터 안쪽에서만 움직입니다."
+  },
+  {
+   "cap": "세 번째는 정반대로, *가장 빠른 자동차입니다.",
+   "tts": "세 번째는 정반대로, 가장 빠른 자동차입니다."
+  },
+  {
+   "cap": "*1997년, 미국 네바다의 사막.",
+   "tts": "천구백구십칠 년, 미국 네바다의 사막."
+  },
+  {
+   "cap": "검은 차 한 대가, *소리의 벽에 도전합니다.",
+   "tts": "검은 차 한 대가, 소리의 벽에 도전합니다."
+  },
+  {
+   "cap": "이 차에는, *전투기 엔진이 두 개나 달렸죠.",
+   "tts": "이 차에는, 전투기 엔진이 두 개나 달렸죠."
+  },
+  {
+   "cap": "무게는, *10톤이 넘습니다.",
+   "tts": "무게는, 십 톤이 넘습니다."
+  },
+  {
+   "cap": "연료를, *1초에 18리터씩 태웁니다.",
+   "tts": "연료를, 일 초에 십팔 리터씩 태웁니다."
+  },
+  {
+   "cap": "운전대를 잡은 사람도, *진짜 전투기 조종사였습니다.",
+   "tts": "운전대를 잡은 사람도, 진짜 전투기 조종사였습니다."
+  },
+  {
+   "cap": "그런데 시험 주행에서, *차가 옆으로 미끄러지기 시작합니다.",
+   "tts": "그런데 시험 주행에서, 차가 옆으로 미끄러지기 시작합니다."
+  },
+  {
+   "cap": "그것도, *시속 560킬로미터에서요.",
+   "tts": "그것도, 시속 오백육십 킬로미터에서요."
+  },
+  {
+   "cap": "팀은 차를 고치고, *또 고쳤습니다.",
+   "tts": "팀은 차를 고치고, 또 고쳤습니다."
+  },
+  {
+   "cap": "그리고 마침내, *소리보다 빨라집니다.",
+   "tts": "그리고 마침내, 소리보다 빨라집니다."
+  },
+  {
+   "cap": "하지만 *기록은 인정되지 않았죠.",
+   "tts": "하지만 기록은 인정되지 않았죠."
+  },
+  {
+   "cap": "한 시간 안에, *왕복으로 두 번 달려야 했는데.",
+   "tts": "한 시간 안에, 왕복으로 두 번 달려야 했는데."
+  },
+  {
+   "cap": "딱 *1분이 늦었거든요.",
+   "tts": "딱 일 분이 늦었거든요."
+  },
+  {
+   "cap": "이틀 뒤, *다시 한번 달립니다.",
+   "tts": "이틀 뒤, 다시 한번 달립니다."
+  },
+  {
+   "cap": "*시속 1,228킬로미터.",
+   "tts": "시속 천이백이십팔 킬로미터."
+  },
+  {
+   "cap": "1초에, *340미터를 달린 겁니다.",
+   "tts": "일 초에, 삼백사십 미터를 달린 겁니다."
+  },
+  {
+   "cap": "차 주변의 *충격파가, 눈에 보일 정도였습니다.",
+   "tts": "차 주변의 충격파가, 눈에 보일 정도였습니다."
+  },
+  {
+   "cap": "*16킬로미터 떨어진 마을에서는, 벽에 걸린 액자가 떨어졌죠.",
+   "tts": "십육 킬로미터 떨어진 마을에서는, 벽에 걸린 액자가 떨어졌죠."
+  },
+  {
+   "cap": "이 기록은, *지금까지도 깨지지 않았습니다.",
+   "tts": "이 기록은, 지금까지도 깨지지 않았습니다."
+  },
+  {
+   "cap": "두 번째는, *가장 위험한 비행기입니다.",
+   "tts": "두 번째는, 가장 위험한 비행기입니다."
+  },
+  {
+   "cap": "*1955년, 미국과 소련이 핵으로 맞서던 때.",
+   "tts": "천구백오십오 년, 미국과 소련이 핵으로 맞서던 때."
+  },
+  {
+   "cap": "미군은, *착륙이 필요 없는 폭격기를 꿈꿉니다.",
+   "tts": "미군은, 착륙이 필요 없는 폭격기를 꿈꿉니다."
+  },
+  {
+   "cap": "기름 대신, *원자로로 나는 비행기였죠.",
+   "tts": "기름 대신, 원자로로 나는 비행기였죠."
+  },
+  {
+   "cap": "문제는, *방사선이었습니다.",
+   "tts": "문제는, 방사선이었습니다."
+  },
+  {
+   "cap": "조종사가, *원자로와 함께 타야 했으니까요.",
+   "tts": "조종사가, 원자로와 함께 타야 했으니까요."
+  },
+  {
+   "cap": "그래서 커다란 폭격기에, *진짜 원자로를 싣고 시험합니다.",
+   "tts": "그래서 커다란 폭격기에, 진짜 원자로를 싣고 시험합니다."
+  },
+  {
+   "cap": "조종실은 *납과 고무로 감쌌는데, 무게가 12톤이었죠.",
+   "tts": "조종실은 납과 고무로 감쌌는데, 무게가 십이 톤이었죠."
+  },
+  {
+   "cap": "원자로는 *비행 직전에 싣고, 내리면 바로 떼어 냈습니다.",
+   "tts": "원자로는 비행 직전에 싣고, 내리면 바로 떼어 냈습니다."
+  },
+  {
+   "cap": "그리고 이 비행기 뒤에는, *늘 다른 비행기가 따라갔습니다.",
+   "tts": "그리고 이 비행기 뒤에는, 늘 다른 비행기가 따라갔습니다."
+  },
+  {
+   "cap": "그 안에는, *무장한 해병대가 타고 있었죠.",
+   "tts": "그 안에는, 무장한 해병대가 타고 있었죠."
+  },
+  {
+   "cap": "만약 추락하면, *낙하산으로 뛰어내려서.",
+   "tts": "만약 추락하면, 낙하산으로 뛰어내려서."
+  },
+  {
+   "cap": "원자로 주변을, *막아야 했거든요.",
+   "tts": "원자로 주변을, 막아야 했거든요."
+  },
+  {
+   "cap": "이 비행기는, 무려 *47번이나 하늘을 날았습니다.",
+   "tts": "이 비행기는, 무려 마흔일곱 번이나 하늘을 날았습니다."
+  },
+  {
+   "cap": "원자로를 켠 시간만, *89시간.",
+   "tts": "원자로를 켠 시간만, 팔십구 시간."
+  },
+  {
+   "cap": "다행히, *단 한 번도 추락하지 않았죠.",
+   "tts": "다행히, 단 한 번도 추락하지 않았죠."
+  },
+  {
+   "cap": "그런데 *반전이 있습니다.",
+   "tts": "그런데 반전이 있습니다."
+  },
+  {
+   "cap": "이 원자로는, *비행기를 움직인 적이 없습니다.",
+   "tts": "이 원자로는, 비행기를 움직인 적이 없습니다."
+  },
+  {
+   "cap": "그저 *사람이 버틸 수 있는지, 보려고 실었던 거죠.",
+   "tts": "그저 사람이 버틸 수 있는지, 보려고 실었던 거죠."
+  },
+  {
+   "cap": "소련도 질세라, *원자로를 실은 비행기를 띄웠죠.",
+   "tts": "소련도 질세라, 원자로를 실은 비행기를 띄웠죠."
+  },
+  {
+   "cap": "결국 *1961년, 계획은 통째로 사라집니다.",
+   "tts": "결국 천구백육십일 년, 계획은 통째로 사라집니다."
+  },
+  {
+   "cap": "그리고 첫 번째, *바다 위의 괴물입니다.",
+   "tts": "그리고 첫 번째, 바다 위의 괴물입니다."
+  },
+  {
+   "cap": "*1960년대, 미국의 첩보 위성이 이상한 걸 찍습니다.",
+   "tts": "천구백육십년대, 미국의 첩보 위성이 이상한 걸 찍습니다."
+  },
+  {
+   "cap": "소련의 *카스피해에, 거대한 물체가 떠 있었죠.",
+   "tts": "소련의 카스피해에, 거대한 물체가 떠 있었죠."
+  },
+  {
+   "cap": "길이가, *92미터.",
+   "tts": "길이가, 구십이 미터."
+  },
+  {
+   "cap": "비행기라기엔, *날개가 너무 짧고.",
+   "tts": "비행기라기엔, 날개가 너무 짧고."
+  },
+  {
+   "cap": "배라기엔, *엔진이 열 개나 달려 있었습니다.",
+   "tts": "배라기엔, 엔진이 열 개나 달려 있었습니다."
+  },
+  {
+   "cap": "정보국은 여기에, *별명을 붙입니다.",
+   "tts": "정보국은 여기에, 별명을 붙입니다."
+  },
+  {
+   "cap": "*카스피해의 괴물.",
+   "tts": "카스피해의 괴물."
+  },
+  {
+   "cap": "이 괴물은, *높이 날지 않았습니다.",
+   "tts": "이 괴물은, 높이 날지 않았습니다."
+  },
+  {
+   "cap": "물 위, 겨우 *5미터에서 10미터.",
+   "tts": "물 위, 겨우 오 미터에서 십 미터."
+  },
+  {
+   "cap": "날개와 바다 사이에, *공기가 눌리면서.",
+   "tts": "날개와 바다 사이에, 공기가 눌리면서."
+  },
+  {
+   "cap": "커다란 *공기 방석이 생기는 거죠.",
+   "tts": "커다란 공기 방석이 생기는 거죠."
+  },
+  {
+   "cap": "덕분에 *544톤짜리 몸이, 떠올랐습니다.",
+   "tts": "덕분에 오백사십사 톤짜리 몸이, 떠올랐습니다."
+  },
+  {
+   "cap": "떠오를 때는, *엔진 열 개를 전부 켜고.",
+   "tts": "떠오를 때는, 엔진 열 개를 전부 켜고."
+  },
+  {
+   "cap": "일단 떠오르면, *두 개만으로 날아갔습니다.",
+   "tts": "일단 떠오르면, 두 개만으로 날아갔습니다."
+  },
+  {
+   "cap": "당시, *세계에서 가장 무거운 비행기였죠.",
+   "tts": "당시, 세계에서 가장 무거운 비행기였죠."
+  },
+  {
+   "cap": "게다가 너무 낮게 날아서, *레이더에도 잘 잡히지 않았습니다.",
+   "tts": "게다가 너무 낮게 날아서, 레이더에도 잘 잡히지 않았습니다."
+  },
+  {
+   "cap": "거대한 괴물이, *파도에 숨어 달려오는 겁니다.",
+   "tts": "거대한 괴물이, 파도에 숨어 달려오는 겁니다."
+  },
+  {
+   "cap": "그런데 *1980년, 조종 실수로 바다에 부딪힙니다.",
+   "tts": "그런데 천구백팔십 년, 조종 실수로 바다에 부딪힙니다."
+  },
+  {
+   "cap": "다행히, *목숨을 잃은 사람은 없었죠.",
+   "tts": "다행히, 목숨을 잃은 사람은 없었죠."
+  },
+  {
+   "cap": "하지만 너무 무거워서, *건져 낼 수가 없었습니다.",
+   "tts": "하지만 너무 무거워서, 건져 낼 수가 없었습니다."
+  },
+  {
+   "cap": "괴물은 일주일을 떠 있다가, *천천히 가라앉았죠.",
+   "tts": "괴물은 일주일을 떠 있다가, 천천히 가라앉았죠."
+  },
+  {
+   "cap": "그리고 지금도, *카스피해 바닥에 누워 있습니다.",
+   "tts": "그리고 지금도, 카스피해 바닥에 누워 있습니다."
+  },
+  {
+   "cap": "자, 그럼 *지금도 일하는 단 하나는 뭘까요?",
+   "tts": "자, 그럼 지금도 일하는 단 하나는 뭘까요?"
+  },
+  {
+   "cap": "가장 빠른 차도, *가장 큰 괴물도 아닙니다.",
+   "tts": "가장 빠른 차도, 가장 큰 괴물도 아닙니다."
+  },
+  {
+   "cap": "바로, 걷는 것보다 *느린 운반차입니다.",
+   "tts": "바로, 걷는 것보다 느린 운반차입니다."
+  },
+  {
+   "cap": "*60년이 넘은 지금도, 달로 가는 로켓을 옮기고 있죠.",
+   "tts": "육십 년이 넘은 지금도, 달로 가는 로켓을 옮기고 있죠."
+  },
+  {
+   "cap": "가장 미친 기계들은, *모두 멈췄지만.",
+   "tts": "가장 미친 기계들은, 모두 멈췄지만."
+  },
+  {
+   "cap": "끝까지 남은 건, *가장 느린 기계였습니다.",
+   "tts": "끝까지 남은 건, 가장 느린 기계였습니다."
+  },
+  {
+   "cap": "여러분은, *어떤 걸 타 보고 싶으세요?",
+   "tts": "여러분은, 어떤 걸 타 보고 싶으세요?"
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Schienenzeppelin",
+  "https://industriemagazin.at/industrie/schienenzeppelin-propellerzug-weltrekord-1931/",
+  "https://www.nasa.gov/content/the-crawlers",
+  "https://www.asme.org/topics-resources/content/crawling-from-shop-to-space",
+  "https://www.scientificamerican.com/article/shock-wave-showdown/",
+  "https://www.guinnessworldrecords.com/records/hall-of-fame/andy-green-fastest-car-land-speed-record",
+  "https://airandspace.si.edu/air-and-space-quarterly/issue-14/nuclear-bomber",
+  "https://aviationweek.com/defense/1958-false-starts-aviations-atomic-age",
+  "https://www.brookings.edu/converted-b-36-bomber-nb-36h",
+  "https://en.wikipedia.org/wiki/Caspian_Sea_Monster",
+  "https://www.muckrock.com/news/archives/2017/jun/05/cias-caspian-sea-monster/"
+ ],
+ "hashtags": [
+  "#탈것",
+  "#비행기",
+  "#자동차",
+  "#우주",
+  "#역사",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "프로펠러로 달린 기차, 로켓을 업고 걷는 운반차, 소리보다 빠른 자동차, 원자로를 실은 비행기, 카스피해의 괴물 — 진짜로 움직였던 미친 탈것 5가지.",
+ "en": {
+  "title": "The 5 craziest vehicles humans ever built",
+  "description": "A propeller train, a rocket-carrying crawler, a supersonic car, a plane with a live reactor, and the Caspian Sea Monster: five machines that really moved.\n\nSources:\n- https://en.wikipedia.org/wiki/Schienenzeppelin\n- https://industriemagazin.at/industrie/schienenzeppelin-propellerzug-weltrekord-1931/\n- https://www.nasa.gov/content/the-crawlers\n- https://www.asme.org/topics-resources/content/crawling-from-shop-to-space\n- https://www.scientificamerican.com/article/shock-wave-showdown/\n- https://www.guinnessworldrecords.com/records/hall-of-fame/andy-green-fastest-car-land-speed-record\n- https://airandspace.si.edu/air-and-space-quarterly/issue-14/nuclear-bomber\n- https://aviationweek.com/defense/1958-false-starts-aviations-atomic-age\n- https://www.brookings.edu/converted-b-36-bomber-nb-36h\n- https://en.wikipedia.org/wiki/Caspian_Sea_Monster\n- https://www.muckrock.com/news/archives/2017/jun/05/cias-caspian-sea-monster/",
+  "lines": [
+   "A hundred-meter monster skimming the sea.",
+   "A car that outran sound.",
+   "A plane that flew with a live nuclear reactor.",
+   "And a train driven by a propeller.",
+   "None of this is a movie. These machines really moved.",
+   "But only one of them is still at work today.",
+   "Number five: the propeller train.",
+   "Germany, 1931.",
+   "Steam locomotives still ruled the rails.",
+   "Then an aircraft engineer had an odd idea.",
+   "What if a train had an airplane engine?",
+   "He built a light body out of aluminum.",
+   "In the back went a 600-horsepower aircraft engine.",
+   "And on the tail, a huge wooden propeller.",
+   "People called it the Rail Zeppelin.",
+   "That June it hit 230 kilometers per hour.",
+   "From near Hamburg to Berlin in 98 minutes.",
+   "The record stood for 23 years.",
+   "Yet it never entered regular passenger service.",
+   "Picture a crowded station platform.",
+   "And a giant spinning blade pulls in.",
+   "With a propeller at the back, you couldn't add more cars.",
+   "In 1939 it was finally taken apart.",
+   "Its shining aluminum body became army material.",
+   "Number four is the most frustrating ride on Earth.",
+   "Fully loaded, its top speed is 1.6 km/h.",
+   "Far slower than a person walking.",
+   "But its cargo is a rocket bound for the Moon.",
+   "It moves a 110-meter rocket standing upright.",
+   "The vehicle alone weighs about 3,000 tons.",
+   "A baseball infield would fit on its back.",
+   "Each shoe on its tracks weighs almost a ton.",
+   "And there are 456 of them.",
+   "It crawls about 7 kilometers to the launch pad.",
+   "The river rock beneath it is ground to dust.",
+   "It burns about 4 liters of fuel every 10 meters.",
+   "The scary part is the ramp up to the launch pad.",
+   "A slight tilt could be a disaster for the rocket.",
+   "So hydraulic columns constantly adjust the height.",
+   "The rocket's tip stays within about 30 centimeters.",
+   "Number three is the opposite: the fastest car ever.",
+   "The Nevada desert, 1997.",
+   "A black car takes on the sound barrier.",
+   "It carries two fighter jet engines.",
+   "It weighs more than ten tons.",
+   "It burns 18 liters of fuel every second.",
+   "The driver was a real fighter pilot, too.",
+   "But in testing, the car began to swing out of control.",
+   "At 560 kilometers per hour.",
+   "The team fixed the car, again and again.",
+   "And finally, it went faster than sound.",
+   "But the record didn't count.",
+   "It had to run both ways within one hour.",
+   "They were one minute late.",
+   "Two days later, they ran again.",
+   "1,228 kilometers per hour.",
+   "That's 340 meters every second.",
+   "You could actually see the shock waves around it.",
+   "In a town 16 km away, pictures fell off the walls.",
+   "That record has never been broken.",
+   "Number two: the most dangerous plane.",
+   "1955, at the height of the nuclear standoff.",
+   "The US dreamed of a bomber that never had to land.",
+   "A plane powered by a reactor instead of fuel.",
+   "The problem was radiation.",
+   "The pilots had to ride along with the reactor.",
+   "So they loaded a real reactor into a giant bomber.",
+   "The cockpit was wrapped in 12 tons of lead and rubber.",
+   "The reactor went in before each flight and came out after.",
+   "And another plane always followed behind.",
+   "Inside sat armed Marines.",
+   "If the plane crashed, they would parachute down.",
+   "And seal off the area around the reactor.",
+   "It flew 47 times.",
+   "The reactor ran for 89 hours in the air.",
+   "Luckily, it never crashed.",
+   "But here's the twist.",
+   "That reactor never powered the plane.",
+   "It was only there to test the shielding.",
+   "The Soviets flew a reactor plane of their own.",
+   "In 1961 the whole program was scrapped.",
+   "And number one: the monster on the sea.",
+   "In the 1960s, a US spy satellite caught something strange.",
+   "Something enormous was floating in the Caspian Sea.",
+   "It was 92 meters long.",
+   "Its wings were too short for a plane.",
+   "And it had ten jet engines, too many for a ship.",
+   "Intelligence gave it a nickname.",
+   "The Caspian Sea Monster.",
+   "The monster didn't fly high.",
+   "Just five to ten meters above the water.",
+   "Air gets squeezed between the wings and the sea.",
+   "That makes a giant cushion of air.",
+   "It lifted a body of 544 tons.",
+   "For takeoff, all ten engines roared.",
+   "Once up, it cruised on just two.",
+   "It was the heaviest aircraft in the world.",
+   "It flew so low that radar struggled to see it.",
+   "A giant, rushing in under cover of the waves.",
+   "Then in 1980, pilot error sent it into the sea.",
+   "No one was killed.",
+   "But it was too heavy to recover.",
+   "It floated for a week, then slowly sank.",
+   "It still lies at the bottom of the Caspian.",
+   "So which one is still working today?",
+   "Not the fastest car, not the biggest monster.",
+   "It's the carrier that's slower than walking.",
+   "Over 60 years old, it still carries Moon rockets.",
+   "The craziest machines have all stopped.",
+   "The one that lasted was the slowest.",
+   "Which one would you want to ride?",
+   "Comment a tech you want next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "프로펠러 기차"
+  },
+  {
+   "at": 24,
+   "name": "로켓을 업은 운반차"
+  },
+  {
+   "at": 40,
+   "name": "소리보다 빠른 자동차"
+  },
+  {
+   "at": 60,
+   "name": "원자로를 실은 비행기"
+  },
+  {
+   "at": 81,
+   "name": "카스피해의 괴물"
+  },
+  {
+   "at": 104,
+   "name": "마무리"
+  }
+ ]
+}
