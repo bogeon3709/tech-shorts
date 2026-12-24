@@ -168,7 +168,7 @@ jobs:
           done
           for R in $RUNS; do
             gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
-            for d in frames_dl/*/; do cp -r "$d". frames/; done
+            for d in frames_dl/*/; do cp -rl "$d". frames/; done
             rm -rf frames_dl
           done
           for d in frames/*/; do echo "$d $(ls "$d" | wc -l)"; done
