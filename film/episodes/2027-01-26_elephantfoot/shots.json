@@ -54,7 +54,7 @@
   "mode": "stand",
   "src": "foot",
   "portrait": true,
-  "lens_mul": 0.82
+  "lens_mul": 0.72
  },
  {
   "id": "shot",
