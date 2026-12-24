@@ -1,0 +1,48 @@
+name: three-film
+# Three.js 롱폼의 모든 장을 여러 대로 나눠 그림 → 그 뒤 film.yml 을 frames_run=<이 실행 번호> 로 돌려 합치고 올림
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {required: true}
+      chunks: {default: "100"}
+      parallel: {default: "20"}
+      n: {default: "16", description: "겹쳐 그리는 횟수"}
+      w: {default: "1920"}
+      h: {default: "1080"}
+      only: {default: "", description: "이 장면들만 (쉼표)"}
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 film/three/plan.py "${{ inputs.ep }}" "${{ inputs.chunks }}" "${{ inputs.only }}" >> $GITHUB_OUTPUT
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        c: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - working-directory: film/three
+        env: {EP: "${{ inputs.ep }}", Q: "0.92"}
+        run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null && break; sleep 10; done
+          npm i --no-audit --no-fund --loglevel=error && npx esbuild main.js --bundle --outfile=b.js --log-level=warning
+          for i in 1 2 3; do node shot.mjs "${{ matrix.c.s }}" - "${{ inputs.w }}" "${{ inputs.h }}" "${{ inputs.n }}" out "${{ matrix.c.l }}" && ok=1 && break; sleep 5; done; [ "${ok:-}" = 1 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ github.run_id }}-${{ matrix.c.k }}
+          path: film/three/out/
+          retention-days: 3
+          compression-level: 0

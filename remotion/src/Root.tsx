@@ -22,6 +22,7 @@ import { E20270102animalwar, ThumbAnimalwar } from "./film/E20270102animalwar";
 import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
 import { E20270124deadliest, ThumbDeadliest } from "./film/E20270124deadliest";
+import { E20270128crazyride, ThumbCrazyride } from "./film/E20270128crazyride";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
 import { E20270121rocketsled, E20270122hearttube, E20270123drinkbug, ThumbRocketsled, ThumbHearttube, ThumbDrinkbug } from "./film/E20270121selfshorts";
 import { E20270125firestuff, E20270126elephantfoot, E20270127antitruck, ThumbFirestuff, ThumbElephantfoot, ThumbAntitruck } from "./film/E20270125deadshorts";
@@ -132,6 +133,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-24-deadliest" component={E20270124deadliest} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-24-deadliest" component={ThumbDeadliest} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-28-crazyride" component={E20270128crazyride} width={1920} height={1080} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-28-crazyride" component={ThumbCrazyride} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-03-pigeon" component={E20270103pigeon} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-03-pigeon" component={ThumbPigeon} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />

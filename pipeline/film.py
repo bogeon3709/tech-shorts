@@ -464,13 +464,15 @@ def final(ep, frames, upload=False, only_props=False):
     work.mkdir(parents=True, exist_ok=True)
     # 소리: 목소리 + 잔잔한 배경음 (목소리 나올 때 작아짐)
     from . import sfx
+    if (d / "cuts.json").exists() and not (d / "voice" / "amb.flac").exists():  # Three.js 편: 현장 소리 합성
+        subprocess.run([sys.executable, str(ROOT / "film" / "three" / "amb.py"), ep], check=True)
     vw = work / "voice.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "voice" / "voice.flac"), str(vw)], check=True)
     ev = [(0.05, "ding")]
     for li, off, kind in sp.get("sfx", []):  # [줄 번호, 그 줄 시작에서 몇 초 뒤, 소리 종류]
         if li < len(tm["lines"]):
             ev.append((max(0.0, tm["lines"][li]["start"] + off), kind))
-    mixed = sfx.mix(str(vw), ev, tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
+    mixed = sfx.mix(str(vw), ev, tm["duration"] + 1.2, str(work / "mix.wav"), str(work), amb=(d / "voice" / "amb.flac") if (d / "voice" / "amb.flac").exists() else None)
     shutil.copy(mixed, pub / "audio.wav")
     if frames and Path(frames).is_dir():
         (pub / "3d").symlink_to(Path(frames).resolve())

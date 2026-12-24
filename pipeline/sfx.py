@@ -146,7 +146,7 @@ def bgm(dur, bpm=96, seed=0):
     return out / (np.abs(out).max() + 1e-9) * 0.5
 
 
-def mix(voice_wav, events, dur, out_wav, workdir):
+def mix(voice_wav, events, dur, out_wav, workdir, amb=None):
     """events: [(초, "whoosh"|"ding")]. 배경음은 목소리가 나오면 자동으로 줄어든다(사이드체인)."""
     fx = np.zeros(int((dur + 1) * SR))
     for t, kind in events:
@@ -161,7 +161,12 @@ def mix(voice_wav, events, dur, out_wav, workdir):
            "[b][vkey]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[bd];"
            "[1:a]volume=1.0[f];"
            "[v][bd][f]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+    extra = []
+    if amb:  # 현장 소리(엔진·바다·기차 등): 말할 때는 작게, 쉴 때는 크게
+        extra = ["-i", str(amb)]
+        flt = flt.replace("asplit=2[v][vkey];", "asplit=3[v][vkey][akey];").replace("volume=0.32", "volume=0.22").replace("[v][bd][f]amix=inputs=3", "[v][bd][f][ad]amix=inputs=4")
+        flt = "[3:a]aresample=44100,volume=0.42,aformat=channel_layouts=stereo[a0];[a0][akey]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=300[ad];" + flt
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voice_wav, "-i", f"{workdir}/fx.wav",
-                    "-i", f"{workdir}/bgm.wav", "-filter_complex", flt, "-map", "[out]", "-t", f"{dur:.3f}",
+                    "-i", f"{workdir}/bgm.wav", *extra, "-filter_complex", flt, "-map", "[out]", "-t", f"{dur:.3f}",
                     out_wav], check=True)
     return out_wav

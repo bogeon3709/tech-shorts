@@ -14,7 +14,7 @@ work = Path("/tmp/pvwork"); work.mkdir(exist_ok=True)
 vw = work / "voice.wav"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "voice" / "voice.flac"), str(vw)], check=True)
 ev = [(0.05, "ding")] + [(max(0.0, tm["lines"][li]["start"] + off), kind) for li, off, kind in sp.get("sfx", []) if li < len(tm["lines"])]
-mixed = sfx.mix(str(vw), ev, tm["duration"] + 1.2, str(work / "mix.wav"), str(work))
+mixed = sfx.mix(str(vw), ev, tm["duration"] + 1.2, str(work / "mix.wav"), str(work), amb=(d / "voice" / "amb.flac") if (d / "voice" / "amb.flac").exists() else None)
 shutil.copy(mixed, pub / "audio.wav")
 (pub / "3d").symlink_to(Path(frames).resolve())
 counts = {p.name: len(list(p.glob("*.*"))) for p in Path(frames).glob("*") if p.is_dir()}

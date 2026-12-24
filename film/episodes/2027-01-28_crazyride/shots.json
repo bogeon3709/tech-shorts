@@ -1,0 +1,427 @@
+[
+{
+"id": "ekrano-pass",
+"frames": 122,
+"cost": 1.25
+},
+{
+"id": "car-boom",
+"frames": 151,
+"cost": 0.7
+},
+{
+"id": "nuke-chase",
+"frames": 136,
+"cost": 0.6
+},
+{
+"id": "train-record",
+"frames": 145,
+"cost": 0.75
+},
+{
+"id": "nuke-bank",
+"frames": 131,
+"cost": 0.6
+},
+{
+"id": "crawl-wide",
+"frames": 121,
+"cost": 1.2
+},
+{
+"id": "train-air",
+"frames": 115,
+"cost": 0.75
+},
+{
+"id": "ekrano-grand",
+"frames": 101,
+"cost": 1.25
+},
+{
+"id": "nuke-wide",
+"frames": 135,
+"cost": 0.6
+},
+{
+"id": "train-open",
+"frames": 84,
+"cost": 0.75
+},
+{
+"id": "train-steam",
+"frames": 175,
+"cost": 0.75
+},
+{
+"id": "hall-desk",
+"frames": 199,
+"cost": 1.15
+},
+{
+"id": "hall-build",
+"frames": 108,
+"cost": 1.15
+},
+{
+"id": "hall-engine",
+"frames": 117,
+"cost": 1.15
+},
+{
+"id": "hall-mount",
+"frames": 118,
+"cost": 1.15
+},
+{
+"id": "train-stand",
+"frames": 127,
+"cost": 0.75
+},
+{
+"id": "train-low",
+"frames": 114,
+"cost": 0.75
+},
+{
+"id": "hall-empty",
+"frames": 133,
+"cost": 1.15
+},
+{
+"id": "hall-crowd",
+"frames": 103,
+"cost": 1.15
+},
+{
+"id": "hall-arrive",
+"frames": 96,
+"cost": 1.15
+},
+{
+"id": "hall-coach",
+"frames": 143,
+"cost": 1.15
+},
+{
+"id": "hall-cutup",
+"frames": 108,
+"cost": 1.15
+},
+{
+"id": "hall-scrap",
+"frames": 124,
+"cost": 1.15
+},
+{
+"id": "crawl-front",
+"frames": 122,
+"cost": 1.2
+},
+{
+"id": "crawl-walk",
+"frames": 89,
+"cost": 1.2
+},
+{
+"id": "crawl-tilt",
+"frames": 234,
+"cost": 1.2
+},
+{
+"id": "crawl-above",
+"frames": 68,
+"cost": 1.2
+},
+{
+"id": "crawl-ball",
+"frames": 115,
+"cost": 1.2
+},
+{
+"id": "crawl-shoe",
+"frames": 196,
+"cost": 1.2
+},
+{
+"id": "crawl-road",
+"frames": 122,
+"cost": 1.2
+},
+{
+"id": "crawl-crush",
+"frames": 104,
+"cost": 1.2
+},
+{
+"id": "crawl-fuel",
+"frames": 119,
+"cost": 1.2
+},
+{
+"id": "crawl-slope",
+"frames": 107,
+"cost": 1.2
+},
+{
+"id": "crawl-lean",
+"frames": 117,
+"cost": 1.2
+},
+{
+"id": "crawl-jack",
+"frames": 141,
+"cost": 1.2
+},
+{
+"id": "crawl-tip",
+"frames": 161,
+"cost": 1.2
+},
+{
+"id": "car-approach",
+"frames": 116,
+"cost": 0.7
+},
+{
+"id": "car-aerial",
+"frames": 107,
+"cost": 0.7
+},
+{
+"id": "car-hero",
+"frames": 101,
+"cost": 0.7
+},
+{
+"id": "car-intake",
+"frames": 160,
+"cost": 0.7
+},
+{
+"id": "car-burner",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "car-canopy",
+"frames": 139,
+"cost": 0.7
+},
+{
+"id": "car-slide",
+"frames": 256,
+"cost": 0.7
+},
+{
+"id": "car-fix",
+"frames": 82,
+"cost": 0.7
+},
+{
+"id": "car-brake",
+"frames": 157,
+"cost": 0.7
+},
+{
+"id": "car-launch",
+"frames": 133,
+"cost": 0.7
+},
+{
+"id": "car-mach",
+"frames": 206,
+"cost": 0.7
+},
+{
+"id": "misc-frame",
+"frames": 155,
+"cost": 0.6
+},
+{
+"id": "car-trail",
+"frames": 100,
+"cost": 0.7
+},
+{
+"id": "nuke-hero",
+"frames": 96,
+"cost": 0.6
+},
+{
+"id": "nuke-side",
+"frames": 124,
+"cost": 0.6
+},
+{
+"id": "nuke-tail",
+"frames": 154,
+"cost": 0.6
+},
+{
+"id": "nuke-nose",
+"frames": 107,
+"cost": 0.6
+},
+{
+"id": "ramp-load",
+"frames": 144,
+"cost": 1.1
+},
+{
+"id": "nuke-cut",
+"frames": 140,
+"cost": 0.6
+},
+{
+"id": "ramp-unload",
+"frames": 142,
+"cost": 1.1
+},
+{
+"id": "nuke-door",
+"frames": 95,
+"cost": 0.6
+},
+{
+"id": "nuke-chutes",
+"frames": 103,
+"cost": 0.6
+},
+{
+"id": "nuke-drop",
+"frames": 80,
+"cost": 0.6
+},
+{
+"id": "nuke-core",
+"frames": 89,
+"cost": 0.6
+},
+{
+"id": "nuke-calm",
+"frames": 84,
+"cost": 0.6
+},
+{
+"id": "nuke-props",
+"frames": 165,
+"cost": 0.6
+},
+{
+"id": "nuke-crew",
+"frames": 114,
+"cost": 0.6
+},
+{
+"id": "nuke-soviet",
+"frames": 112,
+"cost": 0.6
+},
+{
+"id": "ramp-grave",
+"frames": 135,
+"cost": 1.1
+},
+{
+"id": "ekrano-side",
+"frames": 93,
+"cost": 1.25
+},
+{
+"id": "ekrano-sat",
+"frames": 152,
+"cost": 1.25
+},
+{
+"id": "ekrano-moor",
+"frames": 110,
+"cost": 1.25
+},
+{
+"id": "ekrano-span",
+"frames": 130,
+"cost": 1.25
+},
+{
+"id": "ekrano-engines",
+"frames": 111,
+"cost": 1.25
+},
+{
+"id": "ekrano-face",
+"frames": 126,
+"cost": 1.25
+},
+{
+"id": "ekrano-skim",
+"frames": 158,
+"cost": 1.25
+},
+{
+"id": "ekrano-cushion",
+"frames": 165,
+"cost": 1.25
+},
+{
+"id": "ekrano-rear",
+"frames": 118,
+"cost": 1.25
+},
+{
+"id": "ekrano-takeoff",
+"frames": 98,
+"cost": 1.25
+},
+{
+"id": "ekrano-cruise",
+"frames": 99,
+"cost": 1.25
+},
+{
+"id": "ekrano-hide",
+"frames": 143,
+"cost": 1.25
+},
+{
+"id": "ekrano-rush",
+"frames": 107,
+"cost": 1.25
+},
+{
+"id": "ekrano-crash",
+"frames": 142,
+"cost": 1.25
+},
+{
+"id": "ekrano-wreck",
+"frames": 192,
+"cost": 1.25
+},
+{
+"id": "ekrano-sink",
+"frames": 116,
+"cost": 1.25
+},
+{
+"id": "misc-abyss",
+"frames": 110,
+"cost": 0.6
+},
+{
+"id": "crawl-dusk",
+"frames": 95,
+"cost": 1.2
+},
+{
+"id": "crawl-now",
+"frames": 145,
+"cost": 1.2
+},
+{
+"id": "crawl-far",
+"frames": 107,
+"cost": 1.2
+}
+]

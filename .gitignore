@@ -10,3 +10,4 @@ remotion/node_modules/
 remotion/public/tech/
 film/tests/
 remotion/public/film/
+film/episodes/*/voice/amb.flac
