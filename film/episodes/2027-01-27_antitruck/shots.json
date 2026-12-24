@@ -7,7 +7,8 @@
   "samples": 16,
   "transparent": false,
   "src": "city",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.95
  },
  {
   "id": "anni",
@@ -17,7 +18,8 @@
   "samples": 16,
   "transparent": false,
   "src": "anni",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.62
  },
  {
   "id": "trap",
@@ -27,7 +29,8 @@
   "samples": 16,
   "transparent": false,
   "src": "trap",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.76
  },
  {
   "id": "truck",
@@ -37,7 +40,8 @@
   "samples": 16,
   "transparent": false,
   "src": "truck",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.8
  },
  {
   "id": "count",
@@ -48,7 +52,8 @@
   "transparent": false,
   "count": true,
   "src": "trap",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.74
  },
  {
   "id": "years",

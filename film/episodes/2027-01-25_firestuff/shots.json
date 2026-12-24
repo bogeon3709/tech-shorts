@@ -7,7 +7,8 @@
   "samples": 16,
   "transparent": false,
   "src": "burn",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.7
  },
  {
   "id": "ash",
@@ -29,7 +30,8 @@
   "transparent": false,
   "water": true,
   "src": "burn",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.85
  },
  {
   "id": "spill",
@@ -39,7 +41,8 @@
   "samples": 16,
   "transparent": false,
   "src": "spill",
-  "portrait": true
+  "portrait": true,
+  "lens_mul": 0.74
  },
  {
   "id": "chip",
