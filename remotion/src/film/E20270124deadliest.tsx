@@ -11,11 +11,11 @@ type Cut = [string, number, number];
 const SEG: Record<number, Cut[]> = {
   0: [["flee", 60, 300]], 1: [["burn", 60, 320]], 2: [["glove", 90, 330]], 3: [["cart", 300, 640]], 4: [["city", 100, 400]], 5: [["cork", 100, 330], ["lava", 200, 420], ["anni", 60, 300]],
   6: [["flask", 0, 170]], 7: [["town", 0, 170]], 8: [["flask", 170, 560]], 9: [["town", 170, 719]], 10: [["flee", 300, 719]], 11: [["flask", 560, 719], ["cork", 420, 719]], 12: [["cork", 0, 420]], 13: [["hood", 0, 330]],
-  14: [["burn", 0, 90]], 15: [["burn", 90, 200]], 16: [["burn", 200, 480]], 17: [["ash", 40, 520]], 18: [["water", 100, 480]], 19: [["spill", 0, 170]], 20: [["spill", 170, 719]], 21: [["burn", 480, 719], ["ash", 520, 719]], 22: [["water", 480, 719]], 23: [["chip", 60, 660]],
+  14: [["burn", 66, 150]], 15: [["burn", 150, 215]], 16: [["burn", 215, 480]], 17: [["ash", 40, 520]], 18: [["water", 100, 480]], 19: [["spill", 0, 170]], 20: [["spill", 170, 719]], 21: [["burn", 480, 719], ["ash", 520, 719]], 22: [["water", 480, 719]], 23: [["chip", 60, 660]],
   24: [["glove", 0, 100]], 25: [["hood", 330, 560]], 26: [["hood", 560, 719], ["rule", 500, 719]], 27: [["glove", 100, 420]], 28: [["soak", 40, 600]], 29: [["glove", 420, 719]], 30: [["brain", 0, 330]], 31: [["brain", 330, 719]], 32: [["empty", 60, 640]], 33: [["rule", 0, 500]],
   34: [["cool", 0, 160]], 35: [["reactor", 40, 560]], 36: [["lava", 0, 640]], 37: [["cool", 160, 700]], 38: [["cart", 0, 560]], 39: [["stand", 0, 420]], 40: [["stand", 420, 719]], 41: [["shot", 150, 640]], 42: [["cart", 560, 719], ["cool", 600, 719]],
-  43: [["trap", 0, 160]], 44: [["anni", 30, 400]], 45: [["anni", 310, 480]], 46: [["city", 110, 430]], 47: [["trap", 160, 719]], 48: [["truck", 0, 400]], 49: [["truck", 400, 719]], 50: [["count", 0, 600]], 51: [["years", 40, 660]],
-  52: [["town", 560, 719], ["burn", 330, 440], ["glove", 330, 460], ["count", 600, 719]], 53: [["reactor", 420, 719], ["rule", 100, 400]], 54: [["stand", 100, 330]], 55: [["truck", 150, 560]],
+  43: [["trap", 0, 160]], 44: [["anni", 40, 316]], 45: [["anni", 314, 440]], 46: [["city", 110, 430]], 47: [["trap", 160, 719]], 48: [["truck", 0, 400]], 49: [["truck", 400, 719]], 50: [["count", 0, 600]], 51: [["years", 40, 660]],
+  52: [["town", 560, 719], ["burn", 330, 440], ["glove", 330, 460], ["count", 600, 719]], 53: [["reactor", 420, 719], ["rule", 100, 400]], 54: [["anni", 60, 260]], 55: [["truck", 150, 560]],
 };
 const IRIS = new Set([6, 14, 24, 34, 43, 52]);   // 이야기가 바뀌는 줄
 const DROP = new Set(["spill", "lava", "soak", "years"]);
@@ -125,7 +125,7 @@ export const ThumbDeadliest: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="glove" shots={P.shots} k720={430} style={{ filter: "contrast(1.12) saturate(1.2)", transform: "translateX(300px) translateY(60px) scale(1.12)" }} />
+      <Pic id="glove" shots={P.shots} k720={430} style={{ filter: "contrast(1.12) saturate(1.2)", transform: "translateX(270px) translateY(40px) scale(1.3)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 40%, transparent 72%, rgba(0,0,0,0.5) 100%)" }} />
       <div style={{ position: "absolute", left: 80, top: 60, lineHeight: 1.04 }}>
         <div style={{ fontWeight: 900, fontSize: en ? 150 : 180, color: "#fff", ...stroke(18) }}>{en ? "TWO DROPS" : "두 방울에"}</div>
