@@ -1,0 +1,77 @@
+name: three
+# Three.js 장면을 여러 조각으로 나눠 그리고 영상 하나로 합쳐 three-<장면> 가지에 올림
+on:
+  workflow_dispatch:
+    inputs:
+      scene: {required: true}
+      shots: {required: true, description: "컷:장수, 쉼표로 (순서대로 이어 붙임)"}
+      w: {default: "1920"}
+      h: {default: "1080"}
+      n: {default: "16", description: "겹쳐 그리는 횟수"}
+      step: {default: "22", description: "조각 하나의 장수"}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - id: p
+        env: {S: "${{ inputs.shots }}", K: "${{ inputs.step }}"}
+        run: |
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import os,json
+          k=int(os.environ['K']);m=[]
+          for x in os.environ['S'].split(','):
+              s,n=x.split(':');n=int(n);m+=[{'s':s,'r':f'{a}:{min(n,a+k)}','i':f'{s}-{a}'} for a in range(0,n,k)]
+          print('m='+json.dumps(m))
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        c: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - working-directory: film/three
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null || true
+          npm i --no-audit --no-fund --loglevel=error && npx esbuild main.js --bundle --outfile=b.js --log-level=warning
+          node shot.mjs "${{ inputs.scene }}" "${{ matrix.c.s }}" "${{ inputs.w }}" "${{ inputs.h }}" "${{ inputs.n }}" out "${{ matrix.c.r }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-${{ matrix.c.i }}
+          path: film/three/out/
+          retention-days: 3
+  join:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "three-*", merge-multiple: true, path: f}
+      - env: {S: "${{ inputs.shots }}"}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 - <<'P'
+          import os,sys
+          o=[];miss=[]
+          for x in os.environ['S'].split(','):
+              s,n=x.split(':')
+              for i in range(int(n)):
+                  p=f'f/{s}_{i:04d}.jpg';(o if os.path.exists(p) else miss).append(p)
+          print('없는 장',miss[:20],len(miss))
+          if miss: sys.exit(1)
+          os.makedirs('q');[os.link(p,f'q/{i:05d}.jpg') for i,p in enumerate(o)]
+          P
+          ffmpeg -v error -y -framerate 30 -i q/%05d.jpg -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p v.mp4; ls -la v.mp4
+          git config user.name "tech-bot"; git config user.email "tech-bot@users.noreply.github.com"
+          b=$(git hash-object -w v.mp4); t=$(printf "100644 blob %s\tv.mp4\n" "$b" | git mktree); c=$(git commit-tree "$t" -m "three ${{ inputs.scene }}")
+          git push -qf origin "$c:refs/heads/three-${{ inputs.scene }}"
