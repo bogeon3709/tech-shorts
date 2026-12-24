@@ -1,0 +1,62 @@
+[
+{
+"id": "nuke-core",
+"frames": 103,
+"cost": 0.8
+},
+{
+"id": "nuke-hero",
+"frames": 91,
+"cost": 0.8
+},
+{
+"id": "nuke-wide",
+"frames": 77,
+"cost": 0.8
+},
+{
+"id": "nuke-tail",
+"frames": 110,
+"cost": 0.8
+},
+{
+"id": "nuke-crew",
+"frames": 123,
+"cost": 0.8
+},
+{
+"id": "nuke-chase",
+"frames": 97,
+"cost": 0.8
+},
+{
+"id": "nuke-chutes",
+"frames": 100,
+"cost": 0.8
+},
+{
+"id": "nuke-bank",
+"frames": 85,
+"cost": 0.8
+},
+{
+"id": "nuke-props",
+"frames": 111,
+"cost": 0.8
+},
+{
+"id": "ramp-grave",
+"frames": 86,
+"cost": 1.6
+},
+{
+"id": "nuke-nose",
+"frames": 122,
+"cost": 0.8
+},
+{
+"id": "nuke-calm",
+"frames": 107,
+"cost": 0.8
+}
+]

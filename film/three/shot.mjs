@@ -2,7 +2,7 @@
 import p from 'puppeteer-core';import fs from 'fs';import path from 'path';
 const [scene,shot,w,h,N,out,list]=process.argv.slice(2);const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:true,protocolTimeout:1200000,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});
 const g=await b.newPage();let bad=0;g.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver|GroupMarker/.test(t))console.log(t.slice(0,1800))});g.on('pageerror',e=>{console.log('ERR',e.message);bad=1});
-await g.setViewport({width:+w,height:+h});if(process.env.EP){const c=JSON.parse(fs.readFileSync(`../episodes/${process.env.EP}/cuts.json`));await g.evaluateOnNewDocument(f=>{window.CUTF=f},c.frames)}
+await g.setViewport({width:+w,height:+h});if(process.env.EP){const c=JSON.parse(fs.readFileSync(`../episodes/${process.env.EP}/cuts.json`));await g.evaluateOnNewDocument((f,z)=>{window.CUTF=f;window.CUTQ=z},c.frames,c.q||{})}
 await g.goto(`file://${process.cwd()}/index.html?w=${w}&h=${h}&scene=${scene}`);for(let i=0;i<600&&!bad&&!(await g.evaluate('!!window.ready'));i++)await new Promise(r=>setTimeout(r,500));if(bad)process.exit(1);
 const tots=await g.evaluate('shots');fs.mkdirSync(out,{recursive:true});
 // 컷이 '-' 이면 list 는 "컷:1,2 컷:3" 꼴 (한 번 켜서 여러 컷)

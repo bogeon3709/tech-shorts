@@ -1,0 +1,62 @@
+[
+{
+"id": "car-boom",
+"frames": 93,
+"cost": 1.2
+},
+{
+"id": "car-intake",
+"frames": 81,
+"cost": 1.2
+},
+{
+"id": "car-burner",
+"frames": 84,
+"cost": 1.2
+},
+{
+"id": "car-approach",
+"frames": 111,
+"cost": 1.2
+},
+{
+"id": "car-hero",
+"frames": 62,
+"cost": 1.2
+},
+{
+"id": "car-brake",
+"frames": 82,
+"cost": 1.2
+},
+{
+"id": "car-fix",
+"frames": 55,
+"cost": 1.2
+},
+{
+"id": "car-launch",
+"frames": 118,
+"cost": 1.2
+},
+{
+"id": "misc-frame",
+"frames": 101,
+"cost": 1.2
+},
+{
+"id": "car-mach",
+"frames": 80,
+"cost": 1.2
+},
+{
+"id": "car-canopy",
+"frames": 126,
+"cost": 1.2
+},
+{
+"id": "car-trail",
+"frames": 109,
+"cost": 1.2
+}
+]

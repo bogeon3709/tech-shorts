@@ -49,7 +49,7 @@ export const E20270128crazyride: React.FC<FilmProps> = (P) => {
   const box = BOX[cur], title = TITLE[cur];
   const cap = (P as any).caps?.[cur] as string | undefined; const capIn = clamp01((t - s(cur)) / 0.15);
   const last = cur === n - 1; const sat = c.id === "ekrano-sat", radar = c.id === "ekrano-hide";
-  const sat2 = sat ? { filter: "grayscale(1) contrast(1.45) brightness(1.12)" } : {};
+  const sat2 = sat ? { filter: "grayscale(1) brightness(1.9) contrast(1.2)" } : {};
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
       {kind === "zoom" || kind === "whip" ? <Pic id={c.id} i={c.off + d} shots={P.shots} style={B} /> : showPrev ? null : <Pic id={c.id} i={c.off + d} shots={P.shots} style={sat2} />}

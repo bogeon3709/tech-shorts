@@ -15,6 +15,6 @@ for a, b, L in C["cuts"]:           # [첫 줄, 끝 줄, [[장면, 시작 장] .
 for c in cuts: need[c["id"]] = max(need[c["id"]], c["off"] + c["n"])
 main = {s: v for s, v in need.items()}
 cost = C.get("cost", {})
-json.dump({"cuts": cuts, "frames": main}, open(D / "cuts.json", "w"), ensure_ascii=False)
+json.dump({"cuts": cuts, "frames": main, "q": C.get("q", {})}, open(D / "cuts.json", "w"), ensure_ascii=False)
 json.dump([{"id": s, "frames": v + 10, "cost": cost.get(s.split("-")[0], 1)} for s, v in main.items()], open(D / "shots.json", "w"), indent=0)
 print(len(cuts), "컷", len(main), "장면", sum(v + 10 for v in main.values()), "장, 영상", at(n), "장")

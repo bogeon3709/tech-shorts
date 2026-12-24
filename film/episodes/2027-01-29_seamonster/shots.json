@@ -1,0 +1,62 @@
+[
+{
+"id": "ekrano-pass",
+"frames": 108,
+"cost": 1.25
+},
+{
+"id": "ekrano-sat",
+"frames": 117,
+"cost": 1.25
+},
+{
+"id": "ekrano-engines",
+"frames": 88,
+"cost": 1.25
+},
+{
+"id": "ekrano-face",
+"frames": 74,
+"cost": 1.25
+},
+{
+"id": "ekrano-skim",
+"frames": 105,
+"cost": 1.25
+},
+{
+"id": "ekrano-cushion",
+"frames": 116,
+"cost": 1.25
+},
+{
+"id": "ekrano-takeoff",
+"frames": 101,
+"cost": 1.25
+},
+{
+"id": "ekrano-crash",
+"frames": 147,
+"cost": 1.25
+},
+{
+"id": "ekrano-wreck",
+"frames": 81,
+"cost": 1.25
+},
+{
+"id": "misc-abyss",
+"frames": 94,
+"cost": 1.2
+},
+{
+"id": "ekrano-side",
+"frames": 126,
+"cost": 1.25
+},
+{
+"id": "ekrano-rear",
+"frames": 112,
+"cost": 1.25
+}
+]
