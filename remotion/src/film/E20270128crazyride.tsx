@@ -59,7 +59,7 @@ export const E20270128crazyride: React.FC<FilmProps> = (P) => {
       {sat && (<AbsoluteFill data-qa-skip="1">
         <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.20) 0px, rgba(0,0,0,0.20) 2px, transparent 2px, transparent 6px)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, top: ((d * 14) % (LH + 200)) - 200, height: 200, background: "linear-gradient(180deg, transparent, rgba(255,255,255,0.16))" }} />
-        {(() => { const o = clamp01((d - 42) / 14), w = 760 + 700 * (1 - o); return <div style={{ position: "absolute", left: LW / 2 - w / 2, top: LH / 2 - w * 0.3, width: w, height: w * 0.6, border: `5px solid ${RED}`, opacity: o, borderRadius: 6 }} />; })()}
+        {(() => { const o = clamp01((d - 42) / 14), w = 760 + 700 * (1 - o); return <div style={{ position: "absolute", left: LW / 2 - w / 2, top: LH * 0.53 - w * 0.3, width: w, height: w * 0.6, border: `5px solid ${RED}`, opacity: o, borderRadius: 6 }} />; })()}
       </AbsoluteFill>)}
       {radar && (() => { const o = sp(f, c.f + 8), a = (d * 5) % 360; return (
         <div data-qa-skip="1" style={{ position: "absolute", left: LSAFE, top: 90, width: 380, height: 380, opacity: o, transform: `scale(${0.8 + 0.2 * o})` }}>
@@ -100,7 +100,7 @@ export const ThumbCrazyride: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="ekrano-face" i={62} shots={P.shots} style={{ filter: "contrast(1.18) saturate(1.25) brightness(1.08)", transform: "translateX(330px) translateY(30px) scale(1.18)" }} />
+      <Pic id="ekrano-face" i={62} shots={P.shots} style={{ filter: "contrast(1.18) saturate(1.25) brightness(1.08)", transform: "translateX(320px) translateY(50px) scale(1.36)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.25) 46%, transparent 62%)" }} />
       <div style={{ position: "absolute", left: 80, top: 120, lineHeight: 1.06 }}>
         <div style={{ fontWeight: 900, fontSize: en ? 170 : 200, color: "#fff", ...stroke(18) }}>{en ? "THIS THING" : "이게 진짜"}</div>
