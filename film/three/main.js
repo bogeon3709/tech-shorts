@@ -1,3 +1,3 @@
-import {makeStage} from './lib.js';import * as ekrano from './sc_ekrano.js';import * as car from './sc_car.js';
-const q=new URLSearchParams(location.search),st=makeStage(+q.get('w')||960,+q.get('h')||540);const SC={ekrano,car};const sc=SC[q.get('scene')].init(st);
+import {makeStage} from './lib.js';import * as ekrano from './sc_ekrano.js';import * as car from './sc_car.js';import * as nuke from './sc_nuke.js';import * as ramp from './sc_ramp.js';import * as train from './sc_train.js';import * as hall from './sc_hall.js';import * as crawl from './sc_crawl.js';import * as misc from './sc_misc.js';
+const q=new URLSearchParams(location.search),st=makeStage(+q.get('w')||960,+q.get('h')||540);const SC={ekrano,car,nuke,ramp,train,hall,crawl,misc};const sc=SC[q.get('scene')].init(st);
 window.shots=Object.fromEntries(Object.entries(sc.shots).map(([k,v])=>[k,v.frames]));window.drawShot=(s,f,N)=>{sc.cur=sc.shots[s];st.draw(sc,sc.cur,f,30,N)};window.sc=sc;window.st=st;window.ready=true;
