@@ -1,0 +1,66 @@
+[
+ {
+  "id": "cart",
+  "script": "shot_long.py",
+  "frames": 140,
+  "cost": 1.28,
+  "samples": 16,
+  "transparent": false,
+  "mode": "cart",
+  "src": "foot",
+  "portrait": true
+ },
+ {
+  "id": "reactor",
+  "script": "shot_long.py",
+  "frames": 110,
+  "cost": 2.29,
+  "samples": 16,
+  "transparent": false,
+  "src": "reactor",
+  "portrait": true
+ },
+ {
+  "id": "lava",
+  "script": "shot_long.py",
+  "frames": 100,
+  "cost": 2.3,
+  "samples": 16,
+  "transparent": false,
+  "src": "lava",
+  "portrait": true
+ },
+ {
+  "id": "cool",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 1.59,
+  "samples": 16,
+  "transparent": false,
+  "mode": "cool",
+  "src": "foot",
+  "portrait": true
+ },
+ {
+  "id": "stand",
+  "script": "shot_long.py",
+  "frames": 110,
+  "cost": 1.4,
+  "samples": 16,
+  "transparent": false,
+  "mode": "stand",
+  "src": "foot",
+  "portrait": true
+ },
+ {
+  "id": "shot",
+  "script": "shot_long.py",
+  "frames": 100,
+  "cost": 1.33,
+  "samples": 16,
+  "transparent": false,
+  "mode": "shot",
+  "src": "foot",
+  "portrait": true
+ }
+]

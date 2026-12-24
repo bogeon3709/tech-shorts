@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-25_firestuff",
+ "title": "유리도 콘크리트도 태우는 물질",
+ "topic": "티오아세톤(프라이부르크 1889, 영국 에소 연구소 1967), 삼불화염소(1950년대 1톤 유출, 콘크리트 30cm+자갈 90cm, 팔켄하겐 벙커, 반도체 세정), 디메틸수은(캐런 웨터한 1996.8.14 → 1997.6.8, 장갑 15초), 체르노빌 코끼리 발(1986.12 발견, 약 1만 뢴트겐/시, 300초, 철갑탄), 반물질(BASE-STEP 2026.3.24 반양성자 92개 트럭 운송, 반 그램 = 도시 하나, 5억 년).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이 물질은, 유리도 콘크리트도 *불태워 버립니다.",
+   "tts": "이 물질은, 유리도 콘크리트도 불태워 버립니다."
+  },
+  {
+   "cap": "이름은, *삼불화염소.",
+   "tts": "이름은, 삼불화염소."
+  },
+  {
+   "cap": "모래도 타고, 불에 안 타는 *석면까지 타 버리죠.",
+   "tts": "모래도 타고, 불에 안 타는 석면까지 타 버리죠."
+  },
+  {
+   "cap": "이미 다 타 버린 *잿더미에도, 다시 불을 붙입니다.",
+   "tts": "이미 다 타 버린 잿더미에도, 다시 불을 붙입니다."
+  },
+  {
+   "cap": "물을 뿌리면, 꺼지기는커녕 *폭발하죠.",
+   "tts": "물을 뿌리면, 꺼지기는커녕 폭발하죠."
+  },
+  {
+   "cap": "1950년대 미국에서는, 1톤이 *바닥에 쏟아졌는데요.",
+   "tts": "천구백오십 년대 미국에서는, 일 톤이 바닥에 쏟아졌는데요."
+  },
+  {
+   "cap": "30센티미터 콘크리트를 뚫고, 자갈까지 *90센티미터를 파고들었습니다.",
+   "tts": "삼십 센티미터 콘크리트를 뚫고, 자갈까지 구십 센티미터를 파고들었습니다."
+  },
+  {
+   "cap": "그런데 지금은, *반도체 공장에서 청소할 때 씁니다.",
+   "tts": "그런데 지금은, 반도체 공장에서 청소할 때 씁니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chlorine_trifluoride",
+  "https://www.discovery.com/science/Dangerous-Chemical-Chlorine-Trifluoride"
+ ],
+ "hashtags": [
+  "#삼불화염소",
+  "#화학",
+  "#위험한물질",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The chemical that burns glass and concrete",
+  "description": "",
+  "lines": [
+   "This chemical sets fire to glass and concrete.",
+   "Its name is chlorine trifluoride.",
+   "Sand burns. Even fireproof asbestos burns.",
+   "It can even set fire to ashes.",
+   "Throw water on it, and it explodes.",
+   "In the 1950s, in the US, one ton of it spilled on a floor.",
+   "It burned through 30 cm of concrete, then 90 cm of gravel.",
+   "Today, chip factories use it for cleaning.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-24_deadliest"
+}

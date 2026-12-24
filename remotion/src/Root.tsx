@@ -24,6 +24,7 @@ import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
 import { E20270124deadliest, ThumbDeadliest } from "./film/E20270124deadliest";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
 import { E20270121rocketsled, E20270122hearttube, E20270123drinkbug, ThumbRocketsled, ThumbHearttube, ThumbDrinkbug } from "./film/E20270121selfshorts";
+import { E20270125firestuff, E20270126elephantfoot, E20270127antitruck, ThumbFirestuff, ThumbElephantfoot, ThumbAntitruck } from "./film/E20270125deadshorts";
 import { E20270116spaceclose, ThumbSpaceclose } from "./film/E20270116spaceclose";
 import { E20270117leonov, E20270118gemini8, E20270119helmetwater, ThumbLeonov, ThumbGemini8, ThumbHelmetwater } from "./film/E20270117spaceshorts";
 import { E20270113lakehole, E20270114hellgate, E20270115deepest, ThumbLakehole, ThumbHellgate, ThumbDeepest } from "./film/E20270113deepshorts";
@@ -164,6 +165,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-15-deepest" component={E20270115deepest} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-15-deepest" component={ThumbDeepest} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-25-firestuff" component={E20270125firestuff} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-25-firestuff" component={ThumbFirestuff} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-26-elephantfoot" component={E20270126elephantfoot} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-26-elephantfoot" component={ThumbElephantfoot} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-01-27-antitruck" component={E20270127antitruck} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-01-27-antitruck" component={ThumbAntitruck} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-21-rocketsled" component={E20270121rocketsled} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-21-rocketsled" component={ThumbRocketsled} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />

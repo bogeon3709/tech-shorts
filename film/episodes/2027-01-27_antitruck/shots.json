@@ -1,0 +1,63 @@
+[
+ {
+  "id": "city",
+  "script": "shot_long.py",
+  "frames": 120,
+  "cost": 0.51,
+  "samples": 16,
+  "transparent": false,
+  "src": "city",
+  "portrait": true
+ },
+ {
+  "id": "anni",
+  "script": "shot_long.py",
+  "frames": 130,
+  "cost": 0.32,
+  "samples": 16,
+  "transparent": false,
+  "src": "anni",
+  "portrait": true
+ },
+ {
+  "id": "trap",
+  "script": "shot_long.py",
+  "frames": 120,
+  "cost": 0.8,
+  "samples": 16,
+  "transparent": false,
+  "src": "trap",
+  "portrait": true
+ },
+ {
+  "id": "truck",
+  "script": "shot_long.py",
+  "frames": 150,
+  "cost": 0.88,
+  "samples": 16,
+  "transparent": false,
+  "src": "truck",
+  "portrait": true
+ },
+ {
+  "id": "count",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 0.84,
+  "samples": 16,
+  "transparent": false,
+  "count": true,
+  "src": "trap",
+  "portrait": true
+ },
+ {
+  "id": "years",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 0.46,
+  "samples": 16,
+  "transparent": false,
+  "src": "glass",
+  "portrait": true
+ }
+]

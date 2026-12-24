@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-26_elephantfoot",
+ "title": "5분만 서 있어도 죽는 덩어리",
+ "topic": "티오아세톤(프라이부르크 1889, 영국 에소 연구소 1967), 삼불화염소(1950년대 1톤 유출, 콘크리트 30cm+자갈 90cm, 팔켄하겐 벙커, 반도체 세정), 디메틸수은(캐런 웨터한 1996.8.14 → 1997.6.8, 장갑 15초), 체르노빌 코끼리 발(1986.12 발견, 약 1만 뢴트겐/시, 300초, 철갑탄), 반물질(BASE-STEP 2026.3.24 반양성자 92개 트럭 운송, 반 그램 = 도시 하나, 5억 년).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이 덩어리 옆에 *5분만 서 있어도, 죽을 수 있었습니다.",
+   "tts": "이 덩어리 옆에 오 분만 서 있어도, 죽을 수 있었습니다."
+  },
+  {
+   "cap": "1986년, 체르노빌 원자력 발전소가 *폭발합니다.",
+   "tts": "천구백팔십육 년, 체르노빌 원자력 발전소가 폭발합니다."
+  },
+  {
+   "cap": "녹아내린 핵연료가, 콘크리트를 녹이며 *지하로 흘러내렸죠.",
+   "tts": "녹아내린 핵연료가, 콘크리트를 녹이며 지하로 흘러내렸죠."
+  },
+  {
+   "cap": "그리고 *코끼리 발처럼 굳어 버렸습니다.",
+   "tts": "그리고 코끼리 발처럼 굳어 버렸습니다."
+  },
+  {
+   "cap": "너무 위험해서, 바퀴 달린 *카메라를 밀어 넣어 살펴봤고,",
+   "tts": "너무 위험해서, 바퀴 달린 카메라를 밀어 넣어 살펴봤고,"
+  },
+  {
+   "cap": "너무 단단해서, *드릴로도 뚫리지 않았습니다.",
+   "tts": "너무 단단해서, 드릴로도 뚫리지 않았습니다."
+  },
+  {
+   "cap": "결국 총으로 *철갑탄을 쏴서, 조각을 떼어 냈죠.",
+   "tts": "결국 총으로 철갑탄을 쏴서, 조각을 떼어 냈죠."
+  },
+  {
+   "cap": "코끼리 발은, 지금도 *그 지하에 있습니다.",
+   "tts": "코끼리 발은, 지금도 그 지하에 있습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Elephant%27s_Foot_(Chernobyl)",
+  "https://nautil.us/chernobyls-hot-mess-the-elephants-foot-is-still-lethal-234678"
+ ],
+ "hashtags": [
+  "#체르노빌",
+  "#코끼리발",
+  "#방사능",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "Five minutes beside it could kill you",
+  "description": "",
+  "lines": [
+   "Just five minutes beside this lump could kill you.",
+   "In 1986, the Chernobyl nuclear plant exploded.",
+   "Molten fuel ate through concrete and flowed into the basement.",
+   "Then it hardened into something like an elephant's foot.",
+   "It was so dangerous that workers pushed in a camera on wheels,",
+   "and so hard that a drill couldn't get through.",
+   "In the end, they shot off a piece with armor-piercing rounds.",
+   "The Elephant's Foot is still down there today.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-24_deadliest"
+}

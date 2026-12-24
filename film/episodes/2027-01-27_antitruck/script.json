@@ -1,0 +1,83 @@
+{
+ "id": "2027-01-27_antitruck",
+ "title": "반 그램이면 도시가 사라지는 물질",
+ "topic": "티오아세톤(프라이부르크 1889, 영국 에소 연구소 1967), 삼불화염소(1950년대 1톤 유출, 콘크리트 30cm+자갈 90cm, 팔켄하겐 벙커, 반도체 세정), 디메틸수은(캐런 웨터한 1996.8.14 → 1997.6.8, 장갑 15초), 체르노빌 코끼리 발(1986.12 발견, 약 1만 뢴트겐/시, 300초, 철갑탄), 반물질(BASE-STEP 2026.3.24 반양성자 92개 트럭 운송, 반 그램 = 도시 하나, 5억 년).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "pop",
+ "lines": [
+  {
+   "cap": "이건, 반 그램이면 *도시 하나가 사라질 수 있는 물질입니다.",
+   "tts": "이건, 반 그램이면 도시 하나가 사라질 수 있는 물질입니다."
+  },
+  {
+   "cap": "이름은 *반물질. 보통 물질과 닿으면, 둘 다 사라집니다.",
+   "tts": "이름은 반물질. 보통 물질과 닿으면, 둘 다 사라집니다."
+  },
+  {
+   "cap": "그 무게가, 모두 *에너지로 터져 나오죠.",
+   "tts": "그 무게가, 모두 에너지로 터져 나오죠."
+  },
+  {
+   "cap": "담을 그릇도 없어서, 자석의 힘으로 *공중에 띄워 둡니다.",
+   "tts": "담을 그릇도 없어서, 자석의 힘으로 공중에 띄워 둡니다."
+  },
+  {
+   "cap": "그런데 2026년 3월, 과학자들이 이걸 *트럭으로 옮겼습니다.",
+   "tts": "그런데 이천이십육 년 삼월, 과학자들이 이걸 트럭으로 옮겼습니다."
+  },
+  {
+   "cap": "세계 최초의, *반물질 배달이었죠.",
+   "tts": "세계 최초의, 반물질 배달이었죠."
+  },
+  {
+   "cap": "다행히 트럭에 실린 건, 고작 *92개였습니다.",
+   "tts": "다행히 트럭에 실린 건, 고작 구십이 개였습니다."
+  },
+  {
+   "cap": "반 그램을 모으려면, *5억 년이 걸리거든요.",
+   "tts": "반 그램을 모으려면, 오억 년이 걸리거든요."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://cerncourier.com/a/antimatter-hits-the-road/",
+  "https://www.iflscience.com/for-the-first-time-ever-humans-have-transported-antimatter-in-the-back-of-a-truck-83001"
+ ],
+ "hashtags": [
+  "#반물질",
+  "#물리학",
+  "#우주",
+  "#과학",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "Half a gram could level a city",
+  "description": "",
+  "lines": [
+   "Half a gram of this could level a city.",
+   "It's antimatter. When it touches ordinary matter, both vanish.",
+   "And all of their mass bursts out as energy.",
+   "No container can hold it, so magnets keep it floating.",
+   "And in March 2026, scientists moved it by truck.",
+   "The world's first antimatter delivery.",
+   "Luckily, the truck carried just 92 particles.",
+   "Half a gram would take 500 million years to make.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-24_deadliest"
+}

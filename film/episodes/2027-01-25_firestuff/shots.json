@@ -1,0 +1,54 @@
+[
+ {
+  "id": "burn",
+  "script": "shot_long.py",
+  "frames": 160,
+  "cost": 1.64,
+  "samples": 16,
+  "transparent": false,
+  "src": "burn",
+  "portrait": true
+ },
+ {
+  "id": "ash",
+  "script": "shot_long.py",
+  "frames": 70,
+  "cost": 1.72,
+  "samples": 16,
+  "transparent": false,
+  "ash": true,
+  "src": "burn",
+  "portrait": true
+ },
+ {
+  "id": "water",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 1.71,
+  "samples": 10,
+  "transparent": false,
+  "water": true,
+  "src": "burn",
+  "portrait": true
+ },
+ {
+  "id": "spill",
+  "script": "shot_long.py",
+  "frames": 130,
+  "cost": 2.21,
+  "samples": 16,
+  "transparent": false,
+  "src": "spill",
+  "portrait": true
+ },
+ {
+  "id": "chip",
+  "script": "shot_long.py",
+  "frames": 90,
+  "cost": 1.78,
+  "samples": 16,
+  "transparent": false,
+  "src": "chip",
+  "portrait": true
+ }
+]
