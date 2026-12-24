@@ -321,6 +321,8 @@ def anchors(ep):
     from bpy_extras.object_utils import world_to_camera_view
     out = {}
     for s in shots(ep):
+        if "script" not in s:   # Three.js 장면은 표시 점이 없음
+            continue
         mod = _load_shot(ep, s)
         update = mod.build(s)
         names = getattr(mod, "ANCHORS", [])
