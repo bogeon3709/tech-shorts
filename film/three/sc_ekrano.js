@@ -15,7 +15,7 @@ function skin(sky,o={}){const m=new T.MeshPhysicalMaterial({color:o.color||'#8b9
   vec3 nn=normalize(vNL);vec2 q=suv(vL,nn);float px=max(fwidth(q.x)+fwidth(q.y),1e-4);float lw=max(.008,px*.6);
   float g1=max(ln(q.x/2.3,lw/2.3),ln(q.y/1.55+.5*step(.5,fract(q.x/4.6)),lw/1.55));gGap=g1*smoothstep(.10,.01,px)*.75;
   vec2 pc=floor(vec2(q.x/2.3,q.y/1.55+.5*step(.5,fract(q.x/4.6))));gStreak=smoothstep(.45,.8,fbm(vec2(q.x*2.6,q.y*.23+h1(pc)*3.)))*(1.-abs(nn.y));gGr=fbm(q*.55);
-  diffuseColor.rgb*=.94+.09*h1(pc+3.);diffuseColor.rgb*=mix(vec3(1.),vec3(.50,.47,.44),gStreak*.62);diffuseColor.rgb*=.74+.48*gGr;
+  diffuseColor.rgb*=.94+.09*h1(pc+3.);diffuseColor.rgb*=mix(vec3(1.),vec3(.50,.47,.44),gStreak*.36);diffuseColor.rgb*=.74+.48*gGr;
   float rst=smoothstep(.70,.86,fbm(q*vec2(1.6,.42)+11.)+.09*g1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.17,.075,.035),rst*.5);
   gG=0.;
   #if HULL==1
