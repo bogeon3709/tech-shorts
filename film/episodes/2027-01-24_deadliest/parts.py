@@ -42,7 +42,7 @@ VIOLET = ((0.35, 0.05, 0.9), (1.0, 0.3, 0.35), (1.0, 0.85, 0.7))
 
 def fume(name="fume", col=(0.6, 0.75, 0.1), density=0.2, scale=1.4, glow=0.35):
     """색 있는 안개 볼륨."""
-    nt = cloud_volume(name, density=density, scale=scale, color=col, aniso=0.2); pv = [q for q in nt.t.nodes if q.type == "PRINCIPLED_VOLUME"][0]; pv.inputs["Color"].default_value = (*col, 1); pv.inputs["Emission Color"].default_value = (*col, 1); nt.l(nt.math("MULTIPLY", nt.t.nodes["dens"].outputs[0], glow), pv.inputs["Emission Strength"]); nt.m.cycles.volume_step_rate = 6.0
+    nt = cloud_volume(name, density=density, scale=scale, color=col, aniso=0.2); pv = [q for q in nt.t.nodes if q.type == "PRINCIPLED_VOLUME"][0]; pv.inputs["Color"].default_value = (*col, 1); pv.inputs["Emission Color"].default_value = (*col, 1); nt.l(nt.math("MULTIPLY", nt.t.nodes["dens"].outputs[0], glow), pv.inputs["Emission Strength"]); nt.m.cycles.volume_step_rate = 30.0
     for q in nt.t.nodes:
         if q.type == "MIX":
             try: q.inputs[6].default_value = (*col, 1)

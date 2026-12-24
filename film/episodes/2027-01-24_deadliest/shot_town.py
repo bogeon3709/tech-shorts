@@ -36,7 +36,7 @@ def build(s):
     st = P.concrete("stone", (0.42, 0.24, 0.18), 0.4, 0.4).m; L.box(9, 9, 34, loc=(0, 92, 17), mat=st); L.box(14, 34, 16, loc=(0, 112, 8), mat=st); L.lathe([(5.2, 0), (4.4, 8), (0.15, 34)], mat=st, loc=(0, 92, 33), steps=8); [L.lathe([(0.9, 0), (0.05, 7)], mat=st, loc=(x, 92 + y, 33), steps=6) for x in (-4, 4) for y in (-4, 4)]
     fc = L.empty("fac", (-9.5, 24, 0)) if not fl else L.empty("fac", (0, 60, 0)); L.box(9, 13, 7, loc=(0, 0, 3.5), mat=P.concrete("brick", (0.38, 0.14, 0.09), 1.0, 0.5).m, parent=fc); L.lathe([(1.1, 0), (0.8, 17), (0.95, 17.2), (0.95, 18), (0.6, 18)], mat=P.concrete("brick2", (0.36, 0.13, 0.08), 1.0, 0.5).m, parent=fc, loc=(-2.5, 3, 0), steps=32); L.box(3, 0.1, 3.2, loc=(2, -6.52, 1.6), mat=L.glow("door", (0.8, 0.8, 0.15), 1.2), parent=fc)
     n = 160; size = 1800.0; xs = np.linspace(-size / 2, size / 2, n); X, Y = np.meshgrid(xs, xs); H = (120 * np.abs(P.fbm(n, 5, 3, 5)) + 25) * np.clip((np.hypot(X, Y - 80) - 230) / 240, 0, 1) - 0.5; P.heightfield(H.astype(np.float32), size, mat=P.ground_mat("hill", (0.06, 0.11, 0.04), (0.1, 0.13, 0.05), 0.02, 0.6, 2).m, name="hill")
-    vm = P.fume("fume", (0.66, 0.72, 0.08), 0.055 if fl else 0.05, 0.9, 0.3); PF = [(L.sphere(1, mat=vm.m, seg=18), rnd.uniform(-1, 1), rnd.uniform(0.8, 1.25)) for _ in range(3 if fl else 6)]; vm.m.cycles.volume_step_rate = 14.0; [setattr(o, "visible_shadow", False) for o, *_ in PF]; F = []
+    vm = P.fume("fume", (0.66, 0.72, 0.08), 0.055 if fl else 0.05, 0.9, 0.3); PF = [(L.sphere(1, mat=vm.m, seg=18), rnd.uniform(-1, 1), rnd.uniform(0.8, 1.25)) for _ in range(2 if fl else 4)]; vm.m.cycles.volume_step_rate = 40.0; [setattr(o, "visible_shadow", False) for o, *_ in PF]; F = []
     if fl:
         cs = [P.cloth(f"cl{k}", c) for k, c in enumerate(((0.05, 0.05, 0.06), (0.16, 0.09, 0.05), (0.07, 0.09, 0.14), (0.2, 0.18, 0.15)))]; hr = L.principled("hr", (0.05, 0.03, 0.02), rough=0.7)
         for k in range(15): g, J = P.figure(cs[k % 4], M["skin"], "hair", hr, None, M["boot"], None, f"p{k}", rnd.uniform(0.95, 1.1)); L.cyl(0.115, 0.14, loc=(0, 0.01, 0.35), mat=cs[0], parent=J["neck"], verts=28, bevel=0.02) if k % 2 else None; F.append((g, J, rnd.uniform(-3.4, 3.4), 3 + k * 2.0 + rnd.uniform(-0.6, 0.6), rnd.uniform(0, 6), rnd.uniform(0.9, 1.15)))
@@ -45,7 +45,7 @@ def build(s):
     def update(f):
         t = f / 719.0; e = sm(t); vm.t.nodes["mp"].inputs["Location"].default_value = (f * 0.004, -f * 0.003, 0)
         for i, (o, j, q) in enumerate(PF):
-            if fl: y = 62 - 40 * t + 9 * i; o.location = (1.5 * j, y, 3.2); o.scale = (7, 9, 4.4 * q)
+            if fl: y = 60 - 40 * t + 14 * i; o.location = (1.5 * j, y, 3.2); o.scale = (7, 9, 4.4 * q)
             else: u = sm((f - 30 - i * 45) / 330); o.hide_render = u < 0.02; a = -1.3 + i * 0.75; o.location = (-9.5 + (6 + 17 * u) * math.cos(a) * (0.3 + u), 20 + (6 + 22 * u) * math.sin(a) * (0.3 + u) + 5 * u, 3 + 3.5 * u); o.scale = (2 + 13 * u * q, 2 + 14 * u * q, 1.5 + 4.6 * u)
         for g, J, x, y0, ph, v in F: p = ph + f * 0.115 * v; y = y0 - f * 0.026 * v; P.walk(J, p, 0.95); g.location = (x + 0.12 * math.sin(p * 0.5), y, 0.93 + 0.05 * abs(math.cos(p))); g.rotation_euler = (0.2, 0, 0.06 * math.sin(p)); hold = ph < 3.4; P.pose(J, sl=((0.9 * math.sin(p), 0, 0) if not hold else (-1.15, 0, 0.35)), sr=(-0.9 * math.sin(p), 0, 0), el=((-1.2, 0, 0) if not hold else (-2.05, 0, 0.35)), er=(-1.2, 0, 0), neck=(-0.25, 0, 0))
         if fl: L.aim(cam, Vector((-1.7 + 0.8 * e, -6.5 + 0.6 * t, 1.35 + 0.35 * e)), Vector((0.2, 14, 2.4)))
