@@ -1,0 +1,101 @@
+{
+ "id": "2027-01-31_mach1car",
+ "title": "소리보다 빨랐는데 기록은 무효",
+ "topic": "프로펠러 기차(1931, 230.2km/h, 23년 기록), 로켓 운반차(1965~, 약 3천 톤, 1.6km/h, 지금도 사용), 초음속 자동차(1997.10.15, 1,227.985km/h), 원자로를 실은 비행기 NB-36H(1955~57, 47회·89시간), 카스피해의 괴물 KM(1966~80, 92m·544톤).",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 자동차는, *소리보다 빠릅니다.",
+   "tts": "이 자동차는, 소리보다 빠릅니다."
+  },
+  {
+   "cap": "전투기 엔진을, *두 개나 달았거든요.",
+   "tts": "전투기 엔진을, 두 개나 달았거든요."
+  },
+  {
+   "cap": "*1초에, 연료 18리터를 태웁니다.",
+   "tts": "일 초에, 연료 십팔 리터를 태웁니다."
+  },
+  {
+   "cap": "*1997년, 드디어 소리의 벽을 넘었는데.",
+   "tts": "천구백구십칠 년, 드디어 소리의 벽을 넘었는데."
+  },
+  {
+   "cap": "기록은, *무효가 됐습니다.",
+   "tts": "기록은, 무효가 됐습니다."
+  },
+  {
+   "cap": "한 시간 안에, *두 번을 달려야 했는데.",
+   "tts": "한 시간 안에, 두 번을 달려야 했는데."
+  },
+  {
+   "cap": "딱 *1분이 늦었거든요.",
+   "tts": "딱 일 분이 늦었거든요."
+  },
+  {
+   "cap": "이틀 뒤 다시 달려서, *시속 1,228킬로미터.",
+   "tts": "이틀 뒤 다시 달려서, 시속 천이백이십팔 킬로미터."
+  },
+  {
+   "cap": "*16킬로미터 밖 마을에서, 액자가 떨어졌죠.",
+   "tts": "십육 킬로미터 밖 마을에서, 액자가 떨어졌죠."
+  },
+  {
+   "cap": "이 기록은, *지금까지도 그대로입니다.",
+   "tts": "이 기록은, 지금까지도 그대로입니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 기술, *댓글로 남겨 주세요.",
+   "tts": "궁금한 기술, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Schienenzeppelin",
+  "https://industriemagazin.at/industrie/schienenzeppelin-propellerzug-weltrekord-1931/",
+  "https://www.nasa.gov/content/the-crawlers",
+  "https://www.asme.org/topics-resources/content/crawling-from-shop-to-space",
+  "https://www.scientificamerican.com/article/shock-wave-showdown/",
+  "https://www.guinnessworldrecords.com/records/hall-of-fame/andy-green-fastest-car-land-speed-record",
+  "https://airandspace.si.edu/air-and-space-quarterly/issue-14/nuclear-bomber",
+  "https://aviationweek.com/defense/1958-false-starts-aviations-atomic-age",
+  "https://www.brookings.edu/converted-b-36-bomber-nb-36h",
+  "https://en.wikipedia.org/wiki/Caspian_Sea_Monster",
+  "https://www.muckrock.com/news/archives/2017/jun/05/cias-caspian-sea-monster/"
+ ],
+ "hashtags": [
+  "#초음속",
+  "#자동차",
+  "#세계기록",
+  "#테크",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "It broke the sound barrier, but the record didn't count",
+  "description": "",
+  "lines": [
+   "This car is faster than sound.",
+   "It carries two fighter jet engines.",
+   "It burns 18 liters of fuel a second.",
+   "In 1997 it finally broke the sound barrier.",
+   "But the record didn't count.",
+   "It had to make two runs within an hour.",
+   "It was one minute late.",
+   "Two days later: 1,228 km/h.",
+   "In a town 16 km away, pictures fell off the walls.",
+   "That record still stands today.",
+   "The full story is in the related video below.",
+   "Comment a tech you want next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-01-28_crazyride"
+}
