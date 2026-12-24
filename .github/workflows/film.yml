@@ -168,10 +168,17 @@ jobs:
           done
           for R in $RUNS; do
             gh run download "$R" -R "${{ github.repository }}" -p "frames-$R-*" -D frames_dl
-            for d in frames_dl/*/; do cp -rl "$d". frames/; done
+            for d in frames_dl/*/; do cp -rlf "$d". frames/; done
             rm -rf frames_dl
           done
           for d in frames/*/; do echo "$d $(ls "$d" | wc -l)"; done
+          # Three.js 편: 빠진 그림이 있으면 올리지 않음
+          if [ -f "film/episodes/${{ inputs.ep }}/cuts.json" ]; then python3 - "film/episodes/${{ inputs.ep }}/cuts.json" <<'P'
+          import json,os,sys
+          c=json.load(open(sys.argv[1]))["frames"];m=[f"{k}/{i:04d}" for k,n in c.items() for i in range(n) if not os.path.exists(f"frames/{k}/{i:04d}.jpg")]
+          print("빠진 그림",len(m),m[:10]);sys.exit(1 if m else 0)
+          P
+          fi
       - name: 합치기·올리기
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
