@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-02_glassrain",
+ "title": "하늘에서 유리가 쏟아진 날",
+ "topic": "6600만 년 전 칙술루브 충돌. 지름 10km+, 초속 20km, 구멍 30km, 10분 뒤 해일 1.5km, 타니스 유적(물고기 아가미 유리구슬), 재진입 열, 황 3250억 톤, 광합성 거의 2년 중단, 생물종 약 75% 멸종, 새는 생존.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 물고기는, *하늘에서 떨어진 유리를 마셨습니다.",
+   "tts": "이 물고기는, 하늘에서 떨어진 유리를 마셨습니다."
+  },
+  {
+   "cap": "*6천6백만 년 전, 공룡이 멸종한 그날.",
+   "tts": "육천육백만 년 전, 공룡이 멸종한 그날."
+  },
+  {
+   "cap": "소행성이 부딪히자, *바위가 녹아서 튀어 올랐습니다.",
+   "tts": "소행성이 부딪히자, 바위가 녹아서 튀어 올랐습니다."
+  },
+  {
+   "cap": "우주 근처까지 올라갔다가, *유리구슬로 굳었죠.",
+   "tts": "우주 근처까지 올라갔다가, 유리구슬로 굳었죠."
+  },
+  {
+   "cap": "그리고 *15분 뒤, 비처럼 쏟아집니다.",
+   "tts": "그리고 십오 분 뒤, 비처럼 쏟아집니다."
+  },
+  {
+   "cap": "*3천 킬로미터 떨어진 강에도요.",
+   "tts": "삼천 킬로미터 떨어진 강에도요."
+  },
+  {
+   "cap": "물고기들은 숨을 쉬다가, *그 유리를 마셨습니다.",
+   "tts": "물고기들은 숨을 쉬다가, 그 유리를 마셨습니다."
+  },
+  {
+   "cap": "그리고 곧바로, *흙탕물에 묻혔죠.",
+   "tts": "그리고 곧바로, 흙탕물에 묻혔죠."
+  },
+  {
+   "cap": "그 물고기가, *화석으로 발견됐습니다.",
+   "tts": "그 물고기가, 화석으로 발견됐습니다."
+  },
+  {
+   "cap": "아가미에는, 아직도 *유리구슬이 가득 박혀 있었죠.",
+   "tts": "아가미에는, 아직도 유리구슬이 가득 박혀 있었죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282",
+  "https://www.imperial.ac.uk/stories/extinction-day/",
+  "https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high",
+  "https://physicstoday.aip.org/quick-study/the-tsunami-triggered-by-the-chicxulub-impact",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891016",
+  "https://www.nature.com/articles/s41561-023-01290-4",
+  "https://www.discovermagazine.com/how-did-some-animals-survive-the-asteroid-that-killed-the-dinosaurs-45770",
+  "https://theconversation.com/how-birds-survived-the-dinosaur-killing-asteroid-97021",
+  "https://www.popsci.com/dinosaur-asteroid-late/"
+ ],
+ "hashtags": [
+  "#공룡",
+  "#소행성",
+  "#화석",
+  "#지구",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The day glass rained from the sky",
+  "description": "",
+  "lines": [
+   "This fish breathed in glass that fell from the sky.",
+   "66 million years ago, the day the dinosaurs died.",
+   "When the asteroid hit, rock melted and flew up.",
+   "It reached the edge of space and hardened into beads.",
+   "About 15 minutes later, it fell like rain.",
+   "Even on a river 3,000 kilometers away.",
+   "The fish took it in as they breathed.",
+   "Then they were buried in mud.",
+   "Those fish were found as fossils.",
+   "Their gills are still packed with glass beads.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-01_lastday"
+}

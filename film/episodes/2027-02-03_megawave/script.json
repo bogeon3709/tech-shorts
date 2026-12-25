@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-03_megawave",
+ "title": "바다가 1.5킬로미터 높이로 일어선 날",
+ "topic": "6600만 년 전 칙술루브 충돌. 지름 10km+, 초속 20km, 구멍 30km, 10분 뒤 해일 1.5km, 타니스 유적(물고기 아가미 유리구슬), 재진입 열, 황 3250억 톤, 광합성 거의 2년 중단, 생물종 약 75% 멸종, 새는 생존.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 파도의 높이는, *1.5킬로미터입니다.",
+   "tts": "이 파도의 높이는, 일 점 오 킬로미터입니다."
+  },
+  {
+   "cap": "백층이 넘는 롯데타워를, *두 개 반 넘게 쌓은 높이죠.",
+   "tts": "백층이 넘는 롯데타워를, 두 개 반 넘게 쌓은 높이죠."
+  },
+  {
+   "cap": "*6천6백만 년 전, 소행성이 바다에 떨어졌습니다.",
+   "tts": "육천육백만 년 전, 소행성이 바다에 떨어졌습니다."
+  },
+  {
+   "cap": "속도는, *1초에 20킬로미터.",
+   "tts": "속도는, 일 초에 이십 킬로미터."
+  },
+  {
+   "cap": "땅에는, *깊이 30킬로미터짜리 구멍이 뚫렸고.",
+   "tts": "땅에는, 깊이 삼십 킬로미터짜리 구멍이 뚫렸고."
+  },
+  {
+   "cap": "밀려난 바다가, *벽처럼 일어섰습니다.",
+   "tts": "밀려난 바다가, 벽처럼 일어섰습니다."
+  },
+  {
+   "cap": "힘은 지금까지 기록된 해일의, *3만 배.",
+   "tts": "힘은 지금까지 기록된 해일의, 삼만 배."
+  },
+  {
+   "cap": "하루 만에, *태평양까지 번졌죠.",
+   "tts": "하루 만에, 태평양까지 번졌죠."
+  },
+  {
+   "cap": "과학자들은 이걸, *바다 밑 돌에서 읽어 냈습니다.",
+   "tts": "과학자들은 이걸, 바다 밑 돌에서 읽어 냈습니다."
+  },
+  {
+   "cap": "돌 속에는, *파도에 쓸려 온 숯이 남아 있었거든요.",
+   "tts": "돌 속에는, 파도에 쓸려 온 숯이 남아 있었거든요."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282",
+  "https://www.imperial.ac.uk/stories/extinction-day/",
+  "https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high",
+  "https://physicstoday.aip.org/quick-study/the-tsunami-triggered-by-the-chicxulub-impact",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891016",
+  "https://www.nature.com/articles/s41561-023-01290-4",
+  "https://www.discovermagazine.com/how-did-some-animals-survive-the-asteroid-that-killed-the-dinosaurs-45770",
+  "https://theconversation.com/how-birds-survived-the-dinosaur-killing-asteroid-97021",
+  "https://www.popsci.com/dinosaur-asteroid-late/"
+ ],
+ "hashtags": [
+  "#해일",
+  "#소행성",
+  "#공룡",
+  "#바다",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The day the sea rose 1.5 kilometers",
+  "description": "",
+  "lines": [
+   "This wave is 1.5 kilometers high.",
+   "More than two and a half of Seoul's tallest tower.",
+   "66 million years ago, an asteroid hit the sea.",
+   "At 20 kilometers per second.",
+   "It punched a hole 30 kilometers deep.",
+   "The sea it pushed away stood up like a wall.",
+   "With 30,000 times the energy of any modern tsunami.",
+   "Within a day it had crossed into the Pacific.",
+   "Scientists read all this from rock under the sea.",
+   "Charcoal carried by the waves was still inside.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-01_lastday"
+}

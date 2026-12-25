@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-04_survivor",
+ "title": "공룡은 멸종하지 않았다",
+ "topic": "6600만 년 전 칙술루브 충돌. 지름 10km+, 초속 20km, 구멍 30km, 10분 뒤 해일 1.5km, 타니스 유적(물고기 아가미 유리구슬), 재진입 열, 황 3250억 톤, 광합성 거의 2년 중단, 생물종 약 75% 멸종, 새는 생존.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "여러분은 어쩌면, *어제 공룡을 먹었습니다.",
+   "tts": "여러분은 어쩌면, 어제 공룡을 먹었습니다."
+  },
+  {
+   "cap": "*6천6백만 년 전, 하늘이 오븐처럼 달아올랐죠.",
+   "tts": "육천육백만 년 전, 하늘이 오븐처럼 달아올랐죠."
+  },
+  {
+   "cap": "티라노사우루스도, *버티지 못했습니다.",
+   "tts": "티라노사우루스도, 버티지 못했습니다."
+  },
+  {
+   "cap": "해가 사라지고, *2년 가까이 식물이 자라지 못했다고 하죠.",
+   "tts": "해가 사라지고, 이 년 가까이 식물이 자라지 못했다고 하죠."
+  },
+  {
+   "cap": "그런데 *작은 공룡 몇 종은, 살아남았습니다.",
+   "tts": "그런데 작은 공룡 몇 종은, 살아남았습니다."
+  },
+  {
+   "cap": "땅에 살면서, *부리로 씨앗을 먹던 공룡이었죠.",
+   "tts": "땅에 살면서, 부리로 씨앗을 먹던 공룡이었죠."
+  },
+  {
+   "cap": "숲이 다 타도, *씨앗은 흙 속에 남았거든요.",
+   "tts": "숲이 다 타도, 씨앗은 흙 속에 남았거든요."
+  },
+  {
+   "cap": "우리는 그 공룡을, *새라고 부릅니다.",
+   "tts": "우리는 그 공룡을, 새라고 부릅니다."
+  },
+  {
+   "cap": "비둘기도, *마당의 닭도.",
+   "tts": "비둘기도, 마당의 닭도."
+  },
+  {
+   "cap": "전부 그날을 버텨 낸, *공룡의 후손입니다.",
+   "tts": "전부 그날을 버텨 낸, 공룡의 후손입니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282",
+  "https://www.imperial.ac.uk/stories/extinction-day/",
+  "https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high",
+  "https://physicstoday.aip.org/quick-study/the-tsunami-triggered-by-the-chicxulub-impact",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891016",
+  "https://www.nature.com/articles/s41561-023-01290-4",
+  "https://www.discovermagazine.com/how-did-some-animals-survive-the-asteroid-that-killed-the-dinosaurs-45770",
+  "https://theconversation.com/how-birds-survived-the-dinosaur-killing-asteroid-97021",
+  "https://www.popsci.com/dinosaur-asteroid-late/"
+ ],
+ "hashtags": [
+  "#공룡",
+  "#새",
+  "#치킨",
+  "#멸종",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "Dinosaurs never went extinct",
+  "description": "",
+  "lines": [
+   "You may have eaten a dinosaur yesterday.",
+   "66 million years ago, the sky heated up like an oven.",
+   "Even T. rex could not survive.",
+   "The sun vanished, and plants stopped growing for nearly two years.",
+   "Yet a few small dinosaurs made it.",
+   "They lived on the ground and ate seeds with their beaks.",
+   "Forests burned, but seeds stayed in the soil.",
+   "We call them birds.",
+   "The pigeon. The chicken in the yard.",
+   "All descend from dinosaurs that lived through that day.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-01_lastday"
+}
