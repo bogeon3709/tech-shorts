@@ -27,7 +27,7 @@ let sid=0;export function hide(o={}){o={back:[.13,.10,.065],side:[.25,.19,.12],b
  float tri(vec3 p,vec3 n,float px,int k){vec3 w=pow(abs(n),vec3(5.));w/=w.x+w.y+w.z;float r=0.;if(w.x>.02)r+=w.x*(k==0?sk(p.zy,px):wr(p.zy));if(w.y>.02)r+=w.y*(k==0?sk(p.xz+7.,px):wr(p.xz+7.));if(w.z>.02)r+=w.z*(k==0?sk(p.xy+3.,px):wr(p.xy+3.));return r;}`)
  .replace('#include <color_fragment>',`#include <color_fragment>
  vec3 nn=normalize(vNL);float px=length(fwidth(vL));gCr=tri(vL,nn,px,0);float w=tri(vL,nn,px,1);gH=gCr*${f(o.sc*.30)}-w*${f(o.sc*.75)};
- float up=clamp((max(vL.y,1.6*0.+vL.y)-${f(o.y0)})/${f(o.y1-o.y0)},0.,1.);up=clamp(up*.75+nn.y*.30+.10,0.,1.);float n1=fbm(vL.xy*1.7+vL.z*1.3),n2=fbm(vL.xz*4.3+vL.y*3.);
+ float up=clamp((vL.y-(${f(o.y0)}))/${f(o.y1-o.y0)},0.,1.);up=clamp(up*.75+nn.y*.30+.10,0.,1.);float n1=fbm(vL.xy*1.7+vL.z*1.3),n2=fbm(vL.xz*4.3+vL.y*3.);
  vec3 c=mix(${v(o.belly)},${v(o.side)},smoothstep(.10,.42,up+(n1-.5)*.35));c=mix(c,${v(o.back)},smoothstep(.45,.85,up+(n1-.5)*.5));
  float st=smoothstep(.52,.70,.5+.5*sin(vL.x*${f(4.2*o.str)}+n1*7.+vL.y*1.2)*.7+(n2-.5)*.9)*smoothstep(.30,.65,up);c=mix(c,${v(o.mark)},st*.62);c*=.72+.56*n2;c*=mix(.80,1.10,gCr*2.);c=mix(c,c*vec3(.55,.48,.44),w*.55);
  ${o.head}

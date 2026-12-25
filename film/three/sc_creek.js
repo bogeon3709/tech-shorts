@@ -174,5 +174,5 @@ vWf=wq.xyz;vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition
   for(const p of lay)p.U.t.value=t+7;
   const cn=cen(sh)||[c0.l[0],1.5,c0.l[2]];LT.sub(n,sh.fl||sh.fernS?[c0.l[0],1,c0.l[2]]:cn);
   // 강에 비친 모습
-  if(true){const tm=mirrorCam(cam,mc);const hid=[water,glass,mets,ashP,emb,mist,haze,dust,flame,smoke,spl,surf],vs=hid.map(o=>o.visible);hid.forEach(o=>o.visible=false);land.visible=false;sc.sky.dome.position.copy(mc.position);R.setRenderTarget(RT);R.setClearColor(0,1);R.clear();R.render(S,mc);sc.sky.dome.position.copy(cam.position);land.visible=true;hid.forEach((o,i)=>o.visible=vs[i]);wU.tm2.value.copy(tm)}};
+  if(n%4===0){const tm=mirrorCam(cam,mc);const hid=[water,glass,mets,ashP,emb,mist,haze,dust,flame,smoke,spl,surf],vs=hid.map(o=>o.visible);hid.forEach(o=>o.visible=false);land.visible=false;sc.sky.dome.position.copy(mc.position);R.setRenderTarget(RT);R.setClearColor(0,1);R.clear();R.render(S,mc);sc.sky.dome.position.copy(cam.position);land.visible=true;hid.forEach((o,i)=>o.visible=vs[i]);wU.tm2.value.copy(tm)}};
  return sc}
