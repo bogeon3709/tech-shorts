@@ -1,0 +1,62 @@
+[
+{
+"id": "under-breath",
+"frames": 110,
+"cost": 0.5
+},
+{
+"id": "creek-calm",
+"frames": 99,
+"cost": 1.0
+},
+{
+"id": "space-blast",
+"frames": 121,
+"cost": 0.35
+},
+{
+"id": "now-bead",
+"frames": 103,
+"cost": 0.5
+},
+{
+"id": "creek-glassup",
+"frames": 86,
+"cost": 1.0
+},
+{
+"id": "creek-glassriver",
+"frames": 75,
+"cost": 1.0
+},
+{
+"id": "under-river",
+"frames": 103,
+"cost": 0.5
+},
+{
+"id": "under-bury",
+"frames": 120,
+"cost": 0.5
+},
+{
+"id": "now-slab2",
+"frames": 77,
+"cost": 0.5
+},
+{
+"id": "now-gill",
+"frames": 105,
+"cost": 0.5
+},
+{
+"id": "creek-glassrun",
+"frames": 129,
+"cost": 1.0
+},
+{
+"id": "creek-endrex",
+"frames": 107,
+"cost": 1.0
+}
+]

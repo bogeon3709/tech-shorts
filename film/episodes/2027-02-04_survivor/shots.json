@@ -1,0 +1,62 @@
+[
+{
+"id": "now-drum",
+"frames": 106,
+"cost": 0.5
+},
+{
+"id": "creek-redherd",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "creek-rexfall",
+"frames": 107,
+"cost": 1.0
+},
+{
+"id": "creek-rexlast",
+"frames": 131,
+"cost": 1.0
+},
+{
+"id": "creek-newday",
+"frames": 100,
+"cost": 1.0
+},
+{
+"id": "now-oldpeck",
+"frames": 101,
+"cost": 0.5
+},
+{
+"id": "under-seeds",
+"frames": 93,
+"cost": 0.5
+},
+{
+"id": "now-oldhead",
+"frames": 76,
+"cost": 0.5
+},
+{
+"id": "now-pigeon",
+"frames": 60,
+"cost": 0.5
+},
+{
+"id": "now-heneye",
+"frames": 100,
+"cost": 0.5
+},
+{
+"id": "creek-hero",
+"frames": 128,
+"cost": 1.0
+},
+{
+"id": "now-hen",
+"frames": 105,
+"cost": 0.5
+}
+]

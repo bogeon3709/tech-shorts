@@ -1,0 +1,62 @@
+[
+{
+"id": "gulf-wall2",
+"frames": 122,
+"cost": 0.36
+},
+{
+"id": "gulf-tower",
+"frames": 121,
+"cost": 0.36
+},
+{
+"id": "space-chase",
+"frames": 116,
+"cost": 0.35
+},
+{
+"id": "space-entry",
+"frames": 94,
+"cost": 0.35
+},
+{
+"id": "gulf-hole",
+"frames": 116,
+"cost": 0.36
+},
+{
+"id": "gulf-under",
+"frames": 87,
+"cost": 0.36
+},
+{
+"id": "space-waves",
+"frames": 86,
+"cost": 0.35
+},
+{
+"id": "gulf-coast",
+"frames": 71,
+"cost": 0.36
+},
+{
+"id": "now-pull",
+"frames": 108,
+"cost": 0.5
+},
+{
+"id": "now-coal",
+"frames": 112,
+"cost": 0.5
+},
+{
+"id": "gulf-wall",
+"frames": 128,
+"cost": 0.36
+},
+{
+"id": "creek-surge",
+"frames": 111,
+"cost": 1.0
+}
+]
