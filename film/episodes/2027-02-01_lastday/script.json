@@ -409,8 +409,8 @@
    "tts": "소행성이, 삼십 초만 늦게 왔다면."
   },
   {
-   "cap": "지구가 조금 더 돌아서, *깊은 바다에 떨어졌을 거라고 합니다.",
-   "tts": "지구가 조금 더 돌아서, 깊은 바다에 떨어졌을 거라고 합니다."
+   "cap": "지구도 계속 움직이니까, *깊은 바다에 떨어졌을 거라고 합니다.",
+   "tts": "지구도 계속 움직이니까, 깊은 바다에 떨어졌을 거라고 합니다."
   },
   {
    "cap": "그랬다면 *황도, 어둠도 훨씬 적었겠죠.",
@@ -604,7 +604,7 @@
    "About 60 degrees, the angle that throws up the most gas and dust.",
    "And the timing was bad, too.",
    "If the asteroid had come just 30 seconds later.",
-   "Earth would have turned, and it would have hit deep ocean.",
+   "Earth keeps moving, so it would have hit deep ocean instead.",
    "Far less sulfur. Far less darkness.",
    "The dinosaurs might have lived.",
    "And we would not be here.",
