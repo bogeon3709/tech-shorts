@@ -162,10 +162,10 @@ def mix(voice_wav, events, dur, out_wav, workdir, amb=None):
            "[1:a]volume=1.0[f];"
            "[v][bd][f]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95[out]")
     extra = []
-    if amb:  # 현장 소리(엔진·바다·기차 등): 말할 때는 작게, 쉴 때는 크게
+    if amb:  # 현장 소리(엔진·바다·기차 등): 말할 때는 작게, 쉴 때는 크게. 12/25 엔진 소리가 말과 같은 크기라 말이 묻힘 → 말이 13dB 이상 크게
         extra = ["-i", str(amb)]
         flt = flt.replace("asplit=2[v][vkey];", "asplit=3[v][vkey][akey];").replace("volume=0.32", "volume=0.22").replace("[v][bd][f]amix=inputs=3", "[v][bd][f][ad]amix=inputs=4")
-        flt = "[3:a]aresample=44100,volume=0.42,aformat=channel_layouts=stereo[a0];[a0][akey]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=300[ad];" + flt
+        flt = "[3:a]aresample=44100,acompressor=threshold=0.12:ratio=4:attack=30:release=400,volume=0.32,equalizer=f=1800:t=o:w=2.4:g=-8,aformat=channel_layouts=stereo[a0];[a0][akey]sidechaincompress=threshold=0.01:ratio=12:attack=8:release=500[ad];" + flt
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voice_wav, "-i", f"{workdir}/fx.wav",
                     "-i", f"{workdir}/bgm.wav", *extra, "-filter_complex", flt, "-map", "[out]", "-t", f"{dur:.3f}",
                     out_wav], check=True)
