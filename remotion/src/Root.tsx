@@ -23,6 +23,7 @@ import { E20270108geohack, ThumbGeohack } from "./film/E20270108geohack";
 import { E20270112deephole, ThumbDeephole } from "./film/E20270112deephole";
 import { E20270124deadliest, ThumbDeadliest } from "./film/E20270124deadliest";
 import { E20270128crazyride, ThumbCrazyride } from "./film/E20270128crazyride";
+import { E20270202glassrain, E20270203megawave, E20270204survivor, ThumbGlassrain, ThumbMegawave, ThumbSurvivor } from "./film/E20270202dinoshorts";
 import { E20270201lastday, ThumbLastday } from "./film/E20270201lastday";
 import { E20270129seamonster, E20270130reactorplane, E20270131mach1car, ThumbSeamonster, ThumbReactorplane, ThumbMach1car } from "./film/E20270129rideshorts";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
@@ -144,6 +145,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-01-29-seamonster" component={E20270129seamonster} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-29-seamonster" component={ThumbSeamonster} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-02-glassrain" component={E20270202glassrain} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-02-glassrain" component={ThumbGlassrain} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-03-megawave" component={E20270203megawave} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-03-megawave" component={ThumbMegawave} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-04-survivor" component={E20270204survivor} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-04-survivor" component={ThumbSurvivor} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-01-30-reactorplane" component={E20270130reactorplane} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-01-30-reactorplane" component={ThumbReactorplane} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />

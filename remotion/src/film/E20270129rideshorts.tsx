@@ -8,7 +8,7 @@ import B from "../../../film/episodes/2027-01-30_reactorplane/cuts.json";
 import C from "../../../film/episodes/2027-01-31_mach1car/cuts.json";
 const GOLD = "#ffc46b", RED = "#ff5a5a", ICE = "#9fe0ff";
 type Cut = { id: string; f: number; n: number; off: number };
-const mk = (D: any, hook: [string, string, string], rows: Record<number, [string, string]>, flash: number[] = [], sat = ""): React.FC<FilmProps> => (P) => {
+export const mk = (D: any, hook: [string, string, string], rows: Record<number, [string, string]>, flash: number[] = [], sat = ""): React.FC<FilmProps> => (P) => {
   const f = useCurrentFrame(), t = f / FPS, tm = P.timing, n = tm.lines.length, cuts = D.cuts as Cut[];
   const s = (i: number) => L(tm, i).start, at = (i: number) => fr(s(i));
   let cur = 0; for (let k = 0; k < n; k++) if (t >= s(k) - 0.05) cur = k;
