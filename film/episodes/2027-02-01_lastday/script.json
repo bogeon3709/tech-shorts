@@ -1,0 +1,618 @@
+{
+ "id": "2027-02-01_lastday",
+ "format": "long",
+ "title": "공룡이 멸종한 그날, 24시간 동안 벌어진 일",
+ "topic": "6600만 년 전 칙술루브 충돌. 지름 10km+, 초속 20km, 구멍 30km, 10분 뒤 해일 1.5km, 타니스 유적(물고기 아가미 유리구슬), 재진입 열, 황 3250억 톤, 광합성 거의 2년 중단, 생물종 약 75% 멸종, 새는 생존.",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "이 공룡은 아직 모릅니다. *오늘이 마지막 날이라는 걸.",
+   "tts": "이 공룡은 아직 모릅니다. 오늘이 마지막 날이라는 걸."
+  },
+  {
+   "cap": "지금 하늘에서, *산보다 큰 돌이 떨어지고 있습니다.",
+   "tts": "지금 하늘에서, 산보다 큰 돌이 떨어지고 있습니다."
+  },
+  {
+   "cap": "하늘은 *오븐처럼 달아오르고.",
+   "tts": "하늘은 오븐처럼 달아오르고."
+  },
+  {
+   "cap": "바다는, *1.5킬로미터 높이로 일어섭니다.",
+   "tts": "바다는, 일 점 오 킬로미터 높이로 일어섭니다."
+  },
+  {
+   "cap": "그런데 이 지옥에서, *살아남은 공룡이 있습니다.",
+   "tts": "그런데 이 지옥에서, 살아남은 공룡이 있습니다."
+  },
+  {
+   "cap": "그 공룡은 지금, *여러분 창밖에 있습니다.",
+   "tts": "그 공룡은 지금, 여러분 창밖에 있습니다."
+  },
+  {
+   "cap": "*6천6백만 년 전, 지금의 북아메리카.",
+   "tts": "육천육백만 년 전, 지금의 북아메리카."
+  },
+  {
+   "cap": "계절은 *봄이었습니다.",
+   "tts": "계절은 봄이었습니다."
+  },
+  {
+   "cap": "그걸 어떻게 아냐고요? *그날 죽은 물고기의 뼈에, 적혀 있었거든요.",
+   "tts": "그걸 어떻게 아냐고요? 그날 죽은 물고기의 뼈에, 적혀 있었거든요."
+  },
+  {
+   "cap": "강가에는, *트리케라톱스가 물을 마시고.",
+   "tts": "강가에는, 트리케라톱스가 물을 마시고."
+  },
+  {
+   "cap": "하늘에는, *기린만 한 익룡이 날고 있습니다.",
+   "tts": "하늘에는, 기린만 한 익룡이 날고 있습니다."
+  },
+  {
+   "cap": "그리고 숲의 주인, *티라노사우루스.",
+   "tts": "그리고 숲의 주인, 티라노사우루스."
+  },
+  {
+   "cap": "몸길이 *12미터, 몸무게는 8톤이 넘는 사냥꾼이죠.",
+   "tts": "몸길이 십이 미터, 몸무게는 팔 톤이 넘는 사냥꾼이죠."
+  },
+  {
+   "cap": "그런데 낮인데도, *하늘에 별이 하나 보입니다.",
+   "tts": "그런데 낮인데도, 하늘에 별이 하나 보입니다."
+  },
+  {
+   "cap": "별은 움직이지 않고, *점점 밝아지기만 합니다.",
+   "tts": "별은 움직이지 않고, 점점 밝아지기만 합니다."
+  },
+  {
+   "cap": "움직이지 않는다는 건, *이쪽으로 오고 있다는 뜻이죠.",
+   "tts": "움직이지 않는다는 건, 이쪽으로 오고 있다는 뜻이죠."
+  },
+  {
+   "cap": "지름, *10킬로미터가 넘는 소행성.",
+   "tts": "지름, 십 킬로미터가 넘는 소행성."
+  },
+  {
+   "cap": "바닥이 바다에 닿을 때, *꼭대기는 비행기보다 높이 있었습니다.",
+   "tts": "바닥이 바다에 닿을 때, 꼭대기는 비행기보다 높이 있었습니다."
+  },
+  {
+   "cap": "속도는, *1초에 20킬로미터.",
+   "tts": "속도는, 일 초에 이십 킬로미터."
+  },
+  {
+   "cap": "서울에서 부산까지, *17초면 가는 속도입니다.",
+   "tts": "서울에서 부산까지, 십칠 초면 가는 속도입니다."
+  },
+  {
+   "cap": "대기권을 뚫는 데, *몇 초면 충분했죠.",
+   "tts": "대기권을 뚫는 데, 몇 초면 충분했죠."
+  },
+  {
+   "cap": "떨어진 곳은, *멕시코 앞의 얕은 바다.",
+   "tts": "떨어진 곳은, 멕시코 앞의 얕은 바다."
+  },
+  {
+   "cap": "그리고, *충돌.",
+   "tts": "그리고, 충돌."
+  },
+  {
+   "cap": "원자폭탄 *100억 개가, 한꺼번에 터진 것과 같았습니다.",
+   "tts": "원자폭탄 백억 개가, 한꺼번에 터진 것과 같았습니다."
+  },
+  {
+   "cap": "소행성은 *순식간에 증발하고.",
+   "tts": "소행성은 순식간에 증발하고."
+  },
+  {
+   "cap": "땅에는, *깊이 30킬로미터짜리 구멍이 뚫립니다.",
+   "tts": "땅에는, 깊이 삼십 킬로미터짜리 구멍이 뚫립니다."
+  },
+  {
+   "cap": "에베레스트를 *세 개 쌓아 넣어도, 남는 깊이죠.",
+   "tts": "에베레스트를 세 개 쌓아 넣어도, 남는 깊이죠."
+  },
+  {
+   "cap": "여기서부터, *바위가 물처럼 출렁입니다.",
+   "tts": "여기서부터, 바위가 물처럼 출렁입니다."
+  },
+  {
+   "cap": "푹 꺼졌던 땅이, *하늘로 솟구쳤다가.",
+   "tts": "푹 꺼졌던 땅이, 하늘로 솟구쳤다가."
+  },
+  {
+   "cap": "다시 무너져 내리며, *산맥을 만듭니다.",
+   "tts": "다시 무너져 내리며, 산맥을 만듭니다."
+  },
+  {
+   "cap": "산맥 하나가 생기는 데, 걸린 시간은 *단 몇 분.",
+   "tts": "산맥 하나가 생기는 데, 걸린 시간은 단 몇 분."
+  },
+  {
+   "cap": "*1,000킬로미터 안에 있던 생물은, 그대로 타 버렸습니다.",
+   "tts": "천 킬로미터 안에 있던 생물은, 그대로 타 버렸습니다."
+  },
+  {
+   "cap": "그 바깥으로는, *시속 960킬로미터의 폭풍이 퍼져 나갔죠.",
+   "tts": "그 바깥으로는, 시속 구백육십 킬로미터의 폭풍이 퍼져 나갔죠."
+  },
+  {
+   "cap": "충돌 *10분 뒤.",
+   "tts": "충돌 십 분 뒤."
+  },
+  {
+   "cap": "바다가, *벽처럼 일어섭니다.",
+   "tts": "바다가, 벽처럼 일어섭니다."
+  },
+  {
+   "cap": "파도의 높이가, *1.5킬로미터.",
+   "tts": "파도의 높이가, 일 점 오 킬로미터."
+  },
+  {
+   "cap": "백층이 넘는 서울의 롯데타워를, *두 개 반 넘게 쌓은 높이죠.",
+   "tts": "백층이 넘는 서울의 롯데타워를, 두 개 반 넘게 쌓은 높이죠."
+  },
+  {
+   "cap": "이 해일의 힘은, 지금까지 기록된 어떤 해일보다 *3만 배 강했습니다.",
+   "tts": "이 해일의 힘은, 지금까지 기록된 어떤 해일보다 삼만 배 강했습니다."
+  },
+  {
+   "cap": "한편, *3천 킬로미터 떨어진 숲.",
+   "tts": "한편, 삼천 킬로미터 떨어진 숲."
+  },
+  {
+   "cap": "우리의 티라노사우루스는, *아직 살아 있습니다.",
+   "tts": "우리의 티라노사우루스는, 아직 살아 있습니다."
+  },
+  {
+   "cap": "지평선 너머가, *번쩍 빛났을 뿐이죠.",
+   "tts": "지평선 너머가, 번쩍 빛났을 뿐이죠."
+  },
+  {
+   "cap": "소리도, *아직 도착하지 않았거든요.",
+   "tts": "소리도, 아직 도착하지 않았거든요."
+  },
+  {
+   "cap": "그런데 갑자기, *땅이 흔들립니다.",
+   "tts": "그런데 갑자기, 땅이 흔들립니다."
+  },
+  {
+   "cap": "*규모 10이 넘는 지진.",
+   "tts": "규모 십이 넘는 지진."
+  },
+  {
+   "cap": "인류가 겪은, *어떤 지진보다도 강했습니다.",
+   "tts": "인류가 겪은, 어떤 지진보다도 강했습니다."
+  },
+  {
+   "cap": "강물이 출렁이더니, *거꾸로 흐르기 시작합니다.",
+   "tts": "강물이 출렁이더니, 거꾸로 흐르기 시작합니다."
+  },
+  {
+   "cap": "그리고 *10미터가 넘는 물벽이, 강을 거슬러 올라옵니다.",
+   "tts": "그리고 십 미터가 넘는 물벽이, 강을 거슬러 올라옵니다."
+  },
+  {
+   "cap": "충돌 *15분 뒤.",
+   "tts": "충돌 십오 분 뒤."
+  },
+  {
+   "cap": "이번엔 하늘에서, *유리가 쏟아집니다.",
+   "tts": "이번엔 하늘에서, 유리가 쏟아집니다."
+  },
+  {
+   "cap": "녹아서 튀어 오른 바위가, *우주 근처까지 갔다가.",
+   "tts": "녹아서 튀어 오른 바위가, 우주 근처까지 갔다가."
+  },
+  {
+   "cap": "작은 *유리구슬로 굳어서, 떨어지는 거죠.",
+   "tts": "작은 유리구슬로 굳어서, 떨어지는 거죠."
+  },
+  {
+   "cap": "이건, *상상이 아닙니다.",
+   "tts": "이건, 상상이 아닙니다."
+  },
+  {
+   "cap": "미국의 한 언덕에서, *그날 묻힌 물고기들이 나왔거든요.",
+   "tts": "미국의 한 언덕에서, 그날 묻힌 물고기들이 나왔거든요."
+  },
+  {
+   "cap": "물고기의 아가미에는, *유리구슬이 가득 박혀 있었습니다.",
+   "tts": "물고기의 아가미에는, 유리구슬이 가득 박혀 있었습니다."
+  },
+  {
+   "cap": "숨을 쉬려다가, *하늘에서 떨어진 걸 마신 겁니다.",
+   "tts": "숨을 쉬려다가, 하늘에서 떨어진 걸 마신 겁니다."
+  },
+  {
+   "cap": "하지만 삼키지는 못했죠. *그 전에 묻혔으니까요.",
+   "tts": "하지만 삼키지는 못했죠. 그 전에 묻혔으니까요."
+  },
+  {
+   "cap": "그리고, *진짜 지옥이 시작됩니다.",
+   "tts": "그리고, 진짜 지옥이 시작됩니다."
+  },
+  {
+   "cap": "온 지구로 퍼진 돌가루가, *한꺼번에 떨어지면서.",
+   "tts": "온 지구로 퍼진 돌가루가, 한꺼번에 떨어지면서."
+  },
+  {
+   "cap": "공기와 부딪혀, *벌겋게 달아오릅니다.",
+   "tts": "공기와 부딪혀, 벌겋게 달아오릅니다."
+  },
+  {
+   "cap": "하늘 전체가, *오븐의 열선이 된 거죠.",
+   "tts": "하늘 전체가, 오븐의 열선이 된 거죠."
+  },
+  {
+   "cap": "이 열기가, *한 시간 가까이 이어졌다고 합니다.",
+   "tts": "이 열기가, 한 시간 가까이 이어졌다고 합니다."
+  },
+  {
+   "cap": "마른 숲은, *저절로 불이 붙었고.",
+   "tts": "마른 숲은, 저절로 불이 붙었고."
+  },
+  {
+   "cap": "숨을 곳이 없는, *큰 동물들은 쓰러졌습니다.",
+   "tts": "숨을 곳이 없는, 큰 동물들은 쓰러졌습니다."
+  },
+  {
+   "cap": "숲의 주인도, *하늘은 이길 수 없었죠.",
+   "tts": "숲의 주인도, 하늘은 이길 수 없었죠."
+  },
+  {
+   "cap": "그런데 이때, *발밑에서는.",
+   "tts": "그런데 이때, 발밑에서는."
+  },
+  {
+   "cap": "땅굴 속에, *쥐만 한 동물이 숨어 있었습니다.",
+   "tts": "땅굴 속에, 쥐만 한 동물이 숨어 있었습니다."
+  },
+  {
+   "cap": "흙은 *10센티미터만 덮여 있어도, 뜨거운 열을 막아 주거든요.",
+   "tts": "흙은 십 센티미터만 덮여 있어도, 뜨거운 열을 막아 주거든요."
+  },
+  {
+   "cap": "이 작은 동물이, *우리 조상의 친척입니다.",
+   "tts": "이 작은 동물이, 우리 조상의 친척입니다."
+  },
+  {
+   "cap": "악어와 거북은, *물속에서 버텼고요.",
+   "tts": "악어와 거북은, 물속에서 버텼고요."
+  },
+  {
+   "cap": "몇 시간 뒤, *불길은 잦아듭니다.",
+   "tts": "몇 시간 뒤, 불길은 잦아듭니다."
+  },
+  {
+   "cap": "살아남은 동물들은, *끝났다고 생각했을지 모릅니다.",
+   "tts": "살아남은 동물들은, 끝났다고 생각했을지 모릅니다."
+  },
+  {
+   "cap": "하지만 진짜 살인자는, *이제부터 나타납니다.",
+   "tts": "하지만 진짜 살인자는, 이제부터 나타납니다."
+  },
+  {
+   "cap": "*어둠이었죠.",
+   "tts": "어둠이었죠."
+  },
+  {
+   "cap": "소행성이 떨어진 바위에는, *황이 가득했습니다.",
+   "tts": "소행성이 떨어진 바위에는, 황이 가득했습니다."
+  },
+  {
+   "cap": "그 황이, *3천억 톤 넘게 하늘로 올라갔죠.",
+   "tts": "그 황이, 삼천억 톤 넘게 하늘로 올라갔죠."
+  },
+  {
+   "cap": "여기에 돌가루와 그을음까지 섞여, *해를 가려 버립니다.",
+   "tts": "여기에 돌가루와 그을음까지 섞여, 해를 가려 버립니다."
+  },
+  {
+   "cap": "하루가 다 가기도 전에, *파도는 태평양까지 번지고.",
+   "tts": "하루가 다 가기도 전에, 파도는 태평양까지 번지고."
+  },
+  {
+   "cap": "*낮이, 밤이 됐습니다.",
+   "tts": "낮이, 밤이 됐습니다."
+  },
+  {
+   "cap": "이 어둠 속에서, 식물은 *2년 가까이 자라지 못했다고 합니다.",
+   "tts": "이 어둠 속에서, 식물은 이 년 가까이 자라지 못했다고 합니다."
+  },
+  {
+   "cap": "기온은, *15도나 떨어졌죠.",
+   "tts": "기온은, 십오 도나 떨어졌죠."
+  },
+  {
+   "cap": "풀이 죽으니, *풀을 먹는 공룡이 굶고.",
+   "tts": "풀이 죽으니, 풀을 먹는 공룡이 굶고."
+  },
+  {
+   "cap": "풀을 먹는 공룡이 죽으니, *고기를 먹는 공룡도 굶었습니다.",
+   "tts": "풀을 먹는 공룡이 죽으니, 고기를 먹는 공룡도 굶었습니다."
+  },
+  {
+   "cap": "결국 지구 생물 *네 종류 가운데 셋이, 사라졌습니다.",
+   "tts": "결국 지구 생물 네 종류 가운데 셋이, 사라졌습니다."
+  },
+  {
+   "cap": "이 하루를, *어떻게 이렇게 자세히 알까요?",
+   "tts": "이 하루를, 어떻게 이렇게 자세히 알까요?"
+  },
+  {
+   "cap": "*2016년, 과학자들이 그 구멍을 직접 뚫었습니다.",
+   "tts": "이천십육 년, 과학자들이 그 구멍을 직접 뚫었습니다."
+  },
+  {
+   "cap": "바다 밑에서, *기다란 돌기둥을 꺼냈죠.",
+   "tts": "바다 밑에서, 기다란 돌기둥을 꺼냈죠."
+  },
+  {
+   "cap": "보통 돌은, *천 년에 몇 센티미터씩 쌓입니다.",
+   "tts": "보통 돌은, 천 년에 몇 센티미터씩 쌓입니다."
+  },
+  {
+   "cap": "그런데 이 돌은, *단 하루 만에 130미터가 쌓여 있었습니다.",
+   "tts": "그런데 이 돌은, 단 하루 만에 백삼십 미터가 쌓여 있었습니다."
+  },
+  {
+   "cap": "맨 위에서는, *숯이 나왔죠.",
+   "tts": "맨 위에서는, 숯이 나왔죠."
+  },
+  {
+   "cap": "불타던 숲이, *파도에 쓸려 온 흔적이었습니다.",
+   "tts": "불타던 숲이, 파도에 쓸려 온 흔적이었습니다."
+  },
+  {
+   "cap": "그런데 더 소름 돋는 건, *이겁니다.",
+   "tts": "그런데 더 소름 돋는 건, 이겁니다."
+  },
+  {
+   "cap": "소행성이, *30초만 늦게 왔다면.",
+   "tts": "소행성이, 삼십 초만 늦게 왔다면."
+  },
+  {
+   "cap": "지구가 조금 더 돌아서, *깊은 바다에 떨어졌을 거라고 합니다.",
+   "tts": "지구가 조금 더 돌아서, 깊은 바다에 떨어졌을 거라고 합니다."
+  },
+  {
+   "cap": "그랬다면 *황도, 어둠도 훨씬 적었겠죠.",
+   "tts": "그랬다면 황도, 어둠도 훨씬 적었겠죠."
+  },
+  {
+   "cap": "공룡은, *살아남았을지도 모릅니다.",
+   "tts": "공룡은, 살아남았을지도 모릅니다."
+  },
+  {
+   "cap": "대신, *우리는 없었을 거고요.",
+   "tts": "대신, 우리는 없었을 거고요."
+  },
+  {
+   "cap": "인류는, *30초 덕분에 태어난 셈입니다.",
+   "tts": "인류는, 삼십 초 덕분에 태어난 셈입니다."
+  },
+  {
+   "cap": "그렇다면, *살아남은 공룡은 누굴까요?",
+   "tts": "그렇다면, 살아남은 공룡은 누굴까요?"
+  },
+  {
+   "cap": "작고, *땅에 살고.",
+   "tts": "작고, 땅에 살고."
+  },
+  {
+   "cap": "부리로, *씨앗을 쪼아 먹던 공룡.",
+   "tts": "부리로, 씨앗을 쪼아 먹던 공룡."
+  },
+  {
+   "cap": "숲이 다 타도, *씨앗은 흙 속에 남아 있었거든요.",
+   "tts": "숲이 다 타도, 씨앗은 흙 속에 남아 있었거든요."
+  },
+  {
+   "cap": "우리는 그 공룡을, *새라고 부릅니다.",
+   "tts": "우리는 그 공룡을, 새라고 부릅니다."
+  },
+  {
+   "cap": "공원의 비둘기도, *마당의 닭도.",
+   "tts": "공원의 비둘기도, 마당의 닭도."
+  },
+  {
+   "cap": "전부 그날을 버텨 낸, *공룡의 후손입니다.",
+   "tts": "전부 그날을 버텨 낸, 공룡의 후손입니다."
+  },
+  {
+   "cap": "그러니까 여러분은, 어쩌면 *어제도 공룡을 먹은 겁니다.",
+   "tts": "그러니까 여러분은, 어쩌면 어제도 공룡을 먹은 겁니다."
+  },
+  {
+   "cap": "여러분이라면 그날, *어디에 숨으시겠어요?",
+   "tts": "여러분이라면 그날, 어디에 숨으시겠어요?"
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282",
+  "https://www.imperial.ac.uk/stories/extinction-day/",
+  "https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high",
+  "https://physicstoday.aip.org/quick-study/the-tsunami-triggered-by-the-chicxulub-impact",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891016",
+  "https://www.nature.com/articles/s41561-023-01290-4",
+  "https://www.discovermagazine.com/how-did-some-animals-survive-the-asteroid-that-killed-the-dinosaurs-45770",
+  "https://theconversation.com/how-birds-survived-the-dinosaur-killing-asteroid-97021",
+  "https://www.popsci.com/dinosaur-asteroid-late/"
+ ],
+ "hashtags": [
+  "#공룡",
+  "#소행성",
+  "#멸종",
+  "#티라노사우루스",
+  "#지구",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "6600만 년 전 봄날, 소행성이 떨어진 순간부터 하늘이 달아오르고 해가 사라지기까지. 공룡이 멸종한 그날을 시간순으로 따라갑니다. (공룡의 모습과 행동은 연구를 바탕으로 한 재현 그림입니다.)",
+ "en": {
+  "title": "The day the dinosaurs died, hour by hour",
+  "description": "From the impact to the burning sky to the long dark: the last day of the dinosaurs, hour by hour. Dinosaurs shown are reconstructions.\n\nSources:\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282\n- https://www.imperial.ac.uk/stories/extinction-day/\n- https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high\n- https://physicstoday.aip.org/quick-study/the-tsunami-triggered-by-the-chicxulub-impact\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC8891016\n- https://www.nature.com/articles/s41561-023-01290-4\n- https://www.discovermagazine.com/how-did-some-animals-survive-the-asteroid-that-killed-the-dinosaurs-45770\n- https://theconversation.com/how-birds-survived-the-dinosaur-killing-asteroid-97021\n- https://www.popsci.com/dinosaur-asteroid-late/",
+  "lines": [
+   "This dinosaur has no idea. Today is the last day.",
+   "A rock bigger than a mountain is falling from the sky.",
+   "The sky will heat up like an oven.",
+   "The sea will rise 1.5 kilometers high.",
+   "Yet some dinosaurs survived this hell.",
+   "And they are outside your window right now.",
+   "66 million years ago, in what is now North America.",
+   "It was spring.",
+   "How do we know? It's written in the bones of fish that died that day.",
+   "Triceratops drinks by the river.",
+   "Pterosaurs the size of giraffes glide overhead.",
+   "And the ruler of the forest: T. rex.",
+   "A hunter 12 meters long, weighing over 8 tons.",
+   "But there is a star in the daytime sky.",
+   "It doesn't move. It only gets brighter.",
+   "Not moving means it's coming this way.",
+   "An asteroid more than 10 kilometers wide.",
+   "When its base touched the sea, its top was higher than airliners fly.",
+   "Its speed: 20 kilometers per second.",
+   "Seoul to Busan in 17 seconds.",
+   "It crossed the atmosphere in seconds.",
+   "It struck a shallow sea off Mexico.",
+   "And then, impact.",
+   "Like ten billion atomic bombs at once.",
+   "The asteroid vaporized in an instant.",
+   "It punched a hole 30 kilometers deep.",
+   "You could stack three Everests inside.",
+   "Now the rock itself moves like water.",
+   "The floor springs up toward the sky.",
+   "Then it collapses into a ring of mountains.",
+   "A mountain range, built in minutes.",
+   "Everything within 1,000 kilometers burned.",
+   "Beyond that, winds of 960 kilometers per hour.",
+   "Ten minutes after impact.",
+   "The sea stands up like a wall.",
+   "The wave is 1.5 kilometers high.",
+   "More than two and a half of Seoul's tallest tower, stacked.",
+   "It carried 30,000 times the energy of any modern tsunami.",
+   "Meanwhile, in a forest 3,000 kilometers away.",
+   "Our T. rex is still alive.",
+   "There was only a flash beyond the horizon.",
+   "Even the sound hasn't arrived yet.",
+   "But suddenly, the ground shakes.",
+   "An earthquake above magnitude 10.",
+   "Stronger than any humans have ever felt.",
+   "The river sloshes, and begins to flow backward.",
+   "A wall of water over 10 meters high charges upriver.",
+   "Fifteen minutes after impact.",
+   "Now glass rains from the sky.",
+   "Molten rock was flung to the edge of space.",
+   "It hardened into tiny glass beads, and fell.",
+   "This is not imagination.",
+   "On a hill in the US, scientists found fish buried that day.",
+   "Their gills were packed with glass beads.",
+   "They breathed in what fell from the sky.",
+   "But they never swallowed it. They were buried first.",
+   "And then the real hell begins.",
+   "Rock dust spread around the planet and fell all at once.",
+   "Rubbing against the air, it glowed red.",
+   "The whole sky became a heating coil.",
+   "Scientists estimate it lasted about an hour.",
+   "Dry forests caught fire.",
+   "Big animals with nowhere to hide collapsed.",
+   "Even the ruler of the forest could not fight the sky.",
+   "But at that moment, under its feet.",
+   "A mouse-sized animal was hiding in a burrow.",
+   "Just 10 centimeters of soil can block the heat.",
+   "That little animal is a relative of our ancestors.",
+   "Crocodiles and turtles held out in the water.",
+   "Hours later, the fires die down.",
+   "The survivors may have thought it was over.",
+   "But the real killer was only now arriving.",
+   "Darkness.",
+   "The rock it struck was full of sulfur.",
+   "More than 300 billion tons of it went up.",
+   "Mixed with dust and soot, it blotted out the sun.",
+   "Before the day was over, waves had spread across the Pacific.",
+   "Day became night.",
+   "In that dark, plants could not grow for nearly two years.",
+   "Temperatures dropped by as much as 15 degrees.",
+   "When plants died, plant eaters starved.",
+   "And when they died, the meat eaters starved too.",
+   "In the end, three out of four species vanished.",
+   "How do we know this day in such detail?",
+   "In 2016, scientists drilled into the crater itself.",
+   "They pulled a long column of rock from under the sea.",
+   "Normally, rock builds up a few centimeters per thousand years.",
+   "This rock had piled up 130 meters in a single day.",
+   "At the top, they found charcoal.",
+   "Burned forest, swept in by the waves.",
+   "But here's the chilling part.",
+   "If the asteroid had come just 30 seconds later.",
+   "Earth would have turned, and it would have hit deep ocean.",
+   "Far less sulfur. Far less darkness.",
+   "The dinosaurs might have lived.",
+   "And we would not be here.",
+   "Humanity exists because of 30 seconds.",
+   "So which dinosaurs survived?",
+   "They were small, and lived on the ground.",
+   "And they pecked at seeds with their beaks.",
+   "Forests burned, but seeds remained in the soil.",
+   "We call them birds.",
+   "The pigeon in the park, the chicken in the yard.",
+   "All descend from dinosaurs that lived through that day.",
+   "So you may have eaten a dinosaur yesterday.",
+   "Where would you have hidden that day?",
+   "Tell us in the comments what to cover next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "마지막 아침"
+  },
+  {
+   "at": 16,
+   "name": "충돌"
+  },
+  {
+   "at": 33,
+   "name": "10분 뒤"
+  },
+  {
+   "at": 47,
+   "name": "유리 비"
+  },
+  {
+   "at": 56,
+   "name": "오븐이 된 하늘"
+  },
+  {
+   "at": 69,
+   "name": "해가 사라지다"
+  },
+  {
+   "at": 83,
+   "name": "돌에 적힌 하루"
+  },
+  {
+   "at": 90,
+   "name": "30초의 차이"
+  },
+  {
+   "at": 97,
+   "name": "살아남은 공룡"
+  }
+ ]
+}
