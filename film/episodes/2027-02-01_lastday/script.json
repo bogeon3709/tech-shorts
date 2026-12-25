@@ -33,12 +33,16 @@
    "tts": "그 공룡은 지금, 여러분 창밖에 있습니다."
   },
   {
-   "cap": "*6천6백만 년 전, 지금의 북아메리카.",
-   "tts": "육천육백만 년 전, 지금의 북아메리카."
+   "cap": "*6천6백만 년 전, 지금의 미국 땅.",
+   "tts": "육천육백만 년 전, 지금의 미국 땅."
   },
   {
    "cap": "계절은 *봄이었습니다.",
    "tts": "계절은 봄이었습니다."
+  },
+  {
+   "cap": "하루는, *평소처럼 시작됐죠.",
+   "tts": "하루는, 평소처럼 시작됐죠."
   },
   {
    "cap": "그걸 어떻게 아냐고요? *그날 죽은 물고기의 뼈에, 적혀 있었거든요.",
@@ -93,8 +97,8 @@
    "tts": "대기권을 뚫는 데, 몇 초면 충분했죠."
   },
   {
-   "cap": "떨어진 곳은, *멕시코 앞의 얕은 바다.",
-   "tts": "떨어진 곳은, 멕시코 앞의 얕은 바다."
+   "cap": "떨어진 곳은, *멕시코 앞의 깊지 않은 바다.",
+   "tts": "떨어진 곳은, 멕시코 앞의 깊지 않은 바다."
   },
   {
    "cap": "그리고, *충돌.",
@@ -245,8 +249,8 @@
    "tts": "공기와 부딪혀, 벌겋게 달아오릅니다."
   },
   {
-   "cap": "하늘 전체가, *오븐의 열선이 된 거죠.",
-   "tts": "하늘 전체가, 오븐의 열선이 된 거죠."
+   "cap": "하늘 전체가, *거대한 오븐이 된 거죠.",
+   "tts": "하늘 전체가, 거대한 오븐이 된 거죠."
   },
   {
    "cap": "이 열기가, *한 시간 가까이 이어졌다고 합니다.",
@@ -257,8 +261,8 @@
    "tts": "마른 숲은, 저절로 불이 붙었고."
   },
   {
-   "cap": "숨을 곳이 없는, *큰 동물들은 쓰러졌습니다.",
-   "tts": "숨을 곳이 없는, 큰 동물들은 쓰러졌습니다."
+   "cap": "피할 곳이 없는, *큰 동물들은 쓰러졌습니다.",
+   "tts": "피할 곳이 없는, 큰 동물들은 쓰러졌습니다."
   },
   {
    "cap": "숲의 주인도, *하늘은 이길 수 없었죠.",
@@ -329,6 +333,10 @@
    "tts": "기온은, 십오 도나 떨어졌죠."
   },
   {
+   "cap": "황은 빗물에 섞여, *산성비가 되어 내렸고요.",
+   "tts": "황은 빗물에 섞여, 산성비가 되어 내렸고요."
+  },
+  {
    "cap": "풀이 죽으니, *풀을 먹는 공룡이 굶고.",
    "tts": "풀이 죽으니, 풀을 먹는 공룡이 굶고."
   },
@@ -337,8 +345,20 @@
    "tts": "풀을 먹는 공룡이 죽으니, 고기를 먹는 공룡도 굶었습니다."
   },
   {
-   "cap": "결국 지구 생물 *네 종류 가운데 셋이, 사라졌습니다.",
-   "tts": "결국 지구 생물 네 종류 가운데 셋이, 사라졌습니다."
+   "cap": "결국 지구 생물의, *4분의 3이 사라졌습니다.",
+   "tts": "결국 지구 생물의, 사분의 삼이 사라졌습니다."
+  },
+  {
+   "cap": "공룡은 *1억 6천만 년 넘게, 지구의 주인이었습니다.",
+   "tts": "공룡은 일억 육천만 년 넘게, 지구의 주인이었습니다."
+  },
+  {
+   "cap": "인류의 역사는, 길게 잡아도 *30만 년.",
+   "tts": "인류의 역사는, 길게 잡아도 삼십만 년."
+  },
+  {
+   "cap": "그 긴 시대가, *단 하루에 무너지기 시작한 겁니다.",
+   "tts": "그 긴 시대가, 단 하루에 무너지기 시작한 겁니다."
   },
   {
    "cap": "이 하루를, *어떻게 이렇게 자세히 알까요?",
@@ -361,8 +381,8 @@
    "tts": "그런데 이 돌은, 단 하루 만에 백삼십 미터가 쌓여 있었습니다."
   },
   {
-   "cap": "맨 위에서는, *숯이 나왔죠.",
-   "tts": "맨 위에서는, 숯이 나왔죠."
+   "cap": "맨 위에서는, *불에 탄 나무 조각이 나왔죠.",
+   "tts": "맨 위에서는, 불에 탄 나무 조각이 나왔죠."
   },
   {
    "cap": "불타던 숲이, *파도에 쓸려 온 흔적이었습니다.",
@@ -371,6 +391,18 @@
   {
    "cap": "그런데 더 소름 돋는 건, *이겁니다.",
    "tts": "그런데 더 소름 돋는 건, 이겁니다."
+  },
+  {
+   "cap": "떨어진 *각도까지, 최악이었습니다.",
+   "tts": "떨어진 각도까지, 최악이었습니다."
+  },
+  {
+   "cap": "약 *60도. 먼지와 가스를, 가장 많이 뿜어 올리는 각도였죠.",
+   "tts": "약 육십 도. 먼지와 가스를, 가장 많이 뿜어 올리는 각도였죠."
+  },
+  {
+   "cap": "그리고 *때도, 나빴습니다.",
+   "tts": "그리고 때도, 나빴습니다."
   },
   {
    "cap": "소행성이, *30초만 늦게 왔다면.",
@@ -405,12 +437,20 @@
    "tts": "작고, 땅에 살고."
   },
   {
-   "cap": "부리로, *씨앗을 쪼아 먹던 공룡.",
-   "tts": "부리로, 씨앗을 쪼아 먹던 공룡."
+   "cap": "딱딱한 부리로, *씨앗을 먹던 공룡.",
+   "tts": "딱딱한 부리로, 씨앗을 먹던 공룡."
   },
   {
    "cap": "숲이 다 타도, *씨앗은 흙 속에 남아 있었거든요.",
    "tts": "숲이 다 타도, 씨앗은 흙 속에 남아 있었거든요."
+  },
+  {
+   "cap": "불탄 땅을 가장 먼저 덮은 건, *고사리의 새싹이었고.",
+   "tts": "불탄 땅을 가장 먼저 덮은 건, 고사리의 새싹이었고."
+  },
+  {
+   "cap": "소행성이 떨어진 바로 그 자리에도, *몇 년 만에 생명이 돌아왔습니다.",
+   "tts": "소행성이 떨어진 바로 그 자리에도, 몇 년 만에 생명이 돌아왔습니다."
   },
   {
    "cap": "우리는 그 공룡을, *새라고 부릅니다.",
@@ -470,8 +510,9 @@
    "The sea will rise 1.5 kilometers high.",
    "Yet some dinosaurs survived this hell.",
    "And they are outside your window right now.",
-   "66 million years ago, in what is now North America.",
+   "66 million years ago, in what is now the United States.",
    "It was spring.",
+   "The day began like any other.",
    "How do we know? It's written in the bones of fish that died that day.",
    "Triceratops drinks by the river.",
    "Pterosaurs the size of giraffes glide overhead.",
@@ -523,7 +564,7 @@
    "And then the real hell begins.",
    "Rock dust spread around the planet and fell all at once.",
    "Rubbing against the air, it glowed red.",
-   "The whole sky became a heating coil.",
+   "The whole sky became a giant oven.",
    "Scientists estimate it lasted about an hour.",
    "Dry forests caught fire.",
    "Big animals with nowhere to hide collapsed.",
@@ -544,9 +585,13 @@
    "Day became night.",
    "In that dark, plants could not grow for nearly two years.",
    "Temperatures dropped by as much as 15 degrees.",
+   "The sulfur mixed with rain and came down as acid.",
    "When plants died, plant eaters starved.",
    "And when they died, the meat eaters starved too.",
    "In the end, three out of four species vanished.",
+   "Dinosaurs had ruled Earth for over 160 million years.",
+   "Our own species: about 300,000 years.",
+   "That long age began to collapse in a single day.",
    "How do we know this day in such detail?",
    "In 2016, scientists drilled into the crater itself.",
    "They pulled a long column of rock from under the sea.",
@@ -555,6 +600,9 @@
    "At the top, they found charcoal.",
    "Burned forest, swept in by the waves.",
    "But here's the chilling part.",
+   "Even the angle was the worst possible.",
+   "About 60 degrees, the angle that throws up the most gas and dust.",
+   "And the timing was bad, too.",
    "If the asteroid had come just 30 seconds later.",
    "Earth would have turned, and it would have hit deep ocean.",
    "Far less sulfur. Far less darkness.",
@@ -565,6 +613,8 @@
    "They were small, and lived on the ground.",
    "And they pecked at seeds with their beaks.",
    "Forests burned, but seeds remained in the soil.",
+   "Ferns were among the first to cover the burned land.",
+   "Even at the impact site, life returned within years.",
    "We call them birds.",
    "The pigeon in the park, the chicken in the yard.",
    "All descend from dinosaurs that lived through that day.",
@@ -583,35 +633,35 @@
    "name": "마지막 아침"
   },
   {
-   "at": 16,
+   "at": 17,
    "name": "충돌"
   },
   {
-   "at": 33,
+   "at": 34,
    "name": "10분 뒤"
   },
   {
-   "at": 47,
+   "at": 48,
    "name": "유리 비"
   },
   {
-   "at": 56,
+   "at": 57,
    "name": "오븐이 된 하늘"
   },
   {
-   "at": 69,
+   "at": 70,
    "name": "해가 사라지다"
   },
   {
-   "at": 83,
+   "at": 88,
    "name": "돌에 적힌 하루"
   },
   {
-   "at": 90,
+   "at": 95,
    "name": "30초의 차이"
   },
   {
-   "at": 97,
+   "at": 105,
    "name": "살아남은 공룡"
   }
  ]
