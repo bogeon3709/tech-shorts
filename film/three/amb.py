@@ -87,6 +87,7 @@ def snd(id, n, d):
         if sh in ("fire", "fire2", "trikefall", "rexfall", "feet"): return fireS(.75) + rumb(.15) + (.9 * hits(n, [2.3], boom) if sh in ("rexfall", "trikefall") else 0)
         if sh == "scorch": return fireS(.6) * np.interp(t, [0, .5, 1], [0, .2, 1]) + 1.2 * hits(n, [.05], boom) + rumb(.4)
         if sh == "gale": return wind(.9) + .3 * st(n, 700, 3500) * slow(n, 1.4, .5) + rumb(.2)
+        if sh == "acid": return .22 * st(n, 900, 7000) + water(.12) + rumb(.10)
         if sh in ("ember", "survive", "shadow", "sunfade"): return wind(.16) + fireS(.10) + rumb(.10)
         return wind(.26) + .03 * st(n, 1500, 5000) * slow(n, .6, .5) + (step(.2, 1.7) if sh in ("night", "rexlast") else 0)
     if sc == "space":

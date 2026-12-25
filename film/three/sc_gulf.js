@@ -53,7 +53,7 @@ export function init(st){const sc={scene:new T.Scene(),cam:new T.PerspectiveCame
   coast:D(150,{mood:'storm',wave:t=>-900+62*t,H:190,am:1,isl:1,W:5000},cm([60,8,64],[56,7.5,60],[-300,60,-60],[-300,84,-60],56,58,{s:.05,r:.008})),
   vapor:D(140,{mood:'hell',a:1,col:1,cur:1},cm([215,46,150],[200,56,142],[0,44,0],[0,56,0],44,44,{s:.2,r:.01})),
   hole:D(150,{mood:'hell',a:1,cur:.6},cm([92,34,52],[70,36,40],[0,-22,-4],[0,-24,-4],54,52,{s:.10,r:.006})),
-  everest:D(170,{mood:'hell',a:1,ev:1,hot:.6},cm([38,-4,24],[35,-5,22],[0,-14.5,0],[0,-13.5,0],54,54,{s:.03})),
+  everest:D(170,{mood:'hell',a:1,ev:1,hot:.6},cm([38,-4,24],[35,-5,22],[0,-17.5,0],[0,-16.5,0],56,56,{s:.03})),
   ripple:D(140,{mood:'hell',a:t=>1-.55*ss(.3,4,t),b:t=>.10+.2*ss(.5,4,t),wv:t=>ss(0,.8,t)*1.2,cur:.5},cm([82,16,30],[74,15,24],[0,-10,-6],[0,-7,-6],50,50,{s:.12,r:.012})),
   rise:D(130,{mood:'hell',a:t=>.42*(1-ss(0,2.4,t)),b:t=>.25+1.0*ss(.1,2.8,t),wv:.5,cur:.4},cm([50,2,34],[48,2.6,31],[0,3,0],[0,9,0],50,50,{s:.12,r:.014})),
   fallback:D(130,{mood:'hell',b:t=>1.15-1.1*ss(.1,3.0,t),c:t=>ss(.6,3.4,t),wv:t=>.4+.7*ss(.4,1.6,t)*(1-ss(2.4,4,t)),cur:.3},cm([62,15,52],[62,17,48],[0,5,0],[0,1.5,0],50,50,{s:.12,r:.014})),
@@ -75,5 +75,5 @@ export function init(st){const sc={scene:new T.Scene(),cam:new T.PerspectiveCame
   if(sh.fall){const k=clamp(sh.fall(t)),far=9000;const a=new T.Vector3(-230,0,-380).normalize();const up=new T.Vector3(.42,.90,.10).normalize();const p=a.clone().multiplyScalar(far);p.y=0;p.addScaledVector(up,lerp(8200,300,Math.pow(k,1.25)));const g=lerp(.55,1.7,k);fire.visible=trail.visible=true;fire.position.copy(p);fire.quaternion.copy(cam.quaternion);fire.scale.setScalar(4200*g);fire.material.uniforms.c.value.set(1,.82,.56);fire.material.uniforms.k.value=1.1+.5*k;const L=7600*g,W=1050*g;trail.scale.set(W,L,1);trail.position.copy(p).addScaledVector(up,L/2);const vz=cam.position.clone().sub(p).normalize(),x=up.clone().cross(vz).normalize();trail.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,up,x.clone().cross(up)));trail.material.uniforms.k.value=1.0;LT.L.intensity=4.2+3*k}
   if(sh.hit){const h=sh.hit(t);if(h>0){flash.visible=fire.visible=true;const a=new T.Vector3(-230,0,-380).normalize().multiplyScalar(9000);const g=1-Math.exp(-h*1.5);flash.position.copy(a);flash.position.y=400+2600*g;flash.quaternion.copy(cam.quaternion);flash.scale.setScalar(9000+17000*g);flash.material.uniforms.c.value.set(1,.80,.52);flash.material.uniforms.k.value=2.6*Math.exp(-h*.55)+9*Math.exp(-h*7);fire.position.copy(flash.position);fire.quaternion.copy(cam.quaternion);fire.scale.setScalar(7000+9000*g);fire.material.uniforms.c.value.set(1,.9,.72);fire.material.uniforms.k.value=1.5*Math.exp(-h*.5)+4*Math.exp(-h*7);LT.L.intensity=4+10*Math.exp(-h*2)}}
   if(sh.wave)wU.x0.value=sh.wave(t);
-  if(sh.ev)ev.children.forEach((m,i)=>{const k=ss(.5+i*1.0,1.2+i*1.0,t);m.visible=k>0;m.material.uniforms.o.value=k*.96;m.position.set(0,-27.5+i*8.7+(1-k)*7,0)})};
+  if(sh.ev)ev.children.forEach((m,i)=>{const k=ss(.15+i*.55,.6+i*.55,t);m.visible=k>0;m.material.uniforms.o.value=k*.96;m.position.set(0,-27.5+i*8.7+(1-k)*7,0)})};
  return sc}

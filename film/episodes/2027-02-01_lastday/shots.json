@@ -7,7 +7,7 @@
 {
 "id": "space-rock",
 "frames": 123,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "creek-redsky",
@@ -17,7 +17,7 @@
 {
 "id": "gulf-under",
 "frames": 115,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "creek-fire2",
@@ -27,7 +27,7 @@
 {
 "id": "now-pigeon",
 "frames": 99,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-valley",
@@ -47,7 +47,7 @@
 {
 "id": "now-slab",
 "frames": 161,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-drink",
@@ -87,82 +87,82 @@
 {
 "id": "space-face",
 "frames": 84,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "gulf-scale",
 "frames": 78,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-scale2",
 "frames": 77,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "space-pass",
-"frames": 77,
-"cost": 0.8
+"frames": 107,
+"cost": 0.32
 },
 {
 "id": "space-chase",
 "frames": 121,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "space-entry",
 "frames": 98,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "gulf-fall",
 "frames": 108,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-hit",
 "frames": 43,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "space-blast",
 "frames": 140,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "gulf-vapor",
 "frames": 80,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-hole",
 "frames": 131,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-everest",
 "frames": 112,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-ripple",
 "frames": 103,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-rise",
 "frames": 92,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-fallback",
 "frames": 93,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-ring",
 "frames": 122,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "creek-scorch",
@@ -177,22 +177,22 @@
 {
 "id": "gulf-wall",
 "frames": 105,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-wall2",
 "frames": 102,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-tower",
 "frames": 150,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "space-waves",
 "frames": 175,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "creek-alt",
@@ -257,12 +257,12 @@
 {
 "id": "space-ejecta",
 "frames": 117,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "now-bead",
 "frames": 100,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-glassrun",
@@ -272,32 +272,32 @@
 {
 "id": "now-digfar",
 "frames": 70,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-dig",
 "frames": 69,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-gill",
 "frames": 126,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-river",
 "frames": 63,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-breath",
 "frames": 63,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-bury",
 "frames": 119,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-red1",
@@ -307,7 +307,7 @@
 {
 "id": "space-shell",
 "frames": 121,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "creek-redherd",
@@ -337,27 +337,27 @@
 {
 "id": "under-down",
 "frames": 60,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-burrow",
 "frames": 113,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-heat",
 "frames": 146,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-mouse",
 "frames": 105,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-croc",
 "frames": 89,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-ember",
@@ -377,22 +377,22 @@
 {
 "id": "gulf-sulfur2",
 "frames": 114,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "gulf-sulfur",
 "frames": 108,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "space-dark",
 "frames": 135,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "gulf-coast",
 "frames": 125,
-"cost": 0.8
+"cost": 0.36
 },
 {
 "id": "creek-sunfade",
@@ -410,7 +410,7 @@
 "cost": 1.0
 },
 {
-"id": "creek-night",
+"id": "creek-acid",
 "frames": 98,
 "cost": 1.0
 },
@@ -437,57 +437,57 @@
 {
 "id": "space-home",
 "frames": 137,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "now-slab2",
 "frames": 91,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-rig",
 "frames": 132,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-pull",
 "frames": 89,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-core",
 "frames": 120,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-corepan",
 "frames": 152,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-coal",
 "frames": 102,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "space-over",
 "frames": 80,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "space-steep",
 "frames": 232,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "space-calm",
 "frames": 60,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "space-turn",
 "frames": 154,
-"cost": 0.8
+"cost": 0.32
 },
 {
 "id": "creek-newday",
@@ -497,47 +497,47 @@
 {
 "id": "now-old",
 "frames": 49,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-oldpeck",
 "frames": 91,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-seeds",
 "frames": 114,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "under-sprout",
 "frames": 131,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-oldhead",
 "frames": 82,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-pigeon2",
 "frames": 43,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-hen",
 "frames": 43,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-heneye",
 "frames": 55,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "now-drum",
 "frames": 135,
-"cost": 0.8
+"cost": 0.5
 },
 {
 "id": "creek-endrex",
