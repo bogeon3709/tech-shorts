@@ -1,0 +1,729 @@
+{
+ "id": "2027-02-05_pompeii",
+ "format": "long",
+ "title": "폼페이 최후의 하루: 도시가 사라진 32시간",
+ "topic": "서기 79년 베수비오 분화. 32시간(2025 스카르파티 연구), 부석 2.7m, 기둥 34km, 13번째 화쇄류 오전 7시, 약 17분(델리노 2021), 석고상 1863, DNA 2024, 생존자 200여 명, 1944년 마지막 분화.",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "이 빵은, *1700년 넘게 오븐 속에 있었습니다.",
+   "tts": "이 빵은, 천칠백 년 넘게 오븐 속에 있었습니다."
+  },
+  {
+   "cap": "꺼내러 온 사람은, *아무도 없었죠.",
+   "tts": "꺼내러 온 사람은, 아무도 없었죠."
+  },
+  {
+   "cap": "하늘에서는, *돌이 쏟아졌고.",
+   "tts": "하늘에서는, 돌이 쏟아졌고."
+  },
+  {
+   "cap": "다음 날 아침, *재로 된 벽이 도시를 덮쳤습니다.",
+   "tts": "다음 날 아침, 재로 된 벽이 도시를 덮쳤습니다."
+  },
+  {
+   "cap": "도시 하나가 사라지는 데 걸린 시간, *32시간.",
+   "tts": "도시 하나가 사라지는 데 걸린 시간, 서른두 시간."
+  },
+  {
+   "cap": "그 하루를, *시간 순서대로 따라가 보겠습니다.",
+   "tts": "그 하루를, 시간 순서대로 따라가 보겠습니다."
+  },
+  {
+   "cap": "서기 *79년, 이탈리아의 바닷가 도시 폼페이.",
+   "tts": "서기 칠십구 년, 이탈리아의 바닷가 도시 폼페이."
+  },
+  {
+   "cap": "만 명이 넘게 살던, *북적이는 도시였습니다.",
+   "tts": "만 명이 넘게 살던, 북적이는 도시였습니다."
+  },
+  {
+   "cap": "돌을 깐 길에는, *수레바퀴 자국이 깊게 파여 있었고.",
+   "tts": "돌을 깐 길에는, 수레바퀴 자국이 깊게 파여 있었고."
+  },
+  {
+   "cap": "길가에는, *가게가 줄지어 있었죠.",
+   "tts": "길가에는, 가게가 줄지어 있었죠."
+  },
+  {
+   "cap": "빵집만, *30곳이 넘었습니다.",
+   "tts": "빵집만, 서른 곳이 넘었습니다."
+  },
+  {
+   "cap": "한 빵집은 그날도, *오븐에 빵을 넣습니다.",
+   "tts": "한 빵집은 그날도, 오븐에 빵을 넣습니다."
+  },
+  {
+   "cap": "둥근 빵, *81개를요.",
+   "tts": "둥근 빵, 여든한 개를요."
+  },
+  {
+   "cap": "그런데 며칠 전부터, *땅이 조금씩 흔들렸습니다.",
+   "tts": "그런데 며칠 전부터, 땅이 조금씩 흔들렸습니다."
+  },
+  {
+   "cap": "사람들은, *크게 신경 쓰지 않았어요.",
+   "tts": "사람들은, 크게 신경 쓰지 않았어요."
+  },
+  {
+   "cap": "이 동네는, *원래 지진이 잦았거든요.",
+   "tts": "이 동네는, 원래 지진이 잦았거든요."
+  },
+  {
+   "cap": "*17년 전 큰 지진에 부서진 집을, 아직도 고치고 있었을 정도니까요.",
+   "tts": "십칠 년 전 큰 지진에 부서진 집을, 아직도 고치고 있었을 정도니까요."
+  },
+  {
+   "cap": "그리고 도시 뒤에는, *산이 하나 있었습니다.",
+   "tts": "그리고 도시 뒤에는, 산이 하나 있었습니다."
+  },
+  {
+   "cap": "포도밭이 펼쳐진, *푸른 산.",
+   "tts": "포도밭이 펼쳐진, 푸른 산."
+  },
+  {
+   "cap": "너무 오래 조용해서, *화산이라고 걱정하는 사람은 거의 없었죠.",
+   "tts": "너무 오래 조용해서, 화산이라고 걱정하는 사람은 거의 없었죠."
+  },
+  {
+   "cap": "낮, *12시쯤.",
+   "tts": "낮, 열두 시쯤."
+  },
+  {
+   "cap": "산꼭대기가, *터집니다.",
+   "tts": "산꼭대기가, 터집니다."
+  },
+  {
+   "cap": "시커먼 기둥이, *하늘로 솟구쳤죠.",
+   "tts": "시커먼 기둥이, 하늘로 솟구쳤죠."
+  },
+  {
+   "cap": "기둥은 지금의 *비행기가 다니는 높이를 훌쩍 넘어, 옆으로 퍼집니다.",
+   "tts": "기둥은 지금의 비행기가 다니는 높이를 훌쩍 넘어, 옆으로 퍼집니다."
+  },
+  {
+   "cap": "그 시각, 바다 건너 *30킬로미터 떨어진 마을.",
+   "tts": "그 시각, 바다 건너 삼십 킬로미터 떨어진 마을."
+  },
+  {
+   "cap": "*열일곱 살 소년이, 그 구름을 보고 있었습니다.",
+   "tts": "열일곱 살 소년이, 그 구름을 보고 있었습니다."
+  },
+  {
+   "cap": "소년은 훗날, 구름이 *소나무를 닮았다고 적었죠.",
+   "tts": "소년은 훗날, 구름이 소나무를 닮았다고 적었죠."
+  },
+  {
+   "cap": "이 편지가, 그날을 직접 본 사람이 남긴 *거의 유일한 기록입니다.",
+   "tts": "이 편지가, 그날을 직접 본 사람이 남긴 거의 유일한 기록입니다."
+  },
+  {
+   "cap": "오후 *2시, 폼페이.",
+   "tts": "오후 두 시, 폼페이."
+  },
+  {
+   "cap": "하늘에서, *돌이 떨어지기 시작합니다.",
+   "tts": "하늘에서, 돌이 떨어지기 시작합니다."
+  },
+  {
+   "cap": "거품처럼 구멍이 뚫린, *가벼운 돌이었어요.",
+   "tts": "거품처럼 구멍이 뚫린, 가벼운 돌이었어요."
+  },
+  {
+   "cap": "물에, *뜰 정도로 가볍죠.",
+   "tts": "물에, 뜰 정도로 가볍죠."
+  },
+  {
+   "cap": "하필 그날, *바람이 폼페이 쪽으로 불고 있었습니다.",
+   "tts": "하필 그날, 바람이 폼페이 쪽으로 불고 있었습니다."
+  },
+  {
+   "cap": "하나하나는, *견딜 만했을 겁니다.",
+   "tts": "하나하나는, 견딜 만했을 겁니다."
+  },
+  {
+   "cap": "문제는, *멈추지 않았다는 거죠.",
+   "tts": "문제는, 멈추지 않았다는 거죠."
+  },
+  {
+   "cap": "*한 시간에 약 15센티미터씩, 쌓이고 또 쌓였습니다.",
+   "tts": "한 시간에 약 십오 센티미터씩, 쌓이고 또 쌓였습니다."
+  },
+  {
+   "cap": "가벼운 돌 사이로, *무거운 돌덩이도 섞여 떨어졌고요.",
+   "tts": "가벼운 돌 사이로, 무거운 돌덩이도 섞여 떨어졌고요."
+  },
+  {
+   "cap": "사람들은 머리에 *베개를 묶고, 밖으로 나섰습니다.",
+   "tts": "사람들은 머리에 베개를 묶고, 밖으로 나섰습니다."
+  },
+  {
+   "cap": "낮인데도, *밤처럼 캄캄했죠.",
+   "tts": "낮인데도, 밤처럼 캄캄했죠."
+  },
+  {
+   "cap": "이때, *선택이 갈립니다.",
+   "tts": "이때, 선택이 갈립니다."
+  },
+  {
+   "cap": "짐을 버리고, *바로 떠난 사람들.",
+   "tts": "짐을 버리고, 바로 떠난 사람들."
+  },
+  {
+   "cap": "집 안에서, *그치기를 기다린 사람들.",
+   "tts": "집 안에서, 그치기를 기다린 사람들."
+  },
+  {
+   "cap": "저녁이 되자, *지붕이 버티지 못합니다.",
+   "tts": "저녁이 되자, 지붕이 버티지 못합니다."
+  },
+  {
+   "cap": "쌓인 돌의 무게에, *하나둘 무너져 내렸죠.",
+   "tts": "쌓인 돌의 무게에, 하나둘 무너져 내렸죠."
+  },
+  {
+   "cap": "발견된 희생자 가운데 *약 400명은, 이 돌비가 내리는 동안 숨졌습니다.",
+   "tts": "발견된 희생자 가운데 약 사백 명은, 이 돌비가 내리는 동안 숨졌습니다."
+  },
+  {
+   "cap": "어느 집에서는, 남자와 여자가 *작은 방으로 피했습니다.",
+   "tts": "어느 집에서는, 남자와 여자가 작은 방으로 피했습니다."
+  },
+  {
+   "cap": "문을 닫으니, *돌은 들어오지 않았어요.",
+   "tts": "문을 닫으니, 돌은 들어오지 않았어요."
+  },
+  {
+   "cap": "하지만 문밖에서는, *돌이 계속 쌓이고 있었습니다.",
+   "tts": "하지만 문밖에서는, 돌이 계속 쌓이고 있었습니다."
+  },
+  {
+   "cap": "그 무게에 막혀, *문은 다시 열리지 않았죠.",
+   "tts": "그 무게에 막혀, 문은 다시 열리지 않았죠."
+  },
+  {
+   "cap": "*2024년, 두 사람은 그 방에서 발견됐습니다.",
+   "tts": "이천이십사 년, 두 사람은 그 방에서 발견됐습니다."
+  },
+  {
+   "cap": "여자의 곁에는, *금화와 귀걸이가 놓여 있었습니다.",
+   "tts": "여자의 곁에는, 금화와 귀걸이가 놓여 있었습니다."
+  },
+  {
+   "cap": "한편 바다에서는, *배들이 다가오고 있었습니다.",
+   "tts": "한편 바다에서는, 배들이 다가오고 있었습니다."
+  },
+  {
+   "cap": "소년의 삼촌이, *함대를 이끌고 구하러 온 겁니다.",
+   "tts": "소년의 삼촌이, 함대를 이끌고 구하러 온 겁니다."
+  },
+  {
+   "cap": "하지만 쏟아지는 돌에 막혀, *해안에 댈 수 없었죠.",
+   "tts": "하지만 쏟아지는 돌에 막혀, 해안에 댈 수 없었죠."
+  },
+  {
+   "cap": "그는 다른 바닷가에 내렸고, *끝내 돌아오지 못했습니다.",
+   "tts": "그는 다른 바닷가에 내렸고, 끝내 돌아오지 못했습니다."
+  },
+  {
+   "cap": "밤 *1시쯤, 기둥은 34킬로미터까지 솟습니다.",
+   "tts": "밤 한 시쯤, 기둥은 삼십사 킬로미터까지 솟습니다."
+  },
+  {
+   "cap": "에베레스트산을, *거의 네 개 쌓은 높이죠.",
+   "tts": "에베레스트산을, 거의 네 개 쌓은 높이죠."
+  },
+  {
+   "cap": "그런데 이 기둥이, *무너지기 시작합니다.",
+   "tts": "그런데 이 기둥이, 무너지기 시작합니다."
+  },
+  {
+   "cap": "밀어 올리는 힘이, *재의 무게를 못 이긴 거예요.",
+   "tts": "밀어 올리는 힘이, 재의 무게를 못 이긴 거예요."
+  },
+  {
+   "cap": "하늘로 가던 재와 가스가, *산비탈을 타고 쏟아져 내립니다.",
+   "tts": "하늘로 가던 재와 가스가, 산비탈을 타고 쏟아져 내립니다."
+  },
+  {
+   "cap": "산에서 더 가까운 도시, *헤르쿨라네움이 먼저 사라졌습니다.",
+   "tts": "산에서 더 가까운 도시, 헤르쿨라네움이 먼저 사라졌습니다."
+  },
+  {
+   "cap": "바닷가 창고에서만, *300명이 넘는 유골이 나왔습니다.",
+   "tts": "바닷가 창고에서만, 삼백 명이 넘는 유골이 나왔습니다."
+  },
+  {
+   "cap": "배를 기다리던, *사람들이었을 겁니다.",
+   "tts": "배를 기다리던, 사람들이었을 겁니다."
+  },
+  {
+   "cap": "그리고, *다음 날 아침.",
+   "tts": "그리고, 다음 날 아침."
+  },
+  {
+   "cap": "돌비가, *잦아듭니다.",
+   "tts": "돌비가, 잦아듭니다."
+  },
+  {
+   "cap": "거리에 쌓인 돌은 *2.7미터. 1층이 거의 묻힌 높이였죠.",
+   "tts": "거리에 쌓인 돌은 이 점 칠 미터. 일 층이 거의 묻힌 높이였죠."
+  },
+  {
+   "cap": "살아남은 사람들은, *돌 더미 위로 올라섰습니다.",
+   "tts": "살아남은 사람들은, 돌 더미 위로 올라섰습니다."
+  },
+  {
+   "cap": "이제 *끝났다고, 생각했을지도 모릅니다.",
+   "tts": "이제 끝났다고, 생각했을지도 모릅니다."
+  },
+  {
+   "cap": "오전 *7시가 조금 지났을 때.",
+   "tts": "오전 일곱 시가 조금 지났을 때."
+  },
+  {
+   "cap": "산 쪽에서, *검은 구름이 땅을 타고 달려옵니다.",
+   "tts": "산 쪽에서, 검은 구름이 땅을 타고 달려옵니다."
+  },
+  {
+   "cap": "뜨거운 가스와 재가 뒤섞인, *화산재 폭풍.",
+   "tts": "뜨거운 가스와 재가 뒤섞인, 화산재 폭풍."
+  },
+  {
+   "cap": "비처럼 내리는 게 아니라, *벽처럼 밀려왔습니다.",
+   "tts": "비처럼 내리는 게 아니라, 벽처럼 밀려왔습니다."
+  },
+  {
+   "cap": "도시를 둘러싼 성벽도, *막지 못했죠.",
+   "tts": "도시를 둘러싼 성벽도, 막지 못했죠."
+  },
+  {
+   "cap": "폭풍이 도시를 뒤덮은 시간은, *약 17분.",
+   "tts": "폭풍이 도시를 뒤덮은 시간은, 약 십칠 분."
+  },
+  {
+   "cap": "온도는 *100도가 넘었지만, 목숨을 앗아간 건 열보다 재였다고 합니다.",
+   "tts": "온도는 백 도가 넘었지만, 목숨을 앗아간 건 열보다 재였다고 합니다."
+  },
+  {
+   "cap": "고운 재가, *숨을 막은 거예요.",
+   "tts": "고운 재가, 숨을 막은 거예요."
+  },
+  {
+   "cap": "몇 분만에 지나갔다면, *살 수도 있었습니다.",
+   "tts": "몇 분만에 지나갔다면, 살 수도 있었습니다."
+  },
+  {
+   "cap": "하지만 *17분은, 너무 길었습니다.",
+   "tts": "하지만 십칠 분은, 너무 길었습니다."
+  },
+  {
+   "cap": "그 뒤에 쌓인 층에서는, *사람의 흔적이 나오지 않습니다.",
+   "tts": "그 뒤에 쌓인 층에서는, 사람의 흔적이 나오지 않습니다."
+  },
+  {
+   "cap": "저녁 *8시쯤, 드디어 분화가 멈춥니다.",
+   "tts": "저녁 여덟 시쯤, 드디어 분화가 멈춥니다."
+  },
+  {
+   "cap": "남은 건, *회색 들판뿐이었죠.",
+   "tts": "남은 건, 회색 들판뿐이었죠."
+  },
+  {
+   "cap": "도시는, *5미터 안팎의 돌과 재 아래에 묻혔습니다.",
+   "tts": "도시는, 오 미터 안팎의 돌과 재 아래에 묻혔습니다."
+  },
+  {
+   "cap": "그 위로 풀이 자라고, *포도밭이 생겼고.",
+   "tts": "그 위로 풀이 자라고, 포도밭이 생겼고."
+  },
+  {
+   "cap": "사람들은, *도시의 자리조차 잊었습니다.",
+   "tts": "사람들은, 도시의 자리조차 잊었습니다."
+  },
+  {
+   "cap": "1700년 가까이 흐른, *1748년.",
+   "tts": "천칠백 년 가까이 흐른, 천칠백사십팔 년."
+  },
+  {
+   "cap": "땅을 파던 사람들이, *벽을 만납니다.",
+   "tts": "땅을 파던 사람들이, 벽을 만납니다."
+  },
+  {
+   "cap": "벽에 그린 그림은, *색까지 그대로였죠.",
+   "tts": "벽에 그린 그림은, 색까지 그대로였죠."
+  },
+  {
+   "cap": "빵집의 오븐 속에는, *숯이 된 빵 81개가 있었습니다.",
+   "tts": "빵집의 오븐 속에는, 숯이 된 빵 여든한 개가 있었습니다."
+  },
+  {
+   "cap": "그리고 재 속에서, *이상한 빈 공간이 나옵니다.",
+   "tts": "그리고 재 속에서, 이상한 빈 공간이 나옵니다."
+  },
+  {
+   "cap": "*1863년, 한 고고학자가 거기에 석고를 부어 봤습니다.",
+   "tts": "천팔백육십삼 년, 한 고고학자가 거기에 석고를 부어 봤습니다."
+  },
+  {
+   "cap": "굳은 뒤에, *재를 걷어 내자.",
+   "tts": "굳은 뒤에, 재를 걷어 내자."
+  },
+  {
+   "cap": "*사람이었습니다.",
+   "tts": "사람이었습니다."
+  },
+  {
+   "cap": "재가 몸을 감싼 채 굳고, 몸은 사라지면서, *모양만 남은 거죠.",
+   "tts": "재가 몸을 감싼 채 굳고, 몸은 사라지면서, 모양만 남은 거죠."
+  },
+  {
+   "cap": "이렇게 되살아난 모습이, *100명 가까이 됩니다.",
+   "tts": "이렇게 되살아난 모습이, 백 명 가까이 됩니다."
+  },
+  {
+   "cap": "그중에는, *금팔찌를 찬 어른이 있었습니다.",
+   "tts": "그중에는, 금팔찌를 찬 어른이 있었습니다."
+  },
+  {
+   "cap": "품에 아이가 있어서, *다들 엄마라고 생각했죠.",
+   "tts": "품에 아이가 있어서, 다들 엄마라고 생각했죠."
+  },
+  {
+   "cap": "그런데 *2024년, 뼈에 남은 유전자를 읽어 보니.",
+   "tts": "그런데 이천이십사 년, 뼈에 남은 유전자를 읽어 보니."
+  },
+  {
+   "cap": "*남자였습니다. 아이와는 핏줄도 아니었고요.",
+   "tts": "남자였습니다. 아이와는 핏줄도 아니었고요."
+  },
+  {
+   "cap": "남의 아이를, *마지막까지 안고 있었는지도 모릅니다.",
+   "tts": "남의 아이를, 마지막까지 안고 있었는지도 모릅니다."
+  },
+  {
+   "cap": "더 놀라운 건, *살아남은 사람이 훨씬 많아 보인다는 겁니다.",
+   "tts": "더 놀라운 건, 살아남은 사람이 훨씬 많아 보인다는 겁니다."
+  },
+  {
+   "cap": "지금까지 발견된 희생자는, *1,100명 남짓.",
+   "tts": "지금까지 발견된 희생자는, 천백 명 남짓."
+  },
+  {
+   "cap": "그리고 주변 *12개 도시에서, 살아남은 200여 명의 흔적이 나왔습니다.",
+   "tts": "그리고 주변 열두 개 도시에서, 살아남은 이백여 명의 흔적이 나왔습니다."
+  },
+  {
+   "cap": "첫날, *서둘러 떠난 사람들이었겠죠.",
+   "tts": "첫날, 서둘러 떠난 사람들이었겠죠."
+  },
+  {
+   "cap": "지금도 폼페이의 *3분의 1은, 땅속에 있습니다.",
+   "tts": "지금도 폼페이의 삼분의 일은, 땅속에 있습니다."
+  },
+  {
+   "cap": "그리고 그 산은, *아직 살아 있습니다.",
+   "tts": "그리고 그 산은, 아직 살아 있습니다."
+  },
+  {
+   "cap": "마지막 분화는, *1944년.",
+   "tts": "마지막 분화는, 천구백사십사 년."
+  },
+  {
+   "cap": "지금 산기슭의 위험 지역에는, *약 70만 명이 삽니다.",
+   "tts": "지금 산기슭의 위험 지역에는, 약 칠십만 명이 삽니다."
+  },
+  {
+   "cap": "모두 대피시키는 데, *72시간이 필요하다고 하죠.",
+   "tts": "모두 대피시키는 데, 일흔두 시간이 필요하다고 하죠."
+  },
+  {
+   "cap": "폼페이 사람들에게는, *하룻밤뿐이었습니다.",
+   "tts": "폼페이 사람들에게는, 하룻밤뿐이었습니다."
+  },
+  {
+   "cap": "하늘에서, *가벼운 돌이 떨어지기 시작한다면.",
+   "tts": "하늘에서, 가벼운 돌이 떨어지기 시작한다면."
+  },
+  {
+   "cap": "여러분은, 바로 떠나시겠어요? 아니면, *기다리시겠어요?",
+   "tts": "여러분은, 바로 떠나시겠어요? 아니면, 기다리시겠어요?"
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://nzherald.co.nz/lifestyle/dating-disaster-vesuvius-erupted-but-when-exactly/CURZ4OQKFVFUPL3J5Q3B2ZX3TI",
+  "https://www.jpost.com/archaeology/archaeology-around-the-world/article-839410",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925681",
+  "https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
+  "https://pompeiisites.org/en/?p=56079",
+  "https://nunc.ch/en/can-pompeiis-bread-be-recreated/",
+  "https://the-past.com/review/museum/the-plaster-casts-of-pompeii/",
+  "https://www.mpg.de/23699890/dna-evidence-rewrites-pompeii-eruption-story",
+  "https://phys.org/news/2024-06-pompeii-survivors-archaeologists-rebuilt.pdf",
+  "https://www.protezionecivile.gov.it/en/approfondimento/are-you-prepared-volcanic-risk-vesuvius/"
+ ],
+ "hashtags": [
+  "#폼페이",
+  "#베수비오",
+  "#화산",
+  "#로마",
+  "#역사",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   2,
+   0,
+   "whoosh"
+  ],
+  [
+   3,
+   0,
+   "whoosh"
+  ],
+  [
+   6,
+   0,
+   "whoosh"
+  ],
+  [
+   21,
+   0.3,
+   "boom"
+  ],
+  [
+   24,
+   0,
+   "whoosh"
+  ],
+  [
+   28,
+   0,
+   "whoosh"
+  ],
+  [
+   36,
+   0.9,
+   "boom"
+  ],
+  [
+   43,
+   0.4,
+   "boom"
+  ],
+  [
+   51,
+   0,
+   "whoosh"
+  ],
+  [
+   57,
+   0,
+   "boom"
+  ],
+  [
+   63,
+   0,
+   "whoosh"
+  ],
+  [
+   69,
+   0,
+   "whoosh"
+  ],
+  [
+   71,
+   0,
+   "boom"
+  ],
+  [
+   84,
+   0,
+   "whoosh"
+  ],
+  [
+   91,
+   0,
+   "ding"
+  ],
+  [
+   97,
+   0,
+   "ding"
+  ],
+  [
+   104,
+   0,
+   "boom"
+  ]
+ ],
+ "desc": "서기 79년, 베수비오산이 터진 정오부터 분화가 멈춘 다음 날 저녁까지. 폼페이가 사라진 32시간을 시간순으로 따라갑니다. (거리와 사람의 모습은 발굴 기록과 연구를 바탕으로 한 재현 그림입니다. 분화 날짜는 8월이라는 기록과 10월이라는 증거가 있어 아직 논쟁 중입니다.)",
+ "en": {
+  "title": "Pompeii's last day, hour by hour",
+  "description": "From the noon explosion to the silence 32 hours later: how a whole Roman city disappeared. Streets and people shown are reconstructions. The exact date (August or October, 79 AD) is still debated.\n\nSources:\n- https://nzherald.co.nz/lifestyle/dating-disaster-vesuvius-erupted-but-when-exactly/CURZ4OQKFVFUPL3J5Q3B2ZX3TI\n- https://www.jpost.com/archaeology/archaeology-around-the-world/article-839410\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC7925681\n- https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/\n- https://pompeiisites.org/en/?p=56079\n- https://nunc.ch/en/can-pompeiis-bread-be-recreated/\n- https://the-past.com/review/museum/the-plaster-casts-of-pompeii/\n- https://www.mpg.de/23699890/dna-evidence-rewrites-pompeii-eruption-story\n- https://phys.org/news/2024-06-pompeii-survivors-archaeologists-rebuilt.pdf\n- https://www.protezionecivile.gov.it/en/approfondimento/are-you-prepared-volcanic-risk-vesuvius/",
+  "lines": [
+   "This bread sat in an oven for more than 1,700 years.",
+   "No one ever came to take it out.",
+   "Stones were pouring from the sky.",
+   "The next morning, a wall of ash swallowed the city.",
+   "It took 32 hours for a whole city to vanish.",
+   "Let's follow that day, hour by hour.",
+   "79 AD. Pompeii, a city by the sea in Italy.",
+   "A busy city of more than ten thousand people.",
+   "Cart wheels had worn deep ruts in the paved streets.",
+   "Shops lined both sides.",
+   "There were over 30 bakeries alone.",
+   "That day, one baker slid his bread into the oven, as always.",
+   "Eighty-one round loaves.",
+   "But for days, the ground had been trembling.",
+   "Nobody worried much.",
+   "Earthquakes were common here.",
+   "Some houses broken by a big quake 17 years earlier were still being repaired.",
+   "And behind the city stood a mountain.",
+   "A green mountain covered in vineyards.",
+   "It had been quiet for so long that hardly anyone feared it as a volcano.",
+   "Around noon.",
+   "The mountaintop explodes.",
+   "A dark column shoots into the sky.",
+   "It climbs far above where airliners fly today, then spreads sideways.",
+   "Meanwhile, in a town 30 kilometers across the bay.",
+   "A seventeen-year-old boy was watching that cloud.",
+   "Years later he wrote that it looked like a pine tree.",
+   "His letters are almost the only eyewitness record we have.",
+   "Two in the afternoon, Pompeii.",
+   "Stones begin to fall from the sky.",
+   "Light stones, full of holes like foam.",
+   "So light they float on water.",
+   "That day, the wind happened to blow toward Pompeii.",
+   "One stone at a time, it was bearable.",
+   "The problem was, it never stopped.",
+   "It piled up about 15 centimeters every hour.",
+   "Heavy rocks came down among the light ones.",
+   "People tied pillows to their heads and went outside.",
+   "It was daytime, but dark as night.",
+   "Now came the choice.",
+   "Some dropped everything and left at once.",
+   "Others waited indoors for it to stop.",
+   "By evening, the roofs could not hold.",
+   "Under the weight of the stones, they fell one by one.",
+   "About 400 of the victims found so far died during this rain of stones.",
+   "In one house, a man and a woman took shelter in a small room.",
+   "With the door shut, the stones stayed out.",
+   "But outside the door, they kept piling up.",
+   "Blocked by that weight, the door never opened again.",
+   "In 2024, the two were found in that room.",
+   "Beside the woman lay gold coins and earrings.",
+   "Meanwhile, ships were approaching by sea.",
+   "The boy's uncle was bringing the fleet to the rescue.",
+   "But falling stones kept them from landing.",
+   "He came ashore elsewhere, and never returned.",
+   "Around one in the morning, the column reached 34 kilometers.",
+   "Nearly four Mount Everests stacked up.",
+   "But then the column began to collapse.",
+   "The push from below could no longer hold up the ash.",
+   "Ash and gas meant for the sky came pouring down the slopes.",
+   "Herculaneum, closer to the mountain, vanished first.",
+   "More than 300 skeletons were found in its boat sheds alone.",
+   "They were probably waiting for boats.",
+   "And then, the next morning.",
+   "The rain of stones eased.",
+   "The stones lay 2.7 meters deep. Ground floors were nearly buried.",
+   "Those still alive climbed onto the stones.",
+   "They may have thought it was over.",
+   "Just after seven in the morning.",
+   "From the mountain, a black cloud came racing along the ground.",
+   "A storm of hot gas and ash.",
+   "It didn't fall like rain. It came like a wall.",
+   "Even the city walls could not stop it.",
+   "It covered the city for about 17 minutes.",
+   "It was over 100 degrees, but one study says the ash killed more than the heat.",
+   "Fine ash choked them.",
+   "Had it passed in a few minutes, people could have lived.",
+   "But 17 minutes was far too long.",
+   "In the layers above, no human remains have been found.",
+   "Around eight that evening, the eruption finally stopped.",
+   "All that was left was a gray plain.",
+   "The city lay under roughly five meters of stone and ash.",
+   "Grass grew over it, and then vineyards.",
+   "People forgot where the city had even been.",
+   "Nearly 1,700 years later, in 1748.",
+   "People digging in the ground hit a wall.",
+   "The paintings on it still had their color.",
+   "In a bakery oven lay 81 loaves, turned to charcoal.",
+   "And inside the ash, they found strange hollow spaces.",
+   "In 1863, an archaeologist poured plaster into one.",
+   "When it set, he cleared away the ash.",
+   "It was a person.",
+   "Ash had hardened around the body. The body vanished, and only its shape remained.",
+   "About a hundred people have been brought back this way.",
+   "One of them was an adult wearing a gold bracelet.",
+   "A child was in their arms, so everyone assumed it was the mother.",
+   "But in 2024, scientists read the DNA left in the bones.",
+   "It was a man, and not related to the child.",
+   "Perhaps he held someone else's child until the very end.",
+   "Even more surprising: it seems most people survived.",
+   "About 1,100 victims have been found so far.",
+   "And traces of over 200 survivors turned up in 12 nearby cities.",
+   "Probably those who left quickly on the first day.",
+   "A third of Pompeii is still underground.",
+   "And the mountain is still alive.",
+   "It last erupted in 1944.",
+   "About 700,000 people live in the danger zone at its foot.",
+   "Evacuating them all is expected to take 72 hours.",
+   "The people of Pompeii had just one night.",
+   "If light stones began falling from the sky.",
+   "Would you leave at once, or would you wait?",
+   "Tell us in the comments what to cover next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "평범한 아침"
+  },
+  {
+   "at": 20,
+   "name": "정오"
+  },
+  {
+   "at": 28,
+   "name": "돌비"
+  },
+  {
+   "at": 39,
+   "name": "떠날까, 숨을까"
+  },
+  {
+   "at": 51,
+   "name": "무너지는 기둥"
+  },
+  {
+   "at": 63,
+   "name": "마지막 아침"
+  },
+  {
+   "at": 81,
+   "name": "사라진 도시"
+  },
+  {
+   "at": 94,
+   "name": "뒤집힌 이야기"
+  },
+  {
+   "at": 103,
+   "name": "살아 있는 산"
+  }
+ ]
+}
