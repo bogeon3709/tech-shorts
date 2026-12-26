@@ -1,0 +1,537 @@
+[
+{
+"id": "house-burnt",
+"frames": 128,
+"cost": 0.6
+},
+{
+"id": "house-burnt3",
+"frames": 119,
+"cost": 0.6
+},
+{
+"id": "pomp-rain3",
+"frames": 97,
+"cost": 1.0
+},
+{
+"id": "pomp-hooksurge",
+"frames": 116,
+"cost": 1.0
+},
+{
+"id": "vesu-spread",
+"frames": 147,
+"cost": 0.45
+},
+{
+"id": "pomp-street",
+"frames": 101,
+"cost": 1.0
+},
+{
+"id": "vesu-town",
+"frames": 121,
+"cost": 0.45
+},
+{
+"id": "pomp-walk",
+"frames": 111,
+"cost": 1.0
+},
+{
+"id": "pomp-ruts",
+"frames": 121,
+"cost": 1.0
+},
+{
+"id": "pomp-shops",
+"frames": 78,
+"cost": 1.0
+},
+{
+"id": "house-bakery",
+"frames": 77,
+"cost": 0.6
+},
+{
+"id": "house-put",
+"frames": 102,
+"cost": 0.6
+},
+{
+"id": "house-loaves",
+"frames": 66,
+"cost": 0.6
+},
+{
+"id": "house-jars",
+"frames": 126,
+"cost": 0.6
+},
+{
+"id": "pomp-carefree",
+"frames": 93,
+"cost": 1.0
+},
+{
+"id": "pomp-shiver",
+"frames": 86,
+"cost": 1.0
+},
+{
+"id": "pomp-scaf",
+"frames": 166,
+"cost": 1.0
+},
+{
+"id": "pomp-mount",
+"frames": 97,
+"cost": 1.0
+},
+{
+"id": "vesu-vine",
+"frames": 76,
+"cost": 0.45
+},
+{
+"id": "vesu-quiet",
+"frames": 153,
+"cost": 0.45
+},
+{
+"id": "pomp-noon",
+"frames": 48,
+"cost": 1.0
+},
+{
+"id": "vesu-burst",
+"frames": 61,
+"cost": 0.45
+},
+{
+"id": "pomp-col",
+"frames": 73,
+"cost": 1.0
+},
+{
+"id": "vesu-rise",
+"frames": 88,
+"cost": 0.45
+},
+{
+"id": "vesu-mis",
+"frames": 119,
+"cost": 0.45
+},
+{
+"id": "vesu-boy",
+"frames": 116,
+"cost": 0.45
+},
+{
+"id": "vesu-pine",
+"frames": 122,
+"cost": 0.45
+},
+{
+"id": "house-letter",
+"frames": 156,
+"cost": 0.6
+},
+{
+"id": "pomp-colup",
+"frames": 53,
+"cost": 1.0
+},
+{
+"id": "pomp-rain1",
+"frames": 149,
+"cost": 1.0
+},
+{
+"id": "house-pum1",
+"frames": 106,
+"cost": 0.6
+},
+{
+"id": "house-float",
+"frames": 61,
+"cost": 0.6
+},
+{
+"id": "pomp-wind",
+"frames": 120,
+"cost": 1.0
+},
+{
+"id": "pomp-rain2",
+"frames": 78,
+"cost": 1.0
+},
+{
+"id": "pomp-depth",
+"frames": 130,
+"cost": 1.0
+},
+{
+"id": "pomp-block",
+"frames": 126,
+"cost": 1.0
+},
+{
+"id": "pomp-pillow",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "pomp-dark",
+"frames": 101,
+"cost": 1.0
+},
+{
+"id": "pomp-fork",
+"frames": 59,
+"cost": 1.0
+},
+{
+"id": "pomp-flee",
+"frames": 190,
+"cost": 1.0
+},
+{
+"id": "house-wait",
+"frames": 87,
+"cost": 0.6
+},
+{
+"id": "pomp-load",
+"frames": 86,
+"cost": 1.0
+},
+{
+"id": "pomp-crash",
+"frames": 99,
+"cost": 1.0
+},
+{
+"id": "pomp-dusk",
+"frames": 177,
+"cost": 1.0
+},
+{
+"id": "house-room",
+"frames": 181,
+"cost": 0.6
+},
+{
+"id": "house-door",
+"frames": 89,
+"cost": 0.6
+},
+{
+"id": "house-cut",
+"frames": 115,
+"cost": 0.6
+},
+{
+"id": "house-push",
+"frames": 99,
+"cost": 0.6
+},
+{
+"id": "house-lone",
+"frames": 120,
+"cost": 0.6
+},
+{
+"id": "house-coins",
+"frames": 66,
+"cost": 0.6
+},
+{
+"id": "house-earring",
+"frames": 66,
+"cost": 0.6
+},
+{
+"id": "vesu-ship1",
+"frames": 109,
+"cost": 0.45
+},
+{
+"id": "vesu-ship2",
+"frames": 119,
+"cost": 0.45
+},
+{
+"id": "vesu-ship3",
+"frames": 118,
+"cost": 0.45
+},
+{
+"id": "vesu-shipfar",
+"frames": 130,
+"cost": 0.45
+},
+{
+"id": "vesu-tall",
+"frames": 133,
+"cost": 0.45
+},
+{
+"id": "vesu-tall2",
+"frames": 108,
+"cost": 0.45
+},
+{
+"id": "vesu-fail",
+"frames": 92,
+"cost": 0.45
+},
+{
+"id": "vesu-fail2",
+"frames": 107,
+"cost": 0.45
+},
+{
+"id": "vesu-pdc",
+"frames": 141,
+"cost": 0.45
+},
+{
+"id": "vesu-herc",
+"frames": 148,
+"cost": 0.45
+},
+{
+"id": "vesu-beach",
+"frames": 153,
+"cost": 0.45
+},
+{
+"id": "pomp-dawn",
+"frames": 58,
+"cost": 1.0
+},
+{
+"id": "pomp-ease",
+"frames": 54,
+"cost": 1.0
+},
+{
+"id": "pomp-level",
+"frames": 162,
+"cost": 1.0
+},
+{
+"id": "pomp-climb",
+"frames": 121,
+"cost": 1.0
+},
+{
+"id": "pomp-hope",
+"frames": 95,
+"cost": 1.0
+},
+{
+"id": "pomp-hush",
+"frames": 75,
+"cost": 1.0
+},
+{
+"id": "pomp-front",
+"frames": 114,
+"cost": 1.0
+},
+{
+"id": "vesu-race",
+"frames": 105,
+"cost": 0.45
+},
+{
+"id": "pomp-surge",
+"frames": 114,
+"cost": 1.0
+},
+{
+"id": "pomp-overwall",
+"frames": 91,
+"cost": 1.0
+},
+{
+"id": "vesu-race2",
+"frames": 106,
+"cost": 0.45
+},
+{
+"id": "pomp-inside",
+"frames": 173,
+"cost": 1.0
+},
+{
+"id": "pomp-inside2",
+"frames": 73,
+"cost": 1.0
+},
+{
+"id": "house-snuff",
+"frames": 105,
+"cost": 0.6
+},
+{
+"id": "vesu-after",
+"frames": 89,
+"cost": 0.45
+},
+{
+"id": "pomp-inside3",
+"frames": 140,
+"cost": 1.0
+},
+{
+"id": "vesu-end",
+"frames": 102,
+"cost": 0.45
+},
+{
+"id": "pomp-plain",
+"frames": 72,
+"cost": 1.0
+},
+{
+"id": "cast-sec",
+"frames": 133,
+"cost": 0.45
+},
+{
+"id": "pomp-green",
+"frames": 86,
+"cost": 1.0
+},
+{
+"id": "pomp-green2",
+"frames": 95,
+"cost": 1.0
+},
+{
+"id": "cast-dig",
+"frames": 109,
+"cost": 0.45
+},
+{
+"id": "cast-dig2",
+"frames": 92,
+"cost": 0.45
+},
+{
+"id": "cast-fresco",
+"frames": 90,
+"cost": 0.45
+},
+{
+"id": "house-burnt2",
+"frames": 79,
+"cost": 0.6
+},
+{
+"id": "cast-hole",
+"frames": 116,
+"cost": 0.45
+},
+{
+"id": "cast-pour",
+"frames": 156,
+"cost": 0.45
+},
+{
+"id": "cast-clear",
+"frames": 66,
+"cost": 0.45
+},
+{
+"id": "cast-figure",
+"frames": 49,
+"cost": 0.45
+},
+{
+"id": "cast-sect",
+"frames": 165,
+"cost": 0.45
+},
+{
+"id": "cast-row",
+"frames": 107,
+"cost": 0.45
+},
+{
+"id": "cast-brace",
+"frames": 103,
+"cost": 0.45
+},
+{
+"id": "cast-hold",
+"frames": 161,
+"cost": 0.45
+},
+{
+"id": "cast-dna",
+"frames": 142,
+"cost": 0.45
+},
+{
+"id": "cast-hold2",
+"frames": 112,
+"cost": 0.45
+},
+{
+"id": "cast-lie",
+"frames": 113,
+"cost": 0.45
+},
+{
+"id": "cast-names",
+"frames": 174,
+"cost": 0.45
+},
+{
+"id": "pomp-ruinwide",
+"frames": 122,
+"cost": 1.0
+},
+{
+"id": "vesu-modern",
+"frames": 87,
+"cost": 0.45
+},
+{
+"id": "vesu-crater",
+"frames": 85,
+"cost": 0.45
+},
+{
+"id": "vesu-modnight",
+"frames": 139,
+"cost": 0.45
+},
+{
+"id": "vesu-modnight2",
+"frames": 124,
+"cost": 0.45
+},
+{
+"id": "pomp-ruinlow",
+"frames": 106,
+"cost": 1.0
+},
+{
+"id": "pomp-ruin",
+"frames": 71,
+"cost": 1.0
+},
+{
+"id": "pomp-ruineve",
+"frames": 120,
+"cost": 1.0
+}
+]

@@ -122,6 +122,52 @@ def snd(id, n, d):
         if sh.startswith("hen"): return wind(.05) + birds(.015) + .16 * hits(n, np.concatenate([np.arange(.3, d, 1.3), np.arange(.55, d, 1.3)]), lambda: (lambda q: np.tanh(2 * np.sin(2 * np.pi * np.cumsum(np.linspace(620, 430, len(q))) / SR)) * np.hanning(len(q)))(tt(.13)))
         if sh == "drum": return .10 * st(n, 2500, 9000) * slow(n, 9, .6) + .03 * st(n, 200, 1200)
         return wind(.10) + .10 * hits(n, rng.uniform(0, d, int(d * 1.2) + 1), lambda: (lambda q: np.sin(2 * np.pi * np.cumsum(np.linspace(1500, 2300, len(q))) / SR) * np.hanning(len(q)))(tt(.11)))
+    if sc == "pomp":
+        peb = lambda k, a=.22: a * hits(n, rng.uniform(0, d, int(d * k)), lambda: band(len(tt(.03)), 700, 4200) * np.exp(-tt(.03) * 150) * rng.uniform(.15, 1)) + a * .42 * st(n, 900, 5200) * slow(n, 3, .3)
+        crowd_ = lambda a: a * st(n, 250, 1300) * slow(n, 4, .8) + a * .5 * hits(n, np.arange(.2, d, .55), lambda: band(len(tt(.05)), 150, 900) * np.exp(-tt(.05) * 60))
+        if sh in ("street", "walk", "ruts", "shops", "carefree", "mount", "noon"): return crowd_(.10) + birds(.02) + wind(.03) + (.08 * hits(n, np.arange(.1, d, .33), lambda: band(len(tt(.08)), 200, 1500) * np.exp(-tt(.08) * 40)) if sh == "ruts" else 0)
+        if sh == "shiver": return crowd_(.08) + rumb(.8) * np.interp(t, [0, .3, .7, 2.6, 3.4], [0, .2, 1, .8, .1])
+        if sh == "scaf": return crowd_(.05) + birds(.02) + .35 * hits(n, np.arange(.3, d, .62), lambda: band(len(tt(.07)), 500, 2600) * np.exp(-tt(.07) * 55))
+        if sh in ("col", "colup"): return rumb(.55) + .10 * st(n, 80, 500) * slow(n, 1, .3) + crowd_(.08)
+        if sh == "block": return peb(60) + rumb(.12) + 1.4 * hits(n, [1.0], boom)
+        if sh in ("rain1", "wind", "rain2", "rain3", "depth", "pillow", "fork", "flee", "dark", "load", "dusk"):
+            return peb({"rain1": 26, "wind": 40, "rain2": 48}.get(sh, 60), .16 if sh in ("rain1",) else .22) + rumb(.16) + (.10 * hits(n, np.arange(.15, d, .34), lambda: band(len(tt(.09)), 200, 1800) * np.exp(-tt(.09) * 30)) if sh in ("flee", "rain2", "rain3", "fork") else 0) + (wind(.18) if sh == "wind" else 0)
+        if sh == "crash": return peb(60) + rumb(.2) + 1.3 * hits(n, [.62, .95, 1.25], boom) + .8 * hits(n, rng.uniform(.6, 2.6, 60), lambda: band(len(tt(.09)), 400, 3600) * np.exp(-tt(.09) * 45) * rng.uniform(.2, 1))
+        if sh in ("dawn", "ease", "level", "climb", "hope", "hush"): return wind(.10) + rumb(.07) + (peb(10, .10) if sh in ("dawn", "ease") else 0) + (.10 * hits(n, np.arange(.4, d, .9), lambda: band(len(tt(.16)), 600, 4000) * np.exp(-tt(.16) * 22)) if sh in ("level", "climb", "hope") else 0)
+        if sh in ("front", "surge", "hooksurge", "overwall"): return (.75 * st(n, 28, 240) + .30 * st(n, 240, 2200)) * np.linspace(.22, 1, n) * slow(n, 1.6, .25) + rumb(.4)
+        if sh.startswith("inside"): return .55 * st(n, 60, 700) * slow(n, 1.1, .4) + .22 * st(n, 900, 5000) * slow(n, 1.7, .5) + rumb(.2)
+        if sh == "plain": return wind(.22)
+        if sh in ("green", "green2"): return birds(.035) + wind(.08)
+        return wind(.08) + birds(.02) + (crowd_(.03) if sh in ("ruin", "ruinwide") else 0)
+    if sc == "vesu":
+        if sh in ("town", "bay", "vine", "quiet"): return wind(.13) + birds(.012)
+        if sh == "burst": return wind(.08) + 2.0 * hits(n, [.30, .52], boom) + (rumb(1.0) + .30 * st(n, 80, 900)) * np.interp(t, [0, .3, .45, 5], [0, 0, 1, .6])
+        if sh in ("rise", "spread"): return rumb(.7) + .24 * st(n, 60, 600) * slow(n, 1.2, .3)
+        if sh in ("mis", "boy", "pine"): return sea(.09) + wind(.05) + rumb(.12)
+        if sh.startswith("ship"): return sea(.24) + rumb(.18) + .10 * hits(n, np.arange(.3, d, 1.4), lambda: band(len(tt(.5)), 300, 2000) * np.hanning(len(tt(.5)))) + (.16 * hits(n, rng.uniform(0, d, int(d * 30)), lambda: band(len(tt(.05)), 700, 4000) * np.exp(-tt(.05) * 90)) if sh == "ship3" else 0)
+        if sh in ("modern", "crater"): return wind(.16) + birds(.008)
+        if sh.startswith("modnight"): return .07 * st(n, 70, 600) * slow(n, .5, .4) + sea(.05)
+        if sh == "end": return wind(.18) + rumb(.18) * np.linspace(1, .1, n)
+        return rumb(.8) + .30 * st(n, 60, 800) * slow(n, 1.4, .35) + (.7 * hits(n, rng.uniform(.2, d, 2), boom) if sh.startswith(("tall", "fail", "pdc")) else 0)
+    if sc == "house":
+        if sh.startswith("burnt"): return .05 * st(n, 80, 400) + .05 * hits(n, rng.uniform(0, d, int(d * 3)), lambda: band(len(tt(.05)), 900, 5000) * np.exp(-tt(.05) * 90))
+        if sh in ("bakery", "put", "loaves"): return fireS(.24) + .04 * st(n, 200, 900)
+        if sh == "jars": return rumb(.75) * np.interp(t, [0, .3, .6, 2.6, 3.4], [0, .2, 1, .8, .1]) + .5 * hits(n, rng.uniform(.4, 2.9, 26), lambda: band(len(tt(.06)), 1500, 5200) * np.exp(-tt(.06) * 80) * rng.uniform(.3, 1))
+        if sh == "pum1": return wind(.35) + rumb(.12)
+        if sh == "float": return .55 * hits(n, [.25, .63, 1.01, 1.39, 1.77], lambda: (lambda q: np.sin(2 * np.pi * np.cumsum(np.linspace(900, 420, len(q))) / SR) * np.exp(-q * 22) + .4 * band(len(q), 600, 3000) * np.exp(-q * 30))(tt(.28)))
+        if sh == "letter": return .035 * st(n, 80, 400) + .05 * st(n, 2500, 8000) * (np.abs(slow(n, 5, 1)) - .8).clip(0) * 3
+        if sh in ("coins", "earring"): return .05 * st(n, 100, 500) + .12 * st(n, 2500, 8000) * np.abs(np.sin(2 * np.pi * .41 * t)) ** 3 + .16 * hits(n, [.7, 2.1], clink)
+        out_ = .30 if sh in ("cut", "push") else .13
+        return out_ * (.35 * st(n, 500, 3200) * slow(n, 3, .3) + hits(n, rng.uniform(0, d, int(d * 40)), lambda: band(len(tt(.03)), 500, 3000) * np.exp(-tt(.03) * 140) * rng.uniform(.1, .7))) + rumb(.12) + (.6 * hits(n, np.arange(.5, d, 1.01), lambda: band(len(tt(.2)), 60, 500) * np.exp(-tt(.2) * 22)) if sh == "push" else 0)
+    if sc == "cast":
+        if sh in ("dig", "dig2"): return wind(.08) + birds(.02) + .40 * hits(n, np.arange(.55, d, 1.745), lambda: band(len(tt(.14)), 200, 2600) * np.exp(-tt(.14) * 30))
+        if sh == "sec": return wind(.08) + birds(.02)
+        if sh == "names": return wind(.10) + birds(.03)
+        if sh == "fresco": return .05 * st(n, 90, 500) + .14 * st(n, 1800, 7000) * np.abs(np.sin(2 * np.pi * .6 * t)) ** 3
+        if sh in ("pour",): return .05 * st(n, 90, 500) + .22 * st(n, 300, 1800) * slow(n, 5, .4)
+        if sh == "clear": return .05 * st(n, 90, 500) + .30 * hits(n, rng.uniform(.2, d, int(d * 9)), lambda: band(len(tt(.10)), 300, 2600) * np.exp(-tt(.10) * 40) * rng.uniform(.2, 1))
+        if sh == "dna": return .035 * tone(n, 110, ((1, 1), (1.5, .5), (2.01, .4))) * slow(n, .5, .3) + .04 * st(n, 200, 900)
+        return .045 * tone(n, 55, ((1, 1), (1.5, .4))) * slow(n, .4, .3) + .05 * st(n, 80, 420)
     return np.zeros((2, n))
 fd = int(.10 * SR)
 for c in J:

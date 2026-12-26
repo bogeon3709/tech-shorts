@@ -1,0 +1,29 @@
+// 분화 기둥·우산구름·산비탈을 타는 흐름: 장마다 한 번 입체 계산(광선 전진)하고 겹칠 때는 방향으로 다시 읽음. 단위 km (scale 로 바꿈)
+import {T,noise3D} from './lib.js';let NT=null;
+// ter: GLSL float ter(vec2 p) — 분화구 기준 km 좌표의 땅 높이(분화구 바닥=0). 없으면 아래는 -1.4
+export function makePlume(st,{sun,div=2,steps=84,ter='float ter(vec2 p){return -1.40;}',maxR=60}={}){NT=NT||noise3D(64,5);
+ const U={n:{value:NT},sun:{value:sun},sc:{value:new T.Vector3(3,2.6,2.1)},amb:{value:new T.Vector3(.30,.33,.38)},alb:{value:new T.Vector3(.42,.385,.35)},im:{value:new T.Matrix4()},ro:{value:new T.Vector3()},t:{value:0},H:{value:12},Um:{value:6},rise:{value:1},flow:{value:0},fdir:{value:0},fw:{value:3.2},col:{value:1},wx:{value:0},glow:{value:0},flash:{value:0},flp:{value:new T.Vector3(0,8,0)},seed:{value:0},fogK:{value:.012},fogC:{value:new T.Vector3(.55,.65,.76)},fh:{value:.55}};
+ const F=`precision highp sampler3D;uniform sampler3D n;uniform vec3 sun,sc,amb,alb,ro,flp,fogC;uniform mat4 im;uniform float t,H,Um,rise,flow,fdir,fw,col,wx,glow,flash,seed,fogK,fh;${ter}
+ float ab(float a,float k){return min(1.,abs(a-.5)*k);}
+ float bil(vec3 q,float fine){float s=ab(texture(n,q).r,5.)*.58+ab(texture(n,q*2.3+.3).r,5.)*.30;if(fine>.5)s+=ab(texture(n,q*5.6+.6).r,5.)*.15+ab(texture(n,q*13.1).g,5.)*.07;else s+=.10;return s;}
+ float rc(float y){return .30+.115*max(y,0.)+.18*exp(-y*y*.8);}
+ float raw(vec3 p,float fine){float d=-9.;
+  if(col>.01&&p.y>-.3){vec2 c=p.xz-vec2(wx*p.y*p.y*.010,wx*.35*p.y*p.y*.010);float r=length(c);float R=rc(p.y)*col;float ly=log(.30+.115*max(p.y,0.))/.115;vec3 q=vec3(c/R*.115,ly*.105-t*.030*rise);
+   float cut=smoothstep(H,H*mix(.45,.90,smoothstep(3.,12.,H)),p.y);if(r<R*1.8){float s=(R*(1.-.12)-r)/R;d=max(d,s*1.25+(bil(q.xzy,fine)-.52)*.95-(1.-cut)*3.);}
+   float hu=H*.80,th=H*(.10+.10*exp(-r/(Um*.6+.01)));float R2=Um;if(Um>.05&&abs(p.y-hu)<th*2.2&&r<R2*1.35){vec3 q2=vec3(c*.055/max(1.,H*.07),p.y*.085/max(1.,H*.07));q2.xy*=1.-.0;q2-=vec3(normalize(c+.001)*t*.004,0.);float s=min((R2-r)/(R2*.45+.4),1.)-pow(abs(p.y-hu)/th,2.);d=max(d,s*.95+(bil(q2.xzy,fine)-.52)*1.05);}}
+  if(flow>.01){float r=length(p.xz);if(r<flow*1.15+.3){float a=atan(p.z,p.x)-fdir;a=atan(sin(a),cos(a));vec2 ca=vec2(cos(a),sin(a));float lob=.48+.50*exp(-a*a*1.1)+.75*(texture(n,vec3(ca*.17,.2)).r-.5)+.55*(texture(n,vec3(ca*.55,.6)).r-.5);float Rf=flow*lob*exp(-pow(abs(a)/fw*(.8+.8*texture(n,vec3(ca*.31,.8)).r),3.));float hh=p.y-ter(p.xz);float top=fh*(.55+.65*smoothstep(0.,1.4,Rf-r))*(.6+.5*smoothstep(.2,2.,r));if(hh<top*2.4&&r<Rf+.5){vec3 q=vec3(p.xz*.23-normalize(p.xz+.001)*t*.026,hh*.30-t*.016);float s=min((Rf-r)/(.55),1.)-pow(max(hh,0.)/top,1.6);d=max(d,s*.9+(bil(q.xzy,fine)-.50)*1.25+(bil(q.xzy*.37+.5,0.)-.5)*1.1);}}}
+  return d;}
+ float den(vec3 p,float fine){return clamp(raw(p,fine)*5.,0.,1.);}
+ vec4 march(vec3 d,int S){float mu=max(dot(d,sun),0.);float t0=0.,t1=${maxR.toFixed(1)};
+  // 땅에 닿는 곳까지만
+  float tm=t1;{float a=.05;for(int i=0;i<72;i++){vec3 p=ro+d*a;float h=p.y-ter(p.xz);if(h<.004){tm=a;break;}a+=max(.03,h*.55);if(a>t1||p.y>1.&&d.y>0.)break;}}
+  // 연기가 있을 수 있는 원통과 만나는 구간
+  float RR=max(max(Um*1.35,rc(H)*1.9*col+abs(wx)*H*H*.011),flow*1.2+.4);vec2 oc=ro.xz;float A=dot(d.xz,d.xz),B=dot(oc,d.xz),C=dot(oc,oc)-RR*RR;float ds=B*B-A*C;if(ds<0.)return vec4(0.);ds=sqrt(ds);t0=max(0.,(-B-ds)/A);t1=min(min(t1,tm),(-B+ds)/A);float top=H*1.12+.3;if(ro.y<top&&d.y>0.)t1=min(t1,(top-ro.y)/d.y);if(ro.y>top){if(d.y>=0.)return vec4(0.);t0=max(t0,(top-ro.y)/d.y);}if(t1<=t0)return vec4(0.);
+  float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+seed)*43758.5);float T=1.,tav=0.,wa=0.;vec3 L=vec3(0.);float x=t0;float base=(t1-t0)/float(S);
+  for(int i=0;i<S*3;i++){float dw=raw(ro+d*x,0.);float dt=dw<-1.5?base*1.6:dw<-.45?base*.8:base*.28;float a=x+j*dt;vec3 p=ro+d*a;float r=dw<-.6?0.:den(p,1.);if(r>.004){float ss=.10+.035*max(p.y,0.);float s=0.;s+=den(p+sun*ss*.5,1.)*.5+den(p+sun*ss*1.3,0.)*1.0+den(p+sun*ss*3.,0.)*2.2+den(p+sun*ss*6.5,0.)*3.6;
+    float sh=exp(-s*1.05)*.88+exp(-s*.22)*.12;float up=.45+.55*clamp(.5+.5*(1.-den(p+vec3(0.,ss*1.6,0.),0.)),0.,1.);vec3 c=alb*(sc*sh*(.75+.6*pow(mu,6.))+amb*up);c+=vec3(3.2,.85,.18)*glow*exp(-max(p.y,0.)*.95-length(p.xz)*1.5)*.62*(.4+r);c+=vec3(.75,.82,1.2)*flash*exp(-pow(length(p-flp)/2.6,2.));float al=1.-exp(-r*dt*(14./(1.+.10*max(p.y,0.))));L+=T*al*c;tav+=T*al*a;wa+=T*al;T*=1.-al;if(T<.02)break;}x+=dt;if(x>t1)break;}
+  if(wa>.001){float f=1.-exp(-tav/wa*fogK);L=mix(L,fogC*wa,f);}return vec4(L,1.-T);}`;
+ const BG=st.rt(Math.round(st.W/div),Math.round(st.H/div));const m=st.pm(F+`void main(){vec4 a=im*vec4(u*2.-1.,1.,1.);gl_FragColor=march(normalize(a.xyz/a.w),${steps});}`,U);
+ const DU={bg:{value:BG.texture},vp:{value:new T.Matrix4()},px:{value:new T.Vector2(1/BG.width,1/BG.height)}};const dome=new T.Mesh(new T.SphereGeometry(18000,48,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:DU,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d;uniform sampler2D bg;uniform mat4 vp;uniform vec2 px;void main(){vec4 q=vp*vec4(normalize(d)*1000.,1.);if(q.w<=0.)discard;vec2 u=clamp(q.xy/q.w*.5+.5,.001,.999);vec4 c=texture2D(bg,u)*.4+.15*(texture2D(bg,u+px*vec2(.8,.3))+texture2D(bg,u-px*vec2(.8,.3))+texture2D(bg,u+px*vec2(-.3,.8))+texture2D(bg,u+px*vec2(.3,-.8)));gl_FragColor=c;}'}));dome.frustumCulled=false;dome.renderOrder=-9;
+ // cam, 분화구 위치(장면 단위), 장면 단위→km
+ return{U,dome,frame(cam,vent,s,t,seed=0){const c=cam.clone();c.clearViewOffset();U.ro.value.copy(cam.position).sub(vent).multiplyScalar(s);c.position.set(0,0,0);c.fov=cam.fov*1.06;c.updateMatrixWorld();c.updateProjectionMatrix();const vp=new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);U.im.value.copy(vp).invert();DU.vp.value.copy(vp);U.t.value=t;U.seed.value=seed;st.pass(m,BG)}}}
