@@ -1,0 +1,57 @@
+[
+{
+"id": "house-push",
+"frames": 134,
+"cost": 0.6
+},
+{
+"id": "pomp-walk",
+"frames": 64,
+"cost": 1.0
+},
+{
+"id": "pomp-rain3",
+"frames": 84,
+"cost": 1.0
+},
+{
+"id": "house-wait",
+"frames": 100,
+"cost": 0.6
+},
+{
+"id": "house-door",
+"frames": 84,
+"cost": 0.6
+},
+{
+"id": "house-cut",
+"frames": 145,
+"cost": 0.6
+},
+{
+"id": "pomp-hooksurge",
+"frames": 113,
+"cost": 1.0
+},
+{
+"id": "house-lone",
+"frames": 120,
+"cost": 0.6
+},
+{
+"id": "house-coins",
+"frames": 100,
+"cost": 0.6
+},
+{
+"id": "pomp-dusk",
+"frames": 122,
+"cost": 1.0
+},
+{
+"id": "pomp-ruineve",
+"frames": 106,
+"cost": 1.0
+}
+]

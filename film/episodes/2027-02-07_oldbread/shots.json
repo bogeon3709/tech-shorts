@@ -1,0 +1,62 @@
+[
+{
+"id": "house-burnt3",
+"frames": 118,
+"cost": 0.6
+},
+{
+"id": "house-bakery",
+"frames": 81,
+"cost": 0.6
+},
+{
+"id": "house-loaves",
+"frames": 91,
+"cost": 0.6
+},
+{
+"id": "vesu-burst",
+"frames": 88,
+"cost": 0.45
+},
+{
+"id": "pomp-rain2",
+"frames": 66,
+"cost": 1.0
+},
+{
+"id": "pomp-hooksurge",
+"frames": 90,
+"cost": 1.0
+},
+{
+"id": "house-burnt2",
+"frames": 98,
+"cost": 0.6
+},
+{
+"id": "cast-dig",
+"frames": 115,
+"cost": 0.45
+},
+{
+"id": "house-burnt",
+"frames": 80,
+"cost": 0.6
+},
+{
+"id": "house-burnt4",
+"frames": 106,
+"cost": 0.6
+},
+{
+"id": "pomp-street",
+"frames": 124,
+"cost": 1.0
+},
+{
+"id": "pomp-ruinwide",
+"frames": 108,
+"cost": 1.0
+}
+]

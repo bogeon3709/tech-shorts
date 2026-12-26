@@ -1,0 +1,57 @@
+[
+{
+"id": "cast-figure",
+"frames": 106,
+"cost": 0.45
+},
+{
+"id": "cast-hole",
+"frames": 122,
+"cost": 0.45
+},
+{
+"id": "cast-pour",
+"frames": 119,
+"cost": 0.45
+},
+{
+"id": "cast-clear",
+"frames": 97,
+"cost": 0.45
+},
+{
+"id": "cast-sect",
+"frames": 115,
+"cost": 0.45
+},
+{
+"id": "cast-brace",
+"frames": 95,
+"cost": 0.45
+},
+{
+"id": "cast-hold",
+"frames": 161,
+"cost": 0.45
+},
+{
+"id": "cast-dna",
+"frames": 97,
+"cost": 0.45
+},
+{
+"id": "cast-hold2",
+"frames": 102,
+"cost": 0.45
+},
+{
+"id": "cast-row",
+"frames": 124,
+"cost": 0.45
+},
+{
+"id": "pomp-ruinlow",
+"frames": 107,
+"cost": 1.0
+}
+]
