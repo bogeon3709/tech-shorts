@@ -1,6 +1,7 @@
 // 2027-01-24 롱폼 "인간이 만든 가장 위험한 물질 5가지" (가로 1920x1080). 틀은 E20270120selftest 과 같음.
 // 장면 전환: 이야기가 바뀔 때 = 구멍이 열림(iris), 아래로 내려갈 때 = 떨어짐(drop), 그 밖엔 옆으로 휙(whip)·흰 번쩍임(flash) 을 번갈아.
 import React from "react";
+import { FilmQA } from "./FilmQA";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { FilmProps, FPS, L, SANS, clamp01, fr, lerp, sp } from "./kit";
 
@@ -116,6 +117,7 @@ export const E20270124deadliest: React.FC<FilmProps> = (P) => {
           </AbsoluteFill>
         );
       })()}
+      <FilmQA starts={P.timing.lines.map((l) => l.start)} end={P.timing.duration} />
       {P.audio ? <Audio src={staticFile(P.audio)} /> : null}
     </AbsoluteFill>
   );

@@ -1,6 +1,7 @@
 // 2027-01-16 롱폼 "우주에서 죽을 뻔한 사람들" (가로 1920x1080). 틀은 E20270112deephole 과 같음.
 // 장면 전환: 이야기가 바뀔 때 = 구멍이 열림(iris), 아래로 내려갈 때 = 떨어짐(drop), 그 밖엔 옆으로 휙(whip)·흰 번쩍임(flash) 을 번갈아.
 import React from "react";
+import { FilmQA } from "./FilmQA";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { FilmProps, FPS, L, SANS, MONO, clamp01, fr, lerp, sp } from "./kit";
 
@@ -120,6 +121,7 @@ export const E20270116spaceclose: React.FC<FilmProps> = (P) => {
           </AbsoluteFill>
         );
       })()}
+      <FilmQA starts={P.timing.lines.map((l) => l.start)} end={P.timing.duration} />
       {P.audio ? <Audio src={staticFile(P.audio)} /> : null}
     </AbsoluteFill>
   );

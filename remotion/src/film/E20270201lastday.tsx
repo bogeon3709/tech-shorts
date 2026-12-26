@@ -2,6 +2,7 @@
 // 컷은 film/episodes/2027-02-01_lastday/cuts.json (film/three/cuts.py 가 만듦) — 그린 장을 1:1 로 재생.
 // 전환: 이야기가 바뀔 때 = 빨려 들어가는 줌(zoom), 부딪힘·폭발 = 흰 번쩍임(flash), 몇 군데 = 휙(whip), 나머지는 영화처럼 딱 자름.
 import React from "react";
+import { FilmQA } from "./FilmQA";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { FilmProps, FPS, L, SANS, clamp01, fr, sp } from "./kit";
 import DATA from "../../../film/episodes/2027-02-01_lastday/cuts.json";
@@ -78,6 +79,7 @@ export const E20270201lastday: React.FC<FilmProps> = (P) => {
             <div style={{ fontWeight: 900, fontSize: 64, color: "#111", lineHeight: 1.15 }}>구독·좋아요 누르고<br /><span style={{ color: "#e02424" }}>다음 주제는 댓글로</span></div>
           </div>
         </AbsoluteFill>); })()}
+      <FilmQA starts={P.timing.lines.map((l) => l.start)} end={P.timing.duration} />
       {P.audio ? <Audio src={staticFile(P.audio)} /> : null}
     </AbsoluteFill>
   );

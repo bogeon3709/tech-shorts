@@ -1,5 +1,6 @@
 // 2027-01-08 롱폼 "지구를 뜯어고치려던 미친 계획들" (가로 1920x1080, 약 5분 25초). 장 안내 없음. 한 줄 안에서도 장면을 둘로 나눠 빠르게 바꾸고, 장면이 바뀔 때 짧은 흰 번쩍임.
 import React from "react";
+import { FilmQA } from "./FilmQA";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { FilmProps, FPS, L, SANS, MONO, clamp01, ease, fr, lerp, sp } from "./kit";
 
@@ -124,6 +125,7 @@ export const E20270108geohack: React.FC<FilmProps> = (P) => {
           </AbsoluteFill>
         );
       })()}
+      <FilmQA starts={P.timing.lines.map((l) => l.start)} end={P.timing.duration} />
       {P.audio ? <Audio src={staticFile(P.audio)} /> : null}
     </AbsoluteFill>
   );

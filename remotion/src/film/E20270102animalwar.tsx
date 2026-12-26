@@ -1,5 +1,6 @@
 // 2027-01-02 롱폼 "동물을 무기로 만든 미친 계획들" (가로 1920x1080, 약 5분 40초). 장 안내(카드·글자) 없음.
 import React from "react";
+import { FilmQA } from "./FilmQA";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { FilmProps, FPS, L, SANS, MONO, clamp01, ease, fr, lerp, sp } from "./kit";
 
@@ -115,6 +116,7 @@ export const E20270102animalwar: React.FC<FilmProps> = (P) => {
           </AbsoluteFill>
         );
       })()}
+      <FilmQA starts={P.timing.lines.map((l) => l.start)} end={P.timing.duration} />
       {P.audio ? <Audio src={staticFile(P.audio)} /> : null}
     </AbsoluteFill>
   );
