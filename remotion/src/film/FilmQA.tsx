@@ -4,7 +4,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
-const W = 1080, H = 1920, SAFE = 110;
 
 const isText = (h: Element) => h.tagName === "text" || h.tagName === "tspan";
 const opaque = (h: Element) => {
@@ -50,7 +49,8 @@ const clipRect = (el: Element, g: DOMRect): DOMRect | null => {
 
 export const FilmQA: React.FC<{ starts: number[]; end: number }> = ({ starts, end }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width: W, height: H } = useVideoConfig();
+  const SAFE = W > H ? 60 : 110; // 가로 영상은 좌우가 안 잘리므로 여백을 조금만
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     // 5프레임마다 검사 (움직이는 그림이 글자를 지나가는 것도 잡게). 장면 시작 직후 등장 동작 18프레임과 다음 장면 직전 4프레임은 뺌
@@ -58,8 +58,10 @@ export const FilmQA: React.FC<{ starts: number[]; end: number }> = ({ starts, en
     const a = i >= 0 ? Math.round(starts[i] * fps) : 0, b = i >= 0 ? Math.round((starts[i + 1] ?? end) * fps) : 0;
     const checks = i >= 0 && f % 5 === 0 && f >= a + 18 && f <= b - 4 ? [f] : [];
     if (!checks.includes(f) || !ref.current) return;
-    const root = ref.current.closest("[data-qa-root]") as HTMLElement | null;
-    if (!root) return;
+    // FilmStyle 로 감싸지 않은 편(12/20 이후 대부분)은 화면 크기만 한 가장 바깥 상자를 뿌리로 씀 (12/26: 여기서 조용히 빠져나가 검사가 한 번도 안 돌았음)
+    let root = ref.current.closest("[data-qa-root]") as HTMLElement | null;
+    if (!root) for (let e = ref.current.parentElement; e; e = e.parentElement) if (e.offsetWidth === W && e.offsetHeight === H) root = e;
+    if (!root) { console.log("QA_OVERFLOW " + JSON.stringify({ frame: f, bad: ["검사할 화면 뿌리를 못 찾음"] })); return; }
     const o = root.getBoundingClientRect();
     const onscreen = Math.abs(o.left) < 1 && Math.abs(o.top) < 1;
     const bad: string[] = [];
@@ -123,6 +125,15 @@ export const FilmQA: React.FC<{ starts: number[]; end: number }> = ({ starts, en
           if (opaque(h)) { bad.push(`${txt} (가려짐: ${(h.textContent || h.tagName).trim().slice(0, 12)})`); hit = true; break; }
         }
       }
+    }
+    // (다) 글자끼리 세로로 살짝만 물린 것 (점 검사로는 안 잡힘): 글자 상자에서 실제 획이 있는 가운데 부분끼리 겹치면 겹침
+    if (onscreen) for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const p = items[i], q = items[j];
+      if (p.el.closest("svg") || q.el.closest("svg") || p.el === q.el || p.el.contains(q.el) || q.el.contains(p.el)) continue;
+      if (p.el.parentElement === q.el.parentElement) continue; // 같은 글자 묶음 (강조용으로 겹쳐 쓴 글자)
+      const ox = Math.min(p.g.right, q.g.right) - Math.max(p.g.left, q.g.left);
+      const oy = Math.min(p.g.bottom - p.g.height * 0.2, q.g.bottom - q.g.height * 0.2) - Math.max(p.g.top + p.g.height * 0.22, q.g.top + q.g.height * 0.22);
+      if (ox > 8 && oy > 2) bad.push(`${p.txt} (글자끼리 물림 ${Math.round(oy)}px: ${q.txt.slice(0, 12)})`);
     }
     console.log("QA_CHECK " + JSON.stringify({ frame: f, onscreen, n: items.length }));
     if (bad.length) console.log("QA_OVERFLOW " + JSON.stringify({ frame: f, bad }));

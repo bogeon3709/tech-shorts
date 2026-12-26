@@ -27,7 +27,7 @@ export const mk = (D: any, hook: [string, string, string], rows: Record<number, 
       {on && pv ? pic(pv, pv.off + pv.n + d, { transform: `scale(${1 + 1.6 * u * u})`, filter: `blur(${18 * u}px)`, opacity: 1 - clamp01((u - 0.3) / 0.5) }) : null}
       {flash.includes(ci) && d < 9 ? <AbsoluteFill style={{ background: "#fff", opacity: 0.75 * (1 - d / 9) }} /> : null}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,5,8,0.55) 0%, transparent 22%, transparent 66%, rgba(4,5,8,0.78) 100%)" }} />
-      {h > 0 && (<div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 300, textAlign: "center", opacity: h }}>
+      {h > 0 && (<div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 372, textAlign: "center", opacity: h }}>
         <div style={{ fontWeight: 900, fontSize: 116, lineHeight: 1.08, color: "#fff", WebkitTextStroke: "13px #000", paintOrder: "stroke fill" as any, textShadow: "0 12px 40px rgba(0,0,0,0.8)" }}>{hook[0]}<br /><span style={{ color: RED }}>{hook[1]}</span><br />{hook[2]}</div>
       </div>)}
       {!h && !link && !cta && row ? <CounterBox x={540} y={1420} text={row[0]} on={sp(f, at(cur) + 4)} size={row[0].length > 9 ? 62 : 80} color={row[1]} /> : null}

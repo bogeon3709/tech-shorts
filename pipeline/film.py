@@ -434,6 +434,8 @@ def qa_problems(log):
     """Remotion 로그의 QA_OVERFLOW 줄 (FilmQA) → 문제 목록 (프레임 번호 포함, 같은 글자·같은 문제는 한 번)."""
     import re as _re
     out, seen = [], set()
+    if "QA_CHECK " not in log:  # 검사가 아예 안 돌았는데 통과로 나오는 일 막기 (12/26)
+        out.append("화면 검사가 한 번도 돌지 않음 (FilmQA 확인)")
     for line in log.splitlines():
         if "QA_OVERFLOW " not in line:
             continue
