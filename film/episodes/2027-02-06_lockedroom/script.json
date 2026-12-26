@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-06_lockedroom",
+ "title": "닫은 문이, 다시는 열리지 않았다",
+ "topic": "서기 79년 베수비오 분화. 32시간(2025 스카르파티 연구), 부석 2.7m, 기둥 34km, 13번째 화쇄류 오전 7시, 약 17분(델리노 2021), 석고상 1863, DNA 2024, 생존자 200여 명, 1944년 마지막 분화.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 문은, *다시 열리지 않았습니다.",
+   "tts": "이 문은, 다시 열리지 않았습니다."
+  },
+  {
+   "cap": "서기 *79년, 폼페이.",
+   "tts": "서기 칠십구 년, 폼페이."
+  },
+  {
+   "cap": "산이 터지고, *하늘에서 돌이 쏟아졌죠.",
+   "tts": "산이 터지고, 하늘에서 돌이 쏟아졌죠."
+  },
+  {
+   "cap": "남자와 여자가, *작은 방으로 피했습니다.",
+   "tts": "남자와 여자가, 작은 방으로 피했습니다."
+  },
+  {
+   "cap": "문을 닫으니, *돌은 들어오지 않았어요.",
+   "tts": "문을 닫으니, 돌은 들어오지 않았어요."
+  },
+  {
+   "cap": "그런데 문밖에는, *한 시간에 약 15센티미터씩 돌이 쌓였습니다.",
+   "tts": "그런데 문밖에는, 한 시간에 약 십오 센티미터씩 돌이 쌓였습니다."
+  },
+  {
+   "cap": "그 무게에 막혀, *문은 꿈쩍도 하지 않았죠.",
+   "tts": "그 무게에 막혀, 문은 꿈쩍도 하지 않았죠."
+  },
+  {
+   "cap": "다음 날 아침, *화산재 폭풍이 도시를 덮쳤습니다.",
+   "tts": "다음 날 아침, 화산재 폭풍이 도시를 덮쳤습니다."
+  },
+  {
+   "cap": "*2024년, 두 사람은 그 방에서 발견됐습니다.",
+   "tts": "이천이십사 년, 두 사람은 그 방에서 발견됐습니다."
+  },
+  {
+   "cap": "여자의 곁에는, *금화와 귀걸이가 그대로 있었죠.",
+   "tts": "여자의 곁에는, 금화와 귀걸이가 그대로 있었죠."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://nzherald.co.nz/lifestyle/dating-disaster-vesuvius-erupted-but-when-exactly/CURZ4OQKFVFUPL3J5Q3B2ZX3TI",
+  "https://www.jpost.com/archaeology/archaeology-around-the-world/article-839410",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925681",
+  "https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
+  "https://pompeiisites.org/en/?p=56079",
+  "https://nunc.ch/en/can-pompeiis-bread-be-recreated/",
+  "https://the-past.com/review/museum/the-plaster-casts-of-pompeii/",
+  "https://www.mpg.de/23699890/dna-evidence-rewrites-pompeii-eruption-story",
+  "https://phys.org/news/2024-06-pompeii-survivors-archaeologists-rebuilt.pdf",
+  "https://www.protezionecivile.gov.it/en/approfondimento/are-you-prepared-volcanic-risk-vesuvius/"
+ ],
+ "hashtags": [
+  "#폼페이",
+  "#화산",
+  "#역사",
+  "#로마",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The door that never opened again",
+  "description": "",
+  "lines": [
+   "This door never opened again.",
+   "79 AD, Pompeii.",
+   "The mountain exploded, and stones poured from the sky.",
+   "A man and a woman took shelter in a small room.",
+   "With the door shut, the stones stayed out.",
+   "But outside, they piled up about 15 centimeters an hour.",
+   "Against that weight, the door would not move.",
+   "The next morning, a storm of ash swallowed the city.",
+   "In 2024, the two were found in that room.",
+   "Gold coins and earrings still lay beside the woman.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-05_pompeii"
+}

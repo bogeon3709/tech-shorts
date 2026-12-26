@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-08_ashshape",
+ "title": "재 속의 빈 공간에, 석고를 부었더니",
+ "topic": "서기 79년 베수비오 분화. 32시간(2025 스카르파티 연구), 부석 2.7m, 기둥 34km, 13번째 화쇄류 오전 7시, 약 17분(델리노 2021), 석고상 1863, DNA 2024, 생존자 200여 명, 1944년 마지막 분화.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이건 조각상이 아닙니다. *빈 공간이었어요.",
+   "tts": "이건 조각상이 아닙니다. 빈 공간이었어요."
+  },
+  {
+   "cap": "폼페이를 덮은 재 속에서, *이상한 구멍이 나왔습니다.",
+   "tts": "폼페이를 덮은 재 속에서, 이상한 구멍이 나왔습니다."
+  },
+  {
+   "cap": "*1863년, 한 고고학자가 석고를 부었죠.",
+   "tts": "천팔백육십삼 년, 한 고고학자가 석고를 부었죠."
+  },
+  {
+   "cap": "굳은 뒤 재를 걷어 내자, *사람이 나타났습니다.",
+   "tts": "굳은 뒤 재를 걷어 내자, 사람이 나타났습니다."
+  },
+  {
+   "cap": "재가 굳고 몸은 사라지면서, *모양만 남은 거예요.",
+   "tts": "재가 굳고 몸은 사라지면서, 모양만 남은 거예요."
+  },
+  {
+   "cap": "그중에는, *금팔찌를 찬 어른도 있었습니다.",
+   "tts": "그중에는, 금팔찌를 찬 어른도 있었습니다."
+  },
+  {
+   "cap": "품에 아이가 있어서, *다들 엄마라고 믿었죠.",
+   "tts": "품에 아이가 있어서, 다들 엄마라고 믿었죠."
+  },
+  {
+   "cap": "그런데 *2024년, 유전자를 읽어 보니.",
+   "tts": "그런데 이천이십사 년, 유전자를 읽어 보니."
+  },
+  {
+   "cap": "*남자였습니다. 아이와는 핏줄도 아니었고요.",
+   "tts": "남자였습니다. 아이와는 핏줄도 아니었고요."
+  },
+  {
+   "cap": "그는 마지막에, *누구의 아이를 안고 있었을까요?",
+   "tts": "그는 마지막에, 누구의 아이를 안고 있었을까요?"
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://nzherald.co.nz/lifestyle/dating-disaster-vesuvius-erupted-but-when-exactly/CURZ4OQKFVFUPL3J5Q3B2ZX3TI",
+  "https://www.jpost.com/archaeology/archaeology-around-the-world/article-839410",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925681",
+  "https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
+  "https://pompeiisites.org/en/?p=56079",
+  "https://nunc.ch/en/can-pompeiis-bread-be-recreated/",
+  "https://the-past.com/review/museum/the-plaster-casts-of-pompeii/",
+  "https://www.mpg.de/23699890/dna-evidence-rewrites-pompeii-eruption-story",
+  "https://phys.org/news/2024-06-pompeii-survivors-archaeologists-rebuilt.pdf",
+  "https://www.protezionecivile.gov.it/en/approfondimento/are-you-prepared-volcanic-risk-vesuvius/"
+ ],
+ "hashtags": [
+  "#폼페이",
+  "#화산",
+  "#고고학",
+  "#역사",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "They poured plaster into a hole in the ash",
+  "description": "",
+  "lines": [
+   "This is not a sculpture. It was an empty space.",
+   "Strange hollows were found in the ash over Pompeii.",
+   "In 1863, an archaeologist poured plaster into them.",
+   "When the ash was cleared away, a person appeared.",
+   "The body had vanished. Only its shape remained in the ash.",
+   "One of them was an adult with a gold bracelet.",
+   "A child was in their arms, so everyone believed it was the mother.",
+   "But in 2024, scientists read the DNA.",
+   "It was a man, and not related to the child.",
+   "Whose child was he holding at the end?",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-05_pompeii"
+}

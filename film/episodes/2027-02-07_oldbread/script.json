@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-07_oldbread",
+ "title": "1700년 넘게 화덕 속에 있던 빵",
+ "topic": "서기 79년 베수비오 분화. 32시간(2025 스카르파티 연구), 부석 2.7m, 기둥 34km, 13번째 화쇄류 오전 7시, 약 17분(델리노 2021), 석고상 1863, DNA 2024, 생존자 200여 명, 1944년 마지막 분화.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 빵은, *1700년 넘게 화덕 속에 있었습니다.",
+   "tts": "이 빵은, 천칠백 년 넘게 화덕 속에 있었습니다."
+  },
+  {
+   "cap": "서기 *79년, 폼페이의 한 빵집.",
+   "tts": "서기 칠십구 년, 폼페이의 한 빵집."
+  },
+  {
+   "cap": "둥근 빵 *81개를, 화덕에 넣었습니다.",
+   "tts": "둥근 빵 여든한 개를, 화덕에 넣었습니다."
+  },
+  {
+   "cap": "그런데 낮 *12시쯤, 산이 폭발합니다.",
+   "tts": "그런데 낮 열두 시쯤, 산이 폭발합니다."
+  },
+  {
+   "cap": "하늘에서는, *돌이 쏟아졌고.",
+   "tts": "하늘에서는, 돌이 쏟아졌고."
+  },
+  {
+   "cap": "다음 날 아침, *뜨거운 재가 도시를 덮었죠.",
+   "tts": "다음 날 아침, 뜨거운 재가 도시를 덮었죠."
+  },
+  {
+   "cap": "빵을 꺼내러 온 사람은, *아무도 없었습니다.",
+   "tts": "빵을 꺼내러 온 사람은, 아무도 없었습니다."
+  },
+  {
+   "cap": "*1860년대, 땅속에서 화덕이 발견됩니다.",
+   "tts": "천팔백육십 년대, 땅속에서 화덕이 발견됩니다."
+  },
+  {
+   "cap": "새까맣게 탄 빵이, *그대로 들어 있었죠.",
+   "tts": "새까맣게 탄 빵이, 그대로 들어 있었죠."
+  },
+  {
+   "cap": "나눠 먹기 좋게 낸, *칼집까지 남아 있었습니다.",
+   "tts": "나눠 먹기 좋게 낸, 칼집까지 남아 있었습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://nzherald.co.nz/lifestyle/dating-disaster-vesuvius-erupted-but-when-exactly/CURZ4OQKFVFUPL3J5Q3B2ZX3TI",
+  "https://www.jpost.com/archaeology/archaeology-around-the-world/article-839410",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925681",
+  "https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
+  "https://pompeiisites.org/en/?p=56079",
+  "https://nunc.ch/en/can-pompeiis-bread-be-recreated/",
+  "https://the-past.com/review/museum/the-plaster-casts-of-pompeii/",
+  "https://www.mpg.de/23699890/dna-evidence-rewrites-pompeii-eruption-story",
+  "https://phys.org/news/2024-06-pompeii-survivors-archaeologists-rebuilt.pdf",
+  "https://www.protezionecivile.gov.it/en/approfondimento/are-you-prepared-volcanic-risk-vesuvius/"
+ ],
+ "hashtags": [
+  "#폼페이",
+  "#빵",
+  "#화산",
+  "#역사",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The bread left in the oven for 1,700 years",
+  "description": "",
+  "lines": [
+   "This bread sat in an oven for more than 1,700 years.",
+   "79 AD, a bakery in Pompeii.",
+   "Eighty-one round loaves went into the oven.",
+   "But around noon, the mountain exploded.",
+   "Stones poured from the sky.",
+   "The next morning, hot ash buried the city.",
+   "No one ever came to take the bread out.",
+   "In the 1860s, the oven was found underground.",
+   "The loaves were still inside, burned black.",
+   "Even the cuts made for sharing were still there.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-05_pompeii"
+}
