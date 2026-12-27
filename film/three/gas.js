@@ -1,13 +1,13 @@
 // 땅에 깔려 흐르는 무거운 구름 + 호수 물기둥. 겹칠 때마다 한 번씩, 장면 깊이까지 광선 전진 (m)
-import {T,noise3D} from './lib.js';import {GL,H} from './nyosland.js';let NT=null;
+import {T,noise3D} from './lib.js';import {GL,H,VIL} from './nyosland.js';let NT=null;
 export const BX=[-1800,-1500,3600,9000];
 export function makeGas(st,{sun,div=2,steps=30}={}){NT=NT||noise3D(64,5);const nx=360,nz=900,D=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)D[j*nx+i]=H(BX[0]+BX[2]*(i+.5)/nx,BX[1]+BX[3]*(j+.5)/nz);const hf=new Uint16Array(nx*nz);for(let i=0;i<hf.length;i++)hf[i]=T.DataUtils.toHalfFloat(D[i]);const ht=new T.DataTexture(hf,nx,nz,T.RedFormat,T.HalfFloatType);ht.minFilter=ht.magFilter=T.LinearFilter;ht.needsUpdate=true;
- const U={n:{value:NT},ht:{value:ht},dp:{value:st.A.depthTexture},im:{value:new T.Matrix4()},ro:{value:new T.Vector3()},sun:{value:sun},sc:{value:new T.Vector3(1,1,1)},amb:{value:new T.Vector3(.3,.3,.35)},t:{value:0},front:{value:0},th:{value:50},lk:{value:0},jet:{value:0},jw:{value:1},dn:{value:1},seed:{value:0},mxd:{value:9000},near:{value:0},lp:{value:new T.Vector4(0,-999,0,0)}};
- const m=st.pm(`precision highp sampler3D;uniform sampler3D n;uniform sampler2D ht,dp;uniform mat4 im;uniform vec3 ro,sun,sc,amb;uniform vec4 lp;uniform float t,front,th,lk,jet,jw,dn,seed,mxd,near;${GL}
+ const U={n:{value:NT},ht:{value:ht},dp:{value:st.A.depthTexture},im:{value:new T.Matrix4()},ro:{value:new T.Vector3()},sun:{value:sun},sc:{value:new T.Vector3(1,1,1)},amb:{value:new T.Vector3(.3,.3,.35)},t:{value:0},front:{value:0},th:{value:50},lk:{value:0},jet:{value:0},jw:{value:1},dn:{value:1},seed:{value:0},mxd:{value:9000},near:{value:0},vy:{value:VIL[0].y},lp:{value:new T.Vector4(0,-999,0,0)}};
+ const m=st.pm(`precision highp sampler3D;uniform sampler3D n;uniform sampler2D ht,dp;uniform mat4 im;uniform vec3 ro,sun,sc,amb;uniform vec4 lp;uniform float t,front,th,lk,jet,jw,dn,seed,mxd,near,vy;${GL}
  float ter(vec2 p){return texture2D(ht,(p-vec2(${BX[0]}.,${BX[1]}.))/vec2(${BX[2]}.,${BX[3]}.)).r;}
  float bil(vec3 q){float a=abs(texture(n,q).r-.5)*2.6,b=abs(texture(n,q*2.6+.3).r-.5)*2.6;return a*.62+b*.36+(near>0.?near*(abs(texture(n,q*9.1+.7).r-.5)*.7-.12):0.);}
  float raw(vec3 p,float fine){float d=-9.;float z=p.z;vec3 q=p/vec3(420.,210.,420.);q.z-=t*.010;q.y+=t*.006;float N=bil(q.xzy)-.42;
-  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float top=z>930.?min(lk+4.,fl_(z)+th):lk;float s=(top*(1.)-p.y)/(4.+th*.52);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+N*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15;}
+  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float bs=mix(fl_(z),vy,smoothstep(170.,70.,abs(z-1650.)));float top=z>930.?min(lk+4.,bs+th):lk;float s=(top*(1.)-p.y)/(4.+th*.52);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+N*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15;}
   if(jet>.5){vec2 c=p.xz-vec2(0.,120.);float r=length(c);float y=p.y/jet;float R=jw*(38.+p.y*.26+40.*smoothstep(.45,1.,y)+40.*exp(-p.y*.10));vec3 q2=vec3(c/190.,p.y/210.-t*.16);float N2=bil(q2)-.42;float s=min((R-r)/(R*.42),(1.04-y)*4.);d=max(d,min(s,1.)+N2*1.05);}
   return d;}
  float den(vec3 p,float f){return clamp(raw(p,f)*2.6,0.,1.);}
