@@ -1,52 +1,52 @@
 [
 {
 "id": "deep-heavy",
-"frames": 135,
+"frames": 170,
 "cost": 0.6
 },
 {
 "id": "deep-co2",
-"frames": 110,
+"frames": 112,
 "cost": 0.6
 },
 {
 "id": "nyos-spill",
-"frames": 157,
+"frames": 150,
 "cost": 1.6
 },
 {
 "id": "nyos-chase",
-"frames": 106,
+"frames": 104,
 "cost": 1.6
 },
 {
 "id": "nyos-thick",
-"frames": 54,
+"frames": 56,
 "cost": 1.6
 },
 {
 "id": "nyos-nightv",
-"frames": 78,
+"frames": 85,
 "cost": 1.6
 },
 {
 "id": "nyos-drown",
-"frames": 95,
+"frames": 101,
 "cost": 1.6
 },
 {
 "id": "nyos-high",
-"frames": 126,
+"frames": 121,
 "cost": 1.6
 },
 {
 "id": "nyos-hush",
-"frames": 130,
+"frames": 123,
 "cost": 1.6
 },
 {
 "id": "nyos-same",
-"frames": 107,
+"frames": 113,
 "cost": 1.6
 }
 ]
