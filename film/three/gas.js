@@ -7,7 +7,7 @@ export function makeGas(st,{sun,div=2,steps=30}={}){NT=NT||noise3D(64,5);const n
  float ter(vec2 p){return texture2D(ht,(p-vec2(${BX[0]}.,${BX[1]}.))/vec2(${BX[2]}.,${BX[3]}.)).r;}
  float bil(vec3 q){float a=abs(texture(n,q).r-.5)*2.6,b=abs(texture(n,q*2.6+.3).r-.5)*2.6;return a*.62+b*.36+(near>0.?near*(abs(texture(n,q*9.1+.7).r-.5)*.7-.12):0.);}
  float raw(vec3 p,float fine){float d=-9.;float z=p.z;vec3 q=p/vec3(420.,210.,420.);q.z-=t*.010;q.y+=t*.006;float N=bil(q.xzy)-.42;
-  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float bs=mix(fl_(z),vy,smoothstep(170.,70.,abs(z-1650.)));float top=z>930.?min(lk+4.,bs+th):lk;float s=(top*(1.)-p.y)/(4.+th*.52);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+N*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15;}
+  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float bs=mix(fl_(z),vy,smoothstep(170.,70.,abs(z-1650.)));float top=z>930.?min(lk+4.,bs+th):lk;float s=(top*(1.)-p.y)/(4.+th*.52);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+clamp(N,-.4,.30)*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15*(f<0.?exp(f*2.):1.);}
   if(jet>.5){vec2 c=p.xz-vec2(0.,120.);float r=length(c);float y=p.y/jet;float R=jw*(38.+p.y*.26+40.*smoothstep(.45,1.,y)+40.*exp(-p.y*.10));vec3 q2=vec3(c/190.,p.y/210.-t*.16);float N2=bil(q2)-.42;float s=min((R-r)/(R*.42),(1.04-y)*4.);d=max(d,min(s,1.)+N2*1.05);}
   return d;}
  float den(vec3 p,float f){return clamp(raw(p,f)*2.6,0.,1.);}
