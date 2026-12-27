@@ -50,7 +50,7 @@ def voice(ep):
     wav, starts, total = tts.synthesize([ln["tts"] for ln in lines], str(d / "raw.mp3"))
     ends = starts[1:] + [total]
     if not any(tts.LAST_WORDS):  # 단어 시각을 안 주는 목소리(Supertonic) → 음성 인식으로 단어 시각 맞춤
-        al = align_words(wav, starts, ends, " ".join(ln["tts"] for ln in lines))
+        al = align_words(wav, starts, ends, " ".join(ln["tts"] for ln in lines), [ln["tts"] for ln in lines])
         tts.LAST_WORDS[:] = al if al else [[] for _ in lines]
     out = []
     for k, (ln, a, b) in enumerate(zip(lines, starts, ends)):
@@ -143,7 +143,14 @@ def realign(ep):
         print(" ".join(f"{w['text']}@{w['t0']:.2f}" for w in ln["words"]))
 
 
-def align_words(wav, starts, ends, script):
+def _like(want, words):
+    """대사와 들린 말이 얼마나 비슷한지 (숫자는 표기가 달라 빼고 비교)."""
+    import difflib
+    c = lambda x: "".join(ch for ch in x if "가" <= ch <= "힣")
+    return difflib.SequenceMatcher(None, c(want), c("".join(w[0] for w in words)), autojunk=False).ratio() if want else 1.0
+
+
+def align_words(wav, starts, ends, script, lines=None):
     """Whisper(무료, CPU)로 단어별 실제 발음 시각을 찾아 줄마다 [(단어, 시작, 끝)] 로 나눔. 실패하면 None."""
     try:
         from faster_whisper import WhisperModel
@@ -159,6 +166,9 @@ def align_words(wav, starts, ends, script):
     except Exception as e:
         print(f"[film] 단어 시각 맞추기 실패(글자 수 비율로 대신): {str(e)[:200]}")
         return None
+    LINES = [x for x in (l.strip() for l in (lines or [])) if x]
+    if len(LINES) != len(starts):
+        LINES = []
     out = []
     for a, b in zip(starts, ends):
         out.append([w for w in words if a - 0.08 <= (w[1] + w[2]) / 2 < b - 0.02])
@@ -166,7 +176,9 @@ def align_words(wav, starts, ends, script):
     dur = [b - a for a, b in zip(starts, ends)]
     for i, (a, b) in enumerate(zip(starts, ends)):
         n = sum(1 for w in out[i] for ch in w[0] if ch.isalnum())
-        if n >= dur[i] * 2.2:
+        want = LINES[i] if i < len(LINES) else ""
+        r0 = _like(want, out[i])
+        if n >= dur[i] * 2.2 and r0 >= 0.6:
             continue
         try:
             i0 = max(0, int((a - 0.10) * 16000))
@@ -177,7 +189,7 @@ def align_words(wav, starts, ends, script):
             got = [w for w in got if a - 0.12 <= (w[1] + w[2]) / 2 < b + 0.02]
             m = sum(1 for w in got for ch in w[0] if ch.isalnum())
             print(f"[film] {i}번 줄 다시 들음: 글자 {n} → {m}")
-            if m > n:
+            if (_like(want, got) > r0) if want else m > n:
                 out[i] = got
         except Exception as e:
             print(f"[film] {i}번 줄 다시 듣기 실패: {str(e)[:120]}")
