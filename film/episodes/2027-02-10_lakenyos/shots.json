@@ -1,0 +1,492 @@
+[
+{
+"id": "nyos-hookv",
+"frames": 137,
+"cost": 1.6
+},
+{
+"id": "nyos-huts",
+"frames": 125,
+"cost": 1.6
+},
+{
+"id": "nyos-still",
+"frames": 90,
+"cost": 1.6
+},
+{
+"id": "nyos-reveal",
+"frames": 65,
+"cost": 1.6
+},
+{
+"id": "nyos-hookgas",
+"frames": 143,
+"cost": 1.6
+},
+{
+"id": "nyos-hills",
+"frames": 135,
+"cost": 1.6
+},
+{
+"id": "nyos-lake1",
+"frames": 148,
+"cost": 1.6
+},
+{
+"id": "deep-sect",
+"frames": 132,
+"cost": 0.6
+},
+{
+"id": "deep-tower",
+"frames": 133,
+"cost": 0.6
+},
+{
+"id": "nyos-top",
+"frames": 119,
+"cost": 1.6
+},
+{
+"id": "nyos-valley",
+"frames": 103,
+"cost": 1.6
+},
+{
+"id": "nyos-market",
+"frames": 74,
+"cost": 1.6
+},
+{
+"id": "nyos-evening",
+"frames": 127,
+"cost": 1.6
+},
+{
+"id": "nyos-nightv",
+"frames": 135,
+"cost": 1.6
+},
+{
+"id": "nyos-lakenight",
+"frames": 58,
+"cost": 1.6
+},
+{
+"id": "nyos-ripple",
+"frames": 120,
+"cost": 1.6
+},
+{
+"id": "nyos-hear",
+"frames": 92,
+"cost": 1.6
+},
+{
+"id": "nyos-witness",
+"frames": 142,
+"cost": 1.6
+},
+{
+"id": "nyos-rise",
+"frames": 122,
+"cost": 1.6
+},
+{
+"id": "nyos-jet",
+"frames": 84,
+"cost": 1.6
+},
+{
+"id": "nyos-wave",
+"frames": 125,
+"cost": 1.6
+},
+{
+"id": "nyos-spill",
+"frames": 150,
+"cost": 1.6
+},
+{
+"id": "nyos-roll",
+"frames": 98,
+"cost": 1.6
+},
+{
+"id": "deep-co2",
+"frames": 113,
+"cost": 0.6
+},
+{
+"id": "deep-soda",
+"frames": 87,
+"cost": 0.6
+},
+{
+"id": "deep-heavy",
+"frames": 253,
+"cost": 0.6
+},
+{
+"id": "nyos-thick",
+"frames": 59,
+"cost": 1.6
+},
+{
+"id": "nyos-chase",
+"frames": 169,
+"cost": 1.6
+},
+{
+"id": "nyos-dark",
+"frames": 94,
+"cost": 1.6
+},
+{
+"id": "nyos-down",
+"frames": 124,
+"cost": 1.6
+},
+{
+"id": "nyos-lamp",
+"frames": 181,
+"cost": 1.6
+},
+{
+"id": "nyos-morn2",
+"frames": 159,
+"cost": 1.6
+},
+{
+"id": "nyos-drown",
+"frames": 242,
+"cost": 1.6
+},
+{
+"id": "nyos-morn",
+"frames": 92,
+"cost": 1.6
+},
+{
+"id": "nyos-wake",
+"frames": 102,
+"cost": 1.6
+},
+{
+"id": "nyos-noon",
+"frames": 103,
+"cost": 1.6
+},
+{
+"id": "nyos-lost",
+"frames": 91,
+"cost": 1.6
+},
+{
+"id": "nyos-none",
+"frames": 154,
+"cost": 1.6
+},
+{
+"id": "nyos-high",
+"frames": 128,
+"cost": 1.6
+},
+{
+"id": "nyos-low",
+"frames": 129,
+"cost": 1.6
+},
+{
+"id": "nyos-far",
+"frames": 102,
+"cost": 1.6
+},
+{
+"id": "nyos-count",
+"frames": 146,
+"cost": 1.6
+},
+{
+"id": "nyos-herd",
+"frames": 96,
+"cost": 1.6
+},
+{
+"id": "nyos-road",
+"frames": 135,
+"cost": 1.6
+},
+{
+"id": "nyos-heli",
+"frames": 128,
+"cost": 1.6
+},
+{
+"id": "nyos-cows",
+"frames": 102,
+"cost": 1.6
+},
+{
+"id": "nyos-redlake",
+"frames": 208,
+"cost": 1.6
+},
+{
+"id": "nyos-camp",
+"frames": 105,
+"cost": 1.6
+},
+{
+"id": "deep-volc",
+"frames": 87,
+"cost": 0.6
+},
+{
+"id": "nyos-boat",
+"frames": 155,
+"cost": 1.6
+},
+{
+"id": "deep-cold",
+"frames": 85,
+"cost": 0.6
+},
+{
+"id": "nyos-calm",
+"frames": 75,
+"cost": 1.6
+},
+{
+"id": "nyos-bottle",
+"frames": 158,
+"cost": 1.6
+},
+{
+"id": "deep-bigsoda",
+"frames": 108,
+"cost": 0.6
+},
+{
+"id": "deep-magma",
+"frames": 135,
+"cost": 0.6
+},
+{
+"id": "deep-rise",
+"frames": 157,
+"cost": 0.6
+},
+{
+"id": "deep-pile",
+"frames": 103,
+"cost": 0.6
+},
+{
+"id": "deep-mix",
+"frames": 154,
+"cost": 0.6
+},
+{
+"id": "deep-nomix",
+"frames": 108,
+"cost": 0.6
+},
+{
+"id": "deep-layer",
+"frames": 140,
+"cost": 0.6
+},
+{
+"id": "deep-lid",
+"frames": 125,
+"cost": 0.6
+},
+{
+"id": "deep-cap",
+"frames": 106,
+"cost": 0.6
+},
+{
+"id": "nyos-night2",
+"frames": 96,
+"cost": 1.6
+},
+{
+"id": "deep-slide",
+"frames": 145,
+"cost": 0.6
+},
+{
+"id": "deep-start",
+"frames": 100,
+"cost": 0.6
+},
+{
+"id": "deep-chain",
+"frames": 168,
+"cost": 0.6
+},
+{
+"id": "deep-pop",
+"frames": 118,
+"cost": 0.6
+},
+{
+"id": "deep-burst",
+"frames": 118,
+"cost": 0.6
+},
+{
+"id": "nyos-level",
+"frames": 120,
+"cost": 1.6
+},
+{
+"id": "deep-iron",
+"frames": 159,
+"cost": 0.6
+},
+{
+"id": "nyos-monoun",
+"frames": 200,
+"cost": 1.6
+},
+{
+"id": "nyos-mroad",
+"frames": 245,
+"cost": 1.6
+},
+{
+"id": "nyos-before",
+"frames": 113,
+"cost": 1.6
+},
+{
+"id": "deep-again",
+"frames": 90,
+"cost": 0.6
+},
+{
+"id": "nyos-again",
+"frames": 104,
+"cost": 1.6
+},
+{
+"id": "deep-straw",
+"frames": 90,
+"cost": 0.6
+},
+{
+"id": "deep-lower",
+"frames": 131,
+"cost": 0.6
+},
+{
+"id": "deep-pump",
+"frames": 92,
+"cost": 0.6
+},
+{
+"id": "deep-self",
+"frames": 118,
+"cost": 0.6
+},
+{
+"id": "nyos-raft",
+"frames": 80,
+"cost": 1.6
+},
+{
+"id": "nyos-fount",
+"frames": 80,
+"cost": 1.6
+},
+{
+"id": "nyos-fhigh",
+"frames": 95,
+"cost": 1.6
+},
+{
+"id": "nyos-watch",
+"frames": 125,
+"cost": 1.6
+},
+{
+"id": "nyos-three",
+"frames": 107,
+"cost": 1.6
+},
+{
+"id": "deep-drain",
+"frames": 153,
+"cost": 0.6
+},
+{
+"id": "nyos-safe",
+"frames": 135,
+"cost": 1.6
+},
+{
+"id": "nyos-none2",
+"frames": 150,
+"cost": 1.6
+},
+{
+"id": "nyos-dam",
+"frames": 187,
+"cost": 1.6
+},
+{
+"id": "deep-three",
+"frames": 205,
+"cost": 0.6
+},
+{
+"id": "deep-thousand",
+"frames": 148,
+"cost": 0.6
+},
+{
+"id": "deep-kivu",
+"frames": 112,
+"cost": 0.6
+},
+{
+"id": "deep-kivu2",
+"frames": 167,
+"cost": 0.6
+},
+{
+"id": "nyos-live",
+"frames": 163,
+"cost": 1.6
+},
+{
+"id": "nyos-back",
+"frames": 114,
+"cost": 1.6
+},
+{
+"id": "nyos-same",
+"frames": 94,
+"cost": 1.6
+},
+{
+"id": "nyos-hush",
+"frames": 122,
+"cost": 1.6
+},
+{
+"id": "nyos-shore",
+"frames": 108,
+"cost": 1.6
+},
+{
+"id": "nyos-end",
+"frames": 118,
+"cost": 1.6
+}
+]

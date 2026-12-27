@@ -1,0 +1,101 @@
+{
+ "id": "2027-02-11_redlake",
+ "title": "하룻밤 만에, 호수가 빨갛게 변했다",
+ "topic": "1986년 8월 21일 카메룬 니오스 호수 이산화탄소 분출. 사망 1,746명, 25km, 물기둥 약 100m, 물결 25m, 수위 1m 하강, 구름 두께 약 50m·시속 20~50km, 1984 모노운 37명, 2001 배출관(약 48m 분수), 2011 추가, 2019 안정, 키부 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 호수는, *하룻밤 만에 빨개졌습니다.",
+   "tts": "이 호수는, 하룻밤 만에 빨개졌습니다."
+  },
+  {
+   "cap": "어제까지만 해도, *새파란 호수였어요.",
+   "tts": "어제까지만 해도, 새파란 호수였어요."
+  },
+  {
+   "cap": "*1986년, 아프리카 카메룬.",
+   "tts": "천구백팔십육 년, 아프리카 카메룬."
+  },
+  {
+   "cap": "그날 밤 호수에서는, *물기둥이 치솟았습니다.",
+   "tts": "그날 밤 호수에서는, 물기둥이 치솟았습니다."
+  },
+  {
+   "cap": "바닥에 갇혀 있던 가스가, *한꺼번에 터진 거예요.",
+   "tts": "바닥에 갇혀 있던 가스가, 한꺼번에 터진 거예요."
+  },
+  {
+   "cap": "*200미터 아래의 물이, 통째로 끌려 올라왔죠.",
+   "tts": "이백 미터 아래의 물이, 통째로 끌려 올라왔죠."
+  },
+  {
+   "cap": "그 물에는, *철분이 잔뜩 녹아 있었습니다.",
+   "tts": "그 물에는, 철분이 잔뜩 녹아 있었습니다."
+  },
+  {
+   "cap": "철분이 공기를 만나자, *그대로 녹슬어 버린 거예요.",
+   "tts": "철분이 공기를 만나자, 그대로 녹슬어 버린 거예요."
+  },
+  {
+   "cap": "하지만 진짜 무서운 건, *색깔이 아니라 가스였습니다.",
+   "tts": "하지만 진짜 무서운 건, 색깔이 아니라 가스였습니다."
+  },
+  {
+   "cap": "지금은, *다시 파란색으로 돌아왔어요.",
+   "tts": "지금은, 다시 파란색으로 돌아왔어요."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pubs.usgs.gov/of/1987/0097/report.pdf",
+  "https://volcanoes.sdsu.edu/Nyos.html",
+  "https://www.scientificamerican.com/blog/history-of-geology/august-21-1986-the-lake-nyos-catastrophe/",
+  "https://www.history.com/.amp/this-day-in-history/gas-cloud-kills-cameroon-villagers",
+  "https://earthobservatory.nasa.gov/images/86244/lake-nyos-cameroon",
+  "https://scienceblog.com/lake-nyos-1986-co2-degassing-pipe/",
+  "https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H",
+  "https://www.earthmagazine.org/article/benchmarks-august-15-1984-august-21-1986-african-killer-lakes-erupt/",
+  "https://courseware.e-education.psu.edu/courses/earth105new/content/lesson12/10.html",
+  "https://en.wikipedia.org/wiki/Lake_Nyos_disaster"
+ ],
+ "hashtags": [
+  "#니오스호수",
+  "#미스터리",
+  "#실화",
+  "#호수",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "The lake that turned red overnight",
+  "description": "",
+  "lines": [
+   "This lake turned red overnight.",
+   "The day before, it was deep blue.",
+   "Cameroon, Africa, 1986.",
+   "That night, a column of water shot up from the lake.",
+   "Gas trapped at the bottom had burst out all at once.",
+   "It dragged up water from 200 meters down.",
+   "That water was full of dissolved iron.",
+   "When the iron met the air, it simply rusted.",
+   "But the truly frightening part was not the color. It was the gas.",
+   "Today, the lake is blue again.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-10_lakenyos"
+}

@@ -1,0 +1,96 @@
+{
+ "id": "2027-02-12_heavygas",
+ "title": "촛불은 왜 아래부터 꺼졌을까",
+ "topic": "1986년 8월 21일 카메룬 니오스 호수 이산화탄소 분출. 사망 1,746명, 25km, 물기둥 약 100m, 물결 25m, 수위 1m 하강, 구름 두께 약 50m·시속 20~50km, 1984 모노운 37명, 2001 배출관(약 48m 분수), 2011 추가, 2019 안정, 키부 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "촛불이, *아래쪽부터 꺼집니다.",
+   "tts": "촛불이, 아래쪽부터 꺼집니다."
+  },
+  {
+   "cap": "바람도 물도 *없는데요.",
+   "tts": "바람도 물도 없는데요."
+  },
+  {
+   "cap": "범인은 이산화탄소, *공기보다 무거운 가스입니다.",
+   "tts": "범인은 이산화탄소, 공기보다 무거운 가스입니다."
+  },
+  {
+   "cap": "*1986년 카메룬에서는, 이 가스가 호수에서 터져 나왔어요.",
+   "tts": "천구백팔십육 년 카메룬에서는, 이 가스가 호수에서 터져 나왔어요."
+  },
+  {
+   "cap": "위로 흩어지지 않고, *골짜기를 따라 흘러내렸죠.",
+   "tts": "위로 흩어지지 않고, 골짜기를 따라 흘러내렸죠."
+  },
+  {
+   "cap": "두께는 *약 50미터.",
+   "tts": "두께는 약 오십 미터."
+  },
+  {
+   "cap": "한밤중이라, *아무도 보지 못했습니다.",
+   "tts": "한밤중이라, 아무도 보지 못했습니다."
+  },
+  {
+   "cap": "그날 밤 *1700명이 넘는 사람이 숨졌어요.",
+   "tts": "그날 밤 천칠백 명이 넘는 사람이 숨졌어요."
+  },
+  {
+   "cap": "구름보다 높은 곳에 있던, *몇 사람은 살아남았습니다.",
+   "tts": "구름보다 높은 곳에 있던, 몇 사람은 살아남았습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pubs.usgs.gov/of/1987/0097/report.pdf",
+  "https://volcanoes.sdsu.edu/Nyos.html",
+  "https://www.scientificamerican.com/blog/history-of-geology/august-21-1986-the-lake-nyos-catastrophe/",
+  "https://www.history.com/.amp/this-day-in-history/gas-cloud-kills-cameroon-villagers",
+  "https://earthobservatory.nasa.gov/images/86244/lake-nyos-cameroon",
+  "https://scienceblog.com/lake-nyos-1986-co2-degassing-pipe/",
+  "https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H",
+  "https://www.earthmagazine.org/article/benchmarks-august-15-1984-august-21-1986-african-killer-lakes-erupt/",
+  "https://courseware.e-education.psu.edu/courses/earth105new/content/lesson12/10.html",
+  "https://en.wikipedia.org/wiki/Lake_Nyos_disaster"
+ ],
+ "hashtags": [
+  "#과학",
+  "#이산화탄소",
+  "#실화",
+  "#니오스호수",
+  "#미스터리",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "",
+ "en": {
+  "title": "Why the lowest candle goes out first",
+  "description": "",
+  "lines": [
+   "The candles go out from the bottom up.",
+   "There is no wind and no water.",
+   "The cause is carbon dioxide, a gas heavier than air.",
+   "In 1986 in Cameroon, this gas burst out of a lake.",
+   "It did not rise. It poured down the valley.",
+   "It was about 50 meters thick.",
+   "In the dark, no one saw it coming.",
+   "More than 1,700 people died that night.",
+   "A few people on higher ground survived.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-10_lakenyos"
+}
