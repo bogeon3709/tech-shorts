@@ -7,8 +7,8 @@ export function makeGas(st,{sun,div=2,steps=30}={}){NT=NT||noise3D(64,5);const n
  float ter(vec2 p){return texture2D(ht,(p-vec2(${BX[0]}.,${BX[1]}.))/vec2(${BX[2]}.,${BX[3]}.)).r;}
  float bil(vec3 q){float a=abs(texture(n,q).r-.5)*2.6,b=abs(texture(n,q*2.6+.3).r-.5)*2.6;return a*.62+b*.36+(near>0.?near*(abs(texture(n,q*9.1+.7).r-.5)*.7-.12):0.);}
  float raw(vec3 p,float fine){float d=-9.;float z=p.z;vec3 q=p/vec3(420.,210.,420.);q.z-=t*.010;q.y+=t*.006;float N=bil(q.xzy)-.42;
-  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float top=z>930.?min(lk+4.,fl_(z)+th):lk;float s=(top*(1.)-p.y)/(16.+th*.30);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+N*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15;}
-  if(jet>.5){vec2 c=p.xz-vec2(0.,120.);float r=length(c);float y=p.y/jet;float R=jw*(26.+p.y*.30+46.*smoothstep(.35,.95,y));vec3 q2=vec3(c/190.,p.y/210.-t*.16);float N2=bil(q2)-.42;float s=min((R-r)/(R*.42),(1.04-y)*4.);d=max(d,min(s,1.)+N2*1.5);}
+  if(front>-1000.){float e=length(vec2(p.x/600.,p.z/900.));float top=z>930.?min(lk+4.,fl_(z)+th):lk;float s=(top*(1.)-p.y)/(4.+th*.52);if(z<930.)s=min(s,(1.10-e)*5.);float f=(front-z+N*220.)/90.;s=min(s,f);s=min(s,1.);d=s+N*1.15;}
+  if(jet>.5){vec2 c=p.xz-vec2(0.,120.);float r=length(c);float y=p.y/jet;float R=jw*(38.+p.y*.26+40.*smoothstep(.45,1.,y)+40.*exp(-p.y*.10));vec3 q2=vec3(c/190.,p.y/210.-t*.16);float N2=bil(q2)-.42;float s=min((R-r)/(R*.42),(1.04-y)*4.);d=max(d,min(s,1.)+N2*1.05);}
   return d;}
  float den(vec3 p,float f){return clamp(raw(p,f)*2.6,0.,1.);}
  void main(){float dz=texture2D(dp,u).r;vec4 a=im*vec4(u*2.-1.,dz*2.-1.,1.);vec3 e=a.xyz/a.w-ro;float te=length(e);vec3 d=e/te;if(dz>.99999)te=mxd;te=min(te,mxd);

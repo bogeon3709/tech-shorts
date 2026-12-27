@@ -8,7 +8,7 @@ import B from "../../../film/episodes/2027-01-30_reactorplane/cuts.json";
 import C from "../../../film/episodes/2027-01-31_mach1car/cuts.json";
 const GOLD = "#ffc46b", RED = "#ff5a5a", ICE = "#9fe0ff";
 type Cut = { id: string; f: number; n: number; off: number };
-export const mk = (D: any, hook: [string, string, string], rows: Record<number, [string, string]>, flash: number[] = [], sat = ""): React.FC<FilmProps> => (P) => {
+export const mk = (D: any, hook: [string, string, string], rows: Record<number, [string, string]>, flash: number[] = [], sat = "", solo = false): React.FC<FilmProps> => (P) => {
   const f = useCurrentFrame(), t = f / FPS, tm = P.timing, n = tm.lines.length, cuts = D.cuts as Cut[];
   const s = (i: number) => L(tm, i).start, at = (i: number) => fr(s(i));
   let cur = 0; for (let k = 0; k < n; k++) if (t >= s(k) - 0.05) cur = k;
@@ -27,11 +27,11 @@ export const mk = (D: any, hook: [string, string, string], rows: Record<number, 
       {on && pv ? pic(pv, pv.off + pv.n + d, { transform: `scale(${1 + 1.6 * u * u})`, filter: `blur(${18 * u}px)`, opacity: 1 - clamp01((u - 0.3) / 0.5) }) : null}
       {flash.includes(ci) && d < 9 ? <AbsoluteFill style={{ background: "#fff", opacity: 0.75 * (1 - d / 9) }} /> : null}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,5,8,0.55) 0%, transparent 22%, transparent 66%, rgba(4,5,8,0.78) 100%)" }} />
-      {h > 0 && (<div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 372, textAlign: "center", opacity: h }}>
+      {h > 0 && (<div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 400, textAlign: "center", opacity: h }}>
         <div style={{ fontWeight: 900, fontSize: 116, lineHeight: 1.08, color: "#fff", WebkitTextStroke: "13px #000", paintOrder: "stroke fill" as any, textShadow: "0 12px 40px rgba(0,0,0,0.8)" }}>{hook[0]}<br /><span style={{ color: RED }}>{hook[1]}</span><br />{hook[2]}</div>
       </div>)}
-      {!h && !link && !cta && row ? <CounterBox x={540} y={1420} text={row[0]} on={sp(f, at(cur) + 4)} size={row[0].length > 9 ? 62 : 80} color={row[1]} /> : null}
-      {link && (() => { const o = sp(f, at(cur) + 3); return (
+      {!h && (!link || solo) && !cta && row ? <CounterBox x={540} y={1420} text={row[0]} on={sp(f, at(cur) + 4)} size={row[0].length > 9 ? 62 : 80} color={row[1]} /> : null}
+      {link && !solo && (() => { const o = sp(f, at(cur) + 3); return (
         <div style={{ position: "absolute", left: SAFE, width: W - 2 * SAFE, top: 1250, display: "flex", justifyContent: "center", opacity: o, transform: `translateY(${(1 - o) * 40}px)` }}>
           <div style={{ background: "#fff", borderRadius: 26, padding: "26px 40px", textAlign: "center", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
             <div style={{ fontWeight: 900, fontSize: 58, color: "#111", lineHeight: 1.2 }}>전체 이야기 6분</div>
