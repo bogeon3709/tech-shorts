@@ -162,6 +162,25 @@ def align_words(wav, starts, ends, script):
     out = []
     for a, b in zip(starts, ends):
         out.append([w for w in words if a - 0.08 <= (w[1] + w[2]) / 2 < b - 0.02])
+    # 통째로 들을 때 놓친 줄은 그 줄만 잘라 다시 들음 (12/27 촛불 쇼츠: 앞 여덟 줄을 통째로 놓쳤음)
+    dur = [b - a for a, b in zip(starts, ends)]
+    for i, (a, b) in enumerate(zip(starts, ends)):
+        n = sum(1 for w in out[i] for ch in w[0] if ch.isalnum())
+        if n >= dur[i] * 2.2:
+            continue
+        try:
+            i0 = max(0, int((a - 0.10) * 16000))
+            clip = np.concatenate([np.zeros(4800, np.float32), audio[i0:int((b + 0.05) * 16000)], np.zeros(8000, np.float32)])
+            sg2, _ = model.transcribe(clip, language="ko", word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False)
+            off = i0 / 16000 - 0.3
+            got = [(w.word.strip(), float(w.start) + off, float(w.end) + off) for sg in sg2 for w in (sg.words or []) if w.word.strip()]
+            got = [w for w in got if a - 0.12 <= (w[1] + w[2]) / 2 < b + 0.02]
+            m = sum(1 for w in got for ch in w[0] if ch.isalnum())
+            print(f"[film] {i}번 줄 다시 들음: 글자 {n} → {m}")
+            if m > n:
+                out[i] = got
+        except Exception as e:
+            print(f"[film] {i}번 줄 다시 듣기 실패: {str(e)[:120]}")
     print(f"[film] 단어 시각 맞춤: 인식 단어 {len(words)}개")
     return out
 
