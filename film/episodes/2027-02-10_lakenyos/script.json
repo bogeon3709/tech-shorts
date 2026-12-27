@@ -153,6 +153,10 @@
    "tts": "불도 사람도, 산소가 있어야 하니까요."
   },
   {
+   "cap": "촛불로 보면, *이렇게 아래쪽부터 차례로 꺼집니다.",
+   "tts": "촛불로 보면, 이렇게 아래쪽부터 차례로 꺼집니다."
+  },
+  {
    "cap": "깨어 있던 사람들은, *따뜻한 느낌과 이상한 냄새를 기억했습니다.",
    "tts": "깨어 있던 사람들은, 따뜻한 느낌과 이상한 냄새를 기억했습니다."
   },
@@ -189,6 +193,10 @@
    "tts": "구름보다 높은 곳에 있던 몇 사람만, 살아남았죠."
   },
   {
+   "cap": "무거운 가스는, *낮은 곳일수록 더 짙게 고였거든요.",
+   "tts": "무거운 가스는, 낮은 곳일수록 더 짙게 고였거든요."
+  },
+  {
    "cap": "구름은 *25킬로미터 떨어진 곳까지 닿았고.",
    "tts": "구름은 이십오 킬로미터 떨어진 곳까지 닿았고."
   },
@@ -215,6 +223,10 @@
   {
    "cap": "그리고 파랗던 호수가, *붉은색으로 변해 있었습니다.",
    "tts": "그리고 파랗던 호수가, 붉은색으로 변해 있었습니다."
+  },
+  {
+   "cap": "하룻밤 만에, *호수의 색이 바뀐 겁니다.",
+   "tts": "하룻밤 만에, 호수의 색이 바뀐 겁니다."
   },
   {
    "cap": "여러 나라의 과학자들이, *호수로 모여듭니다.",
@@ -305,6 +317,10 @@
    "tts": "한 번 시작되자, 멈출 수 없었죠."
   },
   {
+   "cap": "탄산음료를 흔들었다가, *뚜껑을 연 것과 같았어요.",
+   "tts": "탄산음료를 흔들었다가, 뚜껑을 연 것과 같았어요."
+  },
+  {
    "cap": "*10만 톤이 넘는 가스가, 한꺼번에 터져 나왔습니다.",
    "tts": "십만 톤이 넘는 가스가, 한꺼번에 터져 나왔습니다."
   },
@@ -389,6 +405,14 @@
    "tts": "이제는 관 하나만 있어도, 안전하게 유지할 수 있다고 하죠."
   },
   {
+   "cap": "하지만 마을을 떠난 사람들은, *오랫동안 돌아가지 못했습니다.",
+   "tts": "하지만 마을을 떠난 사람들은, 오랫동안 돌아가지 못했습니다."
+  },
+  {
+   "cap": "걱정도 하나 남아 있습니다. *호수를 막고 있는, 자연 둑이 약하다는 점이죠.",
+   "tts": "걱정도 하나 남아 있습니다. 호수를 막고 있는, 자연 둑이 약하다는 점이죠."
+  },
+  {
    "cap": "이런 호수는 세계에, *딱 세 곳이 알려져 있습니다.",
    "tts": "이런 호수는 세계에, 딱 세 곳이 알려져 있습니다."
   },
@@ -403,6 +427,10 @@
   {
    "cap": "그 호숫가에는, *약 200만 명이 살고 있고요.",
    "tts": "그 호숫가에는, 약 이백만 명이 살고 있고요."
+  },
+  {
+   "cap": "그래서 키부에서는, *물속의 메탄가스를 뽑아 전기를 만들기도 합니다.",
+   "tts": "그래서 키부에서는, 물속의 메탄가스를 뽑아 전기를 만들기도 합니다."
   },
   {
    "cap": "당장 위험하다는 뜻은 아니지만, *과학자들은 계속 지켜보고 있습니다.",
@@ -477,42 +505,42 @@
    "whoosh"
   ],
   [
-   39,
+   40,
    0,
    "whoosh"
   ],
   [
-   51,
+   53,
    0,
    "boom"
   ],
   [
-   60,
+   63,
    0,
    "ding"
   ],
   [
-   69,
+   72,
    0,
    "boom"
   ],
   [
-   78,
+   82,
    0,
    "whoosh"
-  ],
-  [
-   84,
-   0,
-   "ding"
   ],
   [
    88,
    0,
+   "ding"
+  ],
+  [
+   92,
+   0,
    "whoosh"
   ],
   [
-   95,
+   101,
    0,
    "whoosh"
   ]
@@ -558,6 +586,7 @@
    "The cloud followed the valley down to the villages.",
    "Any burning lamps would have gone out by themselves.",
    "Fire and people both need oxygen.",
+   "With candles, the lowest ones go out first.",
    "Those awake remembered warmth and a strange smell.",
    "In dense gas, a few breaths are enough to pass out.",
    "Many never woke from their sleep.",
@@ -567,6 +596,7 @@
    "No one knew what had happened.",
    "In the village nearest the lake, almost everyone had died.",
    "Only a few on higher ground survived.",
+   "The heavy gas was thickest in the lowest places.",
    "The gas reached places 25 kilometers away.",
    "The death toll was counted at 1,746.",
    "More than 3,000 cattle and other animals died too.",
@@ -574,6 +604,7 @@
    "People arriving by helicopter saw something strange.",
    "The fallen cattle showed no injuries.",
    "And the blue lake had turned red.",
+   "The lake had changed color overnight.",
    "Scientists from many countries came to the lake.",
    "The first suspect was a volcano.",
    "But the water was not hot.",
@@ -596,6 +627,7 @@
    "As deep water rose a little, bubbles formed.",
    "The bubbles pulled the water up faster.",
    "Once it began, nothing could stop it.",
+   "It was like opening a shaken bottle of soda.",
    "More than 100,000 tons of gas burst out at once.",
    "Enough to lower the lake by a meter.",
    "The red color came from iron rising from the bottom and rusting.",
@@ -617,10 +649,13 @@
    "Two more pipes were added in 2011.",
    "By 2019, researchers considered the lake almost free of dangerous gas.",
    "Now, a single pipe is enough to keep it safe.",
+   "But those who left their villages could not return for many years.",
+   "One worry remains. The natural dam holding the lake is weak.",
    "Only three lakes like this are known in the world.",
    "Nyos, Monoun, and Lake Kivu.",
    "Kivu is estimated to hold about a thousand times more gas than Nyos.",
    "And about two million people live around it.",
+   "At Kivu, methane is drawn from the water to make electricity.",
    "That doesn't mean immediate danger, but scientists keep watching.",
    "Lake Nyos is blue again.",
    "It looks just as it did that evening.",
@@ -647,27 +682,27 @@
    "name": "보이지 않는 구름"
   },
   {
-   "at": 39,
+   "at": 40,
    "name": "다음 날 아침"
   },
   {
-   "at": 52,
+   "at": 55,
    "name": "수사"
   },
   {
-   "at": 61,
+   "at": 64,
    "name": "호수의 비밀"
   },
   {
-   "at": 77,
+   "at": 81,
    "name": "처음이 아니었다"
   },
   {
-   "at": 82,
+   "at": 86,
    "name": "호수를 길들이다"
   },
   {
-   "at": 95,
+   "at": 101,
    "name": "남은 호수"
   }
  ]
