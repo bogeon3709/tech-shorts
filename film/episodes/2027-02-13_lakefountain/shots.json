@@ -1,0 +1,62 @@
+[
+{
+"id": "nyos-fount",
+"frames": 87,
+"cost": 1.6
+},
+{
+"id": "nyos-watch",
+"frames": 86,
+"cost": 1.6
+},
+{
+"id": "nyos-raft",
+"frames": 99,
+"cost": 1.6
+},
+{
+"id": "deep-bigsoda",
+"frames": 102,
+"cost": 0.6
+},
+{
+"id": "nyos-hookgas",
+"frames": 129,
+"cost": 1.6
+},
+{
+"id": "deep-lower",
+"frames": 86,
+"cost": 0.6
+},
+{
+"id": "deep-pump",
+"frames": 84,
+"cost": 0.6
+},
+{
+"id": "deep-self",
+"frames": 156,
+"cost": 0.6
+},
+{
+"id": "deep-pop",
+"frames": 103,
+"cost": 0.6
+},
+{
+"id": "nyos-three",
+"frames": 105,
+"cost": 1.6
+},
+{
+"id": "nyos-back",
+"frames": 123,
+"cost": 1.6
+},
+{
+"id": "nyos-fhigh",
+"frames": 108,
+"cost": 1.6
+}
+]

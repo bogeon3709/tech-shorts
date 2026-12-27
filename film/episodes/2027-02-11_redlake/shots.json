@@ -1,0 +1,62 @@
+[
+{
+"id": "nyos-redlake",
+"frames": 96,
+"cost": 1.6
+},
+{
+"id": "nyos-lake1",
+"frames": 80,
+"cost": 1.6
+},
+{
+"id": "nyos-hills",
+"frames": 92,
+"cost": 1.6
+},
+{
+"id": "nyos-jet",
+"frames": 97,
+"cost": 1.6
+},
+{
+"id": "deep-burst",
+"frames": 106,
+"cost": 0.6
+},
+{
+"id": "deep-chain",
+"frames": 99,
+"cost": 0.6
+},
+{
+"id": "deep-iron",
+"frames": 94,
+"cost": 0.6
+},
+{
+"id": "nyos-boat",
+"frames": 112,
+"cost": 1.6
+},
+{
+"id": "nyos-calm",
+"frames": 115,
+"cost": 1.6
+},
+{
+"id": "nyos-back",
+"frames": 76,
+"cost": 1.6
+},
+{
+"id": "nyos-safe",
+"frames": 125,
+"cost": 1.6
+},
+{
+"id": "nyos-end",
+"frames": 105,
+"cost": 1.6
+}
+]
