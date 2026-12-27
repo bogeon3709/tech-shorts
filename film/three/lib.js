@@ -37,7 +37,7 @@ export function makeStage(W,H){
    const X=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion),Y=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion),Z=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
    if(c.a){const an=halton(2,n+1)*6.283,ra=Math.sqrt(halton(3,n+1))*c.a,dx=Math.cos(an)*ra,dy=Math.sin(an)*ra;cam.position.addScaledVector(X,dx).addScaledVector(Y,dy);cam.setViewOffset(W,H,0,0,W,H);const hh=Math.tan(c.f*Math.PI/360)*c.d,px=H/2/hh;cam.setViewOffset(W,H,-dx*px+(halton(2,n+1)-.5),dy*px+(halton(3,n+1)-.5),W,H)}
    else cam.setViewOffset(W,H,halton(2,n+1)-.5,halton(3,n+1)-.5,W,H);
-   cam.updateMatrixWorld();cam.updateProjectionMatrix();sc.sub(tt,n,N,c,fr);R.setRenderTarget(A);R.setClearColor(0,1);R.clear();R.render(sc.scene,cam);pass(mAdd,AC)}
+   cam.updateMatrixWorld();cam.updateProjectionMatrix();sc.sub(tt,n,N,c,fr);R.setRenderTarget(A);R.setClearColor(0,1);R.clear();R.render(sc.scene,cam);sc.post&&sc.post(tt,n,N,c);pass(mAdd,AC)}
   let src=AC;q.forEach(([x,y],i)=>{const w=x.width,h=x.height;mB.uniforms.a.value=src.texture;mB.uniforms.d.value.set(1.3/w,0);mB.uniforms.th.value=i?0:(sc.bloomTh||1.1);pass(mB,x);mB.uniforms.a.value=x.texture;mB.uniforms.d.value.set(0,1.3/h);mB.uniforms.th.value=0;pass(mB,y);src=y});
   G.seed.value=(fr*7.31)%97;pass(mO,null)};
  return st}

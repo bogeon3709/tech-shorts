@@ -168,6 +168,17 @@ def snd(id, n, d):
         if sh == "clear": return .05 * st(n, 90, 500) + .30 * hits(n, rng.uniform(.2, d, int(d * 9)), lambda: band(len(tt(.10)), 300, 2600) * np.exp(-tt(.10) * 40) * rng.uniform(.2, 1))
         if sh == "dna": return .035 * tone(n, 110, ((1, 1), (1.5, .5), (2.01, .4))) * slow(n, .5, .3) + .04 * st(n, 200, 900)
         return .045 * tone(n, 55, ((1, 1), (1.5, .4))) * slow(n, .4, .3) + .05 * st(n, 80, 420)
+    if sc == "dance":
+        crowd_ = lambda a: a * st(n, 250, 1300) * slow(n, 4, .8) + a * .5 * hits(n, np.arange(.2, d, .55), lambda: band(len(tt(.05)), 150, 900) * np.exp(-tt(.05) * 60))
+        stp = lambda k, a: a * hits(n, rng.uniform(0, d, int(d * k)), lambda: band(len(tt(.07)), 120, 1500) * np.exp(-tt(.07) * 60) * rng.uniform(.3, 1))
+        drum = .55 * hits(n, np.arange(.1, d, .62), lambda: np.sin(2 * np.pi * 95 * tt(.25)) * np.exp(-tt(.25) * 16) + .25 * band(len(tt(.25)), 200, 1500) * np.exp(-tt(.25) * 40))
+        if sh in ("first", "feet"): return wind(.07) + birds(.02) + stp(2.6, .5)
+        if sh == "nights": return wind(.09) + fireS(.05) + stp(2.6, .5)
+        if sh == "city": return wind(.10) + birds(.02) + crowd_(.02)
+        if sh == "stage": return drum + stp(14, .3) + crowd_(.05)
+        if sh in ("shoes", "empty"): return wind(.17)
+        if sh == "last": return wind(.08) + fireS(.05) + stp(14, .25)
+        return stp(45 if sh == "mass" else 24, .30) + crowd_(.08) + wind(.05)
     return np.zeros((2, n))
 fd = int(.10 * SR)
 for c in J:

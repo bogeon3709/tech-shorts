@@ -1,0 +1,67 @@
+[
+{
+"id": "dance-mad",
+"frames": 118,
+"cost": 1.0
+},
+{
+"id": "dance-city",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "dance-first",
+"frames": 154,
+"cost": 1.0
+},
+{
+"id": "dance-nights",
+"frames": 88,
+"cost": 1.0
+},
+{
+"id": "dance-join",
+"frames": 113,
+"cost": 1.0
+},
+{
+"id": "dance-mass",
+"frames": 111,
+"cost": 1.0
+},
+{
+"id": "dance-doctor",
+"frames": 105,
+"cost": 1.0
+},
+{
+"id": "dance-stage",
+"frames": 97,
+"cost": 1.0
+},
+{
+"id": "dance-tired",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "dance-shoes",
+"frames": 150,
+"cost": 1.0
+},
+{
+"id": "dance-lone",
+"frames": 157,
+"cost": 1.0
+},
+{
+"id": "dance-empty",
+"frames": 107,
+"cost": 1.0
+},
+{
+"id": "dance-last",
+"frames": 108,
+"cost": 1.0
+}
+]
