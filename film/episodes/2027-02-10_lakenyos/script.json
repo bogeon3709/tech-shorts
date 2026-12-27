@@ -1,0 +1,674 @@
+{
+ "id": "2027-02-10_lakenyos",
+ "format": "long",
+ "title": "하룻밤에 1,700명이 숨진 마을, 범인은 호수였다",
+ "topic": "1986년 8월 21일 카메룬 니오스 호수 이산화탄소 분출. 사망 1,746명, 25km, 물기둥 약 100m, 물결 25m, 수위 1m 하강, 구름 두께 약 50m·시속 20~50km, 1984 모노운 37명, 2001 배출관(약 48m 분수), 2011 추가, 2019 안정, 키부 호수.",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "하룻밤 사이, *1700명이 넘는 사람이 숨졌습니다.",
+   "tts": "하룻밤 사이, 천칠백 명이 넘는 사람이 숨졌습니다."
+  },
+  {
+   "cap": "불도, *홍수도 없었습니다.",
+   "tts": "불도, 홍수도 없었습니다."
+  },
+  {
+   "cap": "마을의 집들은, *멀쩡했죠.",
+   "tts": "마을의 집들은, 멀쩡했죠."
+  },
+  {
+   "cap": "새소리도, *벌레 소리도 사라졌습니다.",
+   "tts": "새소리도, 벌레 소리도 사라졌습니다."
+  },
+  {
+   "cap": "범인은, *이 호수였습니다.",
+   "tts": "범인은, 이 호수였습니다."
+  },
+  {
+   "cap": "대체 무슨 일이 있었을까요? *그날 저녁으로 가 보겠습니다.",
+   "tts": "대체 무슨 일이 있었을까요? 그날 저녁으로 가 보겠습니다."
+  },
+  {
+   "cap": "*1986년 8월 21일, 아프리카 카메룬.",
+   "tts": "천구백팔십육 년 팔월 이십일 일, 아프리카 카메룬."
+  },
+  {
+   "cap": "산속 높은 곳에, *파란 호수가 있습니다.",
+   "tts": "산속 높은 곳에, 파란 호수가 있습니다."
+  },
+  {
+   "cap": "이름은, *니오스 호수.",
+   "tts": "이름은, 니오스 호수."
+  },
+  {
+   "cap": "지름은 1킬로미터 남짓. *그런데 깊이가 200미터가 넘습니다.",
+   "tts": "지름은 일 킬로미터 남짓. 그런데 깊이가 이백 미터가 넘습니다."
+  },
+  {
+   "cap": "*50층 건물이, 통째로 잠기는 깊이죠.",
+   "tts": "오십 층 건물이, 통째로 잠기는 깊이죠."
+  },
+  {
+   "cap": "화산이 터진 자리에, *물이 고여 생긴 호수였거든요.",
+   "tts": "화산이 터진 자리에, 물이 고여 생긴 호수였거든요."
+  },
+  {
+   "cap": "호수 아래 골짜기에는, *마을들이 있었습니다.",
+   "tts": "호수 아래 골짜기에는, 마을들이 있었습니다."
+  },
+  {
+   "cap": "그날은, *장이 서는 날이었어요.",
+   "tts": "그날은, 장이 서는 날이었어요."
+  },
+  {
+   "cap": "사람들은 하루를 마치고, *일찍 잠자리에 들었죠.",
+   "tts": "사람들은 하루를 마치고, 일찍 잠자리에 들었죠."
+  },
+  {
+   "cap": "밤이면 전깃불 하나 없는, *캄캄한 골짜기였습니다.",
+   "tts": "밤이면 전깃불 하나 없는, 캄캄한 골짜기였습니다."
+  },
+  {
+   "cap": "밤 *9시 30분쯤.",
+   "tts": "밤 아홉 시 삼십 분쯤."
+  },
+  {
+   "cap": "호수 쪽에서, *낮게 우르릉거리는 소리가 들립니다.",
+   "tts": "호수 쪽에서, 낮게 우르릉거리는 소리가 들립니다."
+  },
+  {
+   "cap": "천둥이라고, *생각했을지도 모릅니다.",
+   "tts": "천둥이라고, 생각했을지도 모릅니다."
+  },
+  {
+   "cap": "높은 곳에 있던 한 사람은, *물이 끓는 듯한 소리를 들었어요.",
+   "tts": "높은 곳에 있던 한 사람은, 물이 끓는 듯한 소리를 들었어요."
+  },
+  {
+   "cap": "내려다보니 호수에서, *하얀 구름이 솟고 있었습니다.",
+   "tts": "내려다보니 호수에서, 하얀 구름이 솟고 있었습니다."
+  },
+  {
+   "cap": "물기둥은 *100미터 가까이 치솟았고.",
+   "tts": "물기둥은 백 미터 가까이 치솟았고."
+  },
+  {
+   "cap": "호숫가에는, *25미터 높이까지 물이 덮쳤습니다.",
+   "tts": "호숫가에는, 이십오 미터 높이까지 물이 덮쳤습니다."
+  },
+  {
+   "cap": "그리고 구름은 호수를 넘어, *골짜기로 흘러내리기 시작합니다.",
+   "tts": "그리고 구름은 호수를 넘어, 골짜기로 흘러내리기 시작합니다."
+  },
+  {
+   "cap": "이 구름의 정체는, *이산화탄소였습니다.",
+   "tts": "이 구름의 정체는, 이산화탄소였습니다."
+  },
+  {
+   "cap": "우리가 숨 쉴 때마다 내뱉는, *바로 그 기체예요.",
+   "tts": "우리가 숨 쉴 때마다 내뱉는, 바로 그 기체예요."
+  },
+  {
+   "cap": "탄산음료의 *거품도, 같은 기체죠.",
+   "tts": "탄산음료의 거품도, 같은 기체죠."
+  },
+  {
+   "cap": "문제는, *공기보다 1.5배 무겁다는 겁니다.",
+   "tts": "문제는, 공기보다 일 점 오 배 무겁다는 겁니다."
+  },
+  {
+   "cap": "그래서 위로 흩어지지 않고, *물처럼 땅에 깔려 흐릅니다.",
+   "tts": "그래서 위로 흩어지지 않고, 물처럼 땅에 깔려 흐릅니다."
+  },
+  {
+   "cap": "두께는, *약 50미터.",
+   "tts": "두께는, 약 오십 미터."
+  },
+  {
+   "cap": "속도는 시속 *20에서 50킬로미터.",
+   "tts": "속도는 시속 이십에서 오십 킬로미터."
+  },
+  {
+   "cap": "뛰어서는, *벗어나기 어려운 속도였습니다.",
+   "tts": "뛰어서는, 벗어나기 어려운 속도였습니다."
+  },
+  {
+   "cap": "게다가 한밤중이라, *보이지도 않았죠.",
+   "tts": "게다가 한밤중이라, 보이지도 않았죠."
+  },
+  {
+   "cap": "구름은 골짜기를 따라, *아랫마을로 내려갑니다.",
+   "tts": "구름은 골짜기를 따라, 아랫마을로 내려갑니다."
+  },
+  {
+   "cap": "켜 둔 등불은, *저절로 꺼졌을 겁니다.",
+   "tts": "켜 둔 등불은, 저절로 꺼졌을 겁니다."
+  },
+  {
+   "cap": "불도 사람도, *산소가 있어야 하니까요.",
+   "tts": "불도 사람도, 산소가 있어야 하니까요."
+  },
+  {
+   "cap": "깨어 있던 사람들은, *따뜻한 느낌과 이상한 냄새를 기억했습니다.",
+   "tts": "깨어 있던 사람들은, 따뜻한 느낌과 이상한 냄새를 기억했습니다."
+  },
+  {
+   "cap": "짙은 가스 속에서는, *숨 몇 번 만에 정신을 잃습니다.",
+   "tts": "짙은 가스 속에서는, 숨 몇 번 만에 정신을 잃습니다."
+  },
+  {
+   "cap": "많은 사람이, *잠든 채로 깨어나지 못했습니다.",
+   "tts": "많은 사람이, 잠든 채로 깨어나지 못했습니다."
+  },
+  {
+   "cap": "다음 날 아침. *너무 조용했습니다.",
+   "tts": "다음 날 아침. 너무 조용했습니다."
+  },
+  {
+   "cap": "살아남은 사람들은, *하나둘 눈을 뜹니다.",
+   "tts": "살아남은 사람들은, 하나둘 눈을 뜹니다."
+  },
+  {
+   "cap": "하루를 넘겨서야, *깨어난 사람도 있었어요.",
+   "tts": "하루를 넘겨서야, 깨어난 사람도 있었어요."
+  },
+  {
+   "cap": "무슨 일이 있었는지, *아무도 몰랐습니다.",
+   "tts": "무슨 일이 있었는지, 아무도 몰랐습니다."
+  },
+  {
+   "cap": "호수에서 가장 가까운 마을에서는, *거의 모두가 숨졌습니다.",
+   "tts": "호수에서 가장 가까운 마을에서는, 거의 모두가 숨졌습니다."
+  },
+  {
+   "cap": "구름보다 *높은 곳에 있던 몇 사람만, 살아남았죠.",
+   "tts": "구름보다 높은 곳에 있던 몇 사람만, 살아남았죠."
+  },
+  {
+   "cap": "구름은 *25킬로미터 떨어진 곳까지 닿았고.",
+   "tts": "구름은 이십오 킬로미터 떨어진 곳까지 닿았고."
+  },
+  {
+   "cap": "숨진 사람은, 모두 *1746명으로 집계됐습니다.",
+   "tts": "숨진 사람은, 모두 천칠백사십육 명으로 집계됐습니다."
+  },
+  {
+   "cap": "소와 가축도, *3000마리 넘게 쓰러졌죠.",
+   "tts": "소와 가축도, 삼천 마리 넘게 쓰러졌죠."
+  },
+  {
+   "cap": "전화가 없는 곳이라, *바깥세상은 뒤늦게야 알았습니다.",
+   "tts": "전화가 없는 곳이라, 바깥세상은 뒤늦게야 알았습니다."
+  },
+  {
+   "cap": "헬리콥터로 도착한 사람들은, *이상한 광경을 봅니다.",
+   "tts": "헬리콥터로 도착한 사람들은, 이상한 광경을 봅니다."
+  },
+  {
+   "cap": "쓰러진 소들에게, *다친 흔적이 없었어요.",
+   "tts": "쓰러진 소들에게, 다친 흔적이 없었어요."
+  },
+  {
+   "cap": "그리고 파랗던 호수가, *붉은색으로 변해 있었습니다.",
+   "tts": "그리고 파랗던 호수가, 붉은색으로 변해 있었습니다."
+  },
+  {
+   "cap": "여러 나라의 과학자들이, *호수로 모여듭니다.",
+   "tts": "여러 나라의 과학자들이, 호수로 모여듭니다."
+  },
+  {
+   "cap": "첫 번째 용의자는, *화산이었습니다.",
+   "tts": "첫 번째 용의자는, 화산이었습니다."
+  },
+  {
+   "cap": "하지만 물은, *뜨겁지 않았어요.",
+   "tts": "하지만 물은, 뜨겁지 않았어요."
+  },
+  {
+   "cap": "화산 가스에 흔한 황도, *거의 없었습니다.",
+   "tts": "화산 가스에 흔한 황도, 거의 없었습니다."
+  },
+  {
+   "cap": "바닥의 진흙도, *흐트러지지 않았죠.",
+   "tts": "바닥의 진흙도, 흐트러지지 않았죠."
+  },
+  {
+   "cap": "화산 폭발은, *아니었던 겁니다.",
+   "tts": "화산 폭발은, 아니었던 겁니다."
+  },
+  {
+   "cap": "그런데 깊은 곳의 물을, *끌어 올려 보니.",
+   "tts": "그런데 깊은 곳의 물을, 끌어 올려 보니."
+  },
+  {
+   "cap": "물이, *거품을 뿜어 냈습니다.",
+   "tts": "물이, 거품을 뿜어 냈습니다."
+  },
+  {
+   "cap": "호수 바닥의 물이, *거대한 탄산수였던 거예요.",
+   "tts": "호수 바닥의 물이, 거대한 탄산수였던 거예요."
+  },
+  {
+   "cap": "호수에서 *80킬로미터쯤 아래에는, 마그마가 있습니다.",
+   "tts": "호수에서 팔십 킬로미터쯤 아래에는, 마그마가 있습니다."
+  },
+  {
+   "cap": "거기서 나온 이산화탄소가, *땅속 물에 섞여 조금씩 올라오죠.",
+   "tts": "거기서 나온 이산화탄소가, 땅속 물에 섞여 조금씩 올라오죠."
+  },
+  {
+   "cap": "그리고 호수 바닥에, *차곡차곡 쌓였습니다.",
+   "tts": "그리고 호수 바닥에, 차곡차곡 쌓였습니다."
+  },
+  {
+   "cap": "보통 호수라면, *물이 위아래로 섞이면서 가스가 빠져나갑니다.",
+   "tts": "보통 호수라면, 물이 위아래로 섞이면서 가스가 빠져나갑니다."
+  },
+  {
+   "cap": "하지만 니오스는, *잘 섞이지 않는 호수였어요.",
+   "tts": "하지만 니오스는, 잘 섞이지 않는 호수였어요."
+  },
+  {
+   "cap": "따뜻하고 가벼운 물은 위에, *차갑고 무거운 물은 아래에.",
+   "tts": "따뜻하고 가벼운 물은 위에, 차갑고 무거운 물은 아래에."
+  },
+  {
+   "cap": "*200미터 물의 무게가, 뚜껑처럼 누르고 있었습니다.",
+   "tts": "이백 미터 물의 무게가, 뚜껑처럼 누르고 있었습니다."
+  },
+  {
+   "cap": "뚜껑을 닫아 둔, *탄산음료 병과 같았죠.",
+   "tts": "뚜껑을 닫아 둔, 탄산음료 병과 같았죠."
+  },
+  {
+   "cap": "그날 밤, *무언가가 그 뚜껑을 열었습니다.",
+   "tts": "그날 밤, 무언가가 그 뚜껑을 열었습니다."
+  },
+  {
+   "cap": "산사태였는지, 비바람이었는지. *지금도 확실하지 않아요.",
+   "tts": "산사태였는지, 비바람이었는지. 지금도 확실하지 않아요."
+  },
+  {
+   "cap": "깊은 물이 조금 떠오르자, *거품이 생겼고.",
+   "tts": "깊은 물이 조금 떠오르자, 거품이 생겼고."
+  },
+  {
+   "cap": "거품은 물을, *더 빨리 끌어 올렸습니다.",
+   "tts": "거품은 물을, 더 빨리 끌어 올렸습니다."
+  },
+  {
+   "cap": "한 번 시작되자, *멈출 수 없었죠.",
+   "tts": "한 번 시작되자, 멈출 수 없었죠."
+  },
+  {
+   "cap": "*10만 톤이 넘는 가스가, 한꺼번에 터져 나왔습니다.",
+   "tts": "십만 톤이 넘는 가스가, 한꺼번에 터져 나왔습니다."
+  },
+  {
+   "cap": "호수의 물 높이가, *1미터나 낮아질 정도로요.",
+   "tts": "호수의 물 높이가, 일 미터나 낮아질 정도로요."
+  },
+  {
+   "cap": "물이 붉어진 건, *바닥의 철분이 올라와 녹슬었기 때문입니다.",
+   "tts": "물이 붉어진 건, 바닥의 철분이 올라와 녹슬었기 때문입니다."
+  },
+  {
+   "cap": "그런데 이런 일은, *처음이 아니었습니다.",
+   "tts": "그런데 이런 일은, 처음이 아니었습니다."
+  },
+  {
+   "cap": "*2년 전, 100킬로미터쯤 떨어진 모노운 호수.",
+   "tts": "이 년 전, 백 킬로미터쯤 떨어진 모노운 호수."
+  },
+  {
+   "cap": "호숫가 길에서, *37명이 숨진 채 발견됐습니다.",
+   "tts": "호숫가 길에서, 서른일곱 명이 숨진 채 발견됐습니다."
+  },
+  {
+   "cap": "그때는, *누군가의 공격이라는 의심까지 나왔죠.",
+   "tts": "그때는, 누군가의 공격이라는 의심까지 나왔죠."
+  },
+  {
+   "cap": "니오스의 사람들은, *그 위험을 알지 못했습니다.",
+   "tts": "니오스의 사람들은, 그 위험을 알지 못했습니다."
+  },
+  {
+   "cap": "가스는, *그 뒤에도 계속 쌓였습니다.",
+   "tts": "가스는, 그 뒤에도 계속 쌓였습니다."
+  },
+  {
+   "cap": "그대로 두면, *언젠가 또 터진다는 뜻이었죠.",
+   "tts": "그대로 두면, 언젠가 또 터진다는 뜻이었죠."
+  },
+  {
+   "cap": "과학자들이 찾은 답은, *빨대였습니다.",
+   "tts": "과학자들이 찾은 답은, 빨대였습니다."
+  },
+  {
+   "cap": "호수 바닥 근처까지, *200미터가 넘는 관을 내립니다.",
+   "tts": "호수 바닥 근처까지, 이백 미터가 넘는 관을 내립니다."
+  },
+  {
+   "cap": "처음에만, *펌프로 물을 끌어 올리면.",
+   "tts": "처음에만, 펌프로 물을 끌어 올리면."
+  },
+  {
+   "cap": "그다음부터는, *가스가 스스로 물을 밀어 올리죠.",
+   "tts": "그다음부터는, 가스가 스스로 물을 밀어 올리죠."
+  },
+  {
+   "cap": "*2001년, 호수 위로 물줄기가 솟았습니다.",
+   "tts": "이천일 년, 호수 위로 물줄기가 솟았습니다."
+  },
+  {
+   "cap": "높이, *약 50미터.",
+   "tts": "높이, 약 오십 미터."
+  },
+  {
+   "cap": "전기도 연료도 *필요 없는, 분수였어요.",
+   "tts": "전기도 연료도 필요 없는, 분수였어요."
+  },
+  {
+   "cap": "마을을 덮쳤던 힘이, *이제는 호수를 지키게 된 겁니다.",
+   "tts": "마을을 덮쳤던 힘이, 이제는 호수를 지키게 된 겁니다."
+  },
+  {
+   "cap": "*2011년에는, 관을 두 개 더 설치했고.",
+   "tts": "이천십일 년에는, 관을 두 개 더 설치했고."
+  },
+  {
+   "cap": "*2019년, 연구진은 위험한 가스가 거의 빠졌다고 봤습니다.",
+   "tts": "이천십구 년, 연구진은 위험한 가스가 거의 빠졌다고 봤습니다."
+  },
+  {
+   "cap": "이제는 관 하나만 있어도, *안전하게 유지할 수 있다고 하죠.",
+   "tts": "이제는 관 하나만 있어도, 안전하게 유지할 수 있다고 하죠."
+  },
+  {
+   "cap": "이런 호수는 세계에, *딱 세 곳이 알려져 있습니다.",
+   "tts": "이런 호수는 세계에, 딱 세 곳이 알려져 있습니다."
+  },
+  {
+   "cap": "니오스와 모노운, *그리고 키부 호수.",
+   "tts": "니오스와 모노운, 그리고 키부 호수."
+  },
+  {
+   "cap": "키부에 녹아 있는 가스는, *니오스의 1000배쯤으로 추정됩니다.",
+   "tts": "키부에 녹아 있는 가스는, 니오스의 천 배쯤으로 추정됩니다."
+  },
+  {
+   "cap": "그 호숫가에는, *약 200만 명이 살고 있고요.",
+   "tts": "그 호숫가에는, 약 이백만 명이 살고 있고요."
+  },
+  {
+   "cap": "당장 위험하다는 뜻은 아니지만, *과학자들은 계속 지켜보고 있습니다.",
+   "tts": "당장 위험하다는 뜻은 아니지만, 과학자들은 계속 지켜보고 있습니다."
+  },
+  {
+   "cap": "니오스 호수는, *다시 파란색으로 돌아왔습니다.",
+   "tts": "니오스 호수는, 다시 파란색으로 돌아왔습니다."
+  },
+  {
+   "cap": "겉모습은, *그날 저녁과 똑같아 보이죠.",
+   "tts": "겉모습은, 그날 저녁과 똑같아 보이죠."
+  },
+  {
+   "cap": "어떤 재난은, *소리도 색깔도 없이 찾아옵니다.",
+   "tts": "어떤 재난은, 소리도 색깔도 없이 찾아옵니다."
+  },
+  {
+   "cap": "여러분이라면, *이 호숫가에 다시 사시겠어요?",
+   "tts": "여러분이라면, 이 호숫가에 다시 사시겠어요?"
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://pubs.usgs.gov/of/1987/0097/report.pdf",
+  "https://volcanoes.sdsu.edu/Nyos.html",
+  "https://www.scientificamerican.com/blog/history-of-geology/august-21-1986-the-lake-nyos-catastrophe/",
+  "https://www.history.com/.amp/this-day-in-history/gas-cloud-kills-cameroon-villagers",
+  "https://earthobservatory.nasa.gov/images/86244/lake-nyos-cameroon",
+  "https://scienceblog.com/lake-nyos-1986-co2-degassing-pipe/",
+  "https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H",
+  "https://www.earthmagazine.org/article/benchmarks-august-15-1984-august-21-1986-african-killer-lakes-erupt/",
+  "https://courseware.e-education.psu.edu/courses/earth105new/content/lesson12/10.html",
+  "https://en.wikipedia.org/wiki/Lake_Nyos_disaster"
+ ],
+ "hashtags": [
+  "#니오스호수",
+  "#미스터리",
+  "#실화",
+  "#재난",
+  "#호수",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   4,
+   0,
+   "boom"
+  ],
+  [
+   6,
+   0,
+   "whoosh"
+  ],
+  [
+   16,
+   0,
+   "whoosh"
+  ],
+  [
+   20,
+   0,
+   "boom"
+  ],
+  [
+   23,
+   0,
+   "whoosh"
+  ],
+  [
+   39,
+   0,
+   "whoosh"
+  ],
+  [
+   51,
+   0,
+   "boom"
+  ],
+  [
+   60,
+   0,
+   "ding"
+  ],
+  [
+   69,
+   0,
+   "boom"
+  ],
+  [
+   78,
+   0,
+   "whoosh"
+  ],
+  [
+   84,
+   0,
+   "ding"
+  ],
+  [
+   88,
+   0,
+   "whoosh"
+  ],
+  [
+   95,
+   0,
+   "whoosh"
+  ]
+ ],
+ "desc": "1986년 8월 21일 밤, 카메룬의 호수에서 솟은 이산화탄소가 골짜기 마을들을 덮쳤습니다. 그날 밤부터 호수를 안전하게 만들기까지를 따라갑니다. (장면은 조사 보고서와 연구를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다. 가스의 양과 가축 피해는 자료마다 차이가 있습니다.)",
+ "en": {
+  "title": "The lake that killed 1,700 people overnight",
+  "description": "On August 21, 1986, carbon dioxide burst out of Lake Nyos in Cameroon and flowed into the valleys below. This is what happened that night, and how the lake was made safe. Scenes are reconstructions; estimates of the gas released vary between sources.\n\nSources:\n- https://pubs.usgs.gov/of/1987/0097/report.pdf\n- https://volcanoes.sdsu.edu/Nyos.html\n- https://www.scientificamerican.com/blog/history-of-geology/august-21-1986-the-lake-nyos-catastrophe/\n- https://www.history.com/.amp/this-day-in-history/gas-cloud-kills-cameroon-villagers\n- https://earthobservatory.nasa.gov/images/86244/lake-nyos-cameroon\n- https://scienceblog.com/lake-nyos-1986-co2-degassing-pipe/\n- https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H\n- https://www.earthmagazine.org/article/benchmarks-august-15-1984-august-21-1986-african-killer-lakes-erupt/\n- https://courseware.e-education.psu.edu/courses/earth105new/content/lesson12/10.html\n- https://en.wikipedia.org/wiki/Lake_Nyos_disaster",
+  "lines": [
+   "In a single night, more than 1,700 people died.",
+   "There was no fire and no flood.",
+   "The houses in the villages were untouched.",
+   "Even the birds and insects had gone silent.",
+   "The killer was this lake.",
+   "What happened? Let's go back to that evening.",
+   "August 21, 1986. Cameroon, Africa.",
+   "High in the hills lies a blue lake.",
+   "Its name is Lake Nyos.",
+   "It's little more than a kilometer across, but over 200 meters deep.",
+   "Deep enough to swallow a fifty-story building.",
+   "It formed when water filled a volcanic crater.",
+   "Villages lay in the valley below.",
+   "That day was market day.",
+   "People finished their day and went to bed early.",
+   "With no electricity, the valley was pitch black at night.",
+   "Around 9:30 at night.",
+   "A low rumble came from the lake.",
+   "People may have thought it was thunder.",
+   "One man on high ground heard a bubbling sound.",
+   "Looking down, he saw a white cloud rising from the lake.",
+   "A fountain of water shot up nearly 100 meters.",
+   "Water surged 25 meters up the shore.",
+   "Then the cloud spilled over the rim and down the valley.",
+   "The cloud was carbon dioxide.",
+   "The same gas we breathe out.",
+   "The bubbles in soda are the same gas.",
+   "The problem is, it's one and a half times heavier than air.",
+   "So it doesn't rise. It flows along the ground like water.",
+   "It was about 50 meters thick.",
+   "It moved at 20 to 50 kilometers per hour.",
+   "Too fast to outrun for long.",
+   "And in the dark, no one could see it.",
+   "The cloud followed the valley down to the villages.",
+   "Any burning lamps would have gone out by themselves.",
+   "Fire and people both need oxygen.",
+   "Those awake remembered warmth and a strange smell.",
+   "In dense gas, a few breaths are enough to pass out.",
+   "Many never woke from their sleep.",
+   "The next morning, it was far too quiet.",
+   "One by one, the survivors opened their eyes.",
+   "Some woke only after more than a day.",
+   "No one knew what had happened.",
+   "In the village nearest the lake, almost everyone had died.",
+   "Only a few on higher ground survived.",
+   "The gas reached places 25 kilometers away.",
+   "The death toll was counted at 1,746.",
+   "More than 3,000 cattle and other animals died too.",
+   "With no telephones, the outside world learned of it late.",
+   "People arriving by helicopter saw something strange.",
+   "The fallen cattle showed no injuries.",
+   "And the blue lake had turned red.",
+   "Scientists from many countries came to the lake.",
+   "The first suspect was a volcano.",
+   "But the water was not hot.",
+   "There was almost no sulfur, common in volcanic gas.",
+   "The mud on the bottom was undisturbed.",
+   "It had not been a volcanic eruption.",
+   "But when they pulled up water from the deep.",
+   "The water fizzed.",
+   "The bottom of the lake was one giant body of soda water.",
+   "About 80 kilometers below the lake lies magma.",
+   "Its carbon dioxide slowly rises with the groundwater.",
+   "And it built up at the bottom of the lake.",
+   "In most lakes, the water mixes and the gas escapes.",
+   "But Nyos was a lake that hardly mixed.",
+   "Warm, light water on top. Cold, heavy water below.",
+   "The weight of 200 meters of water pressed down like a lid.",
+   "It was like a sealed bottle of soda.",
+   "That night, something opened the lid.",
+   "A landslide, or wind and rain. We still don't know for sure.",
+   "As deep water rose a little, bubbles formed.",
+   "The bubbles pulled the water up faster.",
+   "Once it began, nothing could stop it.",
+   "More than 100,000 tons of gas burst out at once.",
+   "Enough to lower the lake by a meter.",
+   "The red color came from iron rising from the bottom and rusting.",
+   "But this was not the first time.",
+   "Two years earlier, at Lake Monoun, about 100 kilometers away.",
+   "Thirty-seven people were found dead on a road by the lake.",
+   "At first, some even suspected an attack.",
+   "The people of Nyos did not know of the danger.",
+   "The gas kept building up afterward.",
+   "Left alone, it would burst again someday.",
+   "The answer scientists found was a straw.",
+   "They lowered a pipe more than 200 meters, almost to the bottom.",
+   "A pump is needed only at the start.",
+   "After that, the gas pushes the water up by itself.",
+   "In 2001, a jet of water rose above the lake.",
+   "About 50 meters high.",
+   "A fountain that needs no power and no fuel.",
+   "The force that struck the villages now keeps the lake safe.",
+   "Two more pipes were added in 2011.",
+   "By 2019, researchers considered the lake almost free of dangerous gas.",
+   "Now, a single pipe is enough to keep it safe.",
+   "Only three lakes like this are known in the world.",
+   "Nyos, Monoun, and Lake Kivu.",
+   "Kivu is estimated to hold about a thousand times more gas than Nyos.",
+   "And about two million people live around it.",
+   "That doesn't mean immediate danger, but scientists keep watching.",
+   "Lake Nyos is blue again.",
+   "It looks just as it did that evening.",
+   "Some disasters come without sound or color.",
+   "Would you live by this lake again?",
+   "Tell us in the comments what to cover next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "조용한 호수"
+  },
+  {
+   "at": 16,
+   "name": "밤 9시 30분"
+  },
+  {
+   "at": 24,
+   "name": "보이지 않는 구름"
+  },
+  {
+   "at": 39,
+   "name": "다음 날 아침"
+  },
+  {
+   "at": 52,
+   "name": "수사"
+  },
+  {
+   "at": 61,
+   "name": "호수의 비밀"
+  },
+  {
+   "at": 77,
+   "name": "처음이 아니었다"
+  },
+  {
+   "at": 82,
+   "name": "호수를 길들이다"
+  },
+  {
+   "at": 95,
+   "name": "남은 호수"
+  }
+ ]
+}

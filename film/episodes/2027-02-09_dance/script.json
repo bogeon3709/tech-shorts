@@ -1,0 +1,104 @@
+{
+ "id": "2027-02-09_dance",
+ "title": "춤을 멈추지 못한 도시",
+ "topic": "1518년 스트라스부르 춤 전염병. 7월 14일 트로페아 부인, 일주일 30여 명, 한 달 최대 400명(50~400명 기록 차이), 의사 처방=더 추게, 무대·악사, 9월 종료, 사망자 수 논쟁, 존 월러 집단 심인성 반응설.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "한 달이 넘도록, *도시가 춤을 멈추지 못했습니다.",
+   "tts": "한 달이 넘도록, 도시가 춤을 멈추지 못했습니다."
+  },
+  {
+   "cap": "*1518년 여름, 지금의 프랑스 스트라스부르.",
+   "tts": "천오백십팔 년 여름, 지금의 프랑스 스트라스부르."
+  },
+  {
+   "cap": "한 여자가 거리로 나와, *춤을 추기 시작합니다.",
+   "tts": "한 여자가 거리로 나와, 춤을 추기 시작합니다."
+  },
+  {
+   "cap": "음악도 없이, *혼자서요.",
+   "tts": "음악도 없이, 혼자서요."
+  },
+  {
+   "cap": "그리고 며칠 동안, *멈추지 않았습니다.",
+   "tts": "그리고 며칠 동안, 멈추지 않았습니다."
+  },
+  {
+   "cap": "일주일 만에, *30명이 넘게 따라 추기 시작했죠.",
+   "tts": "일주일 만에, 서른 명이 넘게 따라 추기 시작했죠."
+  },
+  {
+   "cap": "한 달 뒤에는, *400명까지 늘었다는 기록도 있습니다.",
+   "tts": "한 달 뒤에는, 사백 명까지 늘었다는 기록도 있습니다."
+  },
+  {
+   "cap": "의사들의 처방은, 뜻밖이었어요. *더 추게 하라.",
+   "tts": "의사들의 처방은, 뜻밖이었어요. 더 추게 하라."
+  },
+  {
+   "cap": "도시는 무대를 만들고, *악사까지 불렀습니다.",
+   "tts": "도시는 무대를 만들고, 악사까지 불렀습니다."
+  },
+  {
+   "cap": "하지만 사람들은, *지쳐서 쓰러지기 시작했죠.",
+   "tts": "하지만 사람들은, 지쳐서 쓰러지기 시작했죠."
+  },
+  {
+   "cap": "숨진 사람이 있었다는 기록도 있지만, *몇 명인지는 알 수 없습니다.",
+   "tts": "숨진 사람이 있었다는 기록도 있지만, 몇 명인지는 알 수 없습니다."
+  },
+  {
+   "cap": "가장 널리 알려진 설명은, *극심한 스트레스가 부른 집단 반응입니다.",
+   "tts": "가장 널리 알려진 설명은, 극심한 스트레스가 부른 집단 반응입니다."
+  },
+  {
+   "cap": "하지만 *500년이 지난 지금도, 정답은 없습니다.",
+   "tts": "하지만 오백 년이 지난 지금도, 정답은 없습니다."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+  "https://www.history.com/news/what-was-the-dancing-plague-of-1518",
+  "https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania",
+  "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+ ],
+ "hashtags": [
+  "#역사",
+  "#미스터리",
+  "#실화",
+  "#중세",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "1518년 스트라스부르에서 실제로 기록된 사건입니다. 장면은 기록을 바탕으로 한 재현 그림이며, 춤춘 사람과 숨진 사람의 수는 기록마다 다릅니다.",
+ "en": {
+  "title": "The city that couldn't stop dancing",
+  "description": "Sources:\n- https://publicdomainreview.org/essay/the-dancing-plague-of-1518/\n- https://www.history.com/news/what-was-the-dancing-plague-of-1518\n- https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania\n- https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+  "lines": [
+   "For more than a month, a city could not stop dancing.",
+   "Summer 1518, Strasbourg, in what is now France.",
+   "A woman stepped into the street and began to dance.",
+   "Alone, with no music.",
+   "And for days, she did not stop.",
+   "Within a week, more than thirty people had joined her.",
+   "Within a month, some accounts say, there were 400.",
+   "The doctors' advice was strange: let them dance more.",
+   "The city built stages and even hired musicians.",
+   "But people began to collapse from exhaustion.",
+   "Some records mention deaths, but no one knows how many.",
+   "The best-known explanation is a mass reaction to extreme stress.",
+   "Five hundred years later, there is still no certain answer.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": ""
+}
