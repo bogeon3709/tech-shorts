@@ -151,6 +151,8 @@ def _sound(x):
         k = ord(ch) - 0xAC00
         if 0 <= k < 11172:   # 잃어요 = 이러요 = 이뤄요
             out += cho[k // 588].replace("ㅇ", "") + jung[k % 588 // 28].translate(str.maketrans("ㅑㅕㅛㅠㅝ", "ㅏㅓㅗㅜㅓ")) + jong[k % 28].replace("ㅀ", "ㄹ")
+    for x, y in (("ㅍㅂ", "ㅃ"), ("ㅂㅂ", "ㅃ")):   # 앞바다 = 아빠다
+        out = out.replace(x, y)
     return out
 
 
