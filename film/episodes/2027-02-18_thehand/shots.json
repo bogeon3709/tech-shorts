@@ -1,0 +1,577 @@
+[
+{
+"id": "hund-enter",
+"frames": 85,
+"cost": 0.8
+},
+{
+"id": "hint-handfar",
+"frames": 153,
+"cost": 0.7
+},
+{
+"id": "hmac-reach",
+"frames": 87,
+"cost": 0.7
+},
+{
+"id": "hmac-grab",
+"frames": 80,
+"cost": 0.7
+},
+{
+"id": "hund-quiet",
+"frames": 106,
+"cost": 0.8
+},
+{
+"id": "hint-sit2",
+"frames": 112,
+"cost": 0.7
+},
+{
+"id": "hsea-storm",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "hsea-tugc",
+"frames": 118,
+"cost": 1.0
+},
+{
+"id": "hsea-tow",
+"frames": 138,
+"cost": 1.0
+},
+{
+"id": "hsea-deck",
+"frames": 80,
+"cost": 1.0
+},
+{
+"id": "hmac-cook",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "hint-hall0",
+"frames": 202,
+"cost": 0.7
+},
+{
+"id": "hint-doors",
+"frames": 107,
+"cost": 0.7
+},
+{
+"id": "hmac-lock",
+"frames": 162,
+"cost": 0.7
+},
+{
+"id": "hmac-lock2",
+"frames": 107,
+"cost": 0.7
+},
+{
+"id": "hsea-wave",
+"frames": 87,
+"cost": 1.0
+},
+{
+"id": "hsea-roll",
+"frames": 96,
+"cost": 1.0
+},
+{
+"id": "hint-spin",
+"frames": 112,
+"cost": 0.7
+},
+{
+"id": "hint-flood",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "hint-burst",
+"frames": 100,
+"cost": 0.7
+},
+{
+"id": "hint-swept",
+"frames": 117,
+"cost": 0.7
+},
+{
+"id": "hint-wc",
+"frames": 125,
+"cost": 0.7
+},
+{
+"id": "hund-sink",
+"frames": 93,
+"cost": 0.8
+},
+{
+"id": "hund-depth",
+"frames": 50,
+"cost": 0.8
+},
+{
+"id": "hund-land",
+"frames": 60,
+"cost": 0.8
+},
+{
+"id": "hint-rise",
+"frames": 97,
+"cost": 0.7
+},
+{
+"id": "hint-air",
+"frames": 108,
+"cost": 0.7
+},
+{
+"id": "hmac-cup",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "hmac-cup2",
+"frames": 96,
+"cost": 0.7
+},
+{
+"id": "hmac-cup3",
+"frames": 94,
+"cost": 0.7
+},
+{
+"id": "hund-xray",
+"frames": 110,
+"cost": 0.8
+},
+{
+"id": "hint-meas",
+"frames": 91,
+"cost": 0.7
+},
+{
+"id": "hint-sink",
+"frames": 138,
+"cost": 0.7
+},
+{
+"id": "hint-dark",
+"frames": 136,
+"cost": 0.7
+},
+{
+"id": "hint-call",
+"frames": 81,
+"cost": 0.7
+},
+{
+"id": "hund-far",
+"frames": 57,
+"cost": 0.8
+},
+{
+"id": "hund-lapse",
+"frames": 63,
+"cost": 0.8
+},
+{
+"id": "hmac-salt",
+"frames": 108,
+"cost": 0.7
+},
+{
+"id": "hint-cold",
+"frames": 119,
+"cost": 0.7
+},
+{
+"id": "hint-swim",
+"frames": 115,
+"cost": 0.7
+},
+{
+"id": "hint-cabin",
+"frames": 98,
+"cost": 0.7
+},
+{
+"id": "hint-panel",
+"frames": 86,
+"cost": 0.7
+},
+{
+"id": "hint-raft",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "hint-sit",
+"frames": 114,
+"cost": 0.7
+},
+{
+"id": "hint-low",
+"frames": 62,
+"cost": 0.7
+},
+{
+"id": "hint-cola",
+"frames": 109,
+"cost": 0.7
+},
+{
+"id": "hint-dark2",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "hund-fish",
+"frames": 111,
+"cost": 0.8
+},
+{
+"id": "hint-pray",
+"frames": 79,
+"cost": 0.7
+},
+{
+"id": "hund-quiet2",
+"frames": 76,
+"cost": 0.8
+},
+{
+"id": "hmac-box0",
+"frames": 79,
+"cost": 0.7
+},
+{
+"id": "hint-mouth",
+"frames": 56,
+"cost": 0.7
+},
+{
+"id": "hmac-box1",
+"frames": 100,
+"cost": 0.7
+},
+{
+"id": "hmac-g5",
+"frames": 114,
+"cost": 0.7
+},
+{
+"id": "hmac-g7",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "hint-nowin",
+"frames": 108,
+"cost": 0.7
+},
+{
+"id": "hmac-desk",
+"frames": 109,
+"cost": 0.7
+},
+{
+"id": "hmac-d56",
+"frames": 102,
+"cost": 0.7
+},
+{
+"id": "hmac-d79",
+"frames": 84,
+"cost": 0.7
+},
+{
+"id": "hmac-tick",
+"frames": 90,
+"cost": 0.7
+},
+{
+"id": "hint-wait",
+"frames": 111,
+"cost": 0.7
+},
+{
+"id": "hsea-heli",
+"frames": 104,
+"cost": 1.0
+},
+{
+"id": "hsea-empty",
+"frames": 102,
+"cost": 1.0
+},
+{
+"id": "hsea-vsail",
+"frames": 144,
+"cost": 1.0
+},
+{
+"id": "hund-pipe",
+"frames": 129,
+"cost": 0.8
+},
+{
+"id": "hmac-chin",
+"frames": 154,
+"cost": 0.7
+},
+{
+"id": "hsea-vrun",
+"frames": 106,
+"cost": 1.0
+},
+{
+"id": "hund-arrive",
+"frames": 114,
+"cost": 0.8
+},
+{
+"id": "hund-desc",
+"frames": 109,
+"cost": 0.8
+},
+{
+"id": "hint-dopen",
+"frames": 107,
+"cost": 0.7
+},
+{
+"id": "hint-murk",
+"frames": 116,
+"cost": 0.7
+},
+{
+"id": "hint-hall4",
+"frames": 81,
+"cost": 0.7
+},
+{
+"id": "hint-listen",
+"frames": 102,
+"cost": 0.7
+},
+{
+"id": "hund-hammer",
+"frames": 42,
+"cost": 0.8
+},
+{
+"id": "hund-hammer2",
+"frames": 76,
+"cost": 0.8
+},
+{
+"id": "hint-hit",
+"frames": 109,
+"cost": 0.7
+},
+{
+"id": "hint-still2",
+"frames": 73,
+"cost": 0.7
+},
+{
+"id": "hint-beam",
+"frames": 100,
+"cost": 0.7
+},
+{
+"id": "hint-dive",
+"frames": 95,
+"cost": 0.7
+},
+{
+"id": "hmac-out",
+"frames": 61,
+"cost": 0.7
+},
+{
+"id": "hmac-mon",
+"frames": 103,
+"cost": 0.7
+},
+{
+"id": "hmac-grab2",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "hint-face2",
+"frames": 68,
+"cost": 0.7
+},
+{
+"id": "hmac-helm",
+"frames": 127,
+"cost": 0.7
+},
+{
+"id": "hmac-radio",
+"frames": 85,
+"cost": 0.7
+},
+{
+"id": "hint-two",
+"frames": 95,
+"cost": 0.7
+},
+{
+"id": "hint-two2",
+"frames": 139,
+"cost": 0.7
+},
+{
+"id": "hund-up",
+"frames": 97,
+"cost": 0.8
+},
+{
+"id": "hund-stop",
+"frames": 101,
+"cost": 0.8
+},
+{
+"id": "hmac-cube",
+"frames": 124,
+"cost": 0.7
+},
+{
+"id": "hmac-body",
+"frames": 153,
+"cost": 0.7
+},
+{
+"id": "hmac-soda",
+"frames": 121,
+"cost": 0.7
+},
+{
+"id": "hmac-blood",
+"frames": 92,
+"cost": 0.7
+},
+{
+"id": "hint-helmet",
+"frames": 113,
+"cost": 0.7
+},
+{
+"id": "hint-lead",
+"frames": 112,
+"cost": 0.7
+},
+{
+"id": "hund-exit",
+"frames": 107,
+"cost": 0.8
+},
+{
+"id": "hund-bell",
+"frames": 111,
+"cost": 0.8
+},
+{
+"id": "hsea-recov",
+"frames": 170,
+"cost": 1.0
+},
+{
+"id": "hmac-hatch",
+"frames": 81,
+"cost": 0.7
+},
+{
+"id": "hmac-hatch2",
+"frames": 143,
+"cost": 0.7
+},
+{
+"id": "hmac-csit",
+"frames": 97,
+"cost": 0.7
+},
+{
+"id": "hsea-flower",
+"frames": 152,
+"cost": 1.0
+},
+{
+"id": "hund-shake",
+"frames": 116,
+"cost": 0.8
+},
+{
+"id": "hmac-lamps",
+"frames": 122,
+"cost": 0.7
+},
+{
+"id": "hmac-lock3",
+"frames": 131,
+"cost": 0.7
+},
+{
+"id": "hsea-eve",
+"frames": 102,
+"cost": 1.0
+},
+{
+"id": "hund-bed",
+"frames": 98,
+"cost": 0.8
+},
+{
+"id": "hund-car",
+"frames": 122,
+"cost": 0.8
+},
+{
+"id": "hund-car2",
+"frames": 126,
+"cost": 0.8
+},
+{
+"id": "hsea-dawn",
+"frames": 128,
+"cost": 1.0
+},
+{
+"id": "hmac-cert",
+"frames": 98,
+"cost": 0.7
+},
+{
+"id": "hund-newd",
+"frames": 67,
+"cost": 0.8
+},
+{
+"id": "hmac-cert2",
+"frames": 92,
+"cost": 0.7
+},
+{
+"id": "hmac-shake",
+"frames": 137,
+"cost": 0.7
+},
+{
+"id": "hint-last",
+"frames": 183,
+"cost": 0.7
+}
+]
