@@ -1,0 +1,97 @@
+{
+ "id": "2027-02-20_cantrise",
+ "title": "살아 있는데, 물 밖으로 나오면 죽는다",
+ "topic": "살아 있는데, 물 밖으로 나오면 죽는다",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "살아서 발견됐는데, 물 밖으로 나오면 *죽습니다.",
+   "tts": "살아서 발견됐는데, 물 밖으로 나오면 죽습니다."
+  },
+  {
+   "cap": "바다 밑에 *60시간 갇혀 있던, 남자 이야기예요.",
+   "tts": "바다 밑에 육십 시간 갇혀 있던, 남자 이야기예요."
+  },
+  {
+   "cap": "깊이 *30미터에서는, 공기가 네 배로 눌립니다.",
+   "tts": "깊이 삼십 미터에서는, 공기가 네 배로 눌립니다."
+  },
+  {
+   "cap": "그 공기를 마시면, *질소가 몸속에 녹아들죠.",
+   "tts": "그 공기를 마시면, 질소가 몸속에 녹아들죠."
+  },
+  {
+   "cap": "갑자기 올라가면, *탄산음료처럼 됩니다.",
+   "tts": "갑자기 올라가면, 탄산음료처럼 됩니다."
+  },
+  {
+   "cap": "핏속에서, *거품이 생기는 거예요.",
+   "tts": "핏속에서, 거품이 생기는 거예요."
+  },
+  {
+   "cap": "그래서 압력을 가둔, *잠수종에 태웠습니다.",
+   "tts": "그래서 압력을 가둔, 잠수종에 태웠습니다."
+  },
+  {
+   "cap": "물 위에 올라온 뒤에도, *문은 닫혀 있었죠.",
+   "tts": "물 위에 올라온 뒤에도, 문은 닫혀 있었죠."
+  },
+  {
+   "cap": "쇠로 된 방에서, *이틀 넘게 압력을 낮췄어요.",
+   "tts": "쇠로 된 방에서, 이틀 넘게 압력을 낮췄어요."
+  },
+  {
+   "cap": "그제야 그는, *바깥 공기를 마셨습니다.",
+   "tts": "그제야 그는, 바깥 공기를 마셨습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://gcaptain.com/stuck-in-a-shipwreck-jascon-4-cook-discusses-unlikely-survival/",
+  "https://www.offshore-energy.biz/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+  "https://abcnews.com/blogs/headlines/2013/12/cook-survives-3-days-in-air-pocket-of-sunken-ship-off-nigerian-coast",
+  "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+  "https://www.nbcnews.com/id/wbna53739456",
+  "https://explorersweb.com/great-survival-stories-harrison-okene-the-accidental-aquanaut/",
+  "https://en.wikipedia.org/wiki/Harrison_Odjegba_Okene"
+ ],
+ "hashtags": [
+  "#실화",
+  "#생존",
+  "#바다",
+  "#잠수부",
+  "#쇼츠"
+ ],
+ "sfx": [],
+ "desc": "2013년 5월 나이지리아 앞바다에서 실제로 있었던 일입니다. 장면은 보도와 인터뷰를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.",
+ "en": {
+  "title": "Alive, but surfacing would kill him",
+  "description": "A true story from May 2013 off Nigeria. Scenes are reconstructions based on news reports and interviews and do not depict real people.",
+  "lines": [
+   "He was found alive, but surfacing would kill him.",
+   "He had been trapped on the seafloor for 60 hours.",
+   "At 30 meters, air is squeezed to four times the pressure.",
+   "Breathing it, nitrogen dissolves into the body.",
+   "Coming up suddenly is like opening a soda.",
+   "Bubbles form in the blood.",
+   "So they put him in a pressurized diving bell.",
+   "Even at the surface, the door stayed shut.",
+   "The pressure was lowered for more than two days.",
+   "Only then did he breathe fresh air.",
+   "The full story is in the related video below.",
+   "Tell us in the comments what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-18_thehand"
+}

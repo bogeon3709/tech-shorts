@@ -61,8 +61,8 @@
    "tts": "속옷만 걸친 채였죠."
   },
   {
-   "cap": "다른 선원들은, *문을 잠그고 자고 있었습니다.",
-   "tts": "다른 선원들은, 문을 잠그고 자고 있었습니다."
+   "cap": "다른 선원들은 대부분, *문을 잠그고 자고 있었습니다.",
+   "tts": "다른 선원들은 대부분, 문을 잠그고 자고 있었습니다."
   },
   {
    "cap": "이 바다에는 *해적이 있어서, 밤에는 문을 잠그는 게 규칙이었거든요.",
@@ -574,7 +574,7 @@
    "One of them was the cook. He was 29.",
    "At 4:50 a.m., he got up and went to the bathroom.",
    "He was wearing only his underwear.",
-   "The rest of the crew were asleep behind locked doors.",
+   "Most of the crew were asleep behind locked doors.",
    "These waters had pirates, so locking the doors at night was the rule.",
    "Moments later, that rule would do the opposite of what it was for.",
    "Then a huge swell hit the ship.",

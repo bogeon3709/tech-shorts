@@ -1,0 +1,97 @@
+{
+ "id": "2027-02-21_newjob",
+ "title": "바다에서 죽다 살아난 남자의 새 직업",
+ "topic": "바다에서 죽다 살아난 남자의 새 직업",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "바다에서 죽다 살아난 남자가, *뜻밖의 직업을 고릅니다.",
+   "tts": "바다에서 죽다 살아난 남자가, 뜻밖의 직업을 고릅니다."
+  },
+  {
+   "cap": "가라앉은 배 속에서, *60시간을 버틴 사람이죠.",
+   "tts": "가라앉은 배 속에서, 육십 시간을 버틴 사람이죠."
+  },
+  {
+   "cap": "그는 어둠 속에서, *잠수부의 손을 잡고 살아났습니다.",
+   "tts": "그는 어둠 속에서, 잠수부의 손을 잡고 살아났습니다."
+  },
+  {
+   "cap": "다시는 바다에, *가지 않겠다고 했어요.",
+   "tts": "다시는 바다에, 가지 않겠다고 했어요."
+  },
+  {
+   "cap": "밤마다 침대가 *가라앉는, 꿈을 꿨거든요.",
+   "tts": "밤마다 침대가 가라앉는, 꿈을 꿨거든요."
+  },
+  {
+   "cap": "그런데 *2년 뒤, 자격증을 땁니다.",
+   "tts": "그런데 이 년 뒤, 자격증을 땁니다."
+  },
+  {
+   "cap": "직업 *잠수부 자격증이었죠.",
+   "tts": "직업 잠수부 자격증이었죠."
+  },
+  {
+   "cap": "증서를 건넨 사람은, *누구였을까요?",
+   "tts": "증서를 건넨 사람은, 누구였을까요?"
+  },
+  {
+   "cap": "바다 밑에서, *그의 손을 잡아 준 사람.",
+   "tts": "바다 밑에서, 그의 손을 잡아 준 사람."
+  },
+  {
+   "cap": "바로 그 *잠수부였습니다.",
+   "tts": "바로 그 잠수부였습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://gcaptain.com/stuck-in-a-shipwreck-jascon-4-cook-discusses-unlikely-survival/",
+  "https://www.offshore-energy.biz/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+  "https://abcnews.com/blogs/headlines/2013/12/cook-survives-3-days-in-air-pocket-of-sunken-ship-off-nigerian-coast",
+  "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+  "https://www.nbcnews.com/id/wbna53739456",
+  "https://explorersweb.com/great-survival-stories-harrison-okene-the-accidental-aquanaut/",
+  "https://en.wikipedia.org/wiki/Harrison_Odjegba_Okene"
+ ],
+ "hashtags": [
+  "#실화",
+  "#생존",
+  "#바다",
+  "#잠수부",
+  "#쇼츠"
+ ],
+ "sfx": [],
+ "desc": "2013년 5월 나이지리아 앞바다에서 실제로 있었던 일입니다. 장면은 보도와 인터뷰를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.",
+ "en": {
+  "title": "He nearly died at sea. Then he chose this job.",
+  "description": "A true story from May 2013 off Nigeria. Scenes are reconstructions based on news reports and interviews and do not depict real people.",
+  "lines": [
+   "He nearly died at sea. Then he chose an unexpected job.",
+   "He had survived 60 hours inside a sunken ship.",
+   "He was saved when he took a diver's hand in the dark.",
+   "He said he would never go back to the sea.",
+   "Every night he dreamed his bed was sinking.",
+   "But two years later, he earned a certificate.",
+   "It made him a professional diver.",
+   "And who handed it to him?",
+   "The man who had held his hand at the bottom of the sea.",
+   "That very diver.",
+   "The full story is in the related video below.",
+   "Tell us in the comments what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-18_thehand"
+}

@@ -1,0 +1,97 @@
+{
+ "id": "2027-02-19_toilet",
+ "title": "화장실 간 사람만 살았다",
+ "topic": "화장실 간 사람만 살았다",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "열두 명이 탄 배에서, *화장실에 간 사람만 살았습니다.",
+   "tts": "열두 명이 탄 배에서, 화장실에 간 사람만 살았습니다."
+  },
+  {
+   "cap": "*2013년, 나이지리아 앞바다.",
+   "tts": "이천십삼 년, 나이지리아 앞바다."
+  },
+  {
+   "cap": "새벽 다섯 시쯤, 요리사가 *화장실에 갑니다.",
+   "tts": "새벽 다섯 시쯤, 요리사가 화장실에 갑니다."
+  },
+  {
+   "cap": "동료들은 대부분, *문을 잠그고 자고 있었죠.",
+   "tts": "동료들은 대부분, 문을 잠그고 자고 있었죠."
+  },
+  {
+   "cap": "*해적 때문에, 잠그는 게 규칙이었거든요.",
+   "tts": "해적 때문에, 잠그는 게 규칙이었거든요."
+  },
+  {
+   "cap": "그 순간, 배가 *뒤집혔습니다.",
+   "tts": "그 순간, 배가 뒤집혔습니다."
+  },
+  {
+   "cap": "잠긴 문은, *탈출을 막는 벽이 됐어요.",
+   "tts": "잠긴 문은, 탈출을 막는 벽이 됐어요."
+  },
+  {
+   "cap": "물에 휩쓸린 요리사는, 작은 방에서 *공기를 만납니다.",
+   "tts": "물에 휩쓸린 요리사는, 작은 방에서 공기를 만납니다."
+  },
+  {
+   "cap": "거기서 약 *60시간을 버텼죠.",
+   "tts": "거기서 약 육십 시간을 버텼죠."
+  },
+  {
+   "cap": "그리고 잠수부의 손을, *꽉 잡았습니다.",
+   "tts": "그리고 잠수부의 손을, 꽉 잡았습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://gcaptain.com/stuck-in-a-shipwreck-jascon-4-cook-discusses-unlikely-survival/",
+  "https://www.offshore-energy.biz/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+  "https://abcnews.com/blogs/headlines/2013/12/cook-survives-3-days-in-air-pocket-of-sunken-ship-off-nigerian-coast",
+  "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+  "https://www.nbcnews.com/id/wbna53739456",
+  "https://explorersweb.com/great-survival-stories-harrison-okene-the-accidental-aquanaut/",
+  "https://en.wikipedia.org/wiki/Harrison_Odjegba_Okene"
+ ],
+ "hashtags": [
+  "#실화",
+  "#생존",
+  "#바다",
+  "#잠수부",
+  "#쇼츠"
+ ],
+ "sfx": [],
+ "desc": "2013년 5월 나이지리아 앞바다에서 실제로 있었던 일입니다. 장면은 보도와 인터뷰를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.",
+ "en": {
+  "title": "Only the man in the bathroom survived",
+  "description": "A true story from May 2013 off Nigeria. Scenes are reconstructions based on news reports and interviews and do not depict real people.",
+  "lines": [
+   "Of twelve people on a ship, only the man in the bathroom survived.",
+   "2013, off the coast of Nigeria.",
+   "Around five in the morning, the cook went to the bathroom.",
+   "Most of his crewmates were asleep behind locked doors.",
+   "It was the rule, because of pirates.",
+   "At that moment, the ship capsized.",
+   "The locked doors became walls.",
+   "Swept away, the cook found air in a tiny room.",
+   "He held on there for about 60 hours.",
+   "Then he grabbed a diver's hand.",
+   "The full story is in the related video below.",
+   "Tell us in the comments what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-18_thehand"
+}
