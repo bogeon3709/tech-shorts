@@ -1,0 +1,726 @@
+{
+ "id": "2027-02-18_thehand",
+ "format": "long",
+ "title": "시신을 건지러 갔는데, 손이 나를 꽉 잡았다",
+ "topic": "2013년 5월 26일 나이지리아 앞바다 예인선 전복. 12명 중 요리사 1명이 수심 30m 뒤집힌 배 공기층에서 약 60시간 생존, 잠수부가 손을 발견, 감압 약 60시간, 2015년 잠수부 자격.",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "시신을 *건지러, 들어간 배였습니다.",
+   "tts": "시신을 건지러, 들어간 배였습니다."
+  },
+  {
+   "cap": "바다 밑 *30미터. 잠수부가, *손 하나를 발견하죠.",
+   "tts": "바다 밑 삼십 미터. 잠수부가, 손 하나를 발견하죠."
+  },
+  {
+   "cap": "시신인 줄 알고, 그 *손을 잡았는데.",
+   "tts": "시신인 줄 알고, 그 손을 잡았는데."
+  },
+  {
+   "cap": "그 손이, 잠수부를 *꽉 잡았습니다.",
+   "tts": "그 손이, 잠수부를 꽉 잡았습니다."
+  },
+  {
+   "cap": "배가 가라앉은 지, *사흘째 되던 날이었어요.",
+   "tts": "배가 가라앉은 지, 사흘째 되던 날이었어요."
+  },
+  {
+   "cap": "이 남자는 바다 밑에서, 어떻게 *살아 있었을까요?",
+   "tts": "이 남자는 바다 밑에서, 어떻게 살아 있었을까요?"
+  },
+  {
+   "cap": "*2013년 5월, 나이지리아 앞바다.",
+   "tts": "이천십삼 년 오월, 나이지리아 앞바다."
+  },
+  {
+   "cap": "작은 *예인선 한 척이, 거친 파도 위에 있었습니다.",
+   "tts": "작은 예인선 한 척이, 거친 파도 위에 있었습니다."
+  },
+  {
+   "cap": "커다란 *유조선이 흔들리지 않게, 줄로 당겨 주는 일이었죠.",
+   "tts": "커다란 유조선이 흔들리지 않게, 줄로 당겨 주는 일이었죠."
+  },
+  {
+   "cap": "배에는, *12명이 타고 있었어요.",
+   "tts": "배에는, 열두 명이 타고 있었어요."
+  },
+  {
+   "cap": "그중 한 사람이, 스물아홉 살 *요리사입니다.",
+   "tts": "그중 한 사람이, 스물아홉 살 요리사입니다."
+  },
+  {
+   "cap": "새벽 *4시 50분. 그는 잠에서 깨, *화장실에 갑니다.",
+   "tts": "새벽 네 시 오십 분. 그는 잠에서 깨, 화장실에 갑니다."
+  },
+  {
+   "cap": "속옷만 *걸친 채였죠.",
+   "tts": "속옷만 걸친 채였죠."
+  },
+  {
+   "cap": "다른 선원들은, *문을 잠그고 자고 있었습니다.",
+   "tts": "다른 선원들은, 문을 잠그고 자고 있었습니다."
+  },
+  {
+   "cap": "이 바다에는 *해적이 있어서, 밤에는 문을 잠그는 게 규칙이었거든요.",
+   "tts": "이 바다에는 해적이 있어서, 밤에는 문을 잠그는 게 규칙이었거든요."
+  },
+  {
+   "cap": "그 규칙이 잠시 뒤, *정반대의 일을 합니다.",
+   "tts": "그 규칙이 잠시 뒤, 정반대의 일을 합니다."
+  },
+  {
+   "cap": "그때, 커다란 *파도가 배를 때렸습니다.",
+   "tts": "그때, 커다란 파도가 배를 때렸습니다."
+  },
+  {
+   "cap": "배가 기울더니, *멈추지 않고 넘어갔죠.",
+   "tts": "배가 기울더니, 멈추지 않고 넘어갔죠."
+  },
+  {
+   "cap": "바닥이 *천장이 되고, 천장이 바닥이 됐습니다.",
+   "tts": "바닥이 천장이 되고, 천장이 바닥이 됐습니다."
+  },
+  {
+   "cap": "불이 꺼지고, *바닷물이 쏟아져 들어옵니다.",
+   "tts": "불이 꺼지고, 바닷물이 쏟아져 들어옵니다."
+  },
+  {
+   "cap": "요리사는 철문을 밀고, *복도로 나왔어요.",
+   "tts": "요리사는 철문을 밀고, 복도로 나왔어요."
+  },
+  {
+   "cap": "하지만 물살이 너무 셌습니다. 그는 *휩쓸려 갔죠.",
+   "tts": "하지만 물살이 너무 셌습니다. 그는 휩쓸려 갔죠."
+  },
+  {
+   "cap": "떠밀려 들어간 곳은, 또 다른 *작은 화장실이었습니다.",
+   "tts": "떠밀려 들어간 곳은, 또 다른 작은 화장실이었습니다."
+  },
+  {
+   "cap": "배는 뒤집힌 채, *바닥으로 가라앉았어요.",
+   "tts": "배는 뒤집힌 채, 바닥으로 가라앉았어요."
+  },
+  {
+   "cap": "깊이는, *30미터.",
+   "tts": "깊이는, 삼십 미터."
+  },
+  {
+   "cap": "그리고, *조용해졌습니다.",
+   "tts": "그리고, 조용해졌습니다."
+  },
+  {
+   "cap": "그런데 물이, *목까지 차오르다 멈춥니다.",
+   "tts": "그런데 물이, 목까지 차오르다 멈춥니다."
+  },
+  {
+   "cap": "화장실 위쪽에, 공기가 *갇혀 있었던 거예요.",
+   "tts": "화장실 위쪽에, 공기가 갇혀 있었던 거예요."
+  },
+  {
+   "cap": "컵을 뒤집어, 물에 *눌러 보면 알 수 있죠.",
+   "tts": "컵을 뒤집어, 물에 눌러 보면 알 수 있죠."
+  },
+  {
+   "cap": "컵 속 공기는, *빠져나갈 곳이 없습니다.",
+   "tts": "컵 속 공기는, 빠져나갈 곳이 없습니다."
+  },
+  {
+   "cap": "물이 아무리 눌러도, *작아질 뿐이죠.",
+   "tts": "물이 아무리 눌러도, 작아질 뿐이죠."
+  },
+  {
+   "cap": "뒤집힌 배 안에, 똑같은 일이 *벌어진 겁니다.",
+   "tts": "뒤집힌 배 안에, 똑같은 일이 벌어진 겁니다."
+  },
+  {
+   "cap": "남은 공기의 높이는, *1미터 남짓.",
+   "tts": "남은 공기의 높이는, 일 미터 남짓."
+  },
+  {
+   "cap": "그는 거꾸로 매달린 *세면대를 붙잡고, 고개를 내밀었습니다.",
+   "tts": "그는 거꾸로 매달린 세면대를 붙잡고, 고개를 내밀었습니다."
+  },
+  {
+   "cap": "사방은, *완전한 어둠이었어요.",
+   "tts": "사방은, 완전한 어둠이었어요."
+  },
+  {
+   "cap": "눈을 떠도 감아도, *똑같았죠.",
+   "tts": "눈을 떠도 감아도, 똑같았죠."
+  },
+  {
+   "cap": "그는 동료들의 *이름을 불렀습니다.",
+   "tts": "그는 동료들의 이름을 불렀습니다."
+  },
+  {
+   "cap": "대답은, *없었어요.",
+   "tts": "대답은, 없었어요."
+  },
+  {
+   "cap": "그렇게 *하루쯤이 지납니다.",
+   "tts": "그렇게 하루쯤이 지납니다."
+  },
+  {
+   "cap": "물은 차갑고, 소금물에 *살갗이 벗겨졌어요.",
+   "tts": "물은 차갑고, 소금물에 살갗이 벗겨졌어요."
+  },
+  {
+   "cap": "이대로 물속에 있으면, *체온을 다 빼앗깁니다.",
+   "tts": "이대로 물속에 있으면, 체온을 다 빼앗깁니다."
+  },
+  {
+   "cap": "그는 문을 열고, 옆에 있는 *선실로 헤엄쳐 갔어요.",
+   "tts": "그는 문을 열고, 옆에 있는 선실로 헤엄쳐 갔어요."
+  },
+  {
+   "cap": "다행히 그곳에도, *공기가 남아 있었습니다.",
+   "tts": "다행히 그곳에도, 공기가 남아 있었습니다."
+  },
+  {
+   "cap": "더듬더듬, 벽의 *판자를 뜯어냈죠.",
+   "tts": "더듬더듬, 벽의 판자를 뜯어냈죠."
+  },
+  {
+   "cap": "그걸 겹쳐, 물 위에 *앉을 자리를 만듭니다.",
+   "tts": "그걸 겹쳐, 물 위에 앉을 자리를 만듭니다."
+  },
+  {
+   "cap": "몸을 물 밖으로 *꺼낸 것. 이게 그를 살렸어요.",
+   "tts": "몸을 물 밖으로 꺼낸 것. 이게 그를 살렸어요."
+  },
+  {
+   "cap": "먹을 것은 *없었습니다.",
+   "tts": "먹을 것은 없었습니다."
+  },
+  {
+   "cap": "손에 잡힌 건, *콜라 몇 병뿐이었다고 해요.",
+   "tts": "손에 잡힌 건, 콜라 몇 병뿐이었다고 해요."
+  },
+  {
+   "cap": "어둠 속에서는, *시간도 알 수 없었습니다.",
+   "tts": "어둠 속에서는, 시간도 알 수 없었습니다."
+  },
+  {
+   "cap": "멀리서 *물고기 소리가 들리고, 배는 삐걱거렸죠.",
+   "tts": "멀리서 물고기 소리가 들리고, 배는 삐걱거렸죠."
+  },
+  {
+   "cap": "그는 아내를 떠올리며, *기도했습니다.",
+   "tts": "그는 아내를 떠올리며, 기도했습니다."
+  },
+  {
+   "cap": "그런데 더 *무서운 문제가 있었어요.",
+   "tts": "그런데 더 무서운 문제가 있었어요."
+  },
+  {
+   "cap": "모자란 건, 산소가 *아니었습니다.",
+   "tts": "모자란 건, 산소가 아니었습니다."
+  },
+  {
+   "cap": "그가 *내쉰 숨이었죠.",
+   "tts": "그가 내쉰 숨이었죠."
+  },
+  {
+   "cap": "숨을 쉴 때마다, *이산화탄소가 쌓입니다.",
+   "tts": "숨을 쉴 때마다, 이산화탄소가 쌓입니다."
+  },
+  {
+   "cap": "공기의 *5퍼센트를 넘으면, 몸에 이상이 오고.",
+   "tts": "공기의 오 퍼센트를 넘으면, 몸에 이상이 오고."
+  },
+  {
+   "cap": "*7퍼센트가 되면, 금세 정신을 잃어요.",
+   "tts": "칠 퍼센트가 되면, 금세 정신을 잃어요."
+  },
+  {
+   "cap": "그런데 좁은 방 안에서, 창문은 *없었습니다.",
+   "tts": "그런데 좁은 방 안에서, 창문은 없었습니다."
+  },
+  {
+   "cap": "나중에 한 *전문가가, 시간을 계산해 봤습니다.",
+   "tts": "나중에 한 전문가가, 시간을 계산해 봤습니다."
+  },
+  {
+   "cap": "몸에 이상이 오는 때는, *56시간째.",
+   "tts": "몸에 이상이 오는 때는, 오십육 시간째."
+  },
+  {
+   "cap": "의식을 잃는 때는, *79시간째.",
+   "tts": "의식을 잃는 때는, 칠십구 시간째."
+  },
+  {
+   "cap": "그의 시계는, 이미 *돌아가고 있었습니다.",
+   "tts": "그의 시계는, 이미 돌아가고 있었습니다."
+  },
+  {
+   "cap": "구조대가 언제 올지, 오기는 *할지도 몰랐고요.",
+   "tts": "구조대가 언제 올지, 오기는 할지도 몰랐고요."
+  },
+  {
+   "cap": "바다 위에서는, *헬기와 배가 찾고 있었어요.",
+   "tts": "바다 위에서는, 헬기와 배가 찾고 있었어요."
+  },
+  {
+   "cap": "하지만 떠오른 사람은, *아무도 없었습니다.",
+   "tts": "하지만 떠오른 사람은, 아무도 없었습니다."
+  },
+  {
+   "cap": "한편, *17시간 떨어진 바다에 잠수부들이 있었습니다.",
+   "tts": "한편, 열일곱 시간 떨어진 바다에 잠수부들이 있었습니다."
+  },
+  {
+   "cap": "바다 밑 *70미터에서, 송유관을 놓던 사람들이죠.",
+   "tts": "바다 밑 칠십 미터에서, 송유관을 놓던 사람들이죠."
+  },
+  {
+   "cap": "깊은 바다의 압력에, 몸을 *맞춘 채 지내는 잠수부들이었어요.",
+   "tts": "깊은 바다의 압력에, 몸을 맞춘 채 지내는 잠수부들이었어요."
+  },
+  {
+   "cap": "소식을 듣고, 하던 일을 *멈추고 달려옵니다.",
+   "tts": "소식을 듣고, 하던 일을 멈추고 달려옵니다."
+  },
+  {
+   "cap": "뒤집힌 배에 도착했을 때, *기대는 거의 없었어요.",
+   "tts": "뒤집힌 배에 도착했을 때, 기대는 거의 없었어요."
+  },
+  {
+   "cap": "임무는, *시신을 찾아 가족에게 돌려보내는 것.",
+   "tts": "임무는, 시신을 찾아 가족에게 돌려보내는 것."
+  },
+  {
+   "cap": "잠긴 문을 *하나씩 열며, 안으로 들어갑니다.",
+   "tts": "잠긴 문을 하나씩 열며, 안으로 들어갑니다."
+  },
+  {
+   "cap": "안은 흙탕물이라, *한 뼘 앞도 잘 보이지 않았죠.",
+   "tts": "안은 흙탕물이라, 한 뼘 앞도 잘 보이지 않았죠."
+  },
+  {
+   "cap": "이미, *네 사람을 찾은 뒤였습니다.",
+   "tts": "이미, 네 사람을 찾은 뒤였습니다."
+  },
+  {
+   "cap": "그 시각. 요리사의 귀에 *소리가 들립니다.",
+   "tts": "그 시각. 요리사의 귀에 소리가 들립니다."
+  },
+  {
+   "cap": "쿵. *쿵. 쿵.",
+   "tts": "쿵. 쿵. 쿵."
+  },
+  {
+   "cap": "누군가 배를, *두드리고 있었어요.",
+   "tts": "누군가 배를, 두드리고 있었어요."
+  },
+  {
+   "cap": "그는 쇳조각을 찾아, 벽을 *힘껏 두드렸습니다.",
+   "tts": "그는 쇳조각을 찾아, 벽을 힘껏 두드렸습니다."
+  },
+  {
+   "cap": "하지만 *대답은, 돌아오지 않았죠.",
+   "tts": "하지만 대답은, 돌아오지 않았죠."
+  },
+  {
+   "cap": "그때 어두운 물속으로, *빛이 지나갑니다.",
+   "tts": "그때 어두운 물속으로, 빛이 지나갑니다."
+  },
+  {
+   "cap": "그는 물로 *뛰어들어, 그 빛을 따라갔어요.",
+   "tts": "그는 물로 뛰어들어, 그 빛을 따라갔어요."
+  },
+  {
+   "cap": "그리고 손을 *뻗었습니다.",
+   "tts": "그리고 손을 뻗었습니다."
+  },
+  {
+   "cap": "잠수부의 화면에, *하얀 손이 나타납니다.",
+   "tts": "잠수부의 화면에, 하얀 손이 나타납니다."
+  },
+  {
+   "cap": "또 다른 *시신이라고 생각했죠.",
+   "tts": "또 다른 시신이라고 생각했죠."
+  },
+  {
+   "cap": "그래서 잡았는데. 손이, *움직였습니다.",
+   "tts": "그래서 잡았는데. 손이, 움직였습니다."
+  },
+  {
+   "cap": "살아 있다. *살아 있다!",
+   "tts": "살아 있다. 살아 있다!"
+  },
+  {
+   "cap": "그 순간은, 헬멧에 달린 카메라에 *그대로 찍혔습니다.",
+   "tts": "그 순간은, 헬멧에 달린 카메라에 그대로 찍혔습니다."
+  },
+  {
+   "cap": "배 위의 *무전기가, 뒤집어졌습니다.",
+   "tts": "배 위의 무전기가, 뒤집어졌습니다."
+  },
+  {
+   "cap": "가라앉은 지, *약 60시간 만이었어요.",
+   "tts": "가라앉은 지, 약 육십 시간 만이었어요."
+  },
+  {
+   "cap": "전문가의 계산대로라면, 몸에 이상이 *시작될 때였죠.",
+   "tts": "전문가의 계산대로라면, 몸에 이상이 시작될 때였죠."
+  },
+  {
+   "cap": "그런데 바로, 데리고 *올라갈 수 없었습니다.",
+   "tts": "그런데 바로, 데리고 올라갈 수 없었습니다."
+  },
+  {
+   "cap": "그대로 물 밖에 나가면, *죽을 수 있었거든요.",
+   "tts": "그대로 물 밖에 나가면, 죽을 수 있었거든요."
+  },
+  {
+   "cap": "*30미터 아래에서는, 공기가 네 배로 눌립니다.",
+   "tts": "삼십 미터 아래에서는, 공기가 네 배로 눌립니다."
+  },
+  {
+   "cap": "그 공기를 사흘이나 마셔서, 몸속에 *질소가 가득 녹아 있었죠.",
+   "tts": "그 공기를 사흘이나 마셔서, 몸속에 질소가 가득 녹아 있었죠."
+  },
+  {
+   "cap": "갑자기 올라가면, *탄산음료를 딴 것처럼 됩니다.",
+   "tts": "갑자기 올라가면, 탄산음료를 딴 것처럼 됩니다."
+  },
+  {
+   "cap": "핏속에서, *거품이 터져 나오는 거예요.",
+   "tts": "핏속에서, 거품이 터져 나오는 거예요."
+  },
+  {
+   "cap": "잠수부들은 그에게, *잠수 헬멧을 씌웠습니다.",
+   "tts": "잠수부들은 그에게, 잠수 헬멧을 씌웠습니다."
+  },
+  {
+   "cap": "태어나서 처음 하는 잠수가, *탈출이 된 거죠.",
+   "tts": "태어나서 처음 하는 잠수가, 탈출이 된 거죠."
+  },
+  {
+   "cap": "캄캄한 복도를 지나, *배 밖으로 나옵니다.",
+   "tts": "캄캄한 복도를 지나, 배 밖으로 나옵니다."
+  },
+  {
+   "cap": "그리고 압력을 그대로 가둔, *잠수종에 태웠어요.",
+   "tts": "그리고 압력을 그대로 가둔, 잠수종에 태웠어요."
+  },
+  {
+   "cap": "저녁 *7시 32분. 그는 마침내, 바다 위로 올라옵니다.",
+   "tts": "저녁 일곱 시 삼십이 분. 그는 마침내, 바다 위로 올라옵니다."
+  },
+  {
+   "cap": "그런데 아직도, *문은 열 수 없었죠.",
+   "tts": "그런데 아직도, 문은 열 수 없었죠."
+  },
+  {
+   "cap": "쇠로 된 *방 안에서, 이틀 넘게 압력을 천천히 낮췄습니다.",
+   "tts": "쇠로 된 방 안에서, 이틀 넘게 압력을 천천히 낮췄습니다."
+  },
+  {
+   "cap": "그곳에서 그는, 동료들의 *소식을 듣습니다.",
+   "tts": "그곳에서 그는, 동료들의 소식을 듣습니다."
+  },
+  {
+   "cap": "열 명은 숨진 채 발견됐고, *한 명은 끝내 찾지 못했습니다.",
+   "tts": "열 명은 숨진 채 발견됐고, 한 명은 끝내 찾지 못했습니다."
+  },
+  {
+   "cap": "난파선이 *흔들려서, 더는 들어갈 수 없었거든요.",
+   "tts": "난파선이 흔들려서, 더는 들어갈 수 없었거든요."
+  },
+  {
+   "cap": "*12명 가운데, 살아남은 사람은 그 하나였어요.",
+   "tts": "열두 명 가운데, 살아남은 사람은 그 하나였어요."
+  },
+  {
+   "cap": "해적을 막으려던 *잠긴 문이, 탈출을 막았던 겁니다.",
+   "tts": "해적을 막으려던 잠긴 문이, 탈출을 막았던 겁니다."
+  },
+  {
+   "cap": "그는 다시는, 바다에 *가지 않겠다고 했습니다.",
+   "tts": "그는 다시는, 바다에 가지 않겠다고 했습니다."
+  },
+  {
+   "cap": "밤마다 침대가 *가라앉는, 꿈을 꿨거든요.",
+   "tts": "밤마다 침대가 가라앉는, 꿈을 꿨거든요."
+  },
+  {
+   "cap": "한번은 타고 가던 *차가, 다리에서 물로 떨어졌습니다.",
+   "tts": "한번은 타고 가던 차가, 다리에서 물로 떨어졌습니다."
+  },
+  {
+   "cap": "그는 빠져나온 뒤, *다시 들어가 친구를 꺼냈다고 해요.",
+   "tts": "그는 빠져나온 뒤, 다시 들어가 친구를 꺼냈다고 해요."
+  },
+  {
+   "cap": "그런데 이 이야기에는, *마지막 장면이 하나 더 있어요.",
+   "tts": "그런데 이 이야기에는, 마지막 장면이 하나 더 있어요."
+  },
+  {
+   "cap": "*2년 뒤. 그는 자격증을 하나 땁니다.",
+   "tts": "이 년 뒤. 그는 자격증을 하나 땁니다."
+  },
+  {
+   "cap": "직업 *잠수부 자격증이었죠.",
+   "tts": "직업 잠수부 자격증이었죠."
+  },
+  {
+   "cap": "그 증서를 건넨 사람은, *누구였을까요?",
+   "tts": "그 증서를 건넨 사람은, 누구였을까요?"
+  },
+  {
+   "cap": "바다 밑에서 그의 손을 잡았던, 바로 그 *잠수부였습니다.",
+   "tts": "바다 밑에서 그의 손을 잡았던, 바로 그 잠수부였습니다."
+  },
+  {
+   "cap": "칠흑 같은 어둠 속에서, *여러분이라면 얼마나 버틸 수 있을까요?",
+   "tts": "칠흑 같은 어둠 속에서, 여러분이라면 얼마나 버틸 수 있을까요?"
+  }
+ ],
+ "sources": [
+  "https://gcaptain.com/stuck-in-a-shipwreck-jascon-4-cook-discusses-unlikely-survival/",
+  "https://www.offshore-energy.biz/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+  "https://abcnews.com/blogs/headlines/2013/12/cook-survives-3-days-in-air-pocket-of-sunken-ship-off-nigerian-coast",
+  "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+  "https://www.nbcnews.com/id/wbna53739456",
+  "https://explorersweb.com/great-survival-stories-harrison-okene-the-accidental-aquanaut/",
+  "https://en.wikipedia.org/wiki/Harrison_Odjegba_Okene"
+ ],
+ "hashtags": [
+  "#실화",
+  "#생존",
+  "#바다",
+  "#잠수부",
+  "#침몰",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   3,
+   0,
+   "boom"
+  ],
+  [
+   6,
+   0,
+   "whoosh"
+  ],
+  [
+   16,
+   0,
+   "boom"
+  ],
+  [
+   26,
+   0,
+   "whoosh"
+  ],
+  [
+   38,
+   0,
+   "whoosh"
+  ],
+  [
+   51,
+   0,
+   "boom"
+  ],
+  [
+   63,
+   0,
+   "whoosh"
+  ],
+  [
+   74,
+   0,
+   "whoosh"
+  ],
+  [
+   84,
+   0,
+   "boom"
+  ],
+  [
+   90,
+   0,
+   "whoosh"
+  ],
+  [
+   108,
+   0,
+   "whoosh"
+  ]
+ ],
+ "desc": "2013년 5월 나이지리아 앞바다에서 실제로 있었던 일입니다. 뒤집혀 가라앉은 배 안에서 한 사람이 약 60시간을 버틴 과정과, 바로 물 밖으로 나올 수 없었던 이유를 따라갑니다. 희생된 선원들의 명복을 빕니다. (장면은 보도와 인터뷰를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.)",
+ "en": {
+  "title": "Divers came for the dead. A hand grabbed back.",
+  "description": "In May 2013 a tugboat capsized off Nigeria and sank upside down in 30 meters of water. About 60 hours later, a diver looking for bodies found the ship's cook alive in an air pocket. Scenes are reconstructions based on news reports and interviews and do not depict real people.\n\nSources:\n- https://gcaptain.com/stuck-in-a-shipwreck-jascon-4-cook-discusses-unlikely-survival/\n- https://www.offshore-energy.biz/dcn-divers-rescue-survivor-from-jascon-4-nigeria\n- https://abcnews.com/blogs/headlines/2013/12/cook-survives-3-days-in-air-pocket-of-sunken-ship-off-nigerian-coast\n- https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science\n- https://www.nbcnews.com/id/wbna53739456\n- https://explorersweb.com/great-survival-stories-harrison-okene-the-accidental-aquanaut/\n- https://en.wikipedia.org/wiki/Harrison_Odjegba_Okene",
+  "lines": [
+   "They went into the ship to bring back the dead.",
+   "Thirty meters down, a diver saw a hand.",
+   "He thought it was a body, and reached for it.",
+   "And the hand grabbed him back.",
+   "It was the third day since the ship went down.",
+   "How was this man still alive at the bottom of the sea?",
+   "May 2013, off the coast of Nigeria.",
+   "A small tugboat was working in rough swells.",
+   "Its job was to hold a huge oil tanker steady with a line.",
+   "Twelve people were on board.",
+   "One of them was the cook. He was 29.",
+   "At 4:50 a.m., he got up and went to the bathroom.",
+   "He was wearing only his underwear.",
+   "The rest of the crew were asleep behind locked doors.",
+   "These waters had pirates, so locking the doors at night was the rule.",
+   "Moments later, that rule would do the opposite of what it was for.",
+   "Then a huge swell hit the ship.",
+   "It tilted, and kept on going.",
+   "The floor became the ceiling, and the ceiling became the floor.",
+   "The lights died, and the sea came pouring in.",
+   "The cook forced the metal door open and got into the corridor.",
+   "But the water was too strong. It swept him away.",
+   "It threw him into another tiny bathroom.",
+   "Upside down, the ship sank to the bottom.",
+   "Thirty meters deep.",
+   "And then it went quiet.",
+   "The water rose toward his neck, and then stopped.",
+   "Air had been trapped at the top of the room.",
+   "Push an upside-down cup into water and you will see why.",
+   "The air inside has nowhere to go.",
+   "However hard the water pushes, it only shrinks.",
+   "The same thing had happened inside the overturned ship.",
+   "The pocket was a little over one meter high.",
+   "He held on to the upside-down sink to keep his head out of the water.",
+   "It was completely dark.",
+   "Eyes open or closed, it was all the same.",
+   "He called out the names of his crewmates.",
+   "No one answered.",
+   "About a day went by.",
+   "The water was cold, and the salt was peeling his skin.",
+   "If he stayed in the water, it would take all his body heat.",
+   "He opened the door and swam into the cabin next to it.",
+   "There was air in there, too.",
+   "Feeling his way, he tore panels off the wall.",
+   "He piled them up to make a place to sit above the water.",
+   "Getting his body out of the water helped keep him alive.",
+   "There was no food.",
+   "By some accounts, all he found was a few bottles of cola.",
+   "In the dark, he could not even tell the time.",
+   "He heard fish moving, and the ship creaking.",
+   "He thought of his wife, and prayed.",
+   "But there was an even more frightening problem.",
+   "It was not a lack of oxygen.",
+   "It was the breath he was letting out.",
+   "Every breath added carbon dioxide.",
+   "Above five percent, the body starts to fail.",
+   "At seven percent, you quickly pass out.",
+   "And in that small room, there was no window to open.",
+   "Later, an expert worked out the time he had.",
+   "Trouble would begin at around hour 56.",
+   "He would lose consciousness at around hour 79.",
+   "His clock was already running.",
+   "He did not know when help would come, or if it ever would.",
+   "On the surface, helicopters and ships were searching.",
+   "But no one had come up.",
+   "Seventeen hours away, there was a team of divers.",
+   "They had been laying a pipeline 70 meters down.",
+   "They lived with their bodies adjusted to deep-sea pressure.",
+   "When they heard the news, they stopped work and came.",
+   "By the time they reached the wreck, there was almost no hope.",
+   "Their task was to find the dead and return them to their families.",
+   "They worked their way in, opening the locked doors one by one.",
+   "The water was so murky they could barely see ahead.",
+   "They had already found four of the crew.",
+   "At that moment, the cook heard something.",
+   "Boom. Boom. Boom.",
+   "Someone was hammering on the ship.",
+   "He found a piece of metal and hit the wall as hard as he could.",
+   "But no answer came back.",
+   "Then a light moved through the dark water.",
+   "He dived in and went after it.",
+   "And he reached out his hand.",
+   "On the diver's camera, a pale hand appeared.",
+   "He thought it was another body.",
+   "He took hold of it. And the hand moved.",
+   "He's alive. He's alive!",
+   "The moment was caught on the helmet camera.",
+   "The radio on the ship above went wild.",
+   "About 60 hours had passed since the sinking.",
+   "By the expert's estimate, his body was already starting to fail.",
+   "But they could not simply take him up.",
+   "Going straight to the surface could have killed him.",
+   "Thirty meters down, air is squeezed to four times the pressure.",
+   "After breathing it for days, his body was full of dissolved nitrogen.",
+   "Coming up suddenly is like opening a bottle of soda.",
+   "Bubbles would burst out inside his blood.",
+   "The divers put a diving helmet on him.",
+   "His first dive ever was his escape.",
+   "They led him through the dark corridor and out of the ship.",
+   "Then they put him in a diving bell that kept the same pressure.",
+   "At 7:32 p.m., he finally reached the surface.",
+   "But the door still could not be opened.",
+   "For more than two days, the pressure was lowered slowly inside a steel chamber.",
+   "It was there that he learned what had happened to his crewmates.",
+   "Ten were found dead. One was never found.",
+   "The wreck had become too unstable to enter.",
+   "Of the twelve, he was the only survivor.",
+   "The doors locked against pirates had slowed the others' escape.",
+   "He said he would never go back to the sea.",
+   "Every night he dreamed that his bed was sinking.",
+   "Then one day, the car he was in went off a bridge into the water.",
+   "He got out, then went back in and pulled his friend free.",
+   "But this story has one more scene.",
+   "Two years later, he earned a certificate.",
+   "It made him a professional diver.",
+   "And who handed it to him?",
+   "The very diver who had held his hand at the bottom of the sea.",
+   "How long could you last in the dark?"
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "새벽 4시 50분"
+  },
+  {
+   "at": 16,
+   "name": "뒤집힌 배"
+  },
+  {
+   "at": 26,
+   "name": "공기 한 칸"
+  },
+  {
+   "at": 38,
+   "name": "하루, 이틀"
+  },
+  {
+   "at": 51,
+   "name": "줄어드는 공기"
+  },
+  {
+   "at": 63,
+   "name": "시신을 찾으러 온 사람들"
+  },
+  {
+   "at": 74,
+   "name": "쿵, 쿵, 쿵"
+  },
+  {
+   "at": 90,
+   "name": "올라가면 죽는다"
+  },
+  {
+   "at": 108,
+   "name": "다시 바다로"
+  }
+ ]
+}
