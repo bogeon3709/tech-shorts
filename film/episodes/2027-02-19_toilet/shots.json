@@ -6,7 +6,7 @@
 },
 {
 "id": "hsea-tugc",
-"frames": 75,
+"frames": 97,
 "cost": 1.0
 },
 {
@@ -21,7 +21,7 @@
 },
 {
 "id": "hmac-lock",
-"frames": 90,
+"frames": 91,
 "cost": 0.7
 },
 {
@@ -31,7 +31,7 @@
 },
 {
 "id": "hmac-lock3",
-"frames": 87,
+"frames": 86,
 "cost": 0.7
 },
 {
@@ -41,7 +41,7 @@
 },
 {
 "id": "hint-sit",
-"frames": 66,
+"frames": 67,
 "cost": 0.7
 },
 {
@@ -51,12 +51,12 @@
 },
 {
 "id": "hund-far",
-"frames": 126,
+"frames": 125,
 "cost": 0.8
 },
 {
 "id": "hint-last",
-"frames": 105,
+"frames": 106,
 "cost": 0.7
 }
 ]

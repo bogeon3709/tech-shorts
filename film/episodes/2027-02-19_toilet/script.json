@@ -12,8 +12,8 @@
    "tts": "열두 명이 탄 배에서, 화장실에 간 사람만 살았습니다."
   },
   {
-   "cap": "*2013년, 나이지리아 앞바다.",
-   "tts": "이천십삼 년, 나이지리아 앞바다."
+   "cap": "*2013년 5월, 나이지리아 앞바다.",
+   "tts": "이천십삼 년 오월, 나이지리아 앞바다."
   },
   {
    "cap": "새벽 다섯 시쯤, 요리사가 *화장실에 갑니다.",
@@ -79,7 +79,7 @@
   "description": "A true story from May 2013 off Nigeria. Scenes are reconstructions based on news reports and interviews and do not depict real people.",
   "lines": [
    "Of twelve people on a ship, only the man in the bathroom survived.",
-   "2013, off the coast of Nigeria.",
+   "May 2013, off the coast of Nigeria.",
    "Around five in the morning, the cook went to the bathroom.",
    "Most of his crewmates were asleep behind locked doors.",
    "It was the rule, because of pirates.",
