@@ -1,0 +1,62 @@
+[
+{
+"id": "hint-face2",
+"frames": 131,
+"cost": 0.7
+},
+{
+"id": "hint-dark2",
+"frames": 106,
+"cost": 0.7
+},
+{
+"id": "hmac-grab2",
+"frames": 120,
+"cost": 0.7
+},
+{
+"id": "hsea-eve",
+"frames": 77,
+"cost": 1.0
+},
+{
+"id": "hund-bed",
+"frames": 93,
+"cost": 0.8
+},
+{
+"id": "hmac-cert",
+"frames": 77,
+"cost": 0.7
+},
+{
+"id": "hund-newd",
+"frames": 64,
+"cost": 0.8
+},
+{
+"id": "hmac-cert2",
+"frames": 82,
+"cost": 0.7
+},
+{
+"id": "hint-handfar",
+"frames": 84,
+"cost": 0.7
+},
+{
+"id": "hmac-shake",
+"frames": 57,
+"cost": 0.7
+},
+{
+"id": "hsea-dawn",
+"frames": 124,
+"cost": 1.0
+},
+{
+"id": "hund-enter",
+"frames": 115,
+"cost": 0.8
+}
+]

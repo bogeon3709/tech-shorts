@@ -1,0 +1,62 @@
+[
+{
+"id": "hund-stop",
+"frames": 120,
+"cost": 0.8
+},
+{
+"id": "hint-low",
+"frames": 118,
+"cost": 0.7
+},
+{
+"id": "hmac-cube",
+"frames": 111,
+"cost": 0.7
+},
+{
+"id": "hmac-body",
+"frames": 103,
+"cost": 0.7
+},
+{
+"id": "hmac-soda",
+"frames": 92,
+"cost": 0.7
+},
+{
+"id": "hmac-blood",
+"frames": 77,
+"cost": 0.7
+},
+{
+"id": "hund-bell",
+"frames": 98,
+"cost": 0.8
+},
+{
+"id": "hmac-hatch",
+"frames": 92,
+"cost": 0.7
+},
+{
+"id": "hmac-hatch2",
+"frames": 97,
+"cost": 0.7
+},
+{
+"id": "hsea-eve",
+"frames": 81,
+"cost": 1.0
+},
+{
+"id": "hund-up",
+"frames": 123,
+"cost": 0.8
+},
+{
+"id": "hmac-tick",
+"frames": 109,
+"cost": 0.7
+}
+]

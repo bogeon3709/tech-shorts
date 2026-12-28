@@ -29,9 +29,11 @@ import { E20270206lockedroom, E20270207oldbread, E20270208ashshape, ThumbLockedr
 import { E20270209dance, ThumbDance } from "./film/E20270209dance";
 import { E20270211redlake, E20270212heavygas, E20270213lakefountain, ThumbRedlake, ThumbHeavygas, ThumbLakefountain } from "./film/E20270211lakeshorts";
 import { E20270215bluepowder, E20270216brokenmeter, E20270217twohills, ThumbBluepowder, ThumbBrokenmeter, ThumbTwohills } from "./film/E20270215glowshorts";
+import { E20270219toilet, E20270220cantrise, E20270221newjob, ThumbToilet, ThumbCantrise, ThumbNewjob } from "./film/E20270219handshorts";
 import { E20270205pompeii, ThumbPompeii } from "./film/E20270205pompeii";
 import { E20270210lakenyos, ThumbLakenyos } from "./film/E20270210lakenyos";
 import { E20270214blueglow, ThumbBlueglow } from "./film/E20270214blueglow";
+import { E20270218thehand, ThumbThehand } from "./film/E20270218thehand";
 import { E20270129seamonster, E20270130reactorplane, E20270131mach1car, ThumbSeamonster, ThumbReactorplane, ThumbMach1car } from "./film/E20270129rideshorts";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
 import { E20270121rocketsled, E20270122hearttube, E20270123drinkbug, ThumbRocketsled, ThumbHearttube, ThumbDrinkbug } from "./film/E20270121selfshorts";
@@ -158,6 +160,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-02-14-blueglow" component={E20270214blueglow} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-14-blueglow" component={ThumbBlueglow} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-18-thehand" component={E20270218thehand} width={1920} height={1080} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-18-thehand" component={ThumbThehand} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-02-06-lockedroom" component={E20270206lockedroom} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-06-lockedroom" component={ThumbLockedroom} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
@@ -176,6 +181,15 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-02-15-bluepowder" component={E20270215bluepowder} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-15-bluepowder" component={ThumbBluepowder} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-19-toilet" component={E20270219toilet} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-19-toilet" component={ThumbToilet} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-20-cantrise" component={E20270220cantrise} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-20-cantrise" component={ThumbCantrise} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-21-newjob" component={E20270221newjob} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-21-newjob" component={ThumbNewjob} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-02-16-brokenmeter" component={E20270216brokenmeter} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-16-brokenmeter" component={ThumbBrokenmeter} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />
