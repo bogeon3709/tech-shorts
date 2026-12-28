@@ -1,0 +1,98 @@
+{
+ "id": "2027-02-15_bluepowder",
+ "title": "빛나는 가루를 피부에 발랐더니",
+ "topic": "1987년 9월 브라질 고이아니아 세슘-137 사고. 93g, 11만2천 명 검사, 249명 오염(129명 내부), 사망 4명, 집 7채 철거, 폐기물 3,500㎥(트럭 275대+), 측정기 바늘 끝·강 투기 직전, 반감기 30년, 300년 보관.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "이 가루는, *밤마다 *파랗게 빛났습니다.",
+   "tts": "이 가루는, 밤마다 파랗게 빛났습니다."
+  },
+  {
+   "cap": "사람들은 신기해서, *피부에 바르기도 했어요.",
+   "tts": "사람들은 신기해서, 피부에 바르기도 했어요."
+  },
+  {
+   "cap": "*1987년, 브라질에서 있었던 일입니다.",
+   "tts": "천구백팔십칠 년, 브라질에서 있었던 일입니다."
+  },
+  {
+   "cap": "가루가 나온 곳은, *버려진 *병원이었죠.",
+   "tts": "가루가 나온 곳은, 버려진 병원이었죠."
+  },
+  {
+   "cap": "고물상 주인은 귀한 것인 줄 알고, *집에 가져갔습니다.",
+   "tts": "고물상 주인은 귀한 것인 줄 알고, 집에 가져갔습니다."
+  },
+  {
+   "cap": "친척과 이웃에게, *선물로 나눠 주기도 했고요.",
+   "tts": "친척과 이웃에게, 선물로 나눠 주기도 했고요."
+  },
+  {
+   "cap": "그런데, *하나둘 *앓기 시작합니다.",
+   "tts": "그런데, 하나둘 앓기 시작합니다."
+  },
+  {
+   "cap": "가루의 정체는 세슘. *방사성 *물질이었습니다.",
+   "tts": "가루의 정체는 세슘. 방사성 물질이었습니다."
+  },
+  {
+   "cap": "고작 *93그램이, 도시 전체를 뒤집어 놓았죠.",
+   "tts": "고작 구십삼 그램이, 도시 전체를 뒤집어 놓았죠."
+  },
+  {
+   "cap": "그게 위험한 줄은, *아무도 몰랐습니다.",
+   "tts": "그게 위험한 줄은, 아무도 몰랐습니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf",
+  "https://iaea.org/sites/default/files/publications/magazines/bulletin/bull30-4/30402781017.pdf",
+  "https://iaea.org/node/9687",
+  "https://www.history.com/articles/goiania-accident-radioactive-emergency-true-story",
+  "https://www.gov.br/ipen/pt-br/assuntos/clipping-de-noticias/quem-e-o-fisico-que-identificou-o-acidente-com-cesio-137-em-goiania",
+  "https://goias.gov.br/saude/historia-do-cesio-137-em-goiania/",
+  "https://en.wikipedia.org/wiki/Goiania_accident"
+ ],
+ "hashtags": [
+  "#실화",
+  "#방사능",
+  "#세슘",
+  "#브라질",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "1987년 브라질 고이아니아 방사선 사고 이야기입니다. 장면은 국제원자력기구 보고서를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.",
+ "en": {
+  "title": "They rubbed a glowing powder on their skin",
+  "description": "The 1987 Goiânia radiation accident in Brazil. Scenes are reconstructions based on the IAEA report and do not depict real people.",
+  "lines": [
+   "This powder glowed blue every night.",
+   "People were so amazed they rubbed it on their skin.",
+   "This happened in Brazil in 1987.",
+   "The powder came from an abandoned clinic.",
+   "A scrapyard owner thought it was precious and took it home.",
+   "He even gave pieces to relatives and neighbors.",
+   "Then, one by one, they fell ill.",
+   "The powder was cesium, a radioactive material.",
+   "Just 93 grams turned the whole city upside down.",
+   "No one knew that it was dangerous.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-14_blueglow"
+}

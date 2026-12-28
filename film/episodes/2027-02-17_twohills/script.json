@@ -1,0 +1,98 @@
+{
+ "id": "2027-02-17_twohills",
+ "title": "이 언덕 속에 묻힌 것",
+ "topic": "1987년 9월 브라질 고이아니아 세슘-137 사고. 93g, 11만2천 명 검사, 249명 오염(129명 내부), 사망 4명, 집 7채 철거, 폐기물 3,500㎥(트럭 275대+), 측정기 바늘 끝·강 투기 직전, 반감기 30년, 300년 보관.",
+ "voice": "supertonic:M5",
+ "rate": "+12%",
+ "speed": 1.12,
+ "style": "cut",
+ "lines": [
+  {
+   "cap": "평범해 보이는, *언덕 두 개.",
+   "tts": "평범해 보이는, 언덕 두 개."
+  },
+  {
+   "cap": "그런데 이 속에는, *무서운 것이 묻혀 있습니다.",
+   "tts": "그런데 이 속에는, 무서운 것이 묻혀 있습니다."
+  },
+  {
+   "cap": "*방사능에 오염된, 도시의 조각들이에요.",
+   "tts": "방사능에 오염된, 도시의 조각들이에요."
+  },
+  {
+   "cap": "*1987년 브라질에서, 빛나는 가루가 퍼졌습니다.",
+   "tts": "천구백팔십칠 년 브라질에서, 빛나는 가루가 퍼졌습니다."
+  },
+  {
+   "cap": "집 *일곱 채가 헐리고, 마당의 흙까지 걷어 냈죠.",
+   "tts": "집 일곱 채가 헐리고, 마당의 흙까지 걷어 냈죠."
+  },
+  {
+   "cap": "사진도, *인형도 함께 묻혔습니다.",
+   "tts": "사진도, 인형도 함께 묻혔습니다."
+  },
+  {
+   "cap": "가루는 고작 *93그램이었는데.",
+   "tts": "가루는 고작 구십삼 그램이었는데."
+  },
+  {
+   "cap": "쓰레기는, 트럭 *275대가 넘었어요.",
+   "tts": "쓰레기는, 트럭 이백칠십오 대가 넘었어요."
+  },
+  {
+   "cap": "세슘은 *30년마다, 절반으로 줄어듭니다.",
+   "tts": "세슘은 삼십 년마다, 절반으로 줄어듭니다."
+  },
+  {
+   "cap": "그래서 이 언덕은, *300년쯤 지켜봐야 합니다.",
+   "tts": "그래서 이 언덕은, 삼백 년쯤 지켜봐야 합니다."
+  },
+  {
+   "cap": "전체 이야기는, 화면 아래 *관련 영상에서 보실 수 있어요.",
+   "tts": "전체 이야기는, 화면 아래 관련 영상에서 보실 수 있어요."
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf",
+  "https://iaea.org/sites/default/files/publications/magazines/bulletin/bull30-4/30402781017.pdf",
+  "https://iaea.org/node/9687",
+  "https://www.history.com/articles/goiania-accident-radioactive-emergency-true-story",
+  "https://www.gov.br/ipen/pt-br/assuntos/clipping-de-noticias/quem-e-o-fisico-que-identificou-o-acidente-com-cesio-137-em-goiania",
+  "https://goias.gov.br/saude/historia-do-cesio-137-em-goiania/",
+  "https://en.wikipedia.org/wiki/Goiania_accident"
+ ],
+ "hashtags": [
+  "#실화",
+  "#방사능",
+  "#세슘",
+  "#브라질",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [],
+ "desc": "1987년 브라질 고이아니아 방사선 사고 이야기입니다. 장면은 국제원자력기구 보고서를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다.",
+ "en": {
+  "title": "What is buried inside these hills",
+  "description": "The 1987 Goiânia radiation accident in Brazil. Scenes are reconstructions based on the IAEA report and do not depict real people.",
+  "lines": [
+   "Two ordinary-looking hills.",
+   "But something frightening is buried inside.",
+   "Pieces of a city contaminated with radiation.",
+   "In Brazil in 1987, a glowing powder spread through a city.",
+   "Seven houses were torn down, and even the soil was removed.",
+   "Photos and dolls were buried too.",
+   "There were only 93 grams of powder.",
+   "But the waste filled more than 275 trucks.",
+   "Cesium decays by half every thirty years.",
+   "So these hills must be watched for about 300 years.",
+   "The full story is in the related video below.",
+   "Comment what you want to see next."
+  ]
+ },
+ "long_link": "",
+ "wait_long": "2027-02-14_blueglow"
+}
