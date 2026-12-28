@@ -143,6 +143,17 @@ def realign(ep):
         print(" ".join(f"{w['text']}@{w['t0']:.2f}" for w in ln["words"]))
 
 
+def _sound(x):
+    """한글을 소리 단위로 풀기 (이어 읽기로 표기만 다른 말을 같게: 고이아니아 = 고이안이야)."""
+    cho, jung, jong = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", ["", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"]
+    out = ""
+    for ch in x:
+        k = ord(ch) - 0xAC00
+        if 0 <= k < 11172:
+            out += cho[k // 588].replace("ㅇ", "") + jung[k % 588 // 28].translate(str.maketrans("ㅑㅕㅛㅠ", "ㅏㅓㅗㅜ")) + jong[k % 28]
+    return out
+
+
 def _like(want, words):
     """대사와 들린 말이 얼마나 비슷한지 (숫자는 표기가 달라 빼고 비교)."""
     import difflib
@@ -441,6 +452,8 @@ def audio_check(media, sp, tm):
             r_ = re.sub(r"[0-9]", "", ref); h_ = re.sub(r"[0-9]", "", heard)   # 숫자는 들리는 모양이 달라 뺌
             ratio = difflib.SequenceMatcher(None, r_, h_).ratio()
             sm_ = difflib.SequenceMatcher(None, r_[-4:], h_[-12:])
+            if len(r_) >= 4 and _sound(h_).endswith(_sound(r_[-4:])):   # 표기는 달라도 끝 네 글자 소리가 똑같음
+                return heard, max(ratio, difflib.SequenceMatcher(None, _sound(r_), _sound(h_)).ratio()), True
             return heard, ratio, bool(h_) and sm_.find_longest_match(0, len(r_[-4:]), 0, len(h_[-12:])).size >= min(2, len(r_[-4:]))
         heard, ratio, tail_ok = score("".join(w for w, a, b in words if tl["start"] - 0.15 <= (a + b) / 2 < tl["end"] + 0.35))
         if ratio < 0.6 or not tail_ok:
