@@ -1,0 +1,720 @@
+{
+ "id": "2027-02-14_blueglow",
+ "format": "long",
+ "title": "밤마다 파랗게 빛나는 가루를, 집에 가져갔더니",
+ "topic": "1987년 9월 브라질 고이아니아 세슘-137 사고. 93g, 11만2천 명 검사, 249명 오염(129명 내부), 사망 4명, 집 7채 철거, 폐기물 3,500㎥(트럭 275대+), 측정기 바늘 끝·강 투기 직전, 반감기 30년, 300년 보관.",
+ "voice": "supertonic:M5",
+ "rate": "+0%",
+ "speed": 1.0,
+ "style": "select",
+ "lines": [
+  {
+   "cap": "밤마다, *파랗게 *빛나는 가루가 있었습니다.",
+   "tts": "밤마다, 파랗게 빛나는 가루가 있었습니다."
+  },
+  {
+   "cap": "너무 예뻐서, 사람들은 *집으로 가져갔죠.",
+   "tts": "너무 예뻐서, 사람들은 집으로 가져갔죠."
+  },
+  {
+   "cap": "친척에게 *나눠 주고, 피부에 *바르기도 했습니다.",
+   "tts": "친척에게 나눠 주고, 피부에 바르기도 했습니다."
+  },
+  {
+   "cap": "*16일 뒤. 도시 전체가 뒤집힙니다.",
+   "tts": "십육 일 뒤. 도시 전체가 뒤집힙니다."
+  },
+  {
+   "cap": "*11만 명이 줄을 서서, 몸을 검사받았어요.",
+   "tts": "십일만 명이 줄을 서서, 몸을 검사받았어요."
+  },
+  {
+   "cap": "그 가루의 정체는, *방사성 물질이었습니다.",
+   "tts": "그 가루의 정체는, 방사성 물질이었습니다."
+  },
+  {
+   "cap": "*1987년 9월, 브라질 고이아니아.",
+   "tts": "천구백팔십칠 년 구월, 브라질 고이아니아."
+  },
+  {
+   "cap": "도심 가까이에, *버려진 병원 건물이 있었습니다.",
+   "tts": "도심 가까이에, 버려진 병원 건물이 있었습니다."
+  },
+  {
+   "cap": "암을 치료하던 병원이, *이사를 가고 남은 곳이죠.",
+   "tts": "암을 치료하던 병원이, 이사를 가고 남은 곳이죠."
+  },
+  {
+   "cap": "건물은 반쯤 *헐렸고, 문도 창문도 없었어요.",
+   "tts": "건물은 반쯤 헐렸고, 문도 창문도 없었어요."
+  },
+  {
+   "cap": "그런데 그 안에, 기계 한 대가 *그대로 남아 있었습니다.",
+   "tts": "그런데 그 안에, 기계 한 대가 그대로 남아 있었습니다."
+  },
+  {
+   "cap": "방사선으로 *암을 치료하는 기계였죠.",
+   "tts": "방사선으로 암을 치료하는 기계였죠."
+  },
+  {
+   "cap": "아무도 지키지 않은 채, *2년 가까이요.",
+   "tts": "아무도 지키지 않은 채, 이 년 가까이요."
+  },
+  {
+   "cap": "어느 날 두 남자가, *고철을 찾으러 들어옵니다.",
+   "tts": "어느 날 두 남자가, 고철을 찾으러 들어옵니다."
+  },
+  {
+   "cap": "묵직한 *쇳덩어리를 보고, 돈이 되겠다고 생각했어요.",
+   "tts": "묵직한 쇳덩어리를 보고, 돈이 되겠다고 생각했어요."
+  },
+  {
+   "cap": "두 사람은 기계의 머리에서, *부품을 떼어 냅니다.",
+   "tts": "두 사람은 기계의 머리에서, 부품을 떼어 냅니다."
+  },
+  {
+   "cap": "그리고 *손수레에 싣고, 집으로 가져갔죠.",
+   "tts": "그리고 손수레에 싣고, 집으로 가져갔죠."
+  },
+  {
+   "cap": "그날 두 사람은, *구토를 시작했습니다.",
+   "tts": "그날 두 사람은, 구토를 시작했습니다."
+  },
+  {
+   "cap": "한 사람은 손이 *부어올랐어요.",
+   "tts": "한 사람은 손이 부어올랐어요."
+  },
+  {
+   "cap": "병원에서는, *음식 알레르기라고 했습니다.",
+   "tts": "병원에서는, 음식 알레르기라고 했습니다."
+  },
+  {
+   "cap": "부품은 마당의, *망고나무 아래에 놓여 있었습니다.",
+   "tts": "부품은 마당의, 망고나무 아래에 놓여 있었습니다."
+  },
+  {
+   "cap": "며칠 뒤, 결국 *껍데기에 구멍이 뚫립니다.",
+   "tts": "며칠 뒤, 결국 껍데기에 구멍이 뚫립니다."
+  },
+  {
+   "cap": "안에는, *하얀 가루 같은 것이 들어 있었어요.",
+   "tts": "안에는, 하얀 가루 같은 것이 들어 있었어요."
+  },
+  {
+   "cap": "화약인 줄 알고, *불을 붙여 보려고도 했죠.",
+   "tts": "화약인 줄 알고, 불을 붙여 보려고도 했죠."
+  },
+  {
+   "cap": "무엇인지 모른 채, *고물상에 팔아 버렸죠.",
+   "tts": "무엇인지 모른 채, 고물상에 팔아 버렸죠."
+  },
+  {
+   "cap": "그날 밤. 고물상 주인은 *이상한 것을 봅니다.",
+   "tts": "그날 밤. 고물상 주인은 이상한 것을 봅니다."
+  },
+  {
+   "cap": "창고 안에서, *파란 빛이 새어 나왔거든요.",
+   "tts": "창고 안에서, 파란 빛이 새어 나왔거든요."
+  },
+  {
+   "cap": "전깃불도 *아니고, 불꽃도 아니었습니다.",
+   "tts": "전깃불도 아니고, 불꽃도 아니었습니다."
+  },
+  {
+   "cap": "그는 귀한 보석이거나, *신비한 것이라고 생각했어요.",
+   "tts": "그는 귀한 보석이거나, 신비한 것이라고 생각했어요."
+  },
+  {
+   "cap": "그래서 *집 안으로 들여놓았습니다.",
+   "tts": "그래서 집 안으로 들여놓았습니다."
+  },
+  {
+   "cap": "소문을 듣고, *이웃들이 구경을 왔죠.",
+   "tts": "소문을 듣고, 이웃들이 구경을 왔죠."
+  },
+  {
+   "cap": "사흘 동안, *친척과 친구들이 다녀갔습니다.",
+   "tts": "사흘 동안, 친척과 친구들이 다녀갔습니다."
+  },
+  {
+   "cap": "쌀알만 한 *조각을, 선물로 나눠 주기도 했어요.",
+   "tts": "쌀알만 한 조각을, 선물로 나눠 주기도 했어요."
+  },
+  {
+   "cap": "누군가는 반짝이처럼, *피부에 발랐습니다.",
+   "tts": "누군가는 반짝이처럼, 피부에 발랐습니다."
+  },
+  {
+   "cap": "어둠 속에서 *빛나는 손을 보며, 모두 신기해했죠.",
+   "tts": "어둠 속에서 빛나는 손을 보며, 모두 신기해했죠."
+  },
+  {
+   "cap": "그중에는, *여섯 살 아이도 있었습니다.",
+   "tts": "그중에는, 여섯 살 아이도 있었습니다."
+  },
+  {
+   "cap": "가루의 이름은, *세슘이었습니다.",
+   "tts": "가루의 이름은, 세슘이었습니다."
+  },
+  {
+   "cap": "정확히는 *세슘 137. 방사선을 내뿜는 물질이죠.",
+   "tts": "정확히는 세슘 백삼십칠. 방사선을 내뿜는 물질이죠."
+  },
+  {
+   "cap": "전부 합쳐도, *93그램.",
+   "tts": "전부 합쳐도, 구십삼 그램."
+  },
+  {
+   "cap": "달걀 *두 개보다도, 가벼웠습니다.",
+   "tts": "달걀 두 개보다도, 가벼웠습니다."
+  },
+  {
+   "cap": "원래는 두꺼운 *납과 쇠 속에 들어 있었어요.",
+   "tts": "원래는 두꺼운 납과 쇠 속에 들어 있었어요."
+  },
+  {
+   "cap": "필요할 때만 *작은 창을 열어, 암세포를 쬐는 방식이었죠.",
+   "tts": "필요할 때만 작은 창을 열어, 암세포를 쬐는 방식이었죠."
+  },
+  {
+   "cap": "그런데 그 껍데기가, *사라진 겁니다.",
+   "tts": "그런데 그 껍데기가, 사라진 겁니다."
+  },
+  {
+   "cap": "방사선은 눈에 *보이지 않습니다.",
+   "tts": "방사선은 눈에 보이지 않습니다."
+  },
+  {
+   "cap": "냄새도, *뜨거움도 없어요.",
+   "tts": "냄새도, 뜨거움도 없어요."
+  },
+  {
+   "cap": "하지만 몸속 세포를, *조용히 망가뜨립니다.",
+   "tts": "하지만 몸속 세포를, 조용히 망가뜨립니다."
+  },
+  {
+   "cap": "파란 빛이 왜 났는지는, *지금도 정확히 모릅니다.",
+   "tts": "파란 빛이 왜 났는지는, 지금도 정확히 모릅니다."
+  },
+  {
+   "cap": "가루는 *잘 부서졌습니다.",
+   "tts": "가루는 잘 부서졌습니다."
+  },
+  {
+   "cap": "손에서 옷으로, *옷에서 문손잡이로.",
+   "tts": "손에서 옷으로, 옷에서 문손잡이로."
+  },
+  {
+   "cap": "돈에도, *침대에도 묻었죠.",
+   "tts": "돈에도, 침대에도 묻었죠."
+  },
+  {
+   "cap": "사람들이 움직일 때마다, *함께 퍼져 나갔습니다.",
+   "tts": "사람들이 움직일 때마다, 함께 퍼져 나갔습니다."
+  },
+  {
+   "cap": "부품은 *다른 고물상으로 또 팔려 갔어요.",
+   "tts": "부품은 다른 고물상으로 또 팔려 갔어요."
+  },
+  {
+   "cap": "그 사이, 주인의 가족이 *차례로 앓기 시작합니다.",
+   "tts": "그 사이, 주인의 가족이 차례로 앓기 시작합니다."
+  },
+  {
+   "cap": "구토와 설사. 그리고 *이유 없는 상처들.",
+   "tts": "구토와 설사. 그리고 이유 없는 상처들."
+  },
+  {
+   "cap": "병원의 대답은, *이번에도 음식 때문이라는 거였죠.",
+   "tts": "병원의 대답은, 이번에도 음식 때문이라는 거였죠."
+  },
+  {
+   "cap": "하지만 단 한 사람, *의심한 사람이 있었습니다.",
+   "tts": "하지만 단 한 사람, 의심한 사람이 있었습니다."
+  },
+  {
+   "cap": "고물상 주인의 *아내였어요.",
+   "tts": "고물상 주인의 아내였어요."
+  },
+  {
+   "cap": "그 가루가 온 뒤로, *모두 아프기 시작했다는 걸 알아챘죠.",
+   "tts": "그 가루가 온 뒤로, 모두 아프기 시작했다는 걸 알아챘죠."
+  },
+  {
+   "cap": "*9월 28일. 그녀는 남은 조각을 가방에 담습니다.",
+   "tts": "구월 이십팔 일. 그녀는 남은 조각을 가방에 담습니다."
+  },
+  {
+   "cap": "그리고 직원과 함께, *버스를 탔어요.",
+   "tts": "그리고 직원과 함께, 버스를 탔어요."
+  },
+  {
+   "cap": "직원은 그 가방을, *어깨에 메고 있었습니다.",
+   "tts": "직원은 그 가방을, 어깨에 메고 있었습니다."
+  },
+  {
+   "cap": "나중에 확인해 보니, *버스에서도 가루가 나왔습니다.",
+   "tts": "나중에 확인해 보니, 버스에서도 가루가 나왔습니다."
+  },
+  {
+   "cap": "보건소에 도착한 그녀는, *가방을 내려놓고 말합니다.",
+   "tts": "보건소에 도착한 그녀는, 가방을 내려놓고 말합니다."
+  },
+  {
+   "cap": "이것이 우리 가족을 *죽이고 있어요.",
+   "tts": "이것이 우리 가족을 죽이고 있어요."
+  },
+  {
+   "cap": "의사는 가방을 *책상 위에 두었다가, 왠지 불안해졌습니다.",
+   "tts": "의사는 가방을 책상 위에 두었다가, 왠지 불안해졌습니다."
+  },
+  {
+   "cap": "그래서 마당으로 들고 나가, *의자 위에 올려 두었죠.",
+   "tts": "그래서 마당으로 들고 나가, 의자 위에 올려 두었죠."
+  },
+  {
+   "cap": "이 선택이, *많은 사람을 구했을지도 모릅니다.",
+   "tts": "이 선택이, 많은 사람을 구했을지도 모릅니다."
+  },
+  {
+   "cap": "다음 날 아침. *물리학자 한 사람이 불려 옵니다.",
+   "tts": "다음 날 아침. 물리학자 한 사람이 불려 옵니다."
+  },
+  {
+   "cap": "그는 우라늄을 찾는 회사에서, *방사선 측정기를 빌렸어요.",
+   "tts": "그는 우라늄을 찾는 회사에서, 방사선 측정기를 빌렸어요."
+  },
+  {
+   "cap": "그런데 보건소로 가는 길에, *바늘이 끝까지 넘어갑니다.",
+   "tts": "그런데 보건소로 가는 길에, 바늘이 끝까지 넘어갑니다."
+  },
+  {
+   "cap": "어느 쪽으로 돌려도, *마찬가지였죠.",
+   "tts": "어느 쪽으로 돌려도, 마찬가지였죠."
+  },
+  {
+   "cap": "그는 측정기가 *고장 났다고 생각했습니다.",
+   "tts": "그는 측정기가 고장 났다고 생각했습니다."
+  },
+  {
+   "cap": "그래서 돌아가, *새것으로 바꿔 옵니다.",
+   "tts": "그래서 돌아가, 새것으로 바꿔 옵니다."
+  },
+  {
+   "cap": "새 측정기의 바늘도, *끝까지 넘어갔어요.",
+   "tts": "새 측정기의 바늘도, 끝까지 넘어갔어요."
+  },
+  {
+   "cap": "고장이 *아니었던 겁니다.",
+   "tts": "고장이 아니었던 겁니다."
+  },
+  {
+   "cap": "그가 보건소에 도착했을 때, *소방관들이 막 나서려던 참이었습니다.",
+   "tts": "그가 보건소에 도착했을 때, 소방관들이 막 나서려던 참이었습니다."
+  },
+  {
+   "cap": "그들의 계획은, 가방을 *강에 던지는 것이었어요.",
+   "tts": "그들의 계획은, 가방을 강에 던지는 것이었어요."
+  },
+  {
+   "cap": "그가 *막지 않았다면, 강물까지 오염될 뻔했죠.",
+   "tts": "그가 막지 않았다면, 강물까지 오염될 뻔했죠."
+  },
+  {
+   "cap": "처음에는 공무원들도, *그의 말을 믿지 않았어요.",
+   "tts": "처음에는 공무원들도, 그의 말을 믿지 않았어요."
+  },
+  {
+   "cap": "그날 밤, 도시는 *비상사태에 들어갑니다.",
+   "tts": "그날 밤, 도시는 비상사태에 들어갑니다."
+  },
+  {
+   "cap": "축구 경기장에, *천막이 세워졌어요.",
+   "tts": "축구 경기장에, 천막이 세워졌어요."
+  },
+  {
+   "cap": "가장 많이 노출된 *스물두 명이, 먼저 격리됐습니다.",
+   "tts": "가장 많이 노출된 스물두 명이, 먼저 격리됐습니다."
+  },
+  {
+   "cap": "소문이 퍼지자, 경기장 앞에 *끝없는 줄이 생깁니다.",
+   "tts": "소문이 퍼지자, 경기장 앞에 끝없는 줄이 생깁니다."
+  },
+  {
+   "cap": "검사를 받은 사람은, *11만 2000명.",
+   "tts": "검사를 받은 사람은, 십일만 이천 명."
+  },
+  {
+   "cap": "그중 *249명에게서, 가루가 나왔습니다.",
+   "tts": "그중 이백사십구 명에게서, 가루가 나왔습니다."
+  },
+  {
+   "cap": "절반이 넘는 *129명은, 몸속까지 들어가 있었어요.",
+   "tts": "절반이 넘는 백이십구 명은, 몸속까지 들어가 있었어요."
+  },
+  {
+   "cap": "상태가 심한 환자들은, 비행기로 *해군 병원에 옮겨졌죠.",
+   "tts": "상태가 심한 환자들은, 비행기로 해군 병원에 옮겨졌죠."
+  },
+  {
+   "cap": "몸속의 세슘을 빼내는 데는, 뜻밖에도 *파란 물감의 성분이 쓰였습니다.",
+   "tts": "몸속의 세슘을 빼내는 데는, 뜻밖에도 파란 물감의 성분이 쓰였습니다."
+  },
+  {
+   "cap": "의자 위의 가방은, 아무도 *다가갈 수 없었습니다.",
+   "tts": "의자 위의 가방은, 아무도 다가갈 수 없었습니다."
+  },
+  {
+   "cap": "그래서 담장 너머로, *크레인이 콘크리트 관을 내렸죠.",
+   "tts": "그래서 담장 너머로, 크레인이 콘크리트 관을 내렸죠."
+  },
+  {
+   "cap": "관을 의자에 *씌우고, 그 안을 콘크리트로 채웠습니다.",
+   "tts": "관을 의자에 씌우고, 그 안을 콘크리트로 채웠습니다."
+  },
+  {
+   "cap": "이제 도시에서, *가루를 찾아내야 했습니다.",
+   "tts": "이제 도시에서, 가루를 찾아내야 했습니다."
+  },
+  {
+   "cap": "헬리콥터가, *하늘에서 방사선을 쟀어요.",
+   "tts": "헬리콥터가, 하늘에서 방사선을 쟀어요."
+  },
+  {
+   "cap": "자동차로는, *2000킬로미터의 길을 훑었습니다.",
+   "tts": "자동차로는, 이천 킬로미터의 길을 훑었습니다."
+  },
+  {
+   "cap": "집 *일곱 채는, 통째로 헐렸죠.",
+   "tts": "집 일곱 채는, 통째로 헐렸죠."
+  },
+  {
+   "cap": "마당의 흙도, *걷어 냈습니다.",
+   "tts": "마당의 흙도, 걷어 냈습니다."
+  },
+  {
+   "cap": "사진도, 인형도, *평생 모은 물건도 함께요.",
+   "tts": "사진도, 인형도, 평생 모은 물건도 함께요."
+  },
+  {
+   "cap": "*93그램의 가루가 남긴 쓰레기는.",
+   "tts": "구십삼 그램의 가루가 남긴 쓰레기는."
+  },
+  {
+   "cap": "*3500세제곱미터. 트럭으로 275대가 넘었습니다.",
+   "tts": "삼천오백 세제곱미터. 트럭으로 이백칠십오 대가 넘었습니다."
+  },
+  {
+   "cap": "그리고 *네 사람이, 끝내 돌아오지 못했습니다.",
+   "tts": "그리고 네 사람이, 끝내 돌아오지 못했습니다."
+  },
+  {
+   "cap": "가방을 들고 온 *아내와, 여섯 살 아이도 그중에 있었어요.",
+   "tts": "가방을 들고 온 아내와, 여섯 살 아이도 그중에 있었어요."
+  },
+  {
+   "cap": "장례식 날, 사람들은 *오염이 무섭다며 길을 막았습니다.",
+   "tts": "장례식 날, 사람들은 오염이 무섭다며 길을 막았습니다."
+  },
+  {
+   "cap": "이 도시에서 왔다는 이유만으로, *물건이 팔리지 않기도 했죠.",
+   "tts": "이 도시에서 왔다는 이유만으로, 물건이 팔리지 않기도 했죠."
+  },
+  {
+   "cap": "지금 그 병원 자리에는, *새 건물이 서 있습니다.",
+   "tts": "지금 그 병원 자리에는, 새 건물이 서 있습니다."
+  },
+  {
+   "cap": "그리고 도시 바깥에는, 풀로 덮인 *언덕 두 개가 있어요.",
+   "tts": "그리고 도시 바깥에는, 풀로 덮인 언덕 두 개가 있어요."
+  },
+  {
+   "cap": "그날의 쓰레기가, 모두 *그 안에 묻혀 있습니다.",
+   "tts": "그날의 쓰레기가, 모두 그 안에 묻혀 있습니다."
+  },
+  {
+   "cap": "세슘은 *30년마다, 절반으로 줄어듭니다.",
+   "tts": "세슘은 삼십 년마다, 절반으로 줄어듭니다."
+  },
+  {
+   "cap": "안전해지려면, *300년쯤 걸린다고 하죠.",
+   "tts": "안전해지려면, 삼백 년쯤 걸린다고 하죠."
+  },
+  {
+   "cap": "이 사고 뒤에, 세계는 *규칙을 바꿨습니다.",
+   "tts": "이 사고 뒤에, 세계는 규칙을 바꿨습니다."
+  },
+  {
+   "cap": "위험한 방사선 장치는, 만들 때부터 버릴 때까지 *추적하게 됐어요.",
+   "tts": "위험한 방사선 장치는, 만들 때부터 버릴 때까지 추적하게 됐어요."
+  },
+  {
+   "cap": "글을 몰라도 알 수 있는, *새 경고 표시도 생겼습니다.",
+   "tts": "글을 몰라도 알 수 있는, 새 경고 표시도 생겼습니다."
+  },
+  {
+   "cap": "그 사람들은, *어리석었던 게 아닙니다.",
+   "tts": "그 사람들은, 어리석었던 게 아닙니다."
+  },
+  {
+   "cap": "아무도, *알려 주지 않았을 뿐이에요.",
+   "tts": "아무도, 알려 주지 않았을 뿐이에요."
+  },
+  {
+   "cap": "어둠 속에서 파랗게 빛나는 가루를 본다면, *여러분은 어떻게 하시겠어요?",
+   "tts": "어둠 속에서 파랗게 빛나는 가루를 본다면, 여러분은 어떻게 하시겠어요?"
+  },
+  {
+   "cap": "궁금한 이야기, *댓글로 남겨 주세요.",
+   "tts": "궁금한 이야기, 댓글로 남겨 주세요."
+  }
+ ],
+ "sources": [
+  "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf",
+  "https://iaea.org/sites/default/files/publications/magazines/bulletin/bull30-4/30402781017.pdf",
+  "https://iaea.org/node/9687",
+  "https://www.history.com/articles/goiania-accident-radioactive-emergency-true-story",
+  "https://www.gov.br/ipen/pt-br/assuntos/clipping-de-noticias/quem-e-o-fisico-que-identificou-o-acidente-com-cesio-137-em-goiania",
+  "https://goias.gov.br/saude/historia-do-cesio-137-em-goiania/",
+  "https://en.wikipedia.org/wiki/Goiania_accident"
+ ],
+ "hashtags": [
+  "#세슘",
+  "#방사능",
+  "#실화",
+  "#브라질",
+  "#사건",
+  "#과학",
+  "#테키랩"
+ ],
+ "sfx": [
+  [
+   5,
+   0,
+   "boom"
+  ],
+  [
+   6,
+   0,
+   "whoosh"
+  ],
+  [
+   25,
+   0,
+   "whoosh"
+  ],
+  [
+   26,
+   0,
+   "boom"
+  ],
+  [
+   36,
+   0,
+   "boom"
+  ],
+  [
+   58,
+   0,
+   "whoosh"
+  ],
+  [
+   67,
+   0,
+   "whoosh"
+  ],
+  [
+   73,
+   0,
+   "boom"
+  ],
+  [
+   76,
+   0,
+   "boom"
+  ],
+  [
+   79,
+   0,
+   "whoosh"
+  ],
+  [
+   91,
+   0,
+   "whoosh"
+  ],
+  [
+   103,
+   0,
+   "whoosh"
+  ]
+ ],
+ "desc": "1987년 9월 브라질 고이아니아에서 실제로 있었던 방사선 사고입니다. 버려진 병원의 치료 장치에서 나온 세슘이 도시에 퍼지고, 멈춰 세워지기까지를 따라갑니다. (장면은 국제원자력기구 보고서를 바탕으로 한 재현 그림이며, 실제 인물의 모습이 아닙니다. 대화는 기록된 내용을 짧게 옮긴 것입니다.)",
+ "en": {
+  "title": "They took home a powder that glowed blue in the dark",
+  "description": "In September 1987, a cancer-treatment source left in an abandoned clinic in Goiânia, Brazil, was taken apart for scrap. This is how the glowing powder spread, and how it was stopped. Scenes are reconstructions based on the IAEA report and do not depict real people.\n\nSources:\n- https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf\n- https://iaea.org/sites/default/files/publications/magazines/bulletin/bull30-4/30402781017.pdf\n- https://iaea.org/node/9687\n- https://www.history.com/articles/goiania-accident-radioactive-emergency-true-story\n- https://www.gov.br/ipen/pt-br/assuntos/clipping-de-noticias/quem-e-o-fisico-que-identificou-o-acidente-com-cesio-137-em-goiania\n- https://goias.gov.br/saude/historia-do-cesio-137-em-goiania/\n- https://en.wikipedia.org/wiki/Goiania_accident",
+  "lines": [
+   "There was a powder that glowed blue every night.",
+   "It was so beautiful that people took it home.",
+   "They shared it with relatives and even rubbed it on their skin.",
+   "Sixteen days later, the whole city was turned upside down.",
+   "More than 110,000 people were screened.",
+   "The powder was radioactive.",
+   "September 1987. Goiânia, Brazil.",
+   "Near the city center stood an abandoned clinic.",
+   "A cancer clinic had moved out.",
+   "The building was half demolished, with no doors or windows.",
+   "But one machine had been left inside.",
+   "It was a machine that treated cancer with radiation.",
+   "Unguarded, for almost two years.",
+   "One day, two men came in looking for scrap metal.",
+   "They saw a heavy lump of metal and thought it was worth money.",
+   "They removed a part from the head of the machine.",
+   "Then they took it home in a wheelbarrow.",
+   "Both men soon began to vomit.",
+   "One man's hand swelled up.",
+   "A doctor said it was a food allergy.",
+   "The part lay in the yard, under a mango tree.",
+   "Days later, its casing was finally pierced.",
+   "Inside was something like a pale powder.",
+   "Thinking it might be gunpowder, one of them tried to light it.",
+   "Not knowing what it was, they sold it to a scrapyard.",
+   "That night, the scrapyard owner saw something strange.",
+   "Blue light was coming from his shed.",
+   "It was not a lamp, and not a flame.",
+   "He thought it was precious, or even supernatural.",
+   "So he brought it into his house.",
+   "Neighbors heard about it and came to look.",
+   "For three days, relatives and friends visited.",
+   "Pieces the size of rice grains were given away as gifts.",
+   "Some rubbed it on their skin like glitter.",
+   "They marveled at their hands glowing in the dark.",
+   "One of them was a six-year-old child.",
+   "The powder was cesium.",
+   "Cesium-137, to be exact. A material that gives off radiation.",
+   "All of it together weighed 93 grams.",
+   "Lighter than two eggs.",
+   "It was meant to stay inside thick lead and steel.",
+   "A small window opened only when needed, to treat tumors.",
+   "But now that shield was gone.",
+   "Radiation cannot be seen.",
+   "It has no smell and no heat.",
+   "But it quietly damages the cells of the body.",
+   "Why it glowed blue is still not exactly known.",
+   "The powder crumbled easily.",
+   "From hands to clothes, from clothes to door handles.",
+   "It got onto money, and onto beds.",
+   "It spread wherever people went.",
+   "The parts were sold on to another scrapyard.",
+   "Meanwhile, the owner's family fell ill one by one.",
+   "Vomiting, diarrhea, and wounds with no cause.",
+   "Again, the hospital blamed food.",
+   "But one person was suspicious.",
+   "It was the scrapyard owner's wife.",
+   "She realized that everyone fell ill after the powder came.",
+   "September 28. She had the remaining pieces put in a bag.",
+   "Then she took a bus with an employee.",
+   "He carried the bag on his shoulder.",
+   "Traces were later found on buses, too.",
+   "At the health office, she set the bag down.",
+   "This is killing my family.",
+   "The doctor left it on his desk, then grew uneasy.",
+   "So he moved it outside and set it on a chair.",
+   "That choice may have saved many people.",
+   "The next morning, a physicist was called in.",
+   "He borrowed a radiation meter from a uranium prospecting office.",
+   "But on the way there, the needle jumped to the end of the scale.",
+   "It did the same in every direction.",
+   "He thought the meter was broken.",
+   "So he went back and got another one.",
+   "That needle hit the end too.",
+   "It was not broken.",
+   "When he arrived, firefighters were about to act.",
+   "Their plan was to throw the bag into a river.",
+   "Had he not stopped them, the river could have been contaminated.",
+   "At first, officials did not believe him either.",
+   "That night, the city went into emergency mode.",
+   "Tents went up in a soccer stadium.",
+   "The 22 most exposed people were isolated first.",
+   "As word spread, an endless line formed.",
+   "112,000 people were checked.",
+   "Contamination was found on 249 of them.",
+   "In 129 of them, it was inside their bodies.",
+   "The worst cases were flown to a naval hospital.",
+   "To draw the cesium out, doctors used Prussian blue, a pigment used in paint.",
+   "No one could go near the bag on the chair.",
+   "So a crane lowered a concrete pipe over the wall.",
+   "It was placed over the chair and filled with concrete.",
+   "Now the powder had to be found across the city.",
+   "A helicopter measured radiation from the air.",
+   "Cars with detectors covered 2,000 kilometers of road.",
+   "Seven houses were torn down.",
+   "The soil in the yards was dug up.",
+   "So were photos, dolls, and a lifetime of belongings.",
+   "The waste left by 93 grams of powder.",
+   "3,500 cubic meters. More than 275 truckloads.",
+   "And four people never came home.",
+   "Among them were the wife who brought the bag, and the six-year-old child.",
+   "At the burial, crowds blocked the road, fearing contamination.",
+   "Goods from the region were shunned simply because of where they came from.",
+   "Today, a new building stands where the clinic was.",
+   "And outside the city are two grassy hills.",
+   "All the waste from those days is buried inside.",
+   "Cesium decays by half every thirty years.",
+   "It will take about 300 years to become safe.",
+   "After this accident, the world changed its rules.",
+   "Dangerous sources are now to be tracked from start to finish.",
+   "A new warning symbol was made that anyone can understand.",
+   "Those people were not foolish.",
+   "No one had told them.",
+   "If you saw a powder glowing blue in the dark, what would you do?",
+   "Tell us in the comments what to cover next."
+  ]
+ },
+ "chapters": [
+  {
+   "at": 0,
+   "name": "훅"
+  },
+  {
+   "at": 6,
+   "name": "버려진 병원"
+  },
+  {
+   "at": 13,
+   "name": "고철"
+  },
+  {
+   "at": 25,
+   "name": "파란 빛"
+  },
+  {
+   "at": 36,
+   "name": "보이지 않는 것"
+  },
+  {
+   "at": 47,
+   "name": "퍼지는 가루"
+  },
+  {
+   "at": 58,
+   "name": "버스에 탄 가방"
+  },
+  {
+   "at": 67,
+   "name": "고장 난 측정기"
+  },
+  {
+   "at": 79,
+   "name": "경기장"
+  },
+  {
+   "at": 91,
+   "name": "사라진 집들"
+  },
+  {
+   "at": 103,
+   "name": "300년"
+  }
+ ]
+}
