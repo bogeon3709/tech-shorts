@@ -85,7 +85,7 @@ export const ThumbThehand: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="hmac-grab" i={70} shots={P.shots} style={{ filter: "contrast(1.2) saturate(1.15) brightness(1.25)", transform: "translateY(170px) scale(1.22)" }} />
+      <Pic id="hmac-grab" i={28} shots={P.shots} style={{ filter: "contrast(1.2) saturate(1.15) brightness(1.25)", transform: "translateY(190px) scale(1.02)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 42%, transparent 60%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, lineHeight: 1.05, textAlign: "center" }}>
         <div style={{ fontWeight: 900, fontSize: en ? 128 : 190, color: "#fff", ...stroke(18) }}>{en ? "HE THOUGHT IT WAS A BODY" : "시신인 줄 알았는데"}</div>
