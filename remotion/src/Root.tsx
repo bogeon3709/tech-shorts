@@ -30,6 +30,7 @@ import { E20270209dance, ThumbDance } from "./film/E20270209dance";
 import { E20270211redlake, E20270212heavygas, E20270213lakefountain, ThumbRedlake, ThumbHeavygas, ThumbLakefountain } from "./film/E20270211lakeshorts";
 import { E20270205pompeii, ThumbPompeii } from "./film/E20270205pompeii";
 import { E20270210lakenyos, ThumbLakenyos } from "./film/E20270210lakenyos";
+import { E20270214blueglow, ThumbBlueglow } from "./film/E20270214blueglow";
 import { E20270129seamonster, E20270130reactorplane, E20270131mach1car, ThumbSeamonster, ThumbReactorplane, ThumbMach1car } from "./film/E20270129rideshorts";
 import { E20270120selftest, ThumbSelftest } from "./film/E20270120selftest";
 import { E20270121rocketsled, E20270122hearttube, E20270123drinkbug, ThumbRocketsled, ThumbHearttube, ThumbDrinkbug } from "./film/E20270121selfshorts";
@@ -153,6 +154,9 @@ export const Root: React.FC = () => (
     <Composition id="Film-2027-02-10-lakenyos" component={E20270210lakenyos} width={1920} height={1080} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-10-lakenyos" component={ThumbLakenyos} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
+    <Composition id="Film-2027-02-14-blueglow" component={E20270214blueglow} width={1920} height={1080} fps={30} durationInFrames={300}
+      defaultProps={filmDefault} calculateMetadata={filmMeta} />
+    <Composition id="Thumb-2027-02-14-blueglow" component={ThumbBlueglow} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={filmDefault} />
     <Composition id="Film-2027-02-06-lockedroom" component={E20270206lockedroom} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={filmDefault} calculateMetadata={filmMeta} />
     <Composition id="Thumb-2027-02-06-lockedroom" component={ThumbLockedroom} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={filmDefault} />

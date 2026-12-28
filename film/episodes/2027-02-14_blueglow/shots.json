@@ -1,0 +1,522 @@
+[
+{
+"id": "glo-cap0",
+"frames": 109,
+"cost": 0.7
+},
+{
+"id": "goi-walkin",
+"frames": 100,
+"cost": 1.0
+},
+{
+"id": "goi-skin2",
+"frames": 114,
+"cost": 1.0
+},
+{
+"id": "goi-aerial",
+"frames": 97,
+"cost": 1.0
+},
+{
+"id": "goi-crowd",
+"frames": 111,
+"cost": 1.0
+},
+{
+"id": "glo-capray",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "goi-city",
+"frames": 107,
+"cost": 1.0
+},
+{
+"id": "goi-clinx",
+"frames": 115,
+"cost": 1.0
+},
+{
+"id": "goi-clinw",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "goi-hall",
+"frames": 116,
+"cost": 1.0
+},
+{
+"id": "goi-mach",
+"frames": 128,
+"cost": 1.0
+},
+{
+"id": "goi-beam",
+"frames": 81,
+"cost": 1.0
+},
+{
+"id": "goi-alone",
+"frames": 165,
+"cost": 1.0
+},
+{
+"id": "goi-enter",
+"frames": 113,
+"cost": 1.0
+},
+{
+"id": "goi-lump",
+"frames": 121,
+"cost": 1.0
+},
+{
+"id": "goi-work",
+"frames": 116,
+"cost": 1.0
+},
+{
+"id": "goi-cart",
+"frames": 93,
+"cost": 1.0
+},
+{
+"id": "goi-sick",
+"frames": 157,
+"cost": 1.0
+},
+{
+"id": "goi-doctor",
+"frames": 218,
+"cost": 1.0
+},
+{
+"id": "goi-mango",
+"frames": 116,
+"cost": 1.0
+},
+{
+"id": "glo-capday",
+"frames": 102,
+"cost": 0.7
+},
+{
+"id": "glo-pale",
+"frames": 191,
+"cost": 0.7
+},
+{
+"id": "goi-yard",
+"frames": 107,
+"cost": 1.0
+},
+{
+"id": "goi-yardn",
+"frames": 119,
+"cost": 1.0
+},
+{
+"id": "goi-shed",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "glo-myst",
+"frames": 103,
+"cost": 0.7
+},
+{
+"id": "goi-shed2",
+"frames": 123,
+"cost": 1.0
+},
+{
+"id": "goi-into",
+"frames": 72,
+"cost": 1.0
+},
+{
+"id": "goi-street",
+"frames": 84,
+"cost": 1.0
+},
+{
+"id": "goi-gather",
+"frames": 182,
+"cost": 1.0
+},
+{
+"id": "glo-rice",
+"frames": 119,
+"cost": 0.7
+},
+{
+"id": "glo-palm",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "goi-skin",
+"frames": 120,
+"cost": 1.0
+},
+{
+"id": "goi-child",
+"frames": 87,
+"cost": 1.0
+},
+{
+"id": "glo-cap2",
+"frames": 77,
+"cost": 0.7
+},
+{
+"id": "glo-bare",
+"frames": 150,
+"cost": 0.7
+},
+{
+"id": "glo-dose",
+"frames": 68,
+"cost": 0.7
+},
+{
+"id": "glo-egg",
+"frames": 81,
+"cost": 0.7
+},
+{
+"id": "glo-shield",
+"frames": 99,
+"cost": 0.7
+},
+{
+"id": "glo-window",
+"frames": 139,
+"cost": 0.7
+},
+{
+"id": "goi-tableg",
+"frames": 81,
+"cost": 1.0
+},
+{
+"id": "goi-still",
+"frames": 134,
+"cost": 1.0
+},
+{
+"id": "glo-cells2",
+"frames": 105,
+"cost": 0.7
+},
+{
+"id": "glo-myst3",
+"frames": 128,
+"cost": 0.7
+},
+{
+"id": "glo-crumble",
+"frames": 63,
+"cost": 0.7
+},
+{
+"id": "glo-knob",
+"frames": 92,
+"cost": 0.7
+},
+{
+"id": "glo-money",
+"frames": 64,
+"cost": 0.7
+},
+{
+"id": "goi-spread",
+"frames": 122,
+"cost": 1.0
+},
+{
+"id": "goi-yard2",
+"frames": 100,
+"cost": 1.0
+},
+{
+"id": "goi-bed",
+"frames": 212,
+"cost": 1.0
+},
+{
+"id": "goi-wife",
+"frames": 168,
+"cost": 1.0
+},
+{
+"id": "goi-wife2",
+"frames": 133,
+"cost": 1.0
+},
+{
+"id": "goi-bagup",
+"frames": 138,
+"cost": 1.0
+},
+{
+"id": "goi-busx",
+"frames": 88,
+"cost": 1.0
+},
+{
+"id": "goi-busin",
+"frames": 106,
+"cost": 1.0
+},
+{
+"id": "goi-busin2",
+"frames": 126,
+"cost": 1.0
+},
+{
+"id": "goi-arrive",
+"frames": 202,
+"cost": 1.0
+},
+{
+"id": "goi-desk",
+"frames": 135,
+"cost": 1.0
+},
+{
+"id": "goi-chair",
+"frames": 118,
+"cost": 1.0
+},
+{
+"id": "goi-chair2",
+"frames": 112,
+"cost": 1.0
+},
+{
+"id": "goi-phys",
+"frames": 128,
+"cost": 1.0
+},
+{
+"id": "glo-meter",
+"frames": 138,
+"cost": 0.7
+},
+{
+"id": "glo-needle",
+"frames": 133,
+"cost": 0.7
+},
+{
+"id": "goi-turn",
+"frames": 85,
+"cost": 1.0
+},
+{
+"id": "glo-stuck",
+"frames": 98,
+"cost": 0.7
+},
+{
+"id": "glo-meters",
+"frames": 94,
+"cost": 0.7
+},
+{
+"id": "glo-needle2",
+"frames": 151,
+"cost": 0.7
+},
+{
+"id": "goi-fire",
+"frames": 160,
+"cost": 1.0
+},
+{
+"id": "goi-river",
+"frames": 115,
+"cost": 1.0
+},
+{
+"id": "goi-river2",
+"frames": 116,
+"cost": 1.0
+},
+{
+"id": "goi-stop",
+"frames": 118,
+"cost": 1.0
+},
+{
+"id": "goi-siren",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "goi-tents",
+"frames": 85,
+"cost": 1.0
+},
+{
+"id": "goi-iso",
+"frames": 128,
+"cost": 1.0
+},
+{
+"id": "goi-queue",
+"frames": 129,
+"cost": 1.0
+},
+{
+"id": "goi-line",
+"frames": 101,
+"cost": 1.0
+},
+{
+"id": "goi-scan",
+"frames": 111,
+"cost": 1.0
+},
+{
+"id": "glo-cells",
+"frames": 136,
+"cost": 0.7
+},
+{
+"id": "goi-plane",
+"frames": 136,
+"cost": 1.0
+},
+{
+"id": "glo-prus",
+"frames": 186,
+"cost": 0.7
+},
+{
+"id": "goi-nobody",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "goi-crane",
+"frames": 123,
+"cost": 1.0
+},
+{
+"id": "goi-cover",
+"frames": 124,
+"cost": 1.0
+},
+{
+"id": "goi-clean",
+"frames": 100,
+"cost": 1.0
+},
+{
+"id": "goi-copter",
+"frames": 92,
+"cost": 1.0
+},
+{
+"id": "goi-scancar",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "goi-demol",
+"frames": 72,
+"cost": 1.0
+},
+{
+"id": "goi-soil",
+"frames": 70,
+"cost": 1.0
+},
+{
+"id": "glo-keep",
+"frames": 120,
+"cost": 0.7
+},
+{
+"id": "glo-wall",
+"frames": 90,
+"cost": 0.7
+},
+{
+"id": "goi-trucks",
+"frames": 158,
+"cost": 1.0
+},
+{
+"id": "glo-four",
+"frames": 109,
+"cost": 0.7
+},
+{
+"id": "goi-empty",
+"frames": 136,
+"cost": 1.0
+},
+{
+"id": "goi-block",
+"frames": 137,
+"cost": 1.0
+},
+{
+"id": "goi-shun",
+"frames": 140,
+"cost": 1.0
+},
+{
+"id": "goi-modern",
+"frames": 113,
+"cost": 1.0
+},
+{
+"id": "goi-hills",
+"frames": 136,
+"cost": 1.0
+},
+{
+"id": "goi-hillcut",
+"frames": 103,
+"cost": 1.0
+},
+{
+"id": "glo-vials",
+"frames": 104,
+"cost": 0.7
+},
+{
+"id": "goi-hillt",
+"frames": 114,
+"cost": 1.0
+},
+{
+"id": "glo-track",
+"frames": 251,
+"cost": 0.7
+},
+{
+"id": "glo-sign",
+"frames": 121,
+"cost": 0.7
+},
+{
+"id": "glo-last",
+"frames": 171,
+"cost": 0.7
+},
+{
+"id": "goi-hille",
+"frames": 120,
+"cost": 1.0
+}
+]
