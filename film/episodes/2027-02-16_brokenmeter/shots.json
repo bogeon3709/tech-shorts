@@ -1,0 +1,62 @@
+[
+{
+"id": "glo-needle",
+"frames": 96,
+"cost": 0.7
+},
+{
+"id": "glo-stuck",
+"frames": 66,
+"cost": 0.7
+},
+{
+"id": "goi-phys",
+"frames": 172,
+"cost": 1.0
+},
+{
+"id": "goi-turn",
+"frames": 84,
+"cost": 1.0
+},
+{
+"id": "glo-meters",
+"frames": 75,
+"cost": 0.7
+},
+{
+"id": "glo-needle2",
+"frames": 80,
+"cost": 0.7
+},
+{
+"id": "goi-chair2",
+"frames": 106,
+"cost": 1.0
+},
+{
+"id": "goi-fire",
+"frames": 126,
+"cost": 1.0
+},
+{
+"id": "goi-stop",
+"frames": 76,
+"cost": 1.0
+},
+{
+"id": "goi-queue",
+"frames": 117,
+"cost": 1.0
+},
+{
+"id": "goi-river2",
+"frames": 127,
+"cost": 1.0
+},
+{
+"id": "glo-meter",
+"frames": 107,
+"cost": 0.7
+}
+]

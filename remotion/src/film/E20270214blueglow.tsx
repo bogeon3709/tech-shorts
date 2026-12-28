@@ -85,7 +85,7 @@ export const ThumbBlueglow: React.FC<FilmProps> = (P) => {
   const en = P.lang === "en";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: SANS }}>
-      <Pic id="glo-palm" i={60} shots={P.shots} style={{ filter: "contrast(1.18) saturate(1.25) brightness(1.35)", transform: "translateX(230px) translateY(70px) scale(1.30)" }} />
+      <Pic id="glo-palm" i={60} shots={P.shots} style={{ filter: "contrast(1.18) saturate(1.25) brightness(1.35)", transform: "translateX(430px) translateY(235px) scale(1.5)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.25) 42%, transparent 60%)" }} />
       <div style={{ position: "absolute", left: 80, top: 130, lineHeight: 1.06 }}>
         <div style={{ fontWeight: 900, fontSize: en ? 190 : 200, color: "#fff", ...stroke(18) }}>{en ? "IT GLOWED" : "밤마다 빛나서"}</div>

@@ -1,0 +1,62 @@
+[
+{
+"id": "goi-hillw",
+"frames": 73,
+"cost": 1.0
+},
+{
+"id": "goi-hillcut",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "glo-wall",
+"frames": 95,
+"cost": 0.7
+},
+{
+"id": "glo-crumble",
+"frames": 125,
+"cost": 0.7
+},
+{
+"id": "goi-demol",
+"frames": 102,
+"cost": 1.0
+},
+{
+"id": "glo-keep",
+"frames": 76,
+"cost": 0.7
+},
+{
+"id": "glo-dose",
+"frames": 74,
+"cost": 0.7
+},
+{
+"id": "goi-trucks",
+"frames": 98,
+"cost": 1.0
+},
+{
+"id": "glo-vials",
+"frames": 105,
+"cost": 0.7
+},
+{
+"id": "goi-hillt",
+"frames": 107,
+"cost": 1.0
+},
+{
+"id": "goi-hillv",
+"frames": 124,
+"cost": 1.0
+},
+{
+"id": "glo-last",
+"frames": 108,
+"cost": 0.7
+}
+]

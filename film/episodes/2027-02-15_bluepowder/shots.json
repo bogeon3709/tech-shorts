@@ -1,0 +1,62 @@
+[
+{
+"id": "glo-cap0",
+"frames": 97,
+"cost": 0.7
+},
+{
+"id": "goi-skin",
+"frames": 92,
+"cost": 1.0
+},
+{
+"id": "goi-city",
+"frames": 112,
+"cost": 1.0
+},
+{
+"id": "goi-mach",
+"frames": 87,
+"cost": 1.0
+},
+{
+"id": "goi-into",
+"frames": 118,
+"cost": 1.0
+},
+{
+"id": "glo-rice",
+"frames": 105,
+"cost": 0.7
+},
+{
+"id": "goi-bed",
+"frames": 72,
+"cost": 1.0
+},
+{
+"id": "glo-capray",
+"frames": 113,
+"cost": 0.7
+},
+{
+"id": "glo-dose",
+"frames": 110,
+"cost": 0.7
+},
+{
+"id": "glo-palm",
+"frames": 81,
+"cost": 0.7
+},
+{
+"id": "goi-spread",
+"frames": 123,
+"cost": 1.0
+},
+{
+"id": "glo-last",
+"frames": 108,
+"cost": 0.7
+}
+]
