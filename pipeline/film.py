@@ -149,8 +149,8 @@ def _sound(x):
     out = ""
     for ch in x:
         k = ord(ch) - 0xAC00
-        if 0 <= k < 11172:
-            out += cho[k // 588].replace("ㅇ", "") + jung[k % 588 // 28].translate(str.maketrans("ㅑㅕㅛㅠ", "ㅏㅓㅗㅜ")) + jong[k % 28]
+        if 0 <= k < 11172:   # 잃어요 = 이러요 = 이뤄요
+            out += cho[k // 588].replace("ㅇ", "") + jung[k % 588 // 28].translate(str.maketrans("ㅑㅕㅛㅠㅝ", "ㅏㅓㅗㅜㅓ")) + jong[k % 28].replace("ㅀ", "ㄹ")
     return out
 
 
